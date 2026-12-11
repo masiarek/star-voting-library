@@ -4,9 +4,28 @@
 
 **One line:** a Rust *kernel* — ballots in, winners and audit trail out — is worth building for two things this library cannot do today (count in the reader's browser, and search ballot space exhaustively); rewriting the *test cases* in Rust would be a straight loss.
 
-This is a strategy note, not a plan of record. Nothing here has been built. It exists so that the question gets answered once, with the repo's actual numbers in front of it, instead of being re-litigated every time Rust comes up.
+This is a strategy note, not a plan of record. Inside this library nothing here has been built, and the [2026-08-10 decision](rust_kernel_requirements.md) (Python stays) still holds. One piece now exists *outside* it, as a consumer of the case library: see [Status](#status-single-winner-star-built-outside-the-library). The note exists so that the question gets answered once, with the repo's actual numbers in front of it, instead of being re-litigated every time Rust comes up.
 
 **Read the companion first if you are starting cold.** [Goals, requirements, and how to get ready](rust_kernel_requirements.md) works the prior question — what a kernel would be *for* — across nine candidate goals, and derives requirements from the answer. Scope without a goal is just a list.
+
+---
+
+## Status: single-winner STAR built outside the library
+
+**2026-12-11.** The first item of Tier 1 below, single-winner STAR, exists as **[star-tabulation](https://github.com/masiarek/star-tabulation)**, a separate MIT-licensed Rust crate in its own repository. The library itself is unchanged and stays Python; the crate is a *consumer* of the case library, exactly as the next section says Rust should be.
+
+- **Shape.** A pure function, ballots in and result out: winner, finalists, totals, pairwise matrix, runoff tally with Equal Support, and every tie-break rung that ran. No file I/O in the count; a thin CLI sits beside it. Input is [the election contract](input_schema.md), so it never reads the YAML dialect.
+- **Written from the rules, not from the Python** — from [the STAR tie-breaking ladder](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md), which is what makes it a cross-check (reason 3 below) rather than a translation.
+- **The conformance harness came first**, as the interface sketch below recommends. Its test data is exported by the library's own `election_json.build()` and `result_json.build()`, so no ballot is parsed in two languages, and it is regenerated rather than hand-copied. Each of the **288** single-winner STAR cases runs three checks:
+
+| Check | Against | Result |
+|---|---|---|
+| winner | the case's `expected_winners:` | 288 / 288 |
+| the whole count: every total, both finalists, runoff votes and Equal Support, and the rung that settled each tie | [the result contract](result_schema.md) | 288 / 288 |
+| winner | BetterVoting's frozen `_bv_export.json` | 108 / 108; 5 skipped, settled by BetterVoting's random floor |
+
+- **What it found: no disagreement**, plus one confirmation of the "Ties and lots" hazard below. Five bugs were planted on purpose to make sure the harness can fail, and all five were caught. The telling one: head-to-head counted as *preference votes* instead of *matchups won* passed **all 288 answer keys** and was caught only by the result contract's finalists, on five cases. One of them is [the probe built for exactly that mistake](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md), where Ada wins under both readings. A port checked against winners alone would have shipped that bug.
+- **Two open questions below are answered for this piece.** It is from-spec. And the kernel owns the ladder while taking the floor as input: a published lot, the column-order fallback, or "irresolute", which reports the tie instead of guessing.
 
 ---
 
@@ -49,7 +68,7 @@ Two observations that shape everything below.
 
 Pure functions. No file I/O, no printing, no CLI. Ballots and a method in; winners, per-round tallies, pairwise matrix, and elimination order out.
 
-- STAR, single-winner
+- STAR, single-winner — **built**, outside the library: [star-tabulation](https://github.com/masiarek/star-tabulation) (see [Status](#status-single-winner-star-built-outside-the-library))
 - Bloc STAR
 - Approval, single- and multi-winner
 - Ranked Robin (Copeland)
