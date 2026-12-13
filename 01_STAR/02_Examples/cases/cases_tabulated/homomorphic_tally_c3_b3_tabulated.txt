@@ -1,0 +1,115 @@
+======================================================================
+SOURCE FILE:     homomorphic_tally_c3_b3.yaml
+TABULATED FILE:  homomorphic_tally_c3_b3_tabulated.txt
+======================================================================
+
+election_title: Counted without opening a ballot - the encrypted-tally example
+
+scenario_description: |-
+  The plain count behind "Counting under encryption"
+  (07_Concepts/topics/homomorphic_tallying.md). The star-toy teaching app
+  (https://github.com/masiarek/star-toy) runs these same three ballots
+  encrypted, as its scenario S2, with candidates A, B, C standing for
+  Accordion, Banjo, Cello. It adds the locked scores, opens only five totals
+  and never opens a ballot. This file counts the same ballots in the open, so
+  the engine checks the toy's answer.
+
+  The count: Scoring Round totals Cello 9, Accordion 3, Banjo 1 -> finalists
+  Cello & Accordion. Automatic Runoff: Cello is preferred on 2 ballots,
+  Accordion on none, and Voter 1 (Accordion 3, Cello 3) is Equal Support ->
+  Cello wins 2-0.
+
+  The encrypted run opens exactly the numbers this count needs: the three
+  score totals, then the two runoff totals "Cello over Accordion" (2) and
+  "Accordion over Cello" (0). Equal Support is never opened; it is what is
+  left over (3 ballots - 2 - 0 = 1).
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Accordion,Banjo,Cello
+  3,1,3   # Voter 1 - Accordion and Cello tied: Equal Support in the runoff
+  0,0,1   # Voter 2 - a lone 1 for Cello still counts as a full runoff vote
+  0,0,5   # Voter 3 - Cello only
+
+expected_winners:
+  - Cello
+
+# file: homomorphic_tally_c3_b3.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Counted without opening a ballot - the encrypted-tally example ===
+  The plain count behind "Counting under encryption"
+  (07_Concepts/topics/homomorphic_tallying.md). The star-toy teaching app
+  (https://github.com/masiarek/star-toy) runs these same three ballots
+  encrypted, as its scenario S2, with candidates A, B, C standing for
+  Accordion, Banjo, Cello. It adds the locked scores, opens only five totals
+  and never opens a ballot. This file counts the same ballots in the open, so
+  the engine checks the toy's answer.
+
+  The count: Scoring Round totals Cello 9, Accordion 3, Banjo 1 -> finalists
+  Cello & Accordion. Automatic Runoff: Cello is preferred on 2 ballots,
+  Accordion on none, and Voter 1 (Accordion 3, Cello 3) is Equal Support ->
+  Cello wins 2-0.
+
+  The encrypted run opens exactly the numbers this count needs: the three
+  score totals, then the two runoff totals "Cello over Accordion" (2) and
+  "Accordion over Cello" (0). Equal Support is never opened; it is what is
+  left over (3 ballots - 2 - 0 = 1).
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |  * Accordion  |     Banjo    |   * Cello    |
+-----------------------------------------------------------------
+    * Accordion > |      ---      |  1 - 2 - 0   |  0 - 1 - 2   |
+          Banjo > |   0 - 2 - 1   |     ---      |  0 - 0 - 3   |
+        * Cello > |   2 - 1 - 0   |  3 - 0 - 0   |     ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Cello — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Banjo — loses every head-to-head matchup
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Accordion,Banjo,Cello
+        3,    1,    3
+        0,    0,    1
+        0,    0,    5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Accordion  0  0  1  0  0  2  |     3   1.0
+Banjo      0  0  0  0  1  2  |     1   0.3
+Cello      1  0  1  0  1  0  |     9   3.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Cello         -- 9 -- First place
+   Accordion     -- 3 -- Second place
+   Banjo         -- 1
+ Cello and Accordion advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Cello         -- 2 -- First place
+   Accordion     -- 0
+   Equal Support -- 1
+ Cello wins.
+   Runoff math:
+     3  ballots cast
+   − 1  Equal Support (no preference between the two finalists)
+     ─
+     2  voters with a preference  (majority = 2)
+           Cello 2 (100%)  ·  Accordion 0 (0%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Cello

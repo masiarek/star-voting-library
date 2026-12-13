@@ -53,6 +53,10 @@ Each link goes to the reader-friendly page; the tabulatable `.yaml` sits beside 
 
 - [An abstention still counts toward turnout](cases/cases_pages/quorum_demo_c3_b6.md) · [Won the count, but not elected](cases/cases_pages/quorum_fail_demo_c3_b6.md)
 
+**Counting under encryption.** The plain count behind a secret-ballot tally.
+
+- [Counted without opening a ballot](cases/cases_pages/homomorphic_tally_c3_b3.md) — three ballots that a teaching app also counts encrypted, opening only five totals and no ballot; this file is the engine's check on that answer. The lesson it backs is [Counting under encryption](../../07_Concepts/topics/homomorphic_tallying.md)
+
 **Display options (engine reporting).**
 
 - [Every reporting option, shown](cases/cases_pages/04b_c4_b3_display-options-all.md) · [Display-options demo](cases/cases_pages/display_options_demo.md)

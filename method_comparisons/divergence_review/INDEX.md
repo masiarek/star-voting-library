@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **264** single-winner STAR elections (skipped 253 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- **153** (58%) diverge from STAR under at least one method; **111** agree across the board.
+- Scanned **265** single-winner STAR elections (skipped 253 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- **153** (58%) diverge from STAR under at least one method; **112** agree across the board.
 
 | Bucket | Count |
 |---|---:|

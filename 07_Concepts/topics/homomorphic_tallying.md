@@ -58,9 +58,84 @@ Trivial sizes for an organizational election.
 
 **The bonus:** those indicators *are* the full [pairwise preference matrix](pairwise_counting.md). So a verifiable STAR election gets the **Condorcet check** — and [Ranked Robin](../../05_Ranked_Robin/01_Learn/README.md) itself — for free, on the same encrypted data.
 
+## See it run — three ballots, counted locked
+
+The construction above has been run end to end on three ballots by [star-toy](https://github.com/masiarek/star-toy), a teaching app built around this page's question. It is deliberately insecure (the numbers are small enough to check by hand), so it shows that the sums work and nothing more. Its output names the candidates A, B and C; here they are Accordion, Banjo and Cello.
+
+<!-- ballots:homomorphic_tally_c3_b3 -->
+*(No ballot art for `homomorphic_tally_c3_b3` — draw it with `build_style_ballot_images.py --from-yaml 01_STAR/02_Examples/cases/homomorphic_tally_c3_b3.yaml`.)*
+
+Row 1 = candidate names; each later row is one voter's 0–5 scores (a `N ×` prefix = N identical ballots).
+
+```text
+Accordion,Banjo,Cello
+3,1,3   # Voter 1 - Accordion and Cello tied: Equal Support in the runoff
+0,0,1   # Voter 2 - a lone 1 for Cello still counts as a full runoff vote
+0,0,5   # Voter 3 - Cello only
+```
+<!-- /ballots -->
+
+**What each voter's device locks.** Every ballot becomes nine numbers: the three scores and the six pairwise indicators (n(n−1) = 6 for three candidates, as in the table above). The voter columns below are known only to each voter's device. The public board shows each value only as a lock, a pair of numbers such as (534, 861) for Voter 1's Accordion score of 3.
+
+| Locked value | Voter 1 | Voter 2 | Voter 3 | Total | Opened? |
+|---|--:|--:|--:|--:|---|
+| Accordion's score | 3 | 0 | 0 | 3 | yes, Scoring Round |
+| Banjo's score | 1 | 0 | 0 | 1 | yes, Scoring Round |
+| Cello's score | 3 | 1 | 5 | 9 | yes, Scoring Round |
+| Accordion over Banjo | 1 | 0 | 0 | 1 | no, stays locked |
+| Banjo over Accordion | 0 | 0 | 0 | 0 | no, stays locked |
+| Accordion over Cello | 0 | 0 | 0 | 0 | yes, runoff |
+| Cello over Accordion | 0 | 1 | 1 | 2 | yes, runoff |
+| Banjo over Cello | 0 | 0 | 0 | 0 | no, stays locked |
+| Cello over Banjo | 1 | 1 | 1 | 3 | no, stays locked |
+
+**Adding by multiplying.** Multiplying the locks in one row adds the numbers inside them. Accordion's three score locks are (534, 861), (1429, 409) and (735, 629); their product, taken mod 2039, is the single lock (480, 1073). The three trustees each supply one piece of the opening, and only together do they open that lock, to 3. The three ballot locks it came from are never opened.
+
+**The runoff pair is chosen afterwards, at no extra cost.** The Scoring Round makes Cello and Accordion the finalists, and only then does the count open "Cello over Accordion" (2) and "Accordion over Cello" (0): Cello wins 2–0. [Equal Support](../../01_STAR/01_Learn/the_count/STAR_Automatic_Runoff.md) needs no lock of its own, because it is what is left over: 3 − 2 − 0 = 1 ballot. Five totals are opened and no ballot is. The four comparisons the runoff did not need stay locked, so opening the whole matrix for the Condorcet check is a choice, not a requirement.
+
+**The same count in the open.** This library's engine counts the same three ballots unencrypted, and the two must agree:
+
+<!-- report:homomorphic_tally_c3_b3 -->
+```text
+--- STAR Voting Method (single winner) ---
+
+[STAR Voting]
+ Tabulating 3 ballots.
+Accordion,Banjo,Cello
+        3,    1,    3
+        0,    0,    1
+        0,    0,    5
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Cello         -- 9 -- First place
+   Accordion     -- 3 -- Second place
+   Banjo         -- 1
+ Cello and Accordion advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Cello         -- 2 -- First place
+   Accordion     -- 0
+   Equal Support -- 1
+ Cello wins.
+   Runoff math:
+     3  ballots cast
+   − 1  Equal Support (no preference between the two finalists)
+     ─
+     2  voters with a preference  (majority = 2)
+           Cello 2 (100%)  ·  Accordion 0 (0%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Cello
+```
+<!-- /report -->
+
+**What the toy does not show.** It has none of the proofs this page calls the real work, and one of its own scenarios shows why they matter. In [S6c](https://github.com/masiarek/star-toy/blob/main/scenarios/S6c.toml) a device flips a single comparison indicator: the reported winner changes, and the public audit of the record still calls it consistent, because nothing proves the matrix matches the scores. Its keys are tiny, so anyone can recover them, and it hides nothing; its [security note](https://github.com/masiarek/star-toy/blob/main/SECURITY.md) says so first. To watch every step, the toy's [welcome page](https://github.com/masiarek/star-toy#readme) sets it up in a few commands, and `./star-toy run scenarios/S2.toml --out out/S2 --trace full --show-secrets` prints the whole run.
+
 ## The other route — hide the tally instead of decrypting it
 
-The construction above has a cost this page owed you earlier: **it decrypts more than the winner.** Score totals *and* the whole pairwise matrix become public. For a public election that is not a leak at all — voters expect the numbers, and the matrix is the Condorcet check people keep asking for. For a seven-person board or a jury, it is a great deal of information about a very small number of people.
+The construction above has a cost this page owed you earlier: **it decrypts more than the winner.** Score totals *and* at least the finalists' pairwise totals become public, and the whole matrix does too if it is opened for the Condorcet check. For a public election that is not a leak at all — voters expect the numbers, and the matrix is the Condorcet check people keep asking for. For a seven-person board or a jury, it is a great deal of information about a very small number of people.
 
 There is a published line of work that attacks the comparison problem head-on rather than routing around it: **tally-hiding** e-voting, where the count runs under [secure multi-party computation](https://en.wikipedia.org/wiki/Secure_multi-party_computation) and only the *result* is ever revealed.
 
@@ -73,7 +148,7 @@ The two routes trade off like this:
 | | Carry the pairwise matrix | Tally-hiding MPC |
 |---|---|---|
 | **The runoff comparison costs** | **nothing** — the voter's own device does it in plaintext | an MPC greater-than test, under encryption |
-| **What gets published** | score totals **and** the whole pairwise matrix | the winner (or the ranking), and nothing else |
+| **What gets published** | score totals **and** the finalists' pairwise totals (the whole matrix, if opened) | the winner (or the ranking), and nothing else |
 | **Crypto needed** | partial HE + zero-knowledge proofs | MPC, sometimes mixnets as well |
 | **Built for STAR?** | no — the sketch above | no — but the machinery is published and instantiated for other methods |
 | **Suits** | public elections, where the totals are wanted anyway | small high-privacy electorates — boards, juries, committees |
@@ -105,7 +180,7 @@ Read these before repeating any of the above as a selling point:
 - **It is not an argument for internet voting.** Both the [US Vote Foundation's E2E-V study](https://www.usvotefoundation.org/E2E-VIV) (2015) and the National Academies' *Securing the Vote* (2018) concluded internet voting is not ready for public elections **even with** end-to-end verifiability. The technology suits in-person paper systems and lower-stakes organizational elections.
 - **Trustees are a trust assumption**, not its absence: *k* of *n* colluding can decrypt.
 - **Verifiability fights receipt-freeness.** A voter must be able to check their ballot counted *without* being able to **prove to anyone else** what it said — or you have rebuilt the vote-buying market the [secret ballot](../GLOSSARY.md) abolished. Systems square this by proving *inclusion* without revealing *content*.
-- **Nobody has built this for STAR.** ElectionGuard, [Helios](https://vote.heliosvoting.org) and [Belenios](https://www.belenios.org) all handle additive tallies; **none handles a STAR runoff.** The pairwise-matrix construction above is a **design direction**, not a deployed system, a published protocol, or a peer-reviewed result. Treat it as a sketch for cryptographers to review and pull apart — the underlying pieces (disjunctive range proofs, threshold ElGamal, homomorphic counting) are all standard, but "assembled from standard parts" is not the same as "proven correct." Note carefully what the tally-hiding route above does *not* change: the machinery for counting a comparison under encryption is peer-reviewed and instantiated — just never for this method. **The gap is STAR-shaped, not machinery-shaped.**
+- **Nobody has built this for STAR.** ElectionGuard, [Helios](https://vote.heliosvoting.org) and [Belenios](https://www.belenios.org) all handle additive tallies; **none handles a STAR runoff.** The pairwise-matrix construction above is a **design direction**, not a deployed system, a published protocol, or a peer-reviewed result. The teaching toy under *See it run* above runs its arithmetic on three ballots, with no proofs and keys anyone can break: it shows the sums work, not that the protocol is secure. Treat it as a sketch for cryptographers to review and pull apart — the underlying pieces (disjunctive range proofs, threshold ElGamal, homomorphic counting) are all standard, but "assembled from standard parts" is not the same as "proven correct." Note carefully what the tally-hiding route above does *not* change: the machinery for counting a comparison under encryption is peer-reviewed and instantiated — just never for this method. **The gap is STAR-shaped, not machinery-shaped.**
 
 ## Related
 

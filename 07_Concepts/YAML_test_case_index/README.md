@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**665 election files** (542 single-winner, 123 multi-winner) across 18 method(s).
+**666 election files** (543 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 289 |
+| STAR | 290 |
 | RCV-IRV (Hare) | 56 |
 | Ranked Robin (RCV-RR / Copeland) | 107 |
 | Approval | 31 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (289)
+## STAR  (290)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -58,6 +58,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`csv_ambiguity_ex1_c4_b8`](../../01_STAR/02_Examples/cases/cases_pages/csv_ambiguity_ex1_c4_b8.md) | `01_STAR/02_Examples/cases/` | 1 | The eight ambiguous CSV lines, disambiguated (BV issue #778 ex1) → _B_ | [`.yaml`](../../01_STAR/02_Examples/cases/csv_ambiguity_ex1_c4_b8.yaml) |
 | [`display_options_demo`](../../01_STAR/02_Examples/cases/cases_pages/display_options_demo.md) | `01_STAR/02_Examples/cases/` | 1 | Display options demo → _Don_ | [`.yaml`](../../01_STAR/02_Examples/cases/display_options_demo.yaml) |
 | [`equal_support_runoff_demo`](../../01_STAR/02_Examples/cases/cases_pages/equal_support_runoff_demo.md) | `01_STAR/02_Examples/cases/` | 1 | Equal Support — counted in both rounds, neutral only in the tie-break → _A_ | [`.yaml`](../../01_STAR/02_Examples/cases/equal_support_runoff_demo.yaml) |
+| [`homomorphic_tally_c3_b3`](../../01_STAR/02_Examples/cases/cases_pages/homomorphic_tally_c3_b3.md) | `01_STAR/02_Examples/cases/` | 1 | Counted without opening a ballot - the encrypted-tally example → _Cello_ | [`.yaml`](../../01_STAR/02_Examples/cases/homomorphic_tally_c3_b3.yaml) |
 | [`quorum_demo_c3_b6`](../../01_STAR/02_Examples/cases/cases_pages/quorum_demo_c3_b6.md) | `01_STAR/02_Examples/cases/` | 1 | Quorum — an abstention still counts toward turnout → _Anna_ | [`.yaml`](../../01_STAR/02_Examples/cases/quorum_demo_c3_b6.yaml) |
 | [`quorum_fail_demo_c3_b6`](../../01_STAR/02_Examples/cases/cases_pages/quorum_fail_demo_c3_b6.md) | `01_STAR/02_Examples/cases/` | 1 | Quorum FAILS — won the count, but not elected | [`.yaml`](../../01_STAR/02_Examples/cases/quorum_fail_demo_c3_b6.yaml) |
 | [`same_mean_different_spread_c2_b5`](../../01_STAR/02_Examples/cases/cases_pages/same_mean_different_spread_c2_b5.md) | `01_STAR/02_Examples/cases/` | 1 | Same mean, different spread — the consensus candidate and the polarizing one → _Blake_ | [`.yaml`](../../01_STAR/02_Examples/cases/same_mean_different_spread_c2_b5.yaml) |
