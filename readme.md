@@ -18,6 +18,36 @@ A library for learning, teaching, and debating **better voting methods** — [ST
 
 **Looking for something specific? → [Start Here](07_Concepts/00_START_HERE.md)** routes you by what you want — learn STAR, see what's broken about voting today, compare methods even-handedly, or run the engine yourself.
 
+## Try a pet election in two minutes
+
+Would Dog, Cat or Fish win? Predict the finalists, then run the sample from the repository folder. On macOS or Linux with Python 3 and [uv](https://docs.astral.sh/uv/) installed, a new checkout needs just these commands.
+
+```bash
+git clone https://github.com/masiarek/star-voting-library
+cd star-voting-library
+./star demo
+./star compare
+```
+
+Already in the folder? Start at `./star demo`. The first run may take a minute while uv prepares the environment. No activation is needed. The launcher uses temporary copies so you can experiment without editing the sample files.
+
+**Read the two rounds.** Cat scores 78, Fish 62 and Dog 45. Only Cat and Fish advance. Now each of the 22 ballots counts once for the higher-rated finalist, regardless of the gap. Cat wins 15 to 7. Try `./star run pets-irv` to see why Fish wins under instant runoff.
+
+| I want to… | Run |
+|---|---|
+| See commands or a short lesson | `./star help` or `./star learn` |
+| Find sample names and source files | `./star examples` |
+| See the full STAR report | `./star run pets-star --full` |
+| Compare the four pet poll ballot formats | `./star compare` |
+| Count my own file or every YAML directly in a folder | `./star run my-vote.yaml` or `./star run "my cases"` |
+| Cross-check ranked methods derived from a single-winner case | `./star compare pets-star` |
+| See the Coombs example | `./star coombs` |
+| Run the full test suite with documentation dependencies | `./star test` |
+
+The four pet examples use method-specific ballots. With a file argument, `compare` runs the separate [ranked-method cross-check](07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md). Different tie rules can produce different answers. Use the original engine commands in [Contributing](CONTRIBUTING.md) when you want to update generated reports.
+
+## What's in the library?
+
 Under the hood it does three things:
 
 1. **Teaches** — concept pages and worked examples, organized by level: [Voting 101](07_Concepts/curriculum/CURRICULUM_101.md) (the basics) · [201](07_Concepts/curriculum/CURRICULUM_201.md) (reading results & comparisons) · [301](07_Concepts/curriculum/CURRICULUM_301.md) (proportional, criteria, theory).
