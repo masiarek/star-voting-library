@@ -8,9 +8,11 @@ documents linked below.
 ```bash
 git clone https://github.com/masiarek/star-voting-library
 cd star-voting-library
-uv sync
+uv sync --group docs
 git config core.hooksPath STARVote_LH_tabulation_engine/tools_adam/scripts/git-hooks
 ```
+
+For a quick check, run `./star demo` or `./star help` from the root on macOS or Linux. The launcher counts temporary copies. Use the commands below to refresh tracked reports.
 
 ## The loop
 
@@ -41,7 +43,7 @@ git config core.hooksPath STARVote_LH_tabulation_engine/tools_adam/scripts/git-h
 4. **Run the tests** — the same suite CI runs on every push:
 
    ```bash
-   uv run pytest
+   uv run --group docs pytest
    ```
 
 Every claim in this library is backed by a runnable election, and the test
