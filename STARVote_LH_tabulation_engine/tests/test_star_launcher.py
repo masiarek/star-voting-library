@@ -46,3 +46,12 @@ def test_bad_inputs(tmp_path):
         result = launch(*args, cwd=tmp_path)
         assert result.returncode != 0
         assert result.stderr and "Traceback" not in result.stderr
+
+
+def test_malformed_report_sources(tmp_path):
+    bad = tmp_path / "unfinished.yaml"
+    bad.write_text("ballots: [", encoding="utf-8")
+    for command in ("coombs", "compare"):
+        result = launch(command, str(bad))
+        assert result.returncode != 0
+        assert bad.name in result.stderr and "Traceback" not in result.stderr

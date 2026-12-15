@@ -63,12 +63,9 @@ def inputs(name, folder=False):
 
 
 def python_command():
-    local = ROOT / ".venv/bin/python"
-    if local.is_file():
-        return [str(local)]
     if not shutil.which("uv"):
         raise SystemExit("Install uv from https://docs.astral.sh/uv/ and run uv sync in the library.")
-    return ["uv", "run", "--locked", "--project", str(ROOT), "python"]
+    return ["uv", "run", "--locked", "--inexact", "--project", str(ROOT), "python"]
 
 
 def count(path, script=TABULATOR, options=(), capture=False):
@@ -76,9 +73,17 @@ def count(path, script=TABULATOR, options=(), capture=False):
     with tempfile.TemporaryDirectory(prefix="star-demo-") as work:
         case = Path(work) / path.name
         shutil.copyfile(path, case)
-        return subprocess.run([*python_command(), str(script), str(case), *options],
-                              cwd=work, stdout=subprocess.PIPE if capture else None,
-                              text=True)
+        result = subprocess.run(
+            [*python_command(), str(script), str(case), *options],
+            cwd=work, stdout=subprocess.PIPE if capture else None,
+            stderr=subprocess.PIPE, text=True)
+        if result.returncode and "Traceback (most recent call last)" in result.stderr:
+            reason = result.stderr.strip().splitlines()[-1].replace(str(case), str(path))
+            print(f"Could not process {path.name}: {reason}", file=sys.stderr)
+            print("Check the ballot format with ./star learn.", file=sys.stderr)
+        elif result.stderr:
+            print(result.stderr, file=sys.stderr, end="")
+        return result
 
 
 def compare_pets():
@@ -105,7 +110,7 @@ def main():
         print("Try ./star demo and then ./star compare.\n")
         print("Start here  " + SITE + "01_STAR/01_Learn/STAR_start_here.html")
         print("Runoff      " + SITE + "01_STAR/01_Learn/the_count/STAR_Automatic_Runoff.html")
-        print("Write YAML  " + SITE + "07_Concepts/tabulation_engines/input_schema.html")
+        print("Write YAML  " + SITE + "YAML_library/YAML_authoring_template.html")
     elif args.action == "examples":
         for name, path in EXAMPLES.items():
             print(f"{name:<16} {path.relative_to(ROOT)}")
