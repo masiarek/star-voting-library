@@ -2,6 +2,8 @@
 
 **This folder holds the two starting cases — the intro election, taught on the [Ranked Robin front door](../README.md), and the tiny ballot-reading case behind [a blank is ranked last](../01_Learn/rr_blank_means_last.md).** In the intro election the consensus candidate that **plurality** overlooks wins the round-robin outright, because RR compares every pair head-to-head instead of counting only first choices. Its walkthrough lives on the front door (ballots, every matchup, the Copeland record, and the honest RCV-IRV footnote); here are the runnable files and their full reports.
 
+[Open the Ranked Robin Lab](voting_lab/play.html) to edit practice rankings and see which ballots count in each matchup. Start with Fruit. Give Banana and Orange equal ranks on one ballot, then compare each with Apple.
+
 | Case (page) | What it shows | src |
 |---|---|:--:|
 | [the consensus center wins](cases/cases_pages/ranked_robin_consensus_center.md) | RR elects the broadly-preferred center (3–0 head-to-head) over the two poles that hold more first choices | [`.yaml`](cases/ranked_robin_consensus_center.yaml) |

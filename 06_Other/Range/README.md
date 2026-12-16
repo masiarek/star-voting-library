@@ -2,6 +2,8 @@
 
 Score (Range) voting: sum every candidate's scores, highest total wins — STAR's scoring round with no runoff. These cases make the Score-vs-STAR difference tabulatable, including one on a **0–10 scale** (the library's 0–5 cap is a STAR teaching guardrail, not an engine limit).
 
+[Try the Range Voting Lab](voting_lab/play.html). Change a score on any of the three scales and check the new column totals. The Lunch and Dessert exercises let you see what a STAR runoff does with the same scores.
+
 **New to Range/Score?** The concept pages for this method live in [`concepts/`](concepts/README.md) — start with [Range / Score Voting](concepts/range_voting.md) (the ballot, the count, and the exaggeration problem). Everything below is the **runnable examples**.
 
 | Case | Page | Read · run |

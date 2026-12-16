@@ -1,6 +1,8 @@
 # 05_Ranked_Robin — Ranked Robin (RCV-RR / Copeland)
 
-*Rank the candidates. Compare every pair head-to-head. Whoever beats the most rivals wins.*
+*Rank the candidates. Compare every pair head-to-head. Each win counts as one and each draw counts as half for both sides. The highest score wins.*
+
+[**Try the Ranked Robin Lab**](02_Examples/voting_lab/play.html). Change a ranking and follow one matchup down the ballot table. The Council exercises let you count the same rankings by [instant runoff](../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md) and see when the two methods agree.
 
 <img src="img/ranked_robin_ballot_example.png" width="460" alt="A Ranked Robin ballot: five candidates — Andre, Blake, Carmen, David, Erin — each with columns 1st through 5th. Instructions at top: rank candidates in order of preference, equal ranks are allowed, candidates left blank are ranked last. This voter marks Andre 1st, Carmen and David both 2nd (an equal rank), Blake 3rd and Erin 4th. Footer: candidates are compared head-to-head in round robin matchups, and the candidate preferred over all others wins.">
 
@@ -44,7 +46,7 @@ Round-Robin — every pair, head-to-head (For – Against):
    Ben   beats Dan    9 – 4
    Cara  beats Dan    9 – 4
 
-Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by total margin, then lot order):
+The **Copeland score** gives one credit per win and half per draw. The Library [breaks ties](03_Criteria/rr_tiebreaks/degrees_of_ties.md) by adding each leader’s margins against the other tied leaders, then against everyone if needed. A margin is votes for minus votes against. A fixed order resolves any remaining tie.
     #  Candidate  W–L–T  Copeland  Margin  Beats
     1  Ben        3–0–0         3     +11  Cara, Ada, Dan
     2  Cara       2–1–0         2      +9  Ada, Dan

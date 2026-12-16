@@ -1,0 +1,59 @@
+.actions label:first-child{width:208px}
+.actions label:nth-child(2){width:246px}
+#directions{color:#354e58}
+.grid{max-height:max(195px,43vh);scroll-padding-top:34px}
+#practice tfoot{position:sticky;bottom:0;background:white;box-shadow:0 -1px #d6e1df}
+#practice tfoot th{position:static}
+#practice tfoot td{font-weight:650}
+#equations{max-height:18em;overflow:auto}
+#charts .bar{grid-template-columns:78px 1fr auto}
+.inspect{display:flex;align-items:center;gap:12px;font-weight:650;color:#173c47}
+.inspect select{min-width:0;flex:auto}
+.inspect+.grid td:nth-last-child(2){font-size:14px}
+.score.marked{background:#eff8f6;border-color:#9bcac1}
+#match{margin-top:12px;font-size:14px}
+.matchup{display:block;width:100%;text-align:left;padding:9px 12px;margin-top:8px}
+.matchup[aria-pressed=true]{border-color:#08776b;background:#f2faf8;box-shadow:inset 3px 0 #08776b}
+.split{display:flex;height:10px;margin-top:5px;border-radius:4px;overflow:hidden}
+.split span{background:currentColor}
+.split .equal{color:#a1acb3}
+#match .line,.matchup .line{font-variant-numeric:tabular-nums;font-weight:650;gap:4px}
+#irv{margin-top:10px;border-top:1px solid #d6e1df;padding-top:10px}
+#rounds{border-left:3px solid #86bdb4;padding-left:12px}
+#rounds p:last-child{color:#163e43;font-weight:600}
+#rounds h3{font-size:16px;margin:14px 0 6px}
+#rounds .round{font-weight:650;color:#173c47}
+@media(max-width:1180px){
+ .actions label:nth-child(2){flex:auto;max-width:310px;min-width:0}
+}
+@media(max-width:670px){
+ .actions label:first-child{grid-column:1 / -1;width:100%}
+ .actions label:nth-child(2){max-width:none;width:auto}
+ .actions{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:560px){
+ h1{font-size:clamp(20px,5vw,27px)}
+ .inspect+.grid td:nth-last-child(2),#match,.matchup{font-size:13px}
+ #charts .bar{grid-template-columns:60px 1fr auto;font-size:13px}
+ td button{padding:3px}
+}
+@media(max-width:440px){
+ .scenario-nav span{display:none}
+ .score{width:36px}
+ th,td{padding-inline:1px}
+ th{word-break:normal;overflow-wrap:anywhere}
+ #practice table.many{table-layout:fixed}
+ .many th:first-child,.many th:last-child{width:23px}
+ .many th:nth-last-child(2){width:64px}
+ .many th{font-size:11px}
+ .many th[data-long]{width:55px}
+}
+@media(max-width:370px){
+ .many .score{width:34px}
+ .many th:first-child,.many th:last-child{width:20px}
+ .many th:nth-last-child(2){width:60px}
+ .many td:nth-last-child(2){overflow-wrap:anywhere}
+ .score{font-size:15px}
+ #live-text{font-size:11px}
+ .matchup{padding-inline:7px}
+}

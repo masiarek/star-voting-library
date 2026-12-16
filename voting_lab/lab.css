@@ -9,12 +9,12 @@ header{background:#102d38;color:white;padding:12px 0;font-size:14px}
 a,summary,#guide{color:#086859;text-underline-offset:4px}
 header a{color:#e4f6f3;text-decoration-color:#82abaa}
 header a:hover{color:#ffcf70}
-header .wrap{gap:8px 12px}
+header .wrap{gap:8px 10px;font-size:13px}
 header .lab-links{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;background:#09212a;border-radius:9px;padding:3px}
-.lab-links a{font-weight:600;line-height:20px;text-decoration:none;border-radius:6px;padding:5px 8px}
+.lab-links a{font-weight:600;line-height:20px;text-decoration:none;border-radius:6px;padding:5px 5px}
 .lab-links a:hover{background:#24515c}
 .lab-links a[aria-current]{color:#104d45;background:#dcf1ed}
-header .resources{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap}
+header .resources{display:flex;justify-content:center;gap:6px 11px;flex-wrap:wrap}
 header .create{font-weight:600;margin-right:auto}
 footer .donate{font-weight:600;text-underline-offset:4px}
 @media(max-width:540px),(min-width:1121px) and (max-width:1250px){
@@ -27,17 +27,17 @@ footer .donate{font-weight:600;text-underline-offset:4px}
 @media(max-width:960px){
  header .wrap{max-width:none}
 }
-@media(min-width:740px) and (max-width:870px){
+@media(min-width:820px) and (max-width:900px){
  header .lab-links,header .resources{order:1;flex-basis:auto;font-size:13px}
  .lab-links a{padding-inline:6px}
 }
-@media(max-width:739px){
+@media(max-width:819px){
  header .wrap{gap:9px}
  header .lab-links{order:1;flex-basis:100%}
- .lab-links a{flex:auto;text-align:center;padding-inline:5px}
+ .lab-links a{flex:auto;text-align:center;padding-inline:3px}
  header .resources{order:2;gap:5px 12px;font-size:13px}
 }
-@media(max-width:400px){
+@media(max-width:479px){
  .lab-links a{font-size:13px}
  .lab-links a span{display:none}
 }
@@ -153,7 +153,7 @@ dialog ol{padding-left:22px}
  pre{font-size:12px}
 }
 @media(max-width:400px){.scenario-nav span{display:none}}
-@media(max-width:370px){#show-text span{display:none}.bottom button{padding-inline:5px}}
+@media(max-width:370px){#show-text span{display:none}.bottom button{padding-inline:3px}}
 
 #paired{margin-top:14px;padding:10px 13px;background:#e4f3ef;border-left:3px solid #08776b;border-radius:5px;color:#163e43;font-size:14px}
 #paired a{display:block;font-weight:650;color:#085c52;text-underline-offset:3px}
