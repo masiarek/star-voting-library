@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plurality Voting Lab · STAR Voting Library</title>
+<link rel="stylesheet" href="../../../voting_lab/lab.css?v=2">
+<link rel="stylesheet" href="../../../voting_lab/marks.css?v=1">
+<script type="module" src="lab.mjs?v=1"></script>
+</head>
+<body>
+<header>
+  <div class="wrap line">
+    <button id="help" aria-haspopup="dialog" aria-controls="instructions">How to play</button>
+    <nav class="lab-links" aria-label="Voting labs">
+      <a id="lab-star" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-2" target="_blank" rel="noopener noreferrer" aria-label="Single Winner STAR (opens in a new tab)"><span>Single Winner </span>STAR</a>
+      <a id="lab-bloc" href="https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html?v=labs-2" target="_blank" rel="noopener noreferrer" aria-label="Bloc STAR (opens in a new tab)">Bloc STAR</a>
+      <a id="lab-approval" href="https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?v=labs-2" target="_blank" rel="noopener noreferrer" aria-label="Approval Voting (opens in a new tab)">Approval<span> Voting</span></a>
+      <a id="lab-plurality" href="https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?v=labs-2" target="_blank" rel="noopener noreferrer" aria-current="page" aria-label="Plurality (opens in a new tab)">Plurality</a>
+    </nav>
+    <a class="create" href="https://bettervoting.com/" target="_blank" rel="noopener noreferrer"><span class="create-action">Create an election on </span>BetterVoting.com ↗</a>
+    <nav class="resources" aria-label="Learn more about STAR Voting">
+      <a href="https://www.equalvote.org/" target="_blank" rel="noopener">Equal Vote Coalition</a>
+      <a href="https://www.starvoting.org/" target="_blank" rel="noopener">STAR Voting</a>
+      <a href="https://masiarek.github.io/star-voting-library/" target="_blank" rel="noopener">STAR Voting Library</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro line">
+    <h1>Plurality Voting Lab</h1>
+    <div class="actions">
+      <label>Voting method<select id="method" autocomplete="off">
+        <option value="star">Single Winner STAR Voting</option>
+        <option value="bloc">Bloc STAR Voting</option>
+        <option value="approval">Approval Voting</option>
+        <option value="plurality" selected>Plurality (Choose One)</option>
+      </select></label>
+      <label>Scenario <span id="position" aria-live="polite"></span><select id="scenario"></select></label>
+      <button id="reset">↺ Reset</button>
+    </div>
+    <nav class="scenario-nav" aria-label="Scenario navigation">
+      <button id="previous" aria-label="Previous scenario">← Prev<span>ious</span></button>
+      <button id="next" aria-label="Next scenario">Next →</button>
+    </nav>
+  </div>
+  <noscript>Enable JavaScript to edit practice ballots.</noscript>
+  <div id="lab" hidden>
+    <section id="practice">
+      <div class="line">
+        <h2>Practice ballots <span id="count"></span></h2>
+        <button id="undo">↶ Undo</button>
+      </div>
+      <p id="directions">Pick one choice per ballot. The choice with the most votes wins, even with less than half. Select Blank to clear a vote.</p>
+      <div class="grid">
+        <table aria-label="Practice ballots" aria-describedby="directions">
+          <thead><tr id="headings"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="line bottom">
+        <button id="add">＋ Add ballot</button>
+        <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
+      </div>
+      <details id="sums"><summary>Show how the votes add up</summary><div id="equations"></div></details>
+    </section>
+    <section id="results" aria-labelledby="walk-title">
+      <div class="line">
+        <h2 id="walk-title" aria-live="polite" aria-atomic="true"></h2>
+        <div class="line tools">
+          <a id="save-text">Download .txt</a>
+          <div class="views" role="group" aria-label="Report view">
+            <button id="show-text" aria-controls="live-text" aria-label="Text report">Text<span> report</span></button>
+            <button id="show-charts" aria-controls="charts">Charts</button>
+          </div>
+        </div>
+      </div>
+      <div id="paired" hidden>
+        <span id="comparison"></span>
+        <a id="compare-star" target="_blank" rel="noopener noreferrer">See the same voters’ STAR ratings ↗</a>
+      </div>
+      <pre id="live-text" aria-label="Live tabulation" tabindex="0"></pre>
+      <div id="charts" hidden></div>
+    </section>
+    <div id="explore">
+      <aside>
+        <strong id="tip"></strong>
+        <p id="lesson"></p>
+        <button id="try"></button>
+      </aside>
+      <button id="advanced" aria-controls="report" aria-haspopup="dialog">Advanced · Full tabulation</button>
+      <nav id="references" aria-label="Starting example" hidden>
+        <a id="bettervoting" target="_blank" rel="noopener noreferrer">BetterVoting results ↗</a>
+        <a id="hastings" target="_blank" rel="noopener noreferrer">Larry Hastings report ↗</a>
+      </nav>
+      <p id="source-note"></p>
+    </div>
+  </div>
+  <footer><button id="guide" aria-haspopup="dialog" aria-controls="lessons">Why these scenarios?</button>
+    <a href="../index.html" target="_blank" rel="noopener">Learn Plurality ↗</a>
+    <a id="other-lab" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-2" target="_blank" rel="noopener noreferrer" aria-label="Try Single Winner STAR (opens in a new tab)">Try Single Winner STAR ↗</a>
+    <a class="donate" href="https://www.equalvote.org/donate" target="_blank" rel="noopener noreferrer">Donate to Equal Vote ↗</a>
+  </footer>
+</main>
+<dialog id="instructions" aria-labelledby="instructions-title">
+  <form method="dialog" class="line"><h2 id="instructions-title">How to play</h2><button>Close</button></form>
+  <p><strong>Plurality</strong>, also called Choose One, fills one seat. The choice with the most votes wins. A majority means more than half of the valid votes. Plurality can elect a winner without a majority.</p>
+  <p>Each row is one voter. Pick one choice or use <strong>Blank</strong> to clear the vote. Blank rows count as ballots and give no one a vote. The percentages use only votes for a choice.</p>
+  <p><strong>Add ballot</strong> starts blank. <strong>Add random ballot</strong> picks one choice. Use <strong>Undo</strong> to reverse an edit or <strong>Reset</strong> to restore this example. Edits stay in this tab. Download a report to save the count.</p>
+  <p>If the lead is tied, the first tied choice in the example’s recorded draw wins. Meeting uses column order for practice. With only blank ballots, the order alone decides the tie at zero. With no ballots the Lab waits.</p>
+  <p><strong>Chocolate</strong> and <strong>Pets</strong> each include a link to the same voters in Single Winner STAR. Those examples supply separate ratings. A single vote tells you nothing about how the voter rates the other choices.</p>
+  <p>Thanks to Larry Hastings for the report design. <a href="../index.html" target="_blank" rel="noopener">Read the worked lunch example ↗</a></p>
+</dialog>
+<dialog id="lessons" aria-labelledby="guide-title">
+  <form method="dialog" class="line"><h2 id="guide-title">Why these scenarios?</h2><button>Close</button></form>
+  <p><strong>Vote splitting</strong> happens when people who like similar choices divide their votes between them. Another choice can win even if most people would prefer either alternative. In Chocolate, check the separate STAR ratings to see what all seven people think of each flavor.</p>
+  <ol id="sequence"></ol>
+</dialog>
+<dialog id="tie-help" aria-labelledby="tie-title">
+  <form method="dialog" class="line"><h2 id="tie-title">What broke the tie?</h2><button>Close</button></form>
+  <div id="tie-steps"></div>
+</dialog>
+<dialog id="report" aria-labelledby="report-title">
+  <form method="dialog" class="line"><h2 id="report-title">Full tabulation</h2><button>Close</button></form>
+  <a id="save-full">Download .txt</a>
+  <pre id="details" tabindex="0"></pre>
+</dialog>
+</body>
+</html>

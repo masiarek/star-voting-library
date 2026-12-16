@@ -1,4 +1,4 @@
-// Both Library labs keep ballot edits in the current tab. Links share only a
+// Library labs keep ballot edits in the current tab. Links share only a
 // lesson, the display mode and (for Bloc) the requested number of winners.
 export const el = id => document.getElementById(id);
 export const params = new URLSearchParams(location.search);
@@ -71,7 +71,7 @@ export function startLab(lessons, method, load, fullReport) {
     const item = lessons[scenario.value];
     el('tip').textContent = item.question;
     if (item.source) {
-      el('hastings').href = '../'+item.source.replace('cases/','cases/cases_pages/')+'.html#what-the-engine-says';
+      el('hastings').href = '../'+item.source.replace('cases/','cases/cases_pages/').replace('_main/','_main/_main_pages/')+'.html#what-the-engine-says';
       el('bettervoting').hidden = !item.bv;
       if (item.bv) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
     }
@@ -84,6 +84,7 @@ export function startLab(lessons, method, load, fullReport) {
   el('report').onclose = updateAddress;
   el('method').onchange = () => {
     const url = new URL(el('lab-'+el('method').value).href);
+    if (lessons[scenario.value].pair && el('method').value === 'star') url.searchParams.set('scenario',scenario.value);
     if (charts) url.searchParams.set('report','steps');
     el('method').value = method;
     location.assign(url);

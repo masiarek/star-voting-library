@@ -4,6 +4,10 @@
 
 Choose-One (also **Plurality**, **First-Past-The-Post**, or just "the ballot you already know") is the method almost every reader grew up with. It earns its place: it is the easiest to explain, the easiest to hand-count, and nobody needs a lesson to fill it out. Everything else on this page is about the price of that simplicity.
 
+**[Try the Plurality Voting Lab](voting_lab/play.html)**. Seven people choose ice cream. Vanilla gets three votes and each chocolate gets two. Move both Dark votes to Milk. Vanilla keeps all three votes and loses 4–3. This is **vote splitting**. Two similar choices divide the support that could have put one of them ahead.
+
+[Open the same seven voters in Single Winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=chocolate). Their separate ratings show that all four chocolate fans prefer either chocolate to Vanilla. Milk and Dark advance, then Milk wins 4–2 with one equal rating. You couldn’t tell that from the first choices alone.
+
 ---
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/q2rkfm) · **[results ↗](https://bettervoting.com/q2rkfm/results)** (election `q2rkfm`, Test ID BV2257).
