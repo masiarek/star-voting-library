@@ -44,6 +44,8 @@ Pizza earns 10 stars, Tacos 11 and Soup 0. The columns in Dessert have the same 
 
 **Try it.** Compare Lunch and Dessert column by column. Which ratings change while the totals stay the same?
 
+**Try a perfect tie.** In [Lunch with just two ballots](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=lunch&example=tie), Pizza and Tacos each earn 9 stars, one runoff vote and one five-star rating. The recorded draw puts Pizza first. Lower Pizza’s second rating from 4 to 3. The runoff stays 1–1. Which choice now has more stars?
+
 ## Dessert
 
 **4 of 9 · Can the same star totals produce a different winner?**
