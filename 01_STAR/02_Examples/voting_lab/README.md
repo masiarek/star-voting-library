@@ -4,6 +4,8 @@
 
 **More than one winner?** Choose **Bloc STAR Voting** in the Lab or [start with the two-seat committee](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html). Remove the first winner and count all the ballots again for the next seat. The six Bloc lessons have their own starting scores and seat counts.
 
+**Prefer a checklist?** [Try Approval Voting](../../../04_Approval/02_Examples/voting_lab/play.html). Each check gives that choice one vote, and the highest total wins.
+
 Can a flavor get the most stars and still lose? Use these nine invented food elections to find out. Each starts with at most five ballots, so you can check each step by hand.
 
 In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it rated higher. An equal score gives neither a vote. The finalist with more votes wins.

@@ -2,6 +2,8 @@
 
 *Mark **every** candidate you approve. Whoever collects the most marks wins.*
 
+**[Try Approval Voting in the Lab](02_Examples/voting_lab/play.html)**. Check a box and watch the totals change. Seven practice scenarios take you from three fruit ballots to a poll you build yourself.
+
 <img src="01_Learn/img/approval_ballot_single_bubble.png" width="460" alt="An Approval ballot: one bubble per candidate — Andre, Blake, Carmen, David, Erin — under the instruction 'Vote for ALL candidates you approve of'. This voter has filled the bubbles for Andre, Carmen and David.">
 
 *The ballot ([Equal Vote](https://www.equal.vote/approval)) — it can look identical to a traditional ballot. Only the "vote for only one" instruction changes.*

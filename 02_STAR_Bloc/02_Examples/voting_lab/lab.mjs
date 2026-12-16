@@ -1,67 +1,17 @@
 import {lessons} from './scenarios.mjs?v=1';
 import {count, share, unit, transcript} from './count.mjs?v=1';
 
-const el = id => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const scenario = el('scenario');
+import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from '../../../voting_lab/practice.mjs?v=1';
+
 const seats = el('seats');
 const seat = el('seat');
 const undo = [];
 let item, rows, report;
-let charts = params.get('report') === 'steps';
 
-function add(parent, tag, text, style) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  if (style) node.className = style;
-  parent.append(node);
-  return node;
-}
-
-function dialog(id) {
-  el(id).showModal();
-  el(id).scrollTop = 0;
-}
-
-for (const [key,example] of Object.entries(lessons)) {
-  scenario.add(new Option(example.title,key));
-  const li = add(el('sequence'),'li','');
-  const link = add(li,'a',example.title);
-  link.href = '?scenario='+key;
-  link.target = '_blank';
-  link.rel = 'noopener';
-  li.append(' · '+example.question+' '+example.lesson);
-}
-if (Object.hasOwn(lessons,params.get('scenario'))) scenario.value = params.get('scenario');
-
-// The address contains only lesson settings. Changes to ballots stay in memory.
-let timer;
-function updateAddress() {
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    const url = new URL(location.href);
-    url.searchParams.set('scenario',scenario.value);
-    url.searchParams.set('seats',seats.value);
-    url.searchParams.set('report',el('report').open ? 'advanced' : charts ? 'steps' : 'text');
-    if (url.href !== location.href) history.replaceState(null,'',url);
-  },125);
-}
-
-function neighbor(delta) {
-  return (scenario.selectedIndex+delta+scenario.length)%scenario.length;
-}
-
-function load(requested) {
-  item = lessons[scenario.value];
+function load(lesson, requested) {
+  item = lesson;
   rows = structuredClone(item.rows);
   undo.length = 0;
-  el('sums').open = false;
-  el('live-text').scrollTop = 0;
-  el('rows').closest('.grid').scrollTop = 0;
-  for (const option of scenario.options) option.text = lessons[option.value].title;
-  el('position').textContent = (scenario.selectedIndex+1)+' of '+scenario.length;
-  el('previous').title = 'Previous · '+scenario.options[neighbor(-1)].text;
-  el('next').title = 'Next · '+scenario.options[neighbor(1)].text;
   seats.replaceChildren();
   for (let n=2; n<item.names.length; n++) seats.add(new Option(n,n));
   seats.value = [...seats.options].some(o => o.value === requested) ? requested : String(item.seats);
@@ -71,12 +21,6 @@ function load(requested) {
     const th = add(el('headings'),'th',name);
     th.scope = 'col';
     if (!name) th.setAttribute('aria-label','Remove');
-  }
-  el('tip').textContent = item.question;
-  if (item.source) {
-    el('hastings').href = '../'+item.source.replace('cases/','cases/cases_pages/')+'.html#what-the-engine-says';
-    el('bettervoting').hidden = !item.bv;
-    if (item.bv) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
   }
   render();
 }
@@ -174,9 +118,8 @@ function resultLink(parent,r) {
   button.onclick = () => explain(r);
 }
 
-function download(id, text, suffix) {
-  el(id).href = 'data:text/plain;charset=utf-8,'+encodeURIComponent(text);
-  el(id).download = 'bloc_'+scenario.value+'_'+seats.value+'_seats'+suffix+'.txt';
+function filename() {
+  return 'bloc_'+scenario.value+'_'+seats.value+'_seats';
 }
 
 function isOrder(line) {
@@ -185,7 +128,7 @@ function isOrder(line) {
 
 function textReport(title) {
   const text = transcript(title,rows,report);
-  download('save-text',text,'');
+  download('save-text',text,filename());
   const pre = el('live-text');
   pre.replaceChildren();
   for (const [i,line] of text.split('\n').entries()) {
@@ -226,15 +169,6 @@ function chartReport() {
   }
 }
 
-function showView() {
-  el('lab').classList.toggle('text',!charts);
-  el('live-text').hidden = charts;
-  el('charts').hidden = !charts;
-  el('show-text').setAttribute('aria-pressed',String(!charts));
-  el('show-charts').setAttribute('aria-pressed',String(charts));
-  updateAddress();
-}
-
 function render() {
   report = count(item,rows,Number(seats.value));
   const original = JSON.stringify(item.rows) === JSON.stringify(rows);
@@ -271,24 +205,11 @@ function fullReport() {
   }
   const text = lines.join('\n');
   el('details').textContent = text;
-  download('save-full',text,'_full');
+  download('save-full',text,filename()+'_full');
   dialog('report');
   updateAddress();
 }
 
-el('help').onclick = () => dialog('instructions');
-el('guide').onclick = () => dialog('lessons');
-el('advanced').onclick = fullReport;
-el('report').onclose = updateAddress;
-el('method').onchange = () => {
-  if (el('method').value !== 'star') return;
-  el('method').value = 'bloc';
-  location.assign(el('other-lab').href+(charts?'?report=steps':''));
-};
-for (const [id,delta] of [['previous',-1],['next',1]]) {
-  el(id).onclick = () => { scenario.selectedIndex = neighbor(delta); load(); };
-}
-el('reset').onclick = scenario.onchange = () => load();
 seats.onchange = () => { snapshot(); render(); };
 seat.onchange = preferences;
 el('try').onclick = () => {
@@ -306,8 +227,4 @@ el('undo').onclick = () => {
   seats.value = String(previous.seats);
   render();
 };
-el('show-text').onclick = () => { charts = false; showView(); };
-el('show-charts').onclick = () => { charts = true; showView(); };
-load(params.get('seats'));
-el('lab').hidden = false;
-if (params.get('report') === 'advanced') fullReport();
+startLab(lessons, 'bloc', load, fullReport);

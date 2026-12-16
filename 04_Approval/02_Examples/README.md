@@ -1,6 +1,16 @@
-# 04_Approval/02_Examples — the Approval 101 example
+# Approval Voting examples
 
-The minimal single-winner Approval election: three candidates, five Yes/No ballots, most approvals wins. Grouped under `02_Examples/` (the house convention for a folder's loose top-level elections) so its generated mirrors nest alongside.
+**[Start the Approval Voting Lab](voting_lab/play.html)**. Check as many choices as you like. Each gets one approval, and the choice with the most approvals wins the single seat.
+
+1. [Fruit](voting_lab/play.html?scenario=fruit) lets you change one check and watch one total move.
+2. [Club](voting_lab/play.html?scenario=club) uses Approval 101. Add a check for Ann to see how the recorded draw breaks a tie.
+3. [Pets](voting_lab/play.html?scenario=pets) shows why Cat has 100% approval on 22 ballots with 44 marks. Every voter checked Cat.
+4. Compare [broad approval](voting_lab/play.html?scenario=broad), [stricter approval](voting_lab/play.html?scenario=strict) and [favorites only](voting_lab/play.html?scenario=favorites). The nine voters have the same [underlying preferences](../../01_STAR/05_Practice/cases/cases_pages/ex13_opinions.md). What changes when they draw the approval line in different places?
+5. [Meeting](voting_lab/play.html?scenario=empty) starts with an empty table. Build a three-way tie and see how the Lab handles it.
+
+The Lab uses recorded draw orders for the six published examples. Meeting uses column order for practice. Blank rows count toward the number of ballots and add zero approvals. Open **Advanced · Full tabulation** to see which choices people approved together.
+
+## Approval 101
 
 | Case | Page | YAML |
 |---|---|---|
