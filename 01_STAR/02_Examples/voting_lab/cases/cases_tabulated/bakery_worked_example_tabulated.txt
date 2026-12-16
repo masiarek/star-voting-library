@@ -1,0 +1,100 @@
+======================================================================
+SOURCE FILE:     bakery_worked_example.yaml
+TABULATED FILE:  bakery_worked_example_tabulated.txt
+======================================================================
+
+election_title: STAR Voting Lab 9 of 9 — Bakery · Worked example with three practice ballots
+
+scenario_description: |-
+  Can Bagel win with fewer points than Muffin?
+  Bakery starts empty. This worked solution uses the three invented ballots in the Lab guide. They were never submitted to the public Bakery election.
+  Muffin leads 11–10 on points. Two ballots prefer Bagel by two stars each. One ballot prefers Muffin by five. Each ballot gives one runoff vote to its preferred finalist, so Bagel wins 2–1.
+  Try giving Muffin 5, 5 and 1 instead. Who wins with the same totals?
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Bagel,Muffin,Donut
+  5,3,0
+  5,3,0
+  0,5,0
+
+expected_winners: [Bagel]
+
+# file: bakery_worked_example.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== STAR Voting Lab 9 of 9 — Bakery · Worked example with three practice ballots ===
+  Can Bagel win with fewer points than Muffin?
+  Bakery starts empty. This worked solution uses the three invented ballots in the Lab guide. They were never submitted to the public Bakery election.
+  Muffin leads 11–10 on points. Two ballots prefer Bagel by two stars each. One ballot prefers Muffin by five. Each ballot gives one runoff vote to its preferred finalist, so Bagel wins 2–1.
+  Try giving Muffin 5, 5 and 1 instead. Who wins with the same totals?
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |  * Bagel   | * Muffin  |   Donut   |
+-----------------------------------------------------
+     * Bagel > |    ---     |2 - 0 - 1  |2 - 1 - 0  |
+    * Muffin > | 1 - 0 - 2  |   ---     |3 - 0 - 0  |
+       Donut > | 0 - 1 - 2  |0 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Bagel — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Donut — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR     = Bagel
+  Approval = Muffin   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Muffin)
+ - Runoff Round Winner   = (Bagel)
+  Candidate Muffin earned the highest total score, but
+  Candidate Bagel won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Count × Bagel,Muffin,Donut
+    2 ×     5,     3,    0
+    1 ×     0,     5,    0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Bagel      2  0  0  0  0  1  |    10   3.3
+Muffin     1  0  2  0  0  0  |    11   3.7
+Donut      0  0  0  0  0  3  |     0   0.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Muffin        -- 11 -- First place
+   Bagel         -- 10 -- Second place
+   Donut         --  0
+ Muffin and Bagel advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Bagel         -- 2 -- First place
+   Muffin        -- 1
+   Equal Support -- 0
+ Bagel wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Bagel 2 (67%)  ·  Muffin 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Bagel

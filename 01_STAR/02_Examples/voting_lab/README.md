@@ -10,7 +10,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 **Which rules are you seeing?** The Lab leaves a tie unresolved when it blocks a decision. BetterVoting applies [tie rules](https://docs.bettervoting.com/help/ties.html). Compare Breakfast and Gelato to see where that matters.
 
-**Comparing results.** Each BetterVoting link opens a separate public demonstration. New votes can change the charts. The library reports preserve the original synthetic scores. Edits in the Lab stay in your tab.
+**Comparing results.** Each BetterVoting link opens a separate public demonstration. New votes can change the charts. The library reports preserve the original synthetic scores. **Full count** opens the step-by-step report from the Library’s version of Larry Hastings’ [starvote](https://github.com/larryhastings/starvote). **Text report** opens the same example in plain text, including its input and preference matrix. Edits in the Lab stay in your tab.
 
 ## Snacks
 
@@ -103,3 +103,7 @@ Berry leads with 17 points. Lime has 12, while Peach and Coconut have 11 each. B
 In the Lab, use **Add ballot** three times. Make Muffin lead on points and Bagel win the runoff. Donut is the third choice.
 
 **One solution to try in the Lab.** Give Bagel 5, 5 and 0 across the three ballots. Give Muffin 3, 3 and 5, and Donut three zeros. Bagel wins 2–1 despite trailing 10–11. Now redistribute Muffin’s 11 points as 5, 5 and 1. Compare the result with Dessert.
+
+[Full count for this three-ballot solution](cases/cases_pages/bakery_worked_example.md) · [Text report](cases/cases_tabulated/bakery_worked_example_tabulated.txt)
+
+These three practice ballots belong only to the worked example. The public Bakery election started empty.

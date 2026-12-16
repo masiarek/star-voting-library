@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **273** single-winner STAR elections (skipped 253 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- **157** (58%) diverge from STAR under at least one method; **116** agree across the board.
+- Scanned **274** single-winner STAR elections (skipped 253 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- **158** (58%) diverge from STAR under at least one method; **116** agree across the board.
 
 | Bucket | Count |
 |---|---:|
@@ -15,7 +15,7 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 | STAR_OUTLIER_RR_WITH_IRV | 10 |
 | IRV_DIFFERS_ARTIFACT | 20 |
 | CYCLE_OR_THREE_WAY | 39 |
-| APPROVAL_OR_MINOR | 56 |
+| APPROVAL_OR_MINOR | 57 |
 
 ## Score→rank conversion (recorded both ways)
 
@@ -26,9 +26,9 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (154 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (155 cases; identical library copies merged).
 
-**90 of these 154 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**90 of these 155 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
 ### IRV_OUTLIER_RR_WITH_STAR — 31
 
@@ -280,7 +280,7 @@ _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
 - **[zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md)** — `method_comparisons/zero_support_election/cases/zero_support_star.yaml` (5c/3b)  
     STAR=**Ada** · IRV=Dev · RR=Ada · Approval=Ada · Score=Ada · Condorcet=none
 
-### APPROVAL_OR_MINOR — 56
+### APPROVAL_OR_MINOR — 57
 
 _Only Approval (or a minor method) differs — usually a threshold story, not an IRV one_
 
@@ -317,6 +317,8 @@ _Only Approval (or a minor method) differs — usually a threshold story, not an
     _flags: 1 tied-score ballot(s)_
 - **[reversal_jarring_c3_b100](cases/APPROVAL_OR_MINOR/reversal_jarring_c3_b100.md)** — `01_STAR/02_Examples/runoff_overturns_leader/cases/reversal_jarring_c3_b100.yaml` (3c/100b)  
     STAR=**Rye** · IRV=Rye · RR=Rye · Approval=Uma · Score=Uma · Condorcet=Rye
+- **[bakery_worked_example](cases/APPROVAL_OR_MINOR/bakery_worked_example.md)** — `01_STAR/02_Examples/voting_lab/cases/bakery_worked_example.yaml` (3c/3b)  
+    STAR=**Bagel** · IRV=Bagel · RR=Bagel · Approval=Muffin · Score=Muffin · Condorcet=Bagel
 - **[bv2299_77qq74_lab_ice_cream](cases/APPROVAL_OR_MINOR/bv2299_77qq74_lab_ice_cream.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/77qq74/results)  
     STAR=**Vanilla** · IRV=Vanilla · RR=Vanilla · Approval=Chocolate · Score=Chocolate · Condorcet=Vanilla
 - **[bv2300_qdpg77_lab_lunch](cases/APPROVAL_OR_MINOR/bv2300_qdpg77_lab_lunch.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2300_qdpg77_lab_lunch.yaml` (3c/3b)  ·  [BV ↗](https://bettervoting.com/qdpg77/results)  
