@@ -28,7 +28,7 @@ Two things the topic hub adds, both worth knowing before conceding the point in 
 
 ## 5. Clone independence — teaming (a narrow, tiebreak-specific failure)
 
-RR **passes** vote-splitting (crowding) clone independence — because it counts head-to-head wins, cloning a candidate can't make that candidate lose. But it can fail **teaming** (running clones of *yourself*) in the one situation where there's **no Condorcet winner** and the winner turns on a **margin** tiebreak: a faction can field clones to reshape the margins and crowd a rival out of the top tier. Worth knowing, easy to overstate — and note it's implementation-dependent: an engine that breaks a 2-way tie by head-to-head (BetterVoting) resists the same attack that a margin tiebreak (LH / the Equal Vote protocol) succumbs to. Worked example: [Clone independence — crowding, teaming, and the tiebreak](rr_clone_independence.md).
+RR **passes** vote-splitting (crowding) clone independence — because it counts head-to-head wins, cloning a candidate can't make that candidate lose. But it can fail **teaming** (running clones of *yourself*) in the one situation where there's **no Condorcet winner** and the winner turns on a **margin** tiebreak: a faction can field clones to reshape the margins and crowd a rival out of the top tier. Worth knowing, easy to overstate — and note it's implementation-dependent: an engine that breaks a 2-way tie by head-to-head (BetterVoting) resists the same attack that a margin tiebreak (the Library / the Equal Vote protocol) succumbs to. Worked example: [Clone independence — crowding, teaming, and the tiebreak](rr_clone_independence.md).
 
 ## Keep it in perspective
 

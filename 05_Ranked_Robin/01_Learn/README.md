@@ -15,7 +15,7 @@ New here? Start with **[Ranked Robin (the method)](ranked_robin.md)**.
 - [Ranked Robin vs. Consensus Choice](ranked_robin_vs_consensus_choice.md) — the sibling brand: same count, different cycle rule, different proposal scope
 - [Summability](RCV_RR_summability.md) — the pairwise matrix adds (unlike IRV)
 - [Clone independence](rr_clone_independence.md) — crowding, teaming, and the tiebreak that matters
-- [Tiebreaks — LH vs. BetterVoting](rr_tiebreak_lh_vs_bv.md) — a documented engine divergence
+- [Tiebreaks — the Library and BetterVoting](rr_tiebreak_lh_vs_bv.md) — a documented engine divergence
 - [Honest limits](RCV_RR_honest_limits.md)
 
 ## Condorcet & cycles

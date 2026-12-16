@@ -1,6 +1,6 @@
 # Ranked Robin and clone independence — crowding, teaming, and a tiebreak that matters
 
-*Clone independence asks: can adding a near-identical candidate (a "clone") change who wins in a way that helps whoever ran the clone? Ranked Robin is **mostly** cloneproof, but it has one narrow failure — and whether that failure even fires depends on **which tiebreak** an engine uses. This page works the electowiki example and shows the LH-vs-BetterVoting split.*
+*Clone independence asks: can adding a near-identical candidate (a "clone") change who wins in a way that helps whoever ran the clone? Ranked Robin is **mostly** cloneproof, but it has one narrow failure — and whether that failure even fires depends on **which tiebreak** an engine uses. This page works the electowiki example and shows where the Library and BetterVoting differ.*
 
 → Method: [Ranked Robin](ranked_robin.md) · tiebreaks: [rr_tiebreak_lh_vs_bv.md](rr_tiebreak_lh_vs_bv.md) · cycles: [cycle_resolution.md](cycle_resolution.md) · limits: [RCV_RR_honest_limits.md](RCV_RR_honest_limits.md)
 
@@ -75,5 +75,5 @@ Ranked Robin passes vote-splitting clone independence outright: **cloning a cand
 
 ## In this repo
 
-- LH-only case pair: [`clone_teaming_01_pre`](../03_Criteria/clone_independence/cases/clone_teaming_01_pre.yaml) → A (both degrees exhausted, so lot), [`clone_teaming_02_post`](../03_Criteria/clone_independence/cases/clone_teaming_02_post.yaml) → C (1st Degree).
+- Library-only case pair: [`clone_teaming_01_pre`](../03_Criteria/clone_independence/cases/clone_teaming_01_pre.yaml) → A (both degrees exhausted, so lot), [`clone_teaming_02_post`](../03_Criteria/clone_independence/cases/clone_teaming_02_post.yaml) → C (1st Degree).
 - BetterVoting companions: [BV2142 — pre](../03_Criteria/clone_independence/bv2142_4gfwdq_clone_cycle_pre.md) (BV has no degrees for a 3-way tie, so random → C) and [BV2143 — teaming](../03_Criteria/clone_independence/bv2143_9pr3wr_teaming_fails.md) (BV head-to-head → C). Confirmed live: BV `4gfwdq` / `9pr3wr`. Both engines now elect C after teaming; before 2026-08-19 this engine said A1.

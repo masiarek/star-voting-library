@@ -94,9 +94,17 @@ That's the honest trade. Copeland's whole-wins arithmetic is what makes Ranked R
 
 ## Now you can tabulate it — the `pref_voting` engine
 
-The repo's new [the pref_voting engine](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/README.md) computes this method on any example election, under its **academic name, Copeland**.
+The [pref_voting engine](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/README.md) computes this method on any example election, under its **academic name, Copeland**.
 
-> **The LH engine now tabulates Ranked Robin first-class.** Set `voting_method: RankedRobin` (aliases `RCV_RR` / `Copeland` / `Consensus`) and the engine prints the **round-robin report** — ballots, the full pairwise table, and each candidate's win-loss record — instead of the RCV-IRV elimination rounds: ``` python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 05_Ranked_Robin/02_Examples/cases/ranked_robin_consensus_center.yaml ``` It flags a **cycle** (when the top candidates tie on wins) and points to [cycle resolution](cycle_resolution.md). For an *independent* Copeland cross-check, [`ranked_robin_report.py`](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/ranked_robin_report.py) (in the `pref_voting` engine) computes the same result a second way.
+The Library’s [Ranked Robin counter](../../STARVote_LH_tabulation_engine/starvote_larry_hastings.py) runs when an example specifies `voting_method: RankedRobin`. It prints the ballots, each head-to-head count and the standings. The same script also runs other methods. The Library implements the Ranked Robin count in its own `run_ranked_robin` function.
+
+To run the example from the repository root, use this command.
+
+```sh
+python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 05_Ranked_Robin/02_Examples/cases/ranked_robin_consensus_center.yaml
+```
+
+A tie can come from draws or from a [cycle](cycle_resolution.md) in which each leader beats another. The independent [Copeland check](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/ranked_robin_report.py) returns all the leaders before tiebreaks.
 
 ### Options for an RCV-RR YAML file — and what shows where
 
@@ -182,7 +190,7 @@ python pref_voting_tabulation.py example_tennessee.yaml
 #   Copeland   pref_voting=Nashville   (= the Ranked Robin / Consensus winner)
 ```
 
-Since BetterVoting ships a Ranked Robin tabulator too, this gives you an **independent Python reference** to reconcile BV's RCV-RR results against — the same cross-checking we do for STAR and RCV-IRV. Details: [Cross-checking the LH engine with pref_voting](../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md).
+Since BetterVoting ships a Ranked Robin tabulator too, this gives you an **independent Python reference** to reconcile BV's RCV-RR results against — the same cross-checking we do for STAR and RCV-IRV. Details: [Cross-checking the Library’s counter with pref_voting](../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md).
 
 ---
 

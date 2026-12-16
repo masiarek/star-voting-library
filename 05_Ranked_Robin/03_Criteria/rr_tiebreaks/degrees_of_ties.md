@@ -166,7 +166,7 @@ Alma, Ben and Cleo cycle and tie at two wins each. Ben's total margin is +24 aga
 
 Four of the eleven are BV-backed, and in all four the corrected engine now agrees with the winner BetterVoting published:
 
-| Case | Old LH winner | Now (and BV's live result) |
+| Case | Previous Library winner | Now (and BV's live result) |
 |---|---|---|
 | [BV2270 — the two-way tie](bv2270_8h4bvh_head_to_head_vs_margin.md) | Birch | **Alder** |
 | [BV2138 — no Condorcet winner](../../../method_comparisons/no_condorcet_bv2138/README.md) | Abby | **Brad** |
@@ -313,7 +313,7 @@ Correcting the rungs does not make Ranked Robin decisive, and a fix that always 
 
 ## Related
 
-- [rr_tiebreaks — the case set](README.md) · [Ranked Robin tie-breaks: LH vs BetterVoting](../../01_Learn/rr_tiebreak_lh_vs_bv.md)
+- [rr_tiebreaks — the case set](README.md) · [How the Library and BetterVoting break Ranked Robin ties](../../01_Learn/rr_tiebreak_lh_vs_bv.md)
 - [How often does each Condorcet method tie?](../../../07_Concepts/topics/ties/how_often_condorcet_methods_tie.md) — how much work this ladder is actually doing, measured against Schulze, Ranked Pairs, Minimax and Split Cycle
 - [Cycle resolution — why Minimax, Ranked Pairs and Schulze exist](../../01_Learn/cycle_resolution.md)
 - [Ranked Robin (the method)](../../01_Learn/ranked_robin.md) · [clone independence](../clone_independence/README.md)

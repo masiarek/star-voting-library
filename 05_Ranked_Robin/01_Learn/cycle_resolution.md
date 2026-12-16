@@ -109,7 +109,7 @@ Both profiles on this page ship as runnable YAMLs in [method_comparisons/cycle_r
 uv run STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/cycle_resolution_report.py method_comparisons/cycle_resolution/cases/cycle_schulze_vs_ranked_pairs_c4_b40.yaml
 ```
 
-It reports the margins, the Smith set, and Copeland / Minimax / Ranked Pairs / Schulze / Split Cycle / Stable Voting side by side, all computed by `pref_voting` ([cross-check engine](../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md)). The LH engine itself runs only the Copeland column — that's Ranked Robin. For a quick manual run without the repo, paste a `count:A>B>C` block into [LeGrand's calculator](https://www.cs.angelo.edu/~rlegrand/rbvote/calc.html), which reports Minimax, Ranked Pairs, Schulze, Copeland and more side by side.
+It reports the margins, the Smith set, and Copeland / Minimax / Ranked Pairs / Schulze / Split Cycle / Stable Voting side by side, all computed by `pref_voting` ([cross-check engine](../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md)). The Library’s counter itself runs only the Copeland column — that's Ranked Robin. For a quick manual run without the repo, paste a `count:A>B>C` block into [LeGrand's calculator](https://www.cs.angelo.edu/~rlegrand/rbvote/calc.html), which reports Minimax, Ranked Pairs, Schulze, Copeland and more side by side.
 
 ## Learn more (external)
 

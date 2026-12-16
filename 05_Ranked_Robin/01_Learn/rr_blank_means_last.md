@@ -68,7 +68,7 @@ Winner — Ranked Robin (RCV-RR): Ada
 
 Look at Dan's column: **"Ada beats Dan 3 – 0"** — *all three* voters are counted as preferring Ada to Dan, including the two who left Dan blank. Blank = below every ranked candidate, exactly as if written last. Dan loses every pairwise 3–0 and finishes last; Ada beats everyone (the [Condorcet winner](../../07_Concepts/GLOSSARY.md#properties-criteria)) and wins outright. The rank *numbers* never entered the arithmetic.
 
-> Want the whole count? Full LH report → [`rr_blank_is_last_c4_b3_tabulated.txt`](../02_Examples/cases/cases_tabulated/rr_blank_is_last_c4_b3_tabulated.txt) · source → [`rr_blank_is_last_c4_b3.yaml`](../02_Examples/cases/rr_blank_is_last_c4_b3.yaml). Independently cross-checked with `pref_voting`'s Copeland (AGREE, unique winner).
+> Want the whole count? Full Ranked Robin report → [`rr_blank_is_last_c4_b3_tabulated.txt`](../02_Examples/cases/cases_tabulated/rr_blank_is_last_c4_b3_tabulated.txt) · source → [`rr_blank_is_last_c4_b3.yaml`](../02_Examples/cases/rr_blank_is_last_c4_b3.yaml). Independently cross-checked with `pref_voting`'s Copeland (AGREE, unique winner).
 
 ---
 

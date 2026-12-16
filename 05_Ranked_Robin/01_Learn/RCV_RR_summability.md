@@ -35,7 +35,7 @@ From the summed matrix: **B beats A (11–9) and beats C (11–9)** → **B is t
 
 ## Tabulate & verify it
 
-The LH engine computes the matrix (`calculate_preference_matrix`); the [`pref_voting` engine](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/README.md) reports the **Copeland = Ranked Robin** winner and is itself [cross-checked](../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md) against the LH engine — so the summable artifact is independently confirmed.
+The Library’s counter computes the matrix (`calculate_preference_matrix`); the [`pref_voting` engine](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/README.md) reports the **Copeland = Ranked Robin** winner and is itself [cross-checked](../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md) against the Library’s counter — so the summable artifact is independently confirmed.
 
 ## The nuance — same as STAR, opposite of IRV
 
