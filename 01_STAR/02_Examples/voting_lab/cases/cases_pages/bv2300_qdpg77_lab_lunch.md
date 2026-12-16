@@ -14,8 +14,8 @@ search:
 ## Scenario
 
 How much does the size of a preference matter?
-Pizza, Tacos and Soup total 10, 11 and 0. Two ballots prefer Pizza by one star each. The third prefers Tacos by three. Each preference counts once, so Pizza wins 2–1.
-Write down the totals. Predict which column will win in Dessert before looking at its ballots.
+Pizza earns 10 stars, Tacos 11 and Soup 0. The columns in Dessert have the same totals. Here, two ballots favor Pizza 5–4 and one favors Tacos 3–0. Each preference counts once, so Pizza wins 2–1.
+Compare Lunch and Dessert column by column. Which ratings change while the totals stay the same?
 
 ## Ballots
 

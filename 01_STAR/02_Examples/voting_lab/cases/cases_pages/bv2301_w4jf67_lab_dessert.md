@@ -13,8 +13,8 @@ search:
 
 ## Scenario
 
-Can the same totals produce a different winner?
-Cake, Pie and Flan also total 10, 11 and 0. Two ballots give both finalists 5. The remaining ballot gives Pie 1 and Cake 0. Pie wins 1–0 with two equal preferences.
+Can the same star totals produce a different winner?
+Cake matches Pizza at 10 stars, Pie matches Tacos at 11 and Flan matches Soup at 0. The first two ballots give both finalists 5. Only the third favors a finalist, so Pie wins 1–0.
 Open the advanced report. Pie wins one of three ballots overall but all of the ballots that express a preference. Which denominator answers each question?
 
 ## Ballots

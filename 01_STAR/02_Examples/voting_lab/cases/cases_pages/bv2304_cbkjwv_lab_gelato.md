@@ -13,9 +13,9 @@ search:
 
 ## Scenario
 
-Can a runoff tie even when the points differ?
-Coffee has 15 points and Pistachio has 12. Each wins two ballots. The Lab stops at 2–2. BetterVoting uses the higher score total to break this runoff tie. Coffee wins the BetterVoting count. The Lab keeps this tie unresolved.
-Add the suggested ballot. Coffee still leads 19–17 on points, but Pistachio wins the runoff 3–2.
+Can a runoff tie when the star totals differ?
+Coffee and Pistachio each win two ballots. The Lab breaks the 2–2 tie using total stars, just as BetterVoting did in the original count. Coffee wins with 15 stars to Pistachio’s 12.
+Add the suggested ballot. Coffee still leads 19–17 on stars, but Pistachio wins the runoff 3–2.
 
 ## Ballots
 

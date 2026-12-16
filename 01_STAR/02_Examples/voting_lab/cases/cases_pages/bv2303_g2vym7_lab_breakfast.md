@@ -16,8 +16,8 @@ search:
 ## Scenario
 
 What if two choices tie for one spot?
-Waffles has 13 points. Toast and Eggs each have 6. The Lab stops before the runoff. BetterVoting must choose a second finalist. One ballot favors Toast, one favors Eggs and one gives them equal scores. Neither has a five-star score. BetterVoting drew Toast for the second spot. Waffles beat Toast 3–0 and would also have beaten Eggs 3–0. The library report replays the recorded draw.
-Give Eggs one extra point on a new ballot and both other choices 0. Which decision becomes possible?
+Waffles earns 13 stars. Toast and Eggs each earn 6. One ballot favors Toast, one favors Eggs and one scores them equally. Neither gets a 5. The Lab and the Library replay the original BetterVoting draw, which gives Toast the second spot. Waffles beats Toast 3–0.
+Add one ballot with 1 star for Eggs and 0 for both other choices. Who advances now? Does the draw still matter?
 
 ## Ballots
 
@@ -140,7 +140,6 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 01_STAR/02_Examp
 ## See also
 
 - [Ties & tie-breaking (topic hub)](../../../../../07_Concepts/topics/ties/README.md)
-- [Runoff reversal (worked set)](../../../runoff_overturns_leader/README.md)
 - [Glossary](../../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../../07_Concepts/YAML_test_case_index/README.md)
 
 More cases in this set: [bakery_worked_example](bakery_worked_example.md) · [bv2298_xwr4m3_lab_snacks](bv2298_xwr4m3_lab_snacks.md) · [bv2299_77qq74_lab_ice_cream](bv2299_77qq74_lab_ice_cream.md) · [bv2300_qdpg77_lab_lunch](bv2300_qdpg77_lab_lunch.md) · [bv2301_w4jf67_lab_dessert](bv2301_w4jf67_lab_dessert.md) · [bv2302_3wffgk_lab_fruit](bv2302_3wffgk_lab_fruit.md) · [bv2304_cbkjwv_lab_gelato](bv2304_cbkjwv_lab_gelato.md) · [bv2305_rrt23b_lab_sorbet](bv2305_rrt23b_lab_sorbet.md)

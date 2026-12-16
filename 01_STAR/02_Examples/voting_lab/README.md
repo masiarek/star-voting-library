@@ -2,13 +2,13 @@
 
 **[Start with Snacks](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks)** · [Open the teaching guide](https://masiarek.github.io/star-secure-spec/phase1/play.html?guide=scenarios) · [Learn the count](../../01_Learn/STAR_start_here.md)
 
-Can a flavor get the most points and still lose? Use these nine invented food elections to find out. Each starts with at most five ballots, so you can check each step by hand.
+Can a flavor get the most stars and still lose? Use these nine invented food elections to find out. Each starts with at most five ballots, so you can check each step by hand.
 
 In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it rated higher. An equal score gives neither a vote. The finalist with more votes wins.
 
-**For a live demo**, follow the links in order. Ask for a prediction, change one ballot in the Lab and open **Walk through this result**. The first two examples show why both rounds matter. Lunch and Dessert keep the totals fixed. The next three move a tie from one step to another. Finish by changing the finalists and building your own surprise.
+**Try the examples in order.** Predict the winner, change one ballot and follow the **Text report** or **Charts**. The first two examples show why both rounds matter. Lunch and Dessert keep the totals fixed. The next three move a tie from one step to another. Finish by changing the finalists and building your own surprise.
 
-**Which rules are you seeing?** The Lab leaves a tie unresolved when it blocks a decision. BetterVoting applies [tie rules](https://docs.bettervoting.com/help/ties.html). Compare Breakfast and Gelato to see where that matters.
+**What breaks a tie?** The Lab follows the [Library’s tiebreaks](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). A tie for a finalist spot starts with head-to-head comparisons. A runoff tie starts with total stars. If a tie remains, count five-star ratings, then use the recorded draw if needed. The Lab keeps each example’s original draw order when you edit scores. BetterVoting has its own [tie rules](https://docs.bettervoting.com/help/ties.html).
 
 **Comparing results.** Each BetterVoting link opens a separate public demonstration. New votes can change the charts. The library reports preserve the original synthetic scores. **Full count** opens the step-by-step report from the Library’s version of Larry Hastings’ [starvote](https://github.com/larryhastings/starvote). **Text report** opens the same example in plain text, including its input and preference matrix. Edits in the Lab stay in your tab.
 
@@ -21,6 +21,8 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 Every ballot puts Popcorn above Pretzels, even the one that scores them 2 and 1. Popcorn leads 14–10 on points and wins the runoff 4–0.
 
 **Try it.** Add one ballot giving Pretzels 5 and both other snacks 0. Pretzels now leads 15–14 on points. Why does Popcorn still win 4–1?
+
+**Extra challenge.** In [Snacks with 16 practice ballots](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks&example=tie), Pretzels and Chips both earn 37 stars. Six ballots prefer each and four score them equally. Which one gets more five-star ratings? Check ballots 7, 9 and 15.
 
 ## Ice cream
 
@@ -38,17 +40,17 @@ Chocolate leads 18–15, yet Vanilla wins 3–2. Look at ballots 2 and 3. Each c
 
 [Full count](cases/cases_pages/bv2300_qdpg77_lab_lunch.md) · [Try Lunch in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=lunch) · **[BetterVoting results ↗](https://bettervoting.com/qdpg77/results)** · [Text report](cases/cases_tabulated/bv2300_qdpg77_lab_lunch_tabulated.txt)
 
-Pizza, Tacos and Soup total 10, 11 and 0. Two ballots prefer Pizza by one star each. The third prefers Tacos by three. Each preference counts once, so Pizza wins 2–1.
+Pizza earns 10 stars, Tacos 11 and Soup 0. The columns in Dessert have the same totals. Here, two ballots favor Pizza 5–4 and one favors Tacos 3–0. Each preference counts once, so Pizza wins 2–1.
 
-**Try it.** Write down the totals. Predict which column will win in Dessert before looking at its ballots.
+**Try it.** Compare Lunch and Dessert column by column. Which ratings change while the totals stay the same?
 
 ## Dessert
 
-**4 of 9 · Can the same totals produce a different winner?**
+**4 of 9 · Can the same star totals produce a different winner?**
 
 [Full count](cases/cases_pages/bv2301_w4jf67_lab_dessert.md) · [Try Dessert in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=dessert) · **[BetterVoting results ↗](https://bettervoting.com/w4jf67/results)** · [Text report](cases/cases_tabulated/bv2301_w4jf67_lab_dessert_tabulated.txt)
 
-Cake, Pie and Flan also total 10, 11 and 0. Two ballots give both finalists 5. The remaining ballot gives Pie 1 and Cake 0. Pie wins 1–0 with two equal preferences.
+Cake matches Pizza at 10 stars, Pie matches Tacos at 11 and Flan matches Soup at 0. The first two ballots give both finalists 5. Only the third favors a finalist, so Pie wins 1–0.
 
 **Try it.** Open the advanced report. Pie wins one of three ballots overall but all of the ballots that express a preference. Which denominator answers each question?
 
@@ -68,19 +70,19 @@ Apple and Mango each have 10 points. There are two places for the two leaders, s
 
 [Full count](cases/cases_pages/bv2303_g2vym7_lab_breakfast.md) · [Try Breakfast in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=breakfast) · **[BetterVoting results ↗](https://bettervoting.com/g2vym7/results)** · [Text report](cases/cases_tabulated/bv2303_g2vym7_lab_breakfast_tabulated.txt)
 
-Waffles has 13 points. Toast and Eggs each have 6. The Lab stops before the runoff. BetterVoting must choose a second finalist. One ballot favors Toast, one favors Eggs and one gives them equal scores. Neither has a five-star score. In the original BetterVoting count, the draw selected Toast. Waffles beat Toast 3–0 and would also have beaten Eggs 3–0. The library report replays the recorded draw.
+Waffles earns 13 stars. Toast and Eggs each earn 6. One ballot favors Toast, one favors Eggs and one scores them equally. Neither gets a 5. The Lab and the Library replay the original BetterVoting draw, which gives Toast the second spot. Waffles beats Toast 3–0.
 
-**Try it.** Give Eggs one extra point on a new ballot and both other choices 0. Which decision becomes possible?
+**Try it.** Add one ballot with 1 star for Eggs and 0 for both other choices. Who advances now? Does the draw still matter?
 
 ## Gelato
 
-**7 of 9 · Can a runoff tie even when the points differ?**
+**7 of 9 · Can a runoff tie when the star totals differ?**
 
 [Full count](cases/cases_pages/bv2304_cbkjwv_lab_gelato.md) · [Try Gelato in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=gelato) · **[BetterVoting results ↗](https://bettervoting.com/cbkjwv/results)** · [Text report](cases/cases_tabulated/bv2304_cbkjwv_lab_gelato_tabulated.txt)
 
-Coffee has 15 points and Pistachio has 12. Each wins two ballots. The Lab stops at 2–2. BetterVoting uses the higher score total to break this runoff tie.
+Coffee and Pistachio each win two ballots. The Lab breaks the 2–2 tie using total stars, just as BetterVoting did in the original count. Coffee wins with 15 stars to Pistachio’s 12.
 
-**Try it.** Add the suggested ballot. Coffee still leads 19–17 on points, but Pistachio wins the runoff 3–2.
+**Try it.** Add the suggested ballot. Coffee still leads 19–17 on stars, but Pistachio wins the runoff 3–2.
 
 ## Sorbet
 
@@ -88,9 +90,9 @@ Coffee has 15 points and Pistachio has 12. Each wins two ballots. The Lab stops 
 
 [Full count](cases/cases_pages/bv2305_rrt23b_lab_sorbet.md) · [Try Sorbet in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=sorbet) · **[BetterVoting results ↗](https://bettervoting.com/rrt23b/results)** · [Text report](cases/cases_tabulated/bv2305_rrt23b_lab_sorbet_tabulated.txt)
 
-Berry leads with 17 points. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
+Berry leads with 17 stars. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
 
-**Try it.** Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every earlier ballot as well as the new one. The Lab now shows 3–3.
+**Try it.** Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every ballot. The runoff ties 3–3, so Berry wins on total stars, 17–16.
 
 ## Bakery
 

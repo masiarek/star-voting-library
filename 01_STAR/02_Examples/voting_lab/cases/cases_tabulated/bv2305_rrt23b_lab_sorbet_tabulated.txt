@@ -11,8 +11,8 @@ bv_results_url: https://bettervoting.com/rrt23b/results
 
 scenario_description: |-
   When must you compare a different pair?
-  Berry leads with 17 points. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
-  Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every earlier ballot as well as the new one. The Lab now shows 3–3.
+  Berry leads with 17 stars. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
+  Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every ballot. The runoff ties 3–3, so Berry wins on total stars, 17–16.
 
 voting_method: STAR
 num_winners: 1
@@ -34,8 +34,8 @@ TABULATION RESULTS
 
 === BV2305 — STAR Voting Lab 8 of 9 — Sorbet · Four flavors ===
   When must you compare a different pair?
-  Berry leads with 17 points. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
-  Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every earlier ballot as well as the new one. The Lab now shows 3–3.
+  Berry leads with 17 stars. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
+  Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every ballot. The runoff ties 3–3, so Berry wins on total stars, 17–16.
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison

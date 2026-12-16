@@ -11,8 +11,8 @@ bv_results_url: https://bettervoting.com/g2vym7/results
 
 scenario_description: |-
   What if two choices tie for one spot?
-  Waffles has 13 points. Toast and Eggs each have 6. The Lab stops before the runoff. BetterVoting must choose a second finalist. One ballot favors Toast, one favors Eggs and one gives them equal scores. Neither has a five-star score. BetterVoting drew Toast for the second spot. Waffles beat Toast 3–0 and would also have beaten Eggs 3–0. The library report replays the recorded draw.
-  Give Eggs one extra point on a new ballot and both other choices 0. Which decision becomes possible?
+  Waffles earns 13 stars. Toast and Eggs each earn 6. One ballot favors Toast, one favors Eggs and one scores them equally. Neither gets a 5. The Lab and the Library replay the original BetterVoting draw, which gives Toast the second spot. Waffles beats Toast 3–0.
+  Add one ballot with 1 star for Eggs and 0 for both other choices. Who advances now? Does the draw still matter?
 
 voting_method: STAR
 num_winners: 1
@@ -34,8 +34,8 @@ TABULATION RESULTS
 
 === BV2303 — STAR Voting Lab 6 of 9 — Breakfast · Finalist tie ===
   What if two choices tie for one spot?
-  Waffles has 13 points. Toast and Eggs each have 6. The Lab stops before the runoff. BetterVoting must choose a second finalist. One ballot favors Toast, one favors Eggs and one gives them equal scores. Neither has a five-star score. BetterVoting drew Toast for the second spot. Waffles beat Toast 3–0 and would also have beaten Eggs 3–0. The library report replays the recorded draw.
-  Give Eggs one extra point on a new ballot and both other choices 0. Which decision becomes possible?
+  Waffles earns 13 stars. Toast and Eggs each earn 6. One ballot favors Toast, one favors Eggs and one scores them equally. Neither gets a 5. The Lab and the Library replay the original BetterVoting draw, which gives Toast the second spot. Waffles beats Toast 3–0.
+  Add one ballot with 1 star for Eggs and 0 for both other choices. Who advances now? Does the draw still matter?
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
