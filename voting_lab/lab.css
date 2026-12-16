@@ -9,12 +9,12 @@ header{background:#102d38;color:white;padding:12px 0;font-size:14px}
 a,summary,#guide{color:#086859;text-underline-offset:4px}
 header a{color:#e4f6f3;text-decoration-color:#82abaa}
 header a:hover{color:#ffcf70}
-header .wrap{gap:8px 10px;font-size:13px}
+header .wrap{gap:8px 12px}
 header .lab-links{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;background:#09212a;border-radius:9px;padding:3px}
-.lab-links a{font-weight:600;line-height:20px;text-decoration:none;border-radius:6px;padding:5px 7px}
+.lab-links a{font-weight:600;line-height:20px;text-decoration:none;border-radius:6px;padding:5px 8px}
 .lab-links a:hover{background:#24515c}
 .lab-links a[aria-current]{color:#104d45;background:#dcf1ed}
-header .resources{display:flex;justify-content:center;gap:6px 11px;flex-wrap:wrap}
+header .resources{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap}
 header .create{font-weight:600;margin-right:auto}
 footer .donate{font-weight:600;text-underline-offset:4px}
 @media(max-width:540px),(min-width:1121px) and (max-width:1250px){
@@ -27,17 +27,17 @@ footer .donate{font-weight:600;text-underline-offset:4px}
 @media(max-width:960px){
  header .wrap{max-width:none}
 }
-@media(min-width:820px) and (max-width:900px){
+@media(min-width:740px) and (max-width:870px){
  header .lab-links,header .resources{order:1;flex-basis:auto;font-size:13px}
  .lab-links a{padding-inline:6px}
 }
-@media(max-width:819px){
+@media(max-width:739px){
  header .wrap{gap:9px}
  header .lab-links{order:1;flex-basis:100%}
  .lab-links a{flex:auto;text-align:center;padding-inline:5px}
  header .resources{order:2;gap:5px 12px;font-size:13px}
 }
-@media(max-width:425px){
+@media(max-width:400px){
  .lab-links a{font-size:13px}
  .lab-links a span{display:none}
 }

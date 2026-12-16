@@ -83,8 +83,9 @@ export function startLab(lessons, method, load, fullReport) {
   el('advanced').onclick = fullReport;
   el('report').onclose = updateAddress;
   el('method').onchange = () => {
-    const url = new URL(el('lab-'+el('method').value).href);
-    if (lessons[scenario.value].pair && el('method').value === 'star') url.searchParams.set('scenario',scenario.value);
+    const option = el('method').selectedOptions[0];
+    const url = new URL(option.dataset.url ?? el('lab-'+option.value).href);
+    if (lessons[scenario.value].pair && option.value === 'star') url.searchParams.set('scenario',scenario.value);
     if (charts) url.searchParams.set('report','steps');
     el('method').value = method;
     location.assign(url);

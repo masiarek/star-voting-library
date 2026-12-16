@@ -1,7 +1,7 @@
 import {lessons} from './scenarios.mjs?v=1';
 import {count, share, unit, transcript} from './count.mjs?v=1';
 
-import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from '../../../voting_lab/practice.mjs?v=1';
+import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from '../../../voting_lab/practice.mjs?v=3';
 
 const seats = el('seats');
 const seat = el('seat');
