@@ -1,0 +1,24 @@
+election_title: BV2303 — STAR Voting Lab 6 of 9 — Breakfast · Finalist tie
+
+bv_test_id: BV2303
+bv_election_id: g2vym7
+bv_results_url: https://bettervoting.com/g2vym7/results
+
+scenario_description: |-
+  What if two choices tie for one spot?
+  Waffles has 13 points. Toast and Eggs each have 6. The Lab stops before the runoff. BetterVoting must choose a second finalist. One ballot favors Toast, one favors Eggs and one gives them equal scores. Neither has a five-star score. BetterVoting drew Toast for the second spot. Waffles beat Toast 3–0 and would also have beaten Eggs 3–0. The library report replays the recorded draw.
+  Give Eggs one extra point on a new ballot and both other choices 0. Which decision becomes possible?
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Waffles,Toast,Eggs
+  5,4,0
+  5,0,4
+  3,2,2
+
+lot_numbers: [Toast, Waffles, Eggs]
+
+expected_winners: [Waffles]
+
+# file: bv2303_g2vym7_lab_breakfast.yaml

@@ -1,0 +1,102 @@
+======================================================================
+SOURCE FILE:     bv2300_qdpg77_lab_lunch.yaml
+TABULATED FILE:  bv2300_qdpg77_lab_lunch_tabulated.txt
+======================================================================
+
+election_title: BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A
+
+bv_test_id: BV2300
+bv_election_id: qdpg77
+bv_results_url: https://bettervoting.com/qdpg77/results
+
+scenario_description: |-
+  How much does the size of a preference matter?
+  Pizza, Tacos and Soup total 10, 11 and 0. Two ballots prefer Pizza by one star each. The third prefers Tacos by three. Each preference counts once, so Pizza wins 2–1.
+  Write down the totals. Predict which column will win in Dessert before looking at its ballots.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Pizza,Tacos,Soup
+  5,4,0
+  5,4,0
+  0,3,0
+
+expected_winners: [Pizza]
+
+# file: bv2300_qdpg77_lab_lunch.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A ===
+  How much does the size of a preference matter?
+  Pizza, Tacos and Soup total 10, 11 and 0. Two ballots prefer Pizza by one star each. The third prefers Tacos by three. Each preference counts once, so Pizza wins 2–1.
+  Write down the totals. Predict which column will win in Dessert before looking at its ballots.
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |  * Pizza   | * Tacos   |    Soup   |
+-----------------------------------------------------
+     * Pizza > |    ---     |2 - 0 - 1  |2 - 1 - 0  |
+     * Tacos > | 1 - 0 - 2  |   ---     |3 - 0 - 0  |
+        Soup > | 0 - 1 - 2  |0 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Pizza — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Soup — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR     = Pizza
+  Approval = Tacos   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Tacos)
+ - Runoff Round Winner   = (Pizza)
+  Candidate Tacos earned the highest total score, but
+  Candidate Pizza won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Count × Pizza,Tacos,Soup
+    2 ×     5,    4,   0
+    1 ×     0,    3,   0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Pizza      2  0  0  0  0  1  |    10   3.3
+Tacos      0  2  1  0  0  0  |    11   3.7
+Soup       0  0  0  0  0  3  |     0   0.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Tacos         -- 11 -- First place
+   Pizza         -- 10 -- Second place
+   Soup          --  0
+ Tacos and Pizza advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Pizza         -- 2 -- First place
+   Tacos         -- 1
+   Equal Support -- 0
+ Pizza wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Pizza 2 (67%)  ·  Tacos 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Pizza

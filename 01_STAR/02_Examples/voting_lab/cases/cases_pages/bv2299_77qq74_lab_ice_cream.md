@@ -1,0 +1,125 @@
+---
+search:
+  exclude: true
+---
+
+# BV2299 — STAR Voting Lab 2 of 9 — Ice cream · Runoff surprise
+
+*Generated from [`bv2299_77qq74_lab_ice_cream.yaml`](../bv2299_77qq74_lab_ice_cream.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
+
+**Method:** [STAR (single winner)](../../../../01_Learn/README.md) · **1 seat** · **Expected winner:** Vanilla
+
+**▶ Live on BetterVoting:** [vote](https://bettervoting.com/77qq74) · **[results ↗](https://bettervoting.com/77qq74/results)** (election `77qq74` · test `BV2299`).
+
+## Scenario
+
+Can one ballot help both finalists?
+Chocolate leads 18–15, yet Vanilla wins 3–2. Look at ballots 2 and 3. Each contributes 4 points to Chocolate and 5 to Vanilla, then favors Vanilla in the runoff.
+Give Chocolate 5 and the other flavors 0 on a new ballot. Predict what the Lab will show after one such ballot and after two.
+
+## Ballots
+
+Row 1 = candidate names; each later row is one voter's 0–5 scores (a `N ×` prefix = N identical ballots).
+
+```text
+Vanilla,Chocolate,Mint
+5,0,0
+5,4,1
+5,4,1
+0,5,2
+0,5,2
+```
+
+## What the engine says
+
+The count, step by step — the rounds and how the winner is reached:
+
+<!-- --8<-- [start:report] -->
+```text
+[Divergence from STAR]
+  STAR     = Vanilla
+  Approval = Chocolate   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Chocolate)
+ - Runoff Round Winner   = (Vanilla)
+  Candidate Chocolate earned the highest total score, but
+  Candidate Vanilla won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+--- STAR Voting Method (single winner) ---
+
+[STAR Voting]
+ Tabulating 5 ballots.
+Count × Vanilla,Chocolate,Mint
+    2 ×       5,        4,   1
+    2 ×       0,        5,   2
+    1 ×       5,        0,   0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 18 -- First place
+   Vanilla       -- 15 -- Second place
+   Mint          --  6
+ Chocolate and Vanilla advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 3 -- First place
+   Chocolate     -- 2
+   Equal Support -- 0
+ Vanilla wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Vanilla 3 (60%)  ·  Chocolate 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla
+```
+<!-- --8<-- [end:report] -->
+
+### Full audit — preference matrix, Condorcet, and score distribution
+
+```text
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |   * Vanilla   | * Chocolate  |     Mint     |
+-----------------------------------------------------------------
+      * Vanilla > |      ---      |  3 - 0 - 2   |  3 - 0 - 2   |
+    * Chocolate > |   2 - 0 - 3   |     ---      |  4 - 1 - 0   |
+           Mint > |   2 - 0 - 3   |  0 - 1 - 4   |     ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Vanilla — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Vanilla    3  0  0  0  0  2  |    15   3.0
+Chocolate  2  2  0  0  0  1  |    18   3.6
+Mint       0  0  0  2  2  1  |     6   1.2
+```
+
+Everything in one file: the [`_tabulated` mirror](../cases_tabulated/bv2299_77qq74_lab_ice_cream_tabulated.txt) (regenerated on every run; every analysis forced on).
+
+Run it yourself:
+
+```bash
+python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml
+```
+
+## See also
+
+- [Runoff reversal (worked set)](../../../runoff_overturns_leader/README.md)
+- [Glossary](../../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../../07_Concepts/YAML_test_case_index/README.md)
+
+More cases in this set: [bv2298_xwr4m3_lab_snacks](bv2298_xwr4m3_lab_snacks.md) · [bv2300_qdpg77_lab_lunch](bv2300_qdpg77_lab_lunch.md) · [bv2301_w4jf67_lab_dessert](bv2301_w4jf67_lab_dessert.md) · [bv2302_3wffgk_lab_fruit](bv2302_3wffgk_lab_fruit.md) · [bv2303_g2vym7_lab_breakfast](bv2303_g2vym7_lab_breakfast.md) · [bv2304_cbkjwv_lab_gelato](bv2304_cbkjwv_lab_gelato.md) · [bv2305_rrt23b_lab_sorbet](bv2305_rrt23b_lab_sorbet.md)

@@ -560,6 +560,10 @@ def _minted_test_ids():
         dirs[:] = [d for d in dirs if d not in
                    (".git", ".venv", "site", "node_modules", "__pycache__")]
         for fn in files:
+            # An empty demo has a frozen export but cannot be tabulated.
+            # Reserve its number on fresh checkouts without a local dropbox.
+            if fn.endswith("_bv_export.json") and (m := re.match(r"^bv(\d+[a-z]?)_", fn, re.I)):
+                used.setdefault("BV" + m.group(1), []).append(fn)
             if not fn.endswith(".yaml"):
                 continue
             try:

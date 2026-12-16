@@ -2,7 +2,7 @@
 """
 build_bv_registry.py — a repo-native registry of the BetterVoting test cases.
 
-Scans the YAML election files, pulls out each case's BV metadata, and writes:
+Scans the YAML files and uncast single-race demos with only a frozen export.
 
   * 07_Concepts/YAML_test_case_index/bv_cases.csv   — sortable table (GitHub
     renders CSV with clickable column-sort), one row per BV-tracked case.
@@ -170,6 +170,35 @@ def collect():
             "Ballots": n_ballots, "Expected": expected,
             "YAML": rel, "MD": md_rel, "ResultsURL": results_url,
         })
+    # A deliberately empty demo (e.g. Bakery) has no valid input for the
+    # tabulator. Reserve its number without inventing a ballot or a winner.
+    known = {r["ElectionID"] for r in rows}
+    for path in glob.glob(os.path.join(REPO, "**", "bv*_bv_export.json"), recursive=True):
+        rel = os.path.relpath(path, REPO).replace(os.sep, "/")
+        if any(part in "/" + rel for part in EXCLUDE):
+            continue
+        stem = rel.removesuffix("_bv_export.json")
+        if os.path.isfile(os.path.join(REPO, stem + ".yaml")):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        if data.get("Ballots") != []:
+            continue
+        election = data["Election"]
+        races = election["races"]
+        test_id, eid, url = _bv_ids.resolve(stem + ".yaml", {"bv_election_id": election["election_id"]})
+        if not test_id or not eid or eid in known or len(races) != 1:
+            continue
+        race = races[0]
+        guide = os.path.join(os.path.dirname(os.path.dirname(stem)), "README.md")
+        rows.append({
+            "TestID": test_id, "Case": os.path.basename(stem), "ElectionID": eid,
+            "Method": race["voting_method"], "Winners": race["num_winners"],
+            "Candidates": len(race["candidates"]), "Ballots": 0, "Expected": "",
+            "YAML": "", "MD": guide if os.path.isfile(os.path.join(REPO, guide)) else "",
+            "ResultsURL": url,
+        })
+        known.add(eid)
     # BV-numbered cases first (by number), then export-only cases (no BV number).
     rows.sort(key=lambda r: (_test_num(r["TestID"]) is None,
                              _test_num(r["TestID"]) or 0, r["Case"]))
@@ -226,7 +255,7 @@ def write_md(rows):
     out.append("|---------|------|-------|--------|:-:|:-:|:-:|---------|------|------|")
     for r in rows:
         page = f"[page]({os.path.relpath(os.path.join(REPO, r['MD']), OUT_DIR).replace(os.sep,'/')})" if r["MD"] else "—"
-        yl = f"[yaml]({os.path.relpath(os.path.join(REPO, r['YAML']), OUT_DIR).replace(os.sep,'/')})"
+        yl = f"[yaml]({os.path.relpath(os.path.join(REPO, r['YAML']), OUT_DIR).replace(os.sep,'/')})" if r["YAML"] else "—"
         bv = f"[`{r['ElectionID']}`]({r['ResultsURL']})" if r["ElectionID"] and r["ResultsURL"] else (r["ElectionID"] or "—")
         out.append(f"| {r['TestID'] or '—'} | {r['Case']} | {bv} | {r['Method']} | {r['Winners']} | "
                    f"{r['Candidates']} | {r['Ballots']} | {r['Expected']} | {page} | {yl} |")

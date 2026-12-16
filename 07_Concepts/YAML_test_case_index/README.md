@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**666 election files** (543 single-winner, 123 multi-winner) across 18 method(s).
+**674 election files** (551 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 290 |
+| STAR | 298 |
 | RCV-IRV (Hare) | 56 |
 | Ranked Robin (RCV-RR / Copeland) | 107 |
 | Approval | 31 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (290)
+## STAR  (298)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -78,6 +78,14 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`05_c3_b5_low-scores-bv1265`](../../01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/05_c3_b5_low-scores-bv1265.md) | `01_STAR/02_Examples/runoff_overturns_leader/cases/` | 1 | Low scores, switched winner — the popover example (BetterVoting BV1265) → _A_ | [`.yaml`](../../01_STAR/02_Examples/runoff_overturns_leader/cases/05_c3_b5_low-scores-bv1265.yaml) |
 | [`reversal_convincing_c3_b100`](../../01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/reversal_convincing_c3_b100.md) | `01_STAR/02_Examples/runoff_overturns_leader/cases/` | 1 | Runoff reversal, the convincing case — an intense minority favorite loses to the majority's compromise → _Nora_ | [`.yaml`](../../01_STAR/02_Examples/runoff_overturns_leader/cases/reversal_convincing_c3_b100.yaml) |
 | [`reversal_jarring_c3_b100`](../../01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/reversal_jarring_c3_b100.md) | `01_STAR/02_Examples/runoff_overturns_leader/cases/` | 1 | Runoff reversal, the jarring case — the near-consensus favorite loses a 51–49 runoff to a polarizing rival → _Rye_ | [`.yaml`](../../01_STAR/02_Examples/runoff_overturns_leader/cases/reversal_jarring_c3_b100.yaml) |
+| [`bv2298_xwr4m3_lab_snacks`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2298_xwr4m3_lab_snacks.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2298 — STAR Voting Lab 1 of 9 — Snacks · Everyone agrees → _Popcorn_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2298_xwr4m3_lab_snacks.yaml) |
+| [`bv2299_77qq74_lab_ice_cream`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2299 — STAR Voting Lab 2 of 9 — Ice cream · Runoff surprise → _Vanilla_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml) |
+| [`bv2300_qdpg77_lab_lunch`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2300_qdpg77_lab_lunch.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A → _Pizza_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2300_qdpg77_lab_lunch.yaml) |
+| [`bv2301_w4jf67_lab_dessert`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2301_w4jf67_lab_dessert.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B → _Pie_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2301_w4jf67_lab_dessert.yaml) |
+| [`bv2302_3wffgk_lab_fruit`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2302_3wffgk_lab_fruit.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2302 — STAR Voting Lab 5 of 9 — Fruit · Tied leaders → _Apple_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2302_3wffgk_lab_fruit.yaml) |
+| [`bv2303_g2vym7_lab_breakfast`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2303_g2vym7_lab_breakfast.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2303 — STAR Voting Lab 6 of 9 — Breakfast · Finalist tie → _Waffles_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2303_g2vym7_lab_breakfast.yaml) |
+| [`bv2304_cbkjwv_lab_gelato`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2304_cbkjwv_lab_gelato.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2304 — STAR Voting Lab 7 of 9 — Gelato · Runoff tie → _Coffee_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2304_cbkjwv_lab_gelato.yaml) |
+| [`bv2305_rrt23b_lab_sorbet`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2305_rrt23b_lab_sorbet.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2305 — STAR Voting Lab 8 of 9 — Sorbet · Four flavors → _Berry_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2305_rrt23b_lab_sorbet.yaml) |
 | [`bv2219_36f4v2_equal_opposite_base`](../../01_STAR/03_Criteria/equal_and_opposite/cases/cases_pages/bv2219_36f4v2_equal_opposite_base.md) | `01_STAR/03_Criteria/equal_and_opposite/cases/` | 1 | Equal & opposite — the base election (Comet wins) → _Comet_ | [`.yaml`](../../01_STAR/03_Criteria/equal_and_opposite/cases/bv2219_36f4v2_equal_opposite_base.yaml) |
 | [`bv2220_q8q9m7_equal_opposite_plus_cancel`](../../01_STAR/03_Criteria/equal_and_opposite/cases/cases_pages/bv2220_q8q9m7_equal_opposite_plus_cancel.md) | `01_STAR/03_Criteria/equal_and_opposite/cases/` | 1 | Equal & opposite — add two mirror ballots, Comet still wins → _Comet_ | [`.yaml`](../../01_STAR/03_Criteria/equal_and_opposite/cases/bv2220_q8q9m7_equal_opposite_plus_cancel.yaml) |
 | [`bv2206_7mckyg_fbc_honest_tepid_consensus`](../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_pages/bv2206_7mckyg_fbc_honest_tepid_consensus.md) | `01_STAR/03_Criteria/favorite_betrayal/cases/` | 1 | Favorite betrayal in STAR (1 of 2) — honest ballots: the tepid consensus misses the runoff → _Clover_ | [`.yaml`](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2206_7mckyg_fbc_honest_tepid_consensus.yaml) |

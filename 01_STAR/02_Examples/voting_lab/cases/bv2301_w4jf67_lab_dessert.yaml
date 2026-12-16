@@ -1,0 +1,22 @@
+election_title: BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B
+
+bv_test_id: BV2301
+bv_election_id: w4jf67
+bv_results_url: https://bettervoting.com/w4jf67/results
+
+scenario_description: |-
+  Can the same totals produce a different winner?
+  Cake, Pie and Flan also total 10, 11 and 0. Two ballots give both finalists 5. The remaining ballot gives Pie 1 and Cake 0. Pie wins 1–0 with two equal preferences.
+  Open the advanced report. Pie wins one of three ballots overall but all of the ballots that express a preference. Which denominator answers each question?
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Cake,Pie,Flan
+  5,5,0
+  5,5,0
+  0,1,0
+
+expected_winners: [Pie]
+
+# file: bv2301_w4jf67_lab_dessert.yaml

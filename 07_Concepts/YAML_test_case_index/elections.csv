@@ -106,6 +106,7 @@ yyhj9x,BV2196 — Later-No-Harm (2 of 2) — the generous ballots reveal Bess,2,
 39py93,"BV2204 — The Transfer Machine, control — an STV finish with hopefuls still standing",1,single-race,13,STV,BV
 3r3yf7,BV2141 — Ranked Robin — a Copeland tie that needs all four Equal-Vote tiebreak degrees,1,single-race,81,RankedRobin,BV
 3w6v4b,"Equal Support vs Abstention — minimal STAR test (A/B, 6 ballots)",1,single-race,5,STAR,BV
+3wffgk,BV2302 — STAR Voting Lab 5 of 9 — Fruit · Tied leaders,1,single-race,3,STAR,BV
 3yr2qd,Block STAR,1,single-race,3,STAR,BV
 484mbm,"BV2263 — Bloc STAR — a three-way tie no rung can break (3 candidates, 2 seats)",1,single-race,3,STAR,BV
 48hjkv,"BV2140 — Ranked Robin worked example — most pairwise wins, with no Condorcet winner",1,single-race,35,RankedRobin,BV
@@ -117,6 +118,7 @@ yyhj9x,BV2196 — Later-No-Harm (2 of 2) — the generous ballots reveal Bess,2,
 6tthfv,"BV2252 — Goodberry's Frozen Custard, Cary NC — Best Flavor 2026",1,single-race,0,STAR,BV
 6xhfp8,BV11 - Valid Ballot - Full and Equal Support (2 Candidates),1,single-race,3,STAR,BV
 74pbyg,"BV2237 — Noise Soup — weak factions, cross-winds, flat-liners and static",1,single-race,47,STAR,BV
+77qq74,BV2299 — STAR Voting Lab 2 of 9 — Ice cream · Runoff surprise,1,single-race,5,STAR,BV
 7j2bqf,BV2229 — FairVote-vs-STAR check: French 2017 honest — STAR elects the centrist Macron,1,single-race,100,STAR,BV
 7mckyg,"BV2206 — Favorite betrayal in STAR, 1 of 2 — honest ballots: the tepid consensus misses the runoff",1,single-race,57,STAR,BV
 7pdq3r,BV95b - Majority Criterion: favorite loses (backs two rivals),1,single-race,5,STAR,BV
@@ -497,7 +499,9 @@ bgcmxx,"BV2228 — Favorite Betrayal — the RCV-IRV betrayal (2 voters rank the
 bj8dfc,"BV2202 — The Transfer Machine, fully ranked — a book club buys two novels by STV",1,single-race,9,STV,BV
 btmydt,BV129 - 3 cand - 2 winners (Bloc STAR),1,single-race,5,STAR,BV
 c8h3tb,BV2256 — Traditional voting style: one mark each,1,single-race,3,STAR,BV
+cbkjwv,BV2304 — STAR Voting Lab 7 of 9 — Gelato · Runoff tie,1,single-race,4,STAR,BV
 d664xw,Runoff_06 - Runoff confirms the leader at scale (control),1,single-race,5,STAR,BV
+d96kcr,BV2306 — STAR Voting Lab 9 of 9 — Bakery · Start empty,1,single-race,0,STAR,BV
 dfw8rj,BV2183 — Forced Ballot Exhaustion — a 2-rank cap discards more ballots than the winner receives (constructed IRV example),1,single-race,50,IRV,BV
 dkj9dx,"BV1525 - Condorcet loser ties for seat 1 (Bloc STAR, k=4)",1,single-race,16,STAR,BV
 dq2dmm,BV Abstentions and flat scores,1,single-race,8,STAR,BV
@@ -507,6 +511,7 @@ fm8cbv,"BV2235 — Cliff City food trucks — everyone scores 0 or 3-5, nothing 
 fp62p2,"BV2180 — Ice Cream, six flavors — a STAR tie in both rounds, resolved without the lot",1,single-race,2,STAR,BV
 fxhw6g,"BV2209 — Burial in Ranked Robin, 2 of 2 — fifteen voters rank the leader last, and it pays",1,single-race,42,RankedRobin,BV
 fyy886,BV2184 — The Team Lunch Vote — a beginner's STAR example (the compromise everyone likes wins),1,single-race,5,STAR,BV
+g2vym7,BV2303 — STAR Voting Lab 6 of 9 — Breakfast · Finalist tie,1,single-race,3,STAR,BV
 g3f7r2,BV2212 — STAR IIA under a Condorcet cycle — a losing candidate flips Alice vs Carla,1,single-race,23,STAR,BV
 gg9qh9,BV2260 — Winning the most head-to-head matchups is not the same as being the Condorcet winner,1,single-race,18,RankedRobin,BV
 gmfv4c,"Edelman's 'Myth of the Condorcet Winner' 81 voters — the score count says Ben, the majorities say Ada",1,single-race,81,STAR,BV
@@ -529,11 +534,13 @@ pres24,US 2024 Presidential poll (BetterVoting pres24) - STAR race,1,single-race
 q2rkfm,"BV2257 — Choose-One lunch vote: five coworkers, one box each, and a 2-2 tie",1,single-race,5,Plurality,BV
 q8q9m7,BV2220 — Equally Weighted Vote — add two exact-opposite ballots (Comet still wins),1,single-race,5,STAR,BV
 qdh9qp,"BV2246 — Quota Circus — STAR-PR with cliff, slate and gentle ballots (6 cand, 2 seats)",1,single-race,29,STAR_PR,BV
+qdpg77,BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A,1,single-race,3,STAR,BV
 qhjyr2,BV2276 — Tied for the second finalist — the runoff pair settled without a coin toss,1,single-race,5,STAR,BV
 qrw6wb,"Ann, Bob, Cal - the canonical leading example (single-winner STAR)",1,single-race,3,STAR,BV
 r2pvc9,Runoff confirms the leader (control) ,1,single-race,3,STAR,BV
 r4dqvd,BV2105 - Favorite ice cream (Bloc STAR) - without end date,1,single-race,4,STAR,BV
 rkgtpk,"Runoff_03 — the 201-level reversal in a bigger field (""two enthusiasts vs the majority"")",1,single-race,5,STAR,BV
+rrt23b,BV2305 — STAR Voting Lab 8 of 9 — Sorbet · Four flavors,1,single-race,5,STAR,BV
 t488h9,"BV2269 — Three candidates, three seats — a race nobody can lose",1,single-race,7,STAR,BV
 td7jfy,"BV2238 — Does the squeeze survive noise? Two poles, one consensus middle",1,single-race,38,STAR,BV
 tf73v9,Runoff_07 (WIP) — flat ballot exposes the BV abstention bug,1,single-race,4,STAR,BV
@@ -546,9 +553,11 @@ vb3xv2,BV830 — No Condorcet winner (top-two tie) — STAR breaks it by score,1
 vqyqkr,Tennessee capital — Ranked Robin (RR/Condorcet = Nashville),1,single-race,100,RankedRobin,BV
 vx89hj,"BV2285 — Three candidates, three possible winners — a STAR tie no rung can break",1,single-race,3,STAR,BV
 w3vvff,BV2105-r2 — Favorite ice cream (Bloc STAR): the partial ballot re-check,1,single-race,4,STAR,BV
+w4jf67,BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B,1,single-race,3,STAR,BV
 w9f4vd,BV2236 — Bullet Storm — a bullet-voting electorate and the few who spread,1,single-race,33,STAR,BV
 xgkw3w,Runoff_05 - Reversal with Equal Support,1,single-race,5,STAR,BV
 xw23m9,BV2263 — Over 50% — every point on every ballot,1,single-race,3,STAR,BV
+xwr4m3,BV2298 — STAR Voting Lab 1 of 9 — Snacks · Everyone agrees,1,single-race,4,STAR,BV
 y3tvxm,BV2136 — Village Council by SNTV — a concentrated minority wins a seat,1,single-race,9,Plurality,BV
 yhxy7q,"BV130 - original steering committee (Bloc STAR, k=3; star-server#731)",1,single-race,9,STAR,BV
 yx9447,Runoff_02 The atom — smallest runoff reversal,1,single-race,3,STAR,BV

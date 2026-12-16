@@ -1,0 +1,24 @@
+election_title: BV2299 — STAR Voting Lab 2 of 9 — Ice cream · Runoff surprise
+
+bv_test_id: BV2299
+bv_election_id: 77qq74
+bv_results_url: https://bettervoting.com/77qq74/results
+
+scenario_description: |-
+  Can one ballot help both finalists?
+  Chocolate leads 18–15, yet Vanilla wins 3–2. Look at ballots 2 and 3. Each contributes 4 points to Chocolate and 5 to Vanilla, then favors Vanilla in the runoff.
+  Give Chocolate 5 and the other flavors 0 on a new ballot. Predict what the Lab will show after one such ballot and after two.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Vanilla,Chocolate,Mint
+  5,0,0
+  5,4,1
+  5,4,1
+  0,5,2
+  0,5,2
+
+expected_winners: [Vanilla]
+
+# file: bv2299_77qq74_lab_ice_cream.yaml

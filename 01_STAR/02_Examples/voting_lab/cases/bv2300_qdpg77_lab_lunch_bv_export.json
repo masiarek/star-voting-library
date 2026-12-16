@@ -1,0 +1,324 @@
+{
+  "Election": {
+    "election_id": "qdpg77",
+    "title": "BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A",
+    "description": "Synthetic teaching demo. Compare Lunch with Dessert. How much does the size of a preference matter? This public poll can change. Try edits in the Lab. [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/index.html#lunch)",
+    "frontend_url": "",
+    "start_time": null,
+    "end_time": null,
+    "owner_id": "ea09e7c7-b00d-427a-bef8-32ade437d49d",
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "open",
+    "races": [
+      {
+        "title": "BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A",
+        "race_id": "bd207fde-d3c3-4253-b3d9-38cbc7134558",
+        "num_winners": 1,
+        "voting_method": "STAR",
+        "candidates": [
+          {
+            "candidate_id": "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+            "candidate_name": "Pizza"
+          },
+          {
+            "candidate_id": "51823e52-0e88-4bb5-a54c-d8b142fc055b",
+            "candidate_name": "Tacos"
+          },
+          {
+            "candidate_id": "29fab5bd-dd75-404e-9e26-5f16162324e0",
+            "candidate_name": "Soup"
+          }
+        ],
+        "description": "",
+        "enable_write_in": false
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {
+        "ip_address": false,
+        "voter_id": false,
+        "email": false
+      },
+      "ballot_updates": false,
+      "public_results": true,
+      "time_zone": "America/Los_Angeles",
+      "random_candidate_order": false,
+      "require_instruction_confirmation": true
+    },
+    "claim_key_hash": null,
+    "is_public": null,
+    "create_date": "2026-12-16T18:12:35.598Z",
+    "update_date": "1797444755598",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [
+    {
+      "ballot_id": "b-2rvhr8xf",
+      "election_id": "qdpg77",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "bd207fde-d3c3-4253-b3d9-38cbc7134558",
+          "scores": [
+            {
+              "candidate_id": "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+              "score": 5
+            },
+            {
+              "candidate_id": "51823e52-0e88-4bb5-a54c-d8b142fc055b",
+              "score": 4
+            },
+            {
+              "candidate_id": "29fab5bd-dd75-404e-9e26-5f16162324e0",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-q94wfkk4",
+      "election_id": "qdpg77",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "bd207fde-d3c3-4253-b3d9-38cbc7134558",
+          "scores": [
+            {
+              "candidate_id": "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+              "score": 5
+            },
+            {
+              "candidate_id": "51823e52-0e88-4bb5-a54c-d8b142fc055b",
+              "score": 4
+            },
+            {
+              "candidate_id": "29fab5bd-dd75-404e-9e26-5f16162324e0",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-46kkcvdt",
+      "election_id": "qdpg77",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "bd207fde-d3c3-4253-b3d9-38cbc7134558",
+          "scores": [
+            {
+              "candidate_id": "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+              "score": 0
+            },
+            {
+              "candidate_id": "51823e52-0e88-4bb5-a54c-d8b142fc055b",
+              "score": 3
+            },
+            {
+              "candidate_id": "29fab5bd-dd75-404e-9e26-5f16162324e0",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Results": [
+    {
+      "votingMethod": "STAR",
+      "elected": [
+        {
+          "id": "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+          "name": "Pizza",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 0,
+            "29fab5bd-dd75-404e-9e26-5f16162324e0": 2,
+            "51823e52-0e88-4bb5-a54c-d8b142fc055b": 2
+          },
+          "winsAgainst": {
+            "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+            "29fab5bd-dd75-404e-9e26-5f16162324e0": true,
+            "51823e52-0e88-4bb5-a54c-d8b142fc055b": true
+          },
+          "score": 10,
+          "fiveStarCount": 2
+        }
+      ],
+      "tied": [],
+      "other": [
+        {
+          "id": "51823e52-0e88-4bb5-a54c-d8b142fc055b",
+          "name": "Tacos",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 1,
+            "29fab5bd-dd75-404e-9e26-5f16162324e0": 3,
+            "51823e52-0e88-4bb5-a54c-d8b142fc055b": 0
+          },
+          "winsAgainst": {
+            "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+            "29fab5bd-dd75-404e-9e26-5f16162324e0": true,
+            "51823e52-0e88-4bb5-a54c-d8b142fc055b": false
+          },
+          "score": 11,
+          "fiveStarCount": 0
+        },
+        {
+          "id": "29fab5bd-dd75-404e-9e26-5f16162324e0",
+          "name": "Soup",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 0,
+            "29fab5bd-dd75-404e-9e26-5f16162324e0": 0,
+            "51823e52-0e88-4bb5-a54c-d8b142fc055b": 0
+          },
+          "winsAgainst": {
+            "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+            "29fab5bd-dd75-404e-9e26-5f16162324e0": false,
+            "51823e52-0e88-4bb5-a54c-d8b142fc055b": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+              "name": "Pizza",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 0,
+                "29fab5bd-dd75-404e-9e26-5f16162324e0": 2,
+                "51823e52-0e88-4bb5-a54c-d8b142fc055b": 2
+              },
+              "winsAgainst": {
+                "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+                "29fab5bd-dd75-404e-9e26-5f16162324e0": true,
+                "51823e52-0e88-4bb5-a54c-d8b142fc055b": true
+              },
+              "score": 10,
+              "fiveStarCount": 2
+            }
+          ],
+          "runner_up": [
+            {
+              "id": "51823e52-0e88-4bb5-a54c-d8b142fc055b",
+              "name": "Tacos",
+              "tieBreakOrder": 2,
+              "votesPreferredOver": {
+                "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 1,
+                "29fab5bd-dd75-404e-9e26-5f16162324e0": 3,
+                "51823e52-0e88-4bb5-a54c-d8b142fc055b": 0
+              },
+              "winsAgainst": {
+                "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+                "29fab5bd-dd75-404e-9e26-5f16162324e0": true,
+                "51823e52-0e88-4bb5-a54c-d8b142fc055b": false
+              },
+              "score": 11,
+              "fiveStarCount": 0
+            }
+          ],
+          "tied": [],
+          "tieBreakType": "none",
+          "logs": [
+            {
+              "key": "tabulation_logs.star.advance_to_runoff_basic",
+              "names": [
+                "Tacos",
+                "Pizza"
+              ],
+              "stars": [
+                "11",
+                "10"
+              ]
+            },
+            {
+              "key": "tabulation_logs.star.runoff_win",
+              "winner": "Pizza",
+              "runner_up": "Tacos",
+              "winner_votes": 2,
+              "runner_up_votes": 1,
+              "equal_votes": 0
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+            "name": "Pizza",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 0,
+              "29fab5bd-dd75-404e-9e26-5f16162324e0": 2,
+              "51823e52-0e88-4bb5-a54c-d8b142fc055b": 2
+            },
+            "winsAgainst": {
+              "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+              "29fab5bd-dd75-404e-9e26-5f16162324e0": true,
+              "51823e52-0e88-4bb5-a54c-d8b142fc055b": true
+            },
+            "score": 10,
+            "fiveStarCount": 2
+          },
+          {
+            "id": "51823e52-0e88-4bb5-a54c-d8b142fc055b",
+            "name": "Tacos",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 1,
+              "29fab5bd-dd75-404e-9e26-5f16162324e0": 3,
+              "51823e52-0e88-4bb5-a54c-d8b142fc055b": 0
+            },
+            "winsAgainst": {
+              "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+              "29fab5bd-dd75-404e-9e26-5f16162324e0": true,
+              "51823e52-0e88-4bb5-a54c-d8b142fc055b": false
+            },
+            "score": 11,
+            "fiveStarCount": 0
+          },
+          {
+            "id": "29fab5bd-dd75-404e-9e26-5f16162324e0",
+            "name": "Soup",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "1cbc3897-3337-41f8-b325-ebc6f4a4714e": 0,
+              "29fab5bd-dd75-404e-9e26-5f16162324e0": 0,
+              "51823e52-0e88-4bb5-a54c-d8b142fc055b": 0
+            },
+            "winsAgainst": {
+              "1cbc3897-3337-41f8-b325-ebc6f4a4714e": false,
+              "29fab5bd-dd75-404e-9e26-5f16162324e0": false,
+              "51823e52-0e88-4bb5-a54c-d8b142fc055b": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 3
+      },
+      "tieBreakType": "none",
+      "perm": [
+        "1cbc3897-3337-41f8-b325-ebc6f4a4714e",
+        "29fab5bd-dd75-404e-9e26-5f16162324e0",
+        "51823e52-0e88-4bb5-a54c-d8b142fc055b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+======================================================================
+SOURCE FILE:     bv2305_rrt23b_lab_sorbet.yaml
+TABULATED FILE:  bv2305_rrt23b_lab_sorbet_tabulated.txt
+======================================================================
+
+election_title: BV2305 — STAR Voting Lab 8 of 9 — Sorbet · Four flavors
+
+bv_test_id: BV2305
+bv_election_id: rrt23b
+bv_results_url: https://bettervoting.com/rrt23b/results
+
+scenario_description: |-
+  When must you compare a different pair?
+  Berry leads with 17 points. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
+  Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every earlier ballot as well as the new one. The Lab now shows 3–3.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Peach,Berry,Lime,Coconut
+  5,4,0,2
+  5,4,0,1
+  0,3,5,2
+  0,3,5,1
+  1,3,2,5
+
+expected_winners: [Berry]
+
+# file: bv2305_rrt23b_lab_sorbet.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2305 — STAR Voting Lab 8 of 9 — Sorbet · Four flavors ===
+  When must you compare a different pair?
+  Berry leads with 17 points. Lime has 12, while Peach and Coconut have 11 each. Berry beats Lime 3–2.
+  Add a ballot with 5 for Peach and zeros elsewhere. Peach reaches 16 and replaces Lime. Compare Berry and Peach on every earlier ballot as well as the new one. The Lab now shows 3–3.
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                |     Peach   |  * Berry   |  * Lime    |   Coconut  |
+----------------------------------------------------------------------
+        Peach > |     ---     | 2 - 0 - 3  | 2 - 0 - 3  | 2 - 0 - 3  |
+      * Berry > |  3 - 0 - 2  |    ---     | 3 - 0 - 2  | 4 - 0 - 1  |
+       * Lime > |  3 - 0 - 2  | 2 - 0 - 3  |    ---     | 2 - 0 - 3  |
+      Coconut > |  3 - 0 - 2  | 1 - 0 - 4  | 3 - 0 - 2  |    ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Berry — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Peach — loses every head-to-head matchup — elected by Choose-One (Plurality)!
+
+[Divergence from STAR]
+  STAR                   = Berry
+  Choose-One (Plurality) = Peach   (differs from STAR)
+  RCV-IRV                = Lime   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+  Full round-by-round reports (generated for review):
+  RCV-IRV rounds: cases_tabulated/bv2305_rrt23b_lab_sorbet_RCV-IRV_tabulated.txt
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+Peach,Berry,Lime,Coconut
+    5,    4,   0,      2
+    5,    4,   0,      1
+    0,    3,   5,      2
+    0,    3,   5,      1
+    1,    3,   2,      5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Peach      2  0  0  0  1  2  |    11   2.2
+Berry      0  2  3  0  0  0  |    17   3.4
+Lime       2  0  0  1  0  2  |    12   2.4
+Coconut    1  0  0  2  2  0  |    11   2.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Berry         -- 17 -- First place
+   Lime          -- 12 -- Second place
+   Coconut       -- 11
+   Peach         -- 11
+ Berry and Lime advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Berry         -- 3 -- First place
+   Lime          -- 2
+   Equal Support -- 0
+ Berry wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Berry 3 (60%)  ·  Lime 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Berry

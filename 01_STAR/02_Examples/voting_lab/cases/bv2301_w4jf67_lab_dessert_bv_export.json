@@ -1,0 +1,324 @@
+{
+  "Election": {
+    "election_id": "w4jf67",
+    "title": "BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B",
+    "description": "Synthetic teaching demo. Lunch has the same point totals. What changes when two ballots give the finalists equal scores? This public poll can change. Try edits in the Lab. [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/index.html#dessert)",
+    "frontend_url": "",
+    "start_time": null,
+    "end_time": null,
+    "owner_id": "ea09e7c7-b00d-427a-bef8-32ade437d49d",
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "open",
+    "races": [
+      {
+        "title": "BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B",
+        "race_id": "85e8c0cf-ee57-4591-9caa-1c695088801e",
+        "num_winners": 1,
+        "voting_method": "STAR",
+        "candidates": [
+          {
+            "candidate_id": "ac1e0a26-5104-436f-b383-75918d6fde24",
+            "candidate_name": "Cake"
+          },
+          {
+            "candidate_id": "83a8630b-79e9-40cf-ba65-07b565cdf35e",
+            "candidate_name": "Pie"
+          },
+          {
+            "candidate_id": "935427bc-8c9b-4475-ab78-de352dc511b1",
+            "candidate_name": "Flan"
+          }
+        ],
+        "description": "",
+        "enable_write_in": false
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {
+        "ip_address": false,
+        "voter_id": false,
+        "email": false
+      },
+      "ballot_updates": false,
+      "public_results": true,
+      "time_zone": "America/Los_Angeles",
+      "random_candidate_order": false,
+      "require_instruction_confirmation": true
+    },
+    "claim_key_hash": null,
+    "is_public": null,
+    "create_date": "2026-12-16T18:12:40.182Z",
+    "update_date": "1797444760182",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [
+    {
+      "ballot_id": "b-wfp9cd6j",
+      "election_id": "w4jf67",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "85e8c0cf-ee57-4591-9caa-1c695088801e",
+          "scores": [
+            {
+              "candidate_id": "ac1e0a26-5104-436f-b383-75918d6fde24",
+              "score": 5
+            },
+            {
+              "candidate_id": "83a8630b-79e9-40cf-ba65-07b565cdf35e",
+              "score": 5
+            },
+            {
+              "candidate_id": "935427bc-8c9b-4475-ab78-de352dc511b1",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-jhddv3xy",
+      "election_id": "w4jf67",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "85e8c0cf-ee57-4591-9caa-1c695088801e",
+          "scores": [
+            {
+              "candidate_id": "ac1e0a26-5104-436f-b383-75918d6fde24",
+              "score": 5
+            },
+            {
+              "candidate_id": "83a8630b-79e9-40cf-ba65-07b565cdf35e",
+              "score": 5
+            },
+            {
+              "candidate_id": "935427bc-8c9b-4475-ab78-de352dc511b1",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-cv9jjg7j",
+      "election_id": "w4jf67",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "85e8c0cf-ee57-4591-9caa-1c695088801e",
+          "scores": [
+            {
+              "candidate_id": "ac1e0a26-5104-436f-b383-75918d6fde24",
+              "score": 0
+            },
+            {
+              "candidate_id": "83a8630b-79e9-40cf-ba65-07b565cdf35e",
+              "score": 1
+            },
+            {
+              "candidate_id": "935427bc-8c9b-4475-ab78-de352dc511b1",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Results": [
+    {
+      "votingMethod": "STAR",
+      "elected": [
+        {
+          "id": "83a8630b-79e9-40cf-ba65-07b565cdf35e",
+          "name": "Pie",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "ac1e0a26-5104-436f-b383-75918d6fde24": 1,
+            "935427bc-8c9b-4475-ab78-de352dc511b1": 3,
+            "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+          },
+          "winsAgainst": {
+            "ac1e0a26-5104-436f-b383-75918d6fde24": true,
+            "935427bc-8c9b-4475-ab78-de352dc511b1": true,
+            "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+          },
+          "score": 11,
+          "fiveStarCount": 2
+        }
+      ],
+      "tied": [],
+      "other": [
+        {
+          "id": "ac1e0a26-5104-436f-b383-75918d6fde24",
+          "name": "Cake",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "ac1e0a26-5104-436f-b383-75918d6fde24": 0,
+            "935427bc-8c9b-4475-ab78-de352dc511b1": 2,
+            "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+          },
+          "winsAgainst": {
+            "ac1e0a26-5104-436f-b383-75918d6fde24": false,
+            "935427bc-8c9b-4475-ab78-de352dc511b1": true,
+            "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+          },
+          "score": 10,
+          "fiveStarCount": 2
+        },
+        {
+          "id": "935427bc-8c9b-4475-ab78-de352dc511b1",
+          "name": "Flan",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "ac1e0a26-5104-436f-b383-75918d6fde24": 0,
+            "935427bc-8c9b-4475-ab78-de352dc511b1": 0,
+            "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+          },
+          "winsAgainst": {
+            "ac1e0a26-5104-436f-b383-75918d6fde24": false,
+            "935427bc-8c9b-4475-ab78-de352dc511b1": false,
+            "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "83a8630b-79e9-40cf-ba65-07b565cdf35e",
+              "name": "Pie",
+              "tieBreakOrder": 2,
+              "votesPreferredOver": {
+                "ac1e0a26-5104-436f-b383-75918d6fde24": 1,
+                "935427bc-8c9b-4475-ab78-de352dc511b1": 3,
+                "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+              },
+              "winsAgainst": {
+                "ac1e0a26-5104-436f-b383-75918d6fde24": true,
+                "935427bc-8c9b-4475-ab78-de352dc511b1": true,
+                "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+              },
+              "score": 11,
+              "fiveStarCount": 2
+            }
+          ],
+          "runner_up": [
+            {
+              "id": "ac1e0a26-5104-436f-b383-75918d6fde24",
+              "name": "Cake",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "ac1e0a26-5104-436f-b383-75918d6fde24": 0,
+                "935427bc-8c9b-4475-ab78-de352dc511b1": 2,
+                "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+              },
+              "winsAgainst": {
+                "ac1e0a26-5104-436f-b383-75918d6fde24": false,
+                "935427bc-8c9b-4475-ab78-de352dc511b1": true,
+                "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+              },
+              "score": 10,
+              "fiveStarCount": 2
+            }
+          ],
+          "tied": [],
+          "tieBreakType": "none",
+          "logs": [
+            {
+              "key": "tabulation_logs.star.advance_to_runoff_basic",
+              "names": [
+                "Pie",
+                "Cake"
+              ],
+              "stars": [
+                "11",
+                "10"
+              ]
+            },
+            {
+              "key": "tabulation_logs.star.runoff_win",
+              "winner": "Pie",
+              "runner_up": "Cake",
+              "winner_votes": 1,
+              "runner_up_votes": 0,
+              "equal_votes": 2
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "83a8630b-79e9-40cf-ba65-07b565cdf35e",
+            "name": "Pie",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "ac1e0a26-5104-436f-b383-75918d6fde24": 1,
+              "935427bc-8c9b-4475-ab78-de352dc511b1": 3,
+              "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+            },
+            "winsAgainst": {
+              "ac1e0a26-5104-436f-b383-75918d6fde24": true,
+              "935427bc-8c9b-4475-ab78-de352dc511b1": true,
+              "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+            },
+            "score": 11,
+            "fiveStarCount": 2
+          },
+          {
+            "id": "ac1e0a26-5104-436f-b383-75918d6fde24",
+            "name": "Cake",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "ac1e0a26-5104-436f-b383-75918d6fde24": 0,
+              "935427bc-8c9b-4475-ab78-de352dc511b1": 2,
+              "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+            },
+            "winsAgainst": {
+              "ac1e0a26-5104-436f-b383-75918d6fde24": false,
+              "935427bc-8c9b-4475-ab78-de352dc511b1": true,
+              "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+            },
+            "score": 10,
+            "fiveStarCount": 2
+          },
+          {
+            "id": "935427bc-8c9b-4475-ab78-de352dc511b1",
+            "name": "Flan",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "ac1e0a26-5104-436f-b383-75918d6fde24": 0,
+              "935427bc-8c9b-4475-ab78-de352dc511b1": 0,
+              "83a8630b-79e9-40cf-ba65-07b565cdf35e": 0
+            },
+            "winsAgainst": {
+              "ac1e0a26-5104-436f-b383-75918d6fde24": false,
+              "935427bc-8c9b-4475-ab78-de352dc511b1": false,
+              "83a8630b-79e9-40cf-ba65-07b565cdf35e": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 3
+      },
+      "tieBreakType": "none",
+      "perm": [
+        "ac1e0a26-5104-436f-b383-75918d6fde24",
+        "935427bc-8c9b-4475-ab78-de352dc511b1",
+        "83a8630b-79e9-40cf-ba65-07b565cdf35e"
+      ]
+    }
+  ]
+}

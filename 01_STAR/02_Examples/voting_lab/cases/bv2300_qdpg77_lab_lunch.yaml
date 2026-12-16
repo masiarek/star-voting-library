@@ -1,0 +1,22 @@
+election_title: BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A
+
+bv_test_id: BV2300
+bv_election_id: qdpg77
+bv_results_url: https://bettervoting.com/qdpg77/results
+
+scenario_description: |-
+  How much does the size of a preference matter?
+  Pizza, Tacos and Soup total 10, 11 and 0. Two ballots prefer Pizza by one star each. The third prefers Tacos by three. Each preference counts once, so Pizza wins 2–1.
+  Write down the totals. Predict which column will win in Dessert before looking at its ballots.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Pizza,Tacos,Soup
+  5,4,0
+  5,4,0
+  0,3,0
+
+expected_winners: [Pizza]
+
+# file: bv2300_qdpg77_lab_lunch.yaml

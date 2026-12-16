@@ -1,0 +1,46 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2305 — STAR Voting Lab 8 of 9 — Sorbet · Four flavors
+ Tabulating 5 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: Peach, Berry, Lime, Coconut
+     1 ×   Peach > Berry > Coconut      (5, 4, 0, 2)
+     1 ×   Peach > Berry > Coconut      (5, 4, 0, 1)
+     1 ×   Lime > Berry > Coconut      (0, 3, 5, 2)
+     1 ×   Lime > Berry > Coconut      (0, 3, 5, 1)
+     1 ×   Coconut > Berry > Lime > Peach      (1, 3, 2, 5)
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+Lime               2  Hopeful
+Peach              2  Hopeful
+Coconut            1  Rejected
+Berry              0  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Lime               3  Elected
+Peach              2  Rejected
+Coconut            0  Rejected
+Berry              0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Lime
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 4): Berry
+   Outside (3):        Peach, Lime, Coconut
+   One member ⇒ Berry is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Lime is OUTSIDE the Smith set. ✗
+      Every member of the set (Berry) beats Lime head-to-head, yet
+      RCV-IRV elected Lime anyway. RCV-IRV is not Smith-efficient (nor
+      Condorcet-efficient) — this is the shape a center squeeze leaves behind.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

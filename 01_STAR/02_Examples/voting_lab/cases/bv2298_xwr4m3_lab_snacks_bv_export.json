@@ -1,0 +1,348 @@
+{
+  "Election": {
+    "election_id": "xwr4m3",
+    "title": "BV2298 — STAR Voting Lab 1 of 9 — Snacks · Everyone agrees",
+    "description": "Synthetic teaching demo. Can four people agree on a favorite while giving it different scores? This public poll can change. Try edits in the Lab. [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/index.html#snacks)",
+    "frontend_url": "",
+    "start_time": null,
+    "end_time": null,
+    "owner_id": "ea09e7c7-b00d-427a-bef8-32ade437d49d",
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "open",
+    "races": [
+      {
+        "title": "BV2298 — STAR Voting Lab 1 of 9 — Snacks · Everyone agrees",
+        "race_id": "c0aee1d3-8a55-4505-bcac-a9ee7dc5ad14",
+        "num_winners": 1,
+        "voting_method": "STAR",
+        "candidates": [
+          {
+            "candidate_id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+            "candidate_name": "Popcorn"
+          },
+          {
+            "candidate_id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+            "candidate_name": "Pretzels"
+          },
+          {
+            "candidate_id": "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+            "candidate_name": "Chips"
+          }
+        ],
+        "description": "",
+        "enable_write_in": false
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {
+        "ip_address": false,
+        "voter_id": false,
+        "email": false
+      },
+      "ballot_updates": false,
+      "public_results": true,
+      "time_zone": "America/Los_Angeles",
+      "random_candidate_order": false,
+      "require_instruction_confirmation": true
+    },
+    "claim_key_hash": null,
+    "is_public": null,
+    "create_date": "2026-12-16T18:12:17.445Z",
+    "update_date": "1797444737445",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [
+    {
+      "ballot_id": "b-d2jrgjxh",
+      "election_id": "xwr4m3",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "c0aee1d3-8a55-4505-bcac-a9ee7dc5ad14",
+          "scores": [
+            {
+              "candidate_id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+              "score": 3
+            },
+            {
+              "candidate_id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+              "score": 2
+            },
+            {
+              "candidate_id": "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+              "score": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-4g9ybr8m",
+      "election_id": "xwr4m3",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "c0aee1d3-8a55-4505-bcac-a9ee7dc5ad14",
+          "scores": [
+            {
+              "candidate_id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+              "score": 5
+            },
+            {
+              "candidate_id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+              "score": 4
+            },
+            {
+              "candidate_id": "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-3xr63g3d",
+      "election_id": "xwr4m3",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "c0aee1d3-8a55-4505-bcac-a9ee7dc5ad14",
+          "scores": [
+            {
+              "candidate_id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+              "score": 4
+            },
+            {
+              "candidate_id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+              "score": 3
+            },
+            {
+              "candidate_id": "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-vrt2h3wh",
+      "election_id": "xwr4m3",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "c0aee1d3-8a55-4505-bcac-a9ee7dc5ad14",
+          "scores": [
+            {
+              "candidate_id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+              "score": 2
+            },
+            {
+              "candidate_id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+              "score": 1
+            },
+            {
+              "candidate_id": "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Results": [
+    {
+      "votingMethod": "STAR",
+      "elected": [
+        {
+          "id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+          "name": "Popcorn",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "6f4a34ee-7225-4705-b51a-e75b4a79b312": 4,
+            "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+            "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 4
+          },
+          "winsAgainst": {
+            "6f4a34ee-7225-4705-b51a-e75b4a79b312": true,
+            "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+            "a00856ff-1356-4282-b7f9-87a66b7ca0e2": true
+          },
+          "score": 14,
+          "fiveStarCount": 1
+        }
+      ],
+      "tied": [],
+      "other": [
+        {
+          "id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+          "name": "Pretzels",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "6f4a34ee-7225-4705-b51a-e75b4a79b312": 3,
+            "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+            "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 0
+          },
+          "winsAgainst": {
+            "6f4a34ee-7225-4705-b51a-e75b4a79b312": true,
+            "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+            "a00856ff-1356-4282-b7f9-87a66b7ca0e2": false
+          },
+          "score": 10,
+          "fiveStarCount": 0
+        },
+        {
+          "id": "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+          "name": "Chips",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "6f4a34ee-7225-4705-b51a-e75b4a79b312": 0,
+            "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+            "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 0
+          },
+          "winsAgainst": {
+            "6f4a34ee-7225-4705-b51a-e75b4a79b312": false,
+            "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+            "a00856ff-1356-4282-b7f9-87a66b7ca0e2": false
+          },
+          "score": 3,
+          "fiveStarCount": 0
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+              "name": "Popcorn",
+              "tieBreakOrder": 1,
+              "votesPreferredOver": {
+                "6f4a34ee-7225-4705-b51a-e75b4a79b312": 4,
+                "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+                "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 4
+              },
+              "winsAgainst": {
+                "6f4a34ee-7225-4705-b51a-e75b4a79b312": true,
+                "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+                "a00856ff-1356-4282-b7f9-87a66b7ca0e2": true
+              },
+              "score": 14,
+              "fiveStarCount": 1
+            }
+          ],
+          "runner_up": [
+            {
+              "id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+              "name": "Pretzels",
+              "tieBreakOrder": 2,
+              "votesPreferredOver": {
+                "6f4a34ee-7225-4705-b51a-e75b4a79b312": 3,
+                "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+                "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 0
+              },
+              "winsAgainst": {
+                "6f4a34ee-7225-4705-b51a-e75b4a79b312": true,
+                "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+                "a00856ff-1356-4282-b7f9-87a66b7ca0e2": false
+              },
+              "score": 10,
+              "fiveStarCount": 0
+            }
+          ],
+          "tied": [],
+          "tieBreakType": "none",
+          "logs": [
+            {
+              "key": "tabulation_logs.star.advance_to_runoff_basic",
+              "names": [
+                "Popcorn",
+                "Pretzels"
+              ],
+              "stars": [
+                "14",
+                "10"
+              ]
+            },
+            {
+              "key": "tabulation_logs.star.runoff_win",
+              "winner": "Popcorn",
+              "runner_up": "Pretzels",
+              "winner_votes": 4,
+              "runner_up_votes": 0,
+              "equal_votes": 0
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+            "name": "Popcorn",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "6f4a34ee-7225-4705-b51a-e75b4a79b312": 4,
+              "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+              "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 4
+            },
+            "winsAgainst": {
+              "6f4a34ee-7225-4705-b51a-e75b4a79b312": true,
+              "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+              "a00856ff-1356-4282-b7f9-87a66b7ca0e2": true
+            },
+            "score": 14,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "a00856ff-1356-4282-b7f9-87a66b7ca0e2",
+            "name": "Pretzels",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "6f4a34ee-7225-4705-b51a-e75b4a79b312": 3,
+              "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+              "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 0
+            },
+            "winsAgainst": {
+              "6f4a34ee-7225-4705-b51a-e75b4a79b312": true,
+              "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+              "a00856ff-1356-4282-b7f9-87a66b7ca0e2": false
+            },
+            "score": 10,
+            "fiveStarCount": 0
+          },
+          {
+            "id": "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+            "name": "Chips",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "6f4a34ee-7225-4705-b51a-e75b4a79b312": 0,
+              "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": 0,
+              "a00856ff-1356-4282-b7f9-87a66b7ca0e2": 0
+            },
+            "winsAgainst": {
+              "6f4a34ee-7225-4705-b51a-e75b4a79b312": false,
+              "fcfa8f05-bd6e-456e-b48e-e28ae8543de4": false,
+              "a00856ff-1356-4282-b7f9-87a66b7ca0e2": false
+            },
+            "score": 3,
+            "fiveStarCount": 0
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 4
+      },
+      "tieBreakType": "none",
+      "perm": [
+        "6f4a34ee-7225-4705-b51a-e75b4a79b312",
+        "fcfa8f05-bd6e-456e-b48e-e28ae8543de4",
+        "a00856ff-1356-4282-b7f9-87a66b7ca0e2"
+      ]
+    }
+  ]
+}

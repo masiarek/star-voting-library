@@ -1,0 +1,22 @@
+election_title: BV2302 — STAR Voting Lab 5 of 9 — Fruit · Tied leaders
+
+bv_test_id: BV2302
+bv_election_id: 3wffgk
+bv_results_url: https://bettervoting.com/3wffgk/results
+
+scenario_description: |-
+  Do tied leaders prevent a runoff?
+  Apple and Mango each have 10 points. There are two places for the two leaders, so both advance. Apple wins 2–1.
+  Add a ballot giving both finalists 5 and Pear 0. Which totals change? Why does the margin stay the same?
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Apple,Mango,Pear
+  5,4,1
+  5,4,2
+  0,2,0
+
+expected_winners: [Apple]
+
+# file: bv2302_3wffgk_lab_fruit.yaml

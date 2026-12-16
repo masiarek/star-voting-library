@@ -41,6 +41,7 @@ SINGLE_WINNER_DIRS = [
     REPO_ROOT / "01_STAR" / "02_Examples",
     REPO_ROOT / "01_STAR" / "09_Parked" / "silly_two_cand_STAR",
     REPO_ROOT / "01_STAR" / "02_Examples" / "runoff_overturns_leader",
+    REPO_ROOT / "01_STAR" / "02_Examples" / "voting_lab",
     REPO_ROOT / "01_STAR" / "04_Real_Elections" / "runoff_reversal_bv_cases",
     REPO_ROOT / "01_STAR" / "03_Criteria" / "tie_break_dead_rung",
     REPO_ROOT / "01_STAR" / "03_Criteria" / "tie_break_dead_rung" / "lot_random_vs_published_jfk7pd",

@@ -1,0 +1,34 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B
+ Tabulating 3 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: Cake, Pie, Flan
+     2 ×   Cake > Pie      (5, 5, 0)
+     1 ×   Pie      (0, 1, 0)
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Cake               2  Elected
+Pie                1  Rejected
+Flan               0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Cake
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Pie
+   Outside (2):        Cake, Flan
+   One member ⇒ Pie is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Cake is OUTSIDE the Smith set. ✗
+      Every member of the set (Pie) beats Cake head-to-head, yet
+      RCV-IRV elected Cake anyway. RCV-IRV is not Smith-efficient (nor
+      Condorcet-efficient) — this is the shape a center squeeze leaves behind.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

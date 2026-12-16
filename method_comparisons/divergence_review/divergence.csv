@@ -22,6 +22,10 @@ AGREE,01_STAR/02_Examples/cases/vote_splitting_scenario2_bloc_leads.yaml,3,36,Da
 AGREE,01_STAR/02_Examples/cases/vote_splitting_scenario3_outsider_wins.yaml,3,62,Vanilla,Vanilla,Vanilla,Vanilla,Vanilla,Vanilla,Vanilla,Vanilla,Vanilla,0,False,False,False
 AGREE,01_STAR/02_Examples/runoff_overturns_leader/cases/04_c4_b3_runoff-confirms-leader.yaml,4,3,Blue,Blue,Blue,Blue,Blue,Blue,Blue,Blue,Blue,0,False,False,False
 AGREE,01_STAR/02_Examples/runoff_overturns_leader/cases/reversal_convincing_c3_b100.yaml,3,100,Nora,Nora,Nora,Nora,Nora,Nora,Max,Nora,Nora,0,False,False,False
+AGREE,01_STAR/02_Examples/voting_lab/cases/bv2298_xwr4m3_lab_snacks.yaml,3,4,Popcorn,Popcorn,Popcorn,Popcorn,Popcorn,Popcorn,Popcorn,Popcorn,Popcorn,1,False,False,False
+AGREE,01_STAR/02_Examples/voting_lab/cases/bv2302_3wffgk_lab_fruit.yaml,3,3,Apple,Apple,Apple,Apple,Apple,Apple,Apple,Apple,Apple,0,False,False,False
+AGREE,01_STAR/02_Examples/voting_lab/cases/bv2303_g2vym7_lab_breakfast.yaml,3,3,Waffles,Waffles,Waffles,Waffles,Waffles,Waffles,Waffles,Waffles,Waffles,1,False,False,False
+AGREE,01_STAR/02_Examples/voting_lab/cases/bv2304_cbkjwv_lab_gelato.yaml,3,4,Coffee,Coffee,Coffee,Coffee,Coffee,Coffee,Coffee,,,0,False,False,True
 AGREE,01_STAR/03_Criteria/equal_and_opposite/cases/bv2219_36f4v2_equal_opposite_base.yaml,6,3,Comet,Comet,Comet,Comet,Comet,Comet,Comet,Comet,Comet,1,False,False,False
 AGREE,01_STAR/03_Criteria/equal_and_opposite/cases/bv2220_q8q9m7_equal_opposite_plus_cancel.yaml,6,5,Comet,Comet,Comet,Comet,Comet,Comet,Comet,Comet,Comet,3,False,False,False
 AGREE,01_STAR/03_Criteria/none_of_the_above/cases/bv215_26khr3_nota_wins.yaml,3,6,None of the Above,None of the Above,None of the Above,None of the Above,None of the Above,None of the Above,None of the Above,None of the Above,None of the Above,0,False,False,False
@@ -125,6 +129,8 @@ APPROVAL_OR_MINOR,01_STAR/02_Examples/runoff_overturns_leader/cases/02_c5_b5_lea
 APPROVAL_OR_MINOR,01_STAR/02_Examples/runoff_overturns_leader/cases/03_c7_b3_ice-cream-live.yaml,7,3,ChocoAlm,ChocoAlm,ChocoAlm,ChocoAlm,ChocoAlm,ChocoDrk,ChocoDrk,ChocoAlm,ChocoAlm,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/runoff_overturns_leader/cases/05_c3_b5_low-scores-bv1265.yaml,3,5,A,A,A,A,A,C,C,A,A,1,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/runoff_overturns_leader/cases/reversal_jarring_c3_b100.yaml,3,100,Rye,Rye,Rye,Rye,Rye,Uma,Uma,Rye,Rye,0,False,False,False
+APPROVAL_OR_MINOR,01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml,3,5,Vanilla,Vanilla,Vanilla,Vanilla,Vanilla,Chocolate,Chocolate,Vanilla,Vanilla,0,False,False,False
+APPROVAL_OR_MINOR,01_STAR/02_Examples/voting_lab/cases/bv2300_qdpg77_lab_lunch.yaml,3,3,Pizza,Pizza,Pizza,Pizza,Pizza,Tacos,Tacos,Pizza,Pizza,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/03_Criteria/favorite_betrayal/cases/bv2207_b6xrdr_fbc_betrayal_pays.yaml,3,57,Bluebell,Bluebell,Bluebell,Bluebell,Bluebell,Clover,Clover,Bluebell,Bluebell,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/03_Criteria/majority_criterion/cases/bv95a_9m6rxr_favorite_survives_one_rival.yaml,3,5,Ada,Ada,Ada,Ada,Ada,Bruno,Bruno,Ada,Ada,2,False,False,False
 APPROVAL_OR_MINOR,01_STAR/03_Criteria/tactical_maximization/cases/tactical_max_c3_b9_honest.yaml,3,9,Alma,Alma,Alma,Alma,Alma,Bruno,Bruno,Alma,Alma,0,False,False,False
@@ -207,6 +213,7 @@ CYCLE_OR_THREE_WAY,method_comparisons/zero_support_election/cases/zero_support_s
 IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/cases/03d_c5_b5_style-gallery-five-more.yaml,5,5,Clara,Alice,Clara,Clara,Alice,Clara,Clara,Clara,Alice,4,True,True,False
 IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/cases/display_options_demo.yaml,4,4,Don,Bob,Don,Don,Bob,Ann,Bob,Don,,2,True,True,True
 IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/cases/star_ala_approval.yaml,4,8,D,A,D,D,A,A,D,D,A,4,True,True,False
+IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/voting_lab/cases/bv2301_w4jf67_lab_dessert.yaml,3,3,Pie,Cake,Pie,Pie,Cake,Cake,Pie,Pie,Cake,2,True,True,False
 IRV_DIFFERS_ARTIFACT,01_STAR/03_Criteria/majority_criterion/cases/majority_vs_consensus_51_49.yaml,3,100,Celia,Alma,Alma,Celia,Alma,Celia,Celia,Celia,Alma,3,False,True,False
 IRV_DIFFERS_ARTIFACT,01_STAR/03_Criteria/tactical_maximization/cases/tactical_max_c3_b9_hedged.yaml,3,9,Bruno,Alma,Bruno,Bruno,Alma,Bruno,Bruno,Bruno,Alma,4,True,True,False
 IRV_DIFFERS_ARTIFACT,01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_05_scoring_five_star_vs_adversarial_lot.yaml,3,5,Ben,Cara,Ben,Ben,Cara,Ann,Ann,,,1,True,True,True
@@ -225,6 +232,7 @@ IRV_DIFFERS_ARTIFACT,method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mc
 IRV_DIFFERS_ARTIFACT,method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_b4_three_dogs_star.yaml,5,60,Labrador,Golden Retriever,Golden Retriever,Labrador,Labrador,Labrador,Labrador,Labrador,Labrador,26,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/02_Examples/cases/09_c4_b100_tennessee-capital.yaml,4,100,Nashville,Knoxville,Knoxville,Nashville,Nashville,Nashville,Nashville,Nashville,Nashville,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/02_Examples/cases/bv2184_fyy886_lunch_vote.yaml,3,5,Pizza,Sushi,Sushi,Pizza,Pizza,Pizza,Pizza,Pizza,Pizza,0,False,False,False
+IRV_OUTLIER_RR_WITH_STAR,01_STAR/02_Examples/voting_lab/cases/bv2305_rrt23b_lab_sorbet.yaml,4,5,Berry,Lime,Lime,Berry,Berry,Berry,Berry,Berry,Berry,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/05_Practice/cases/ex03_five_verdicts.yaml,3,9,Cherry,Banana,Banana,Cherry,Cherry,Cherry,Cherry,Cherry,Cherry,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/05_Practice/cases/ex05_center_squeeze.yaml,3,9,Brook,Avi,Avi,Brook,Brook,Brook,Brook,Brook,Brook,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/05_Practice/cases/ex06_bullet_honest.yaml,3,9,Bree,Cash,Cash,Bree,Bree,Bree,Bree,Bree,Bree,0,False,False,False

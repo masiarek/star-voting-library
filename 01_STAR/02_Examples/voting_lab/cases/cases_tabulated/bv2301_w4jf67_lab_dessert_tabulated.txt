@@ -1,0 +1,103 @@
+======================================================================
+SOURCE FILE:     bv2301_w4jf67_lab_dessert.yaml
+TABULATED FILE:  bv2301_w4jf67_lab_dessert_tabulated.txt
+======================================================================
+
+election_title: BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B
+
+bv_test_id: BV2301
+bv_election_id: w4jf67
+bv_results_url: https://bettervoting.com/w4jf67/results
+
+scenario_description: |-
+  Can the same totals produce a different winner?
+  Cake, Pie and Flan also total 10, 11 and 0. Two ballots give both finalists 5. The remaining ballot gives Pie 1 and Cake 0. Pie wins 1–0 with two equal preferences.
+  Open the advanced report. Pie wins one of three ballots overall but all of the ballots that express a preference. Which denominator answers each question?
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Cake,Pie,Flan
+  5,5,0
+  5,5,0
+  0,1,0
+
+expected_winners: [Pie]
+
+# file: bv2301_w4jf67_lab_dessert.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B ===
+  Can the same totals produce a different winner?
+  Cake, Pie and Flan also total 10, 11 and 0. Two ballots give both finalists 5. The remaining ballot gives Pie 1 and Cake 0. Pie wins 1–0 with two equal preferences.
+  Open the advanced report. Pie wins one of three ballots overall but all of the ballots that express a preference. Which denominator answers each question?
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Cake   |  * Pie    |    Flan   |
+-----------------------------------------------------
+      * Cake > |    ---     |0 - 2 - 1  |2 - 1 - 0  |
+       * Pie > | 1 - 2 - 0  |   ---     |3 - 0 - 0  |
+        Flan > | 0 - 1 - 2  |0 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Pie — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Flan — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Pie
+  Choose-One (Plurality) = Cake   (differs from STAR)
+  RCV-IRV                = Cake   (differs from STAR)
+  Approval               = Cake   (differs from STAR)
+  Note: 2 of 3 ballots (67%) had equal non-zero scores, so their ranks were
+        decided by candidate priority order. The RCV-IRV result may be an
+        artifact of score-to-rank tie-breaking rather than a deep
+        difference.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+  Full round-by-round reports (generated for review):
+  RCV-IRV rounds: cases_tabulated/bv2301_w4jf67_lab_dessert_RCV-IRV_tabulated.txt
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Count × Cake,Pie,Flan
+    2 ×    5,  5,   0
+    1 ×    0,  1,   0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Cake       2  0  0  0  0  1  |    10   3.3
+Pie        2  0  0  0  1  0  |    11   3.7
+Flan       0  0  0  0  0  3  |     0   0.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Pie           -- 11 -- First place
+   Cake          -- 10 -- Second place
+   Flan          --  0
+ Pie and Cake advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Pie           -- 1 -- First place
+   Cake          -- 0
+   Equal Support -- 2
+ Pie wins.
+   Runoff math:
+     3  ballots cast
+   − 2  Equal Support (no preference between the two finalists)
+     ─
+     1  voters with a preference  (majority = 1)
+           Pie 1 (100%)  ·  Cake 0 (0%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Pie

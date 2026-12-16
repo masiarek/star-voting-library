@@ -1,0 +1,23 @@
+election_title: BV2298 — STAR Voting Lab 1 of 9 — Snacks · Everyone agrees
+
+bv_test_id: BV2298
+bv_election_id: xwr4m3
+bv_results_url: https://bettervoting.com/xwr4m3/results
+
+scenario_description: |-
+  Do different scores always mean disagreement?
+  Every ballot puts Popcorn above Pretzels, even the one that scores them 2 and 1. Popcorn leads 14–10 on points and wins the runoff 4–0.
+  Add one ballot giving Pretzels 5 and both other snacks 0. Pretzels now leads 15–14 on points. Why does Popcorn still win 4–1?
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Popcorn,Pretzels,Chips
+  5,4,1
+  4,3,0
+  3,2,2
+  2,1,0
+
+expected_winners: [Popcorn]
+
+# file: bv2298_xwr4m3_lab_snacks.yaml

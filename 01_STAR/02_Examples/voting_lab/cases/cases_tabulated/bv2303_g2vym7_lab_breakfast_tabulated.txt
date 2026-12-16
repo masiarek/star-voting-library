@@ -1,0 +1,124 @@
+======================================================================
+SOURCE FILE:     bv2303_g2vym7_lab_breakfast.yaml
+TABULATED FILE:  bv2303_g2vym7_lab_breakfast_tabulated.txt
+======================================================================
+
+election_title: BV2303 — STAR Voting Lab 6 of 9 — Breakfast · Finalist tie
+
+bv_test_id: BV2303
+bv_election_id: g2vym7
+bv_results_url: https://bettervoting.com/g2vym7/results
+
+scenario_description: |-
+  What if two choices tie for one spot?
+  Waffles has 13 points. Toast and Eggs each have 6. The Lab stops before the runoff. BetterVoting must choose a second finalist. One ballot favors Toast, one favors Eggs and one gives them equal scores. Neither has a five-star score. BetterVoting drew Toast for the second spot. Waffles beat Toast 3–0 and would also have beaten Eggs 3–0. The library report replays the recorded draw.
+  Give Eggs one extra point on a new ballot and both other choices 0. Which decision becomes possible?
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Waffles,Toast,Eggs
+  5,4,0
+  5,0,4
+  3,2,2
+
+lot_numbers: [Toast, Waffles, Eggs]
+
+expected_winners: [Waffles]
+
+# file: bv2303_g2vym7_lab_breakfast.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2303 — STAR Voting Lab 6 of 9 — Breakfast · Finalist tie ===
+  What if two choices tie for one spot?
+  Waffles has 13 points. Toast and Eggs each have 6. The Lab stops before the runoff. BetterVoting must choose a second finalist. One ballot favors Toast, one favors Eggs and one gives them equal scores. Neither has a five-star score. BetterVoting drew Toast for the second spot. Waffles beat Toast 3–0 and would also have beaten Eggs 3–0. The library report replays the recorded draw.
+  Give Eggs one extra point on a new ballot and both other choices 0. Which decision becomes possible?
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+        Note: Eggs and Toast tied at 6 in the Scoring Round, and the lot rung
+              (the ballots could not separate them) advanced Toast. The *
+              marks who advanced, not who scored highest.
+
+                |  * Waffles  |  * Toast   |    Eggs    |
+---------------------------------------------------------
+    * Waffles > |     ---     | 3 - 0 - 0  | 3 - 0 - 0  |
+      * Toast > |  0 - 0 - 3  |    ---     | 1 - 1 - 1  |
+         Eggs > |  0 - 0 - 3  | 1 - 1 - 1  |    ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Waffles — matches the STAR winner
+
+[Condorcet Loser]
+  No strict Condorcet loser; jointly weak Condorcet losers: Toast, Eggs (winless — pairwise ties)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Waffles,Toast,Eggs
+      5,    4,   0
+      5,    0,   4
+      3,    2,   2
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Waffles    2  0  1  0  0  0  |    13   4.3
+Toast      0  1  0  1  0  1  |     6   2.0
+Eggs       0  1  0  1  0  1  |     6   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Waffles       -- 13 -- First place
+   Eggs          --  6 -- Tied for second place
+   Toast         --  6 -- Tied for second place
+ Waffles advances, but there's a two-way tie for second.
+
+[STAR Voting: Scoring Round: First tiebreaker]
+ The candidate preferred in the most head-to-head matchups advances.
+   Eggs          -- 1 -- Tied for second place
+   Toast         -- 1 -- Tied for second place
+   Equal Support -- 1
+ There's still a two-way tie for second.
+
+[STAR Voting: Scoring Round: Second tiebreaker]
+ The candidate with the most votes of score 5 advances.
+   Eggs          -- 0 -- Tied for second place
+   Toast         -- 0 -- Tied for second place
+ There's still a two-way tie for second.
+
+*(Ties are resolved by choosing the tied candidate with the highest-priority official lot number.)*
+    Lot-number priority order: ['Toast', 'Waffles', 'Eggs']
+
+[Tiebreaker: Lot Number Priority]
+  Tie among: ['Eggs', 'Toast']
+  Resolved: ['Toast'] (selected by lot-number priority).
+
+[Lot-decided tie — rare]
+  ⚠ The ballots did not break this tie: the deterministic rungs
+    (pairwise / score, then five-star) all came back equal, so the
+    pre-published LOT order chose among the tied candidates — the
+    result here was set by lot, not by the votes. Usually the
+    "dead rung": no tied candidate held a score-5 vote (five-star
+    counts fives, not fours). Verify the tied candidates' 5-counts.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Waffles       -- 3 -- First place
+   Toast         -- 0
+   Equal Support -- 0
+ Waffles wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Waffles 3 (100%)  ·  Toast 0 (0%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Waffles
