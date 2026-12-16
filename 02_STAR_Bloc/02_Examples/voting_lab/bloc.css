@@ -82,7 +82,8 @@ pre{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 0;overflow
 .bar div{height:16px;background:#eff2f2;border-radius:5px}
 .bar div div{background:currentColor}
 .c0{color:#08776b}.c1{color:#534cba}.c2{color:#ac5611}.c3{color:#a03269}.c4{color:#265b97}.c5{color:#77500f}
-footer{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0}
+footer{display:flex;gap:12px 18px;flex-wrap:wrap;padding:18px 0}
+#other-lab{margin-left:auto}
 dialog{color:#354e58;border:0;max-height:88vh;width:min(570px,94vw);border-radius:16px;padding:22px}
 dialog::backdrop{background:#102d3899}
 dialog h2{flex:1}

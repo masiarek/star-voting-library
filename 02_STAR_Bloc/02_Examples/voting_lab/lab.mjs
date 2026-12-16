@@ -283,7 +283,7 @@ el('report').onclose = updateAddress;
 el('method').onchange = () => {
   if (el('method').value !== 'star') return;
   el('method').value = 'bloc';
-  location.assign('https://masiarek.github.io/star-secure-spec/phase1/play.html'+(charts?'?report=steps':''));
+  location.assign(el('other-lab').href+(charts?'?report=steps':''));
 };
 for (const [id,delta] of [['previous',-1],['next',1]]) {
   el(id).onclick = () => { scenario.selectedIndex = neighbor(delta); load(); };
