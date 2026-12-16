@@ -17,7 +17,7 @@ header .lab-links{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;bac
 header .resources{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap}
 header .create{font-weight:600;margin-right:auto}
 footer .donate{font-weight:600;text-underline-offset:4px}
-@media(max-width:1250px){
+@media(max-width:540px),(min-width:1121px) and (max-width:1250px){
  header .create-action{display:none}
 }
 @media(max-width:1120px){
@@ -27,7 +27,11 @@ footer .donate{font-weight:600;text-underline-offset:4px}
 @media(max-width:960px){
  header .wrap{max-width:none}
 }
-@media(max-width:710px){
+@media(min-width:740px) and (max-width:870px){
+ header .lab-links,header .resources{order:1;flex-basis:auto;font-size:13px}
+ .lab-links a{padding-inline:6px}
+}
+@media(max-width:739px){
  header .wrap{gap:9px}
  header .lab-links{order:1;flex-basis:100%}
  .lab-links a{flex:auto;text-align:center;padding-inline:5px}
