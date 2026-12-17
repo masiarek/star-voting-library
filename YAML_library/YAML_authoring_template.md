@@ -111,6 +111,10 @@ in the lint.
 
 ## `voting_method` values
 
+**Single Winner STAR Voting** uses `voting_method: STAR` and `num_winners: 1`. Keep that short spelling when writing a file. The Library reader also recognizes `STAR Voting`, `Single Winner STAR` and `Single Winner STAR Voting`, ignoring case and accepting hyphens or underscores between words. A second seat needs a separate method. The reader never turns STAR into Bloc STAR by changing the seat count.
+
+For a browser exercise, see [the file checks](README.md#practice-files) and [how the Room handles abstentions](README.md#practice-abstentions).
+
 | Value | Ballot | Counts as |
 |---|---|---|
 | `STAR` | scores 0–5 | [Score Then Automatic Runoff](../01_STAR/01_Learn/STAR_start_here.md) (single-winner default) |

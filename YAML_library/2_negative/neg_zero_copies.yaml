@@ -1,0 +1,9 @@
+# expect: copy count must be positive
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Count:Ada,Ben
+  0:5,4
+  1:3,5
+
+# file: neg_zero_copies.yaml

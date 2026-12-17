@@ -8,7 +8,7 @@ import os
 import re
 import sys
 import textwrap
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -312,6 +312,13 @@ def ranked_ballot_body(ballots_text):
     return "\n".join(ln.split("#")[0] for ln in (ballots_text or "").splitlines())
 
 
+def _method_key(name):
+    key = str(name or "").strip().lower().replace("-", "_").replace(" ", "_")
+    if key in {"star_voting", "single_winner_star", "single_winner_star_voting"}:
+        return "star"
+    return key
+
+
 def classify_method(method_name, ballots_text=""):
     """Resolve a file's `voting_method:` (plus its ballot style) to one family.
 
@@ -329,7 +336,7 @@ def classify_method(method_name, ballots_text=""):
     lowered = declared.lower()
     # Normalize BOTH hyphens and spaces to underscores so multi-word names
     # ("Bloc STAR", "Ranked Robin") match the tables above and the score names.
-    norm = lowered.replace("-", "_").replace(" ", "_")
+    norm = _method_key(declared)
 
     is_rcv = lowered in (IRV_NAMES | STV_NAMES)
     is_stv = lowered in STV_NAMES
@@ -641,7 +648,22 @@ def load_election(path, race_index=0):
         import yaml  # use PyYAML when present (most robust)
 
         try:
-            data = yaml.safe_load(text)
+            # Inspect keys before construction. A regex misses quoted keys and
+            # inline maps, and a constructed dictionary has already lost repeats.
+            loader = yaml.SafeLoader(text)
+            try:
+                root = loader.get_single_node()
+                if isinstance(root, yaml.MappingNode):
+                    keys = Counter(key.value for key, _ in root.value
+                                   if isinstance(key, yaml.ScalarNode))
+                    repeats = [f"'{k}:' appears {n} times" for k, n in keys.items() if n > 1]
+                    if repeats:
+                        print(f"Error: duplicate top-level key(s) in '{p.name}': "
+                              + ", ".join(repeats) + ". Keep one copy of each field.")
+                        sys.exit(1)
+                data = loader.construct_document(root) if root is not None else None
+            finally:
+                loader.dispose()
         except yaml.YAMLError as e:
             mark = getattr(e, "problem_mark", None)
             where = (f" near line {mark.line + 1}, column {mark.column + 1}"
@@ -660,24 +682,6 @@ def load_election(path, race_index=0):
                 "       the block early). Move candidate-legend comments ABOVE `ballots:`."
             )
             sys.exit(1)
-        # Duplicate top-level keys: YAML silently keeps only the LAST one, so
-        # an earlier ballots:/voting_method: block would vanish without a trace.
-        _dups = []
-        for _key in ("ballots", "voting_method", "num_winners",
-                     "expected_winners", "lot_numbers", "options"):
-            _n = len(re.findall(rf"(?m)^{_key}\s*:", text))
-            if _n > 1:
-                _dups.append(f"'{_key}:' appears {_n} times")
-        if _dups:
-            print(
-                f"Error: duplicate top-level key(s) in '{p.name}': "
-                f"{'; '.join(_dups)}.\n"
-                "       YAML keeps only the LAST occurrence — the earlier data\n"
-                "       would be silently dropped. Keep exactly one of each key:\n"
-                "       one election per file."
-            )
-            sys.exit(1)
-
         # ONE election per file (house rule). A multi-race file would be
         # silently truncated to its first race, so it is an error instead.
         # (Multi-race BetterVoting JSON exports are fine — the converter,
@@ -727,7 +731,10 @@ def load_election(path, race_index=0):
         seats = None
         if "num_winners" in race:
             try:
-                seats = int(race["num_winners"])
+                raw_seats = race["num_winners"]
+                if isinstance(raw_seats, bool) or not isinstance(raw_seats, (int, str)):
+                    raise ValueError
+                seats = int(raw_seats)
             except (TypeError, ValueError):
                 print(
                     f"Error: num_winners must be a whole number, got "
@@ -815,9 +822,7 @@ def load_election(path, race_index=0):
         description = lite["description"]
         eligible_voters = quorum = blocs = lot_numbers = None
 
-    method = (
-        METHOD_BY_NAME.get(str(method_name).strip().lower()) if method_name else None
-    )
+    method = METHOD_BY_NAME.get(_method_key(method_name).replace("_", " "))
     return {
         "ballots": _normalize_ballot_separators(ballots_text),
         "seats": seats,
@@ -3618,6 +3623,9 @@ def validate_star_rows(ballots_text, max_score=5):
         parts = re.split(r"[,\t]", line)
         m = re.match(r"\s*(\d+)\s*[:xX×]\s*(.*)", parts[0])  # weight prefix
         if m:
+            if not m.group(1).strip("0"):
+                problems.append((i, line, "copy count must be positive"))
+                continue
             parts = [m.group(2)] + parts[1:]
         cells = [p.strip() for p in parts]
         if count_col and cells:
@@ -4398,6 +4406,9 @@ Memphis,Nashville,Chattanooga,Knoxville
                             _cand_pool.add(nm.strip())
         else:
             _hdr = re.sub(r"(?i)^count\s*[:xX×]\s*", "", _body_rows[0]) if _body_rows else ""
+            if _hdr and any(not field.strip() for field in _hdr.split(",")):
+                print("Error: empty candidate name in the ballot header. Name every column.")
+                sys.exit(1)
             _hdr_names = [n.strip() for n in _hdr.split(",") if n.strip()]
             _cand_pool = set(_hdr_names)
             _dupes = sorted({n for n in _hdr_names if _hdr_names.count(n) > 1})
