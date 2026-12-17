@@ -1,1 +1,5 @@
 @import url('../../../voting_lab/lab.css?v=4');
+#tie-rules{margin-top:10px}
+#tie-rules[open]{border-top:1px solid #d6e1df;padding-top:10px}
+#tie-rules a,#tie-cases button{display:block;margin-top:10px;font-weight:600}
+#tie-cases button{text-align:left}

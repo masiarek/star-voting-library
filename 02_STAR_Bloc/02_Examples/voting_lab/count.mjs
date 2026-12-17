@@ -13,25 +13,26 @@ export function count({names, lot}, ballots, seats) {
 
   // Keep candidates already above the cutoff. Apply each subsequent test
   // only to candidates still tied across the last available place.
-  function select(group, places, tests, trace) {
+  function select(group, places, tests, steps) {
     const chosen = [];
     for (const [rule,metric] of tests) {
       const slots = places - chosen.length;
       const sorted = [...group].sort((a,b) => metric[b] - metric[a]);
       const cutoff = metric[sorted[slots-1]];
-      trace.push(rule+' · '+summary(group,metric));
+      steps.push({rule, group, values:summary(group,metric)});
       chosen.push(...sorted.filter(i => metric[i] > cutoff));
       group = sorted.filter(i => metric[i] === cutoff);
       if (chosen.length + group.length === places) return [...chosen,...group];
     }
-    group.sort((a,b) => priority[a]-priority[b]);
-    trace.push((lot ? 'Recorded lot order' : 'Column order for practice')+' · '+group.map(i => names[i]).join(' → '));
+    group = [...group].sort((a,b) => priority[a]-priority[b]);
+    steps.push({rule:lot ? 'Recorded lot order' : 'Column order for practice', group, values:group.map(i => names[i]).join(' → ')});
     return [...chosen,...group.slice(0,places-chosen.length)];
   }
 
+  const describe = ({rule,values}) => rule+' · '+values;
   let remaining = [...ids].sort((a,b) => scores[b]-scores[a]);
   for (let seat=1; ballots.length && seat<=seats; seat++) {
-    const scoring = [], runoff = [];
+    const scoring = [], scoringSteps = [], runoffSteps = [];
     const guaranteed = remaining.filter(i => scores[i] > scores[remaining[1]]);
     const tied = remaining.filter(i => scores[i] === scores[remaining[1]]);
     let pair = remaining.slice(0,2);
@@ -45,20 +46,55 @@ export function count({names, lot}, ballots, seats) {
       }
       pair = guaranteed.concat(select(tied,2-guaranteed.length,[
         ['Matchups won',wins],['Five-star ratings',fives]
-      ],scoring));
+      ],scoringSteps));
+      scoring.push(...scoringSteps.map(describe));
     }
     const [a,b] = pair;
     const x = over[a][b], y = over[b][a];
     const equal = ballots.length - x - y;
     const winner = x === y
-      ? select(pair,1,[['Total stars',scores],['Five-star ratings',fives]],runoff)[0]
+      ? select(pair,1,[['Total stars',scores],['Five-star ratings',fives]],runoffSteps)[0]
       : x > y ? a : b;
-    const reason = ['', ' on total stars', ' on five-star ratings', ' by lot'][runoff.length];
+    const runoff = runoffSteps.map(describe);
+    const reason = ['', ' on total stars', ' on five-star ratings', lot ? ' by lot' : ' by column order'][runoff.length];
     const result = names[winner]+' wins seat '+seat+reason+'.';
-    rounds.push({seat,remaining,pair,votes:[x,y],equal,winner,scoring,runoff,result});
+    rounds.push({seat,remaining,pair,votes:[x,y],equal,winner,scoring,scoringSteps,runoff,result});
     remaining = remaining.filter(i => i !== winner);
   }
-  return {names,lot:order,scores,fives,over,rounds,seats};
+  return {names,lot:order,recordedDraw:Boolean(lot),scores,fives,over,rounds,seats};
+}
+
+// Explain only the tests actually reached, using the same groups as the count.
+export function finalistTie({names,scores,over,recordedDraw}, round) {
+  const [matchups,fives,order] = round.scoringSteps;
+  const tied = matchups.group;
+  const list = ids => new Intl.ListFormat('en').format(ids.map(i => names[i]));
+  const promoted = round.pair.filter(i => tied.includes(i));
+  const other = round.pair.find(i => !tied.includes(i));
+  const title = 'Why did '+list(promoted)+' advance?';
+  const lines = [
+    (other===undefined ? '' : names[other]+' already had a place in the runoff. ')+
+    list(tied)+' tied at '+unit(scores[tied[0]],'star')+' for '+(other===undefined?'both places.':'the other place.')
+  ];
+  const [a,b] = tied;
+  if (tied.length===2) {
+    lines.push('Compare the two on each ballot. '+unit(over[a][b],'voter')+' preferred '+names[a]+' and '+unit(over[b][a],'voter')+' preferred '+names[b]+'. Equal ratings count for neither.');
+  } else {
+    lines.push('Compare each pair in the tie. The candidate rated higher on more ballots wins that matchup. Wins by candidate · '+matchups.values+'.');
+  }
+  if (fives) lines.push('For those still tied, compare five-star ratings. '+fives.values+'.');
+  if (order) lines.push((recordedDraw
+    ? 'The five-star counts also tie. Use the recorded draw, keeping only the candidates still tied.'
+    : 'The five-star counts also tie. This lesson has no recorded draw, so the Lab uses ballot column order for practice.')+' '+order.values+'.');
+  const margin = round.winner===round.pair[0] ? round.votes : [...round.votes].reverse();
+  lines.push(list(promoted)+(promoted.length===1?' advances':' advance')+' to the runoff. '+
+    (round.runoff.length ? round.result : names[round.winner]+' wins the runoff '+margin.join('–')+'.'));
+  // Only state a hypothetical outcome when both head-to-head wins are strict.
+  if (tied.length===2 && tied.every(i => over[other][i] > over[i][other])) {
+    const rival = tied.find(i => !promoted.includes(i));
+    lines.push('Even if '+names[rival]+' had advanced, '+names[other]+' would have won '+over[other][rival]+'–'+over[rival][other]+'.');
+  }
+  return {title,lines};
 }
 
 export const share = (n,total) => total ? Number((n*100/total).toFixed(1))+'%' : '—';

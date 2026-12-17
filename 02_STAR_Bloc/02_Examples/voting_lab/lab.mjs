@@ -1,5 +1,5 @@
 import {lessons} from './scenarios.mjs?v=1';
-import {count, share, unit, transcript} from './count.mjs?v=1';
+import {count, finalistTie, share, unit, transcript} from './count.mjs?v=2';
 
 import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from '../../../voting_lab/practice.mjs?v=3';
 
@@ -10,6 +10,7 @@ let item, rows, report;
 
 function load(lesson, requested) {
   item = lesson;
+  el('tie-rules').open = false;
   rows = structuredClone(item.rows);
   undo.length = 0;
   seats.replaceChildren();
@@ -88,13 +89,12 @@ function editor() {
   if (focus) el(focus)?.focus({preventScroll:true});
 }
 
-function explain(round) {
+function runoffTie(round) {
   const [a,b] = round.pair;
   const {names,scores,fives,lot} = report;
-  const steps = el('tie-steps');
-  steps.replaceChildren();
-  const line = text => add(steps,'p',text);
-  el('tie-title').textContent = 'Why did '+names[round.winner]+' win seat '+round.seat+'?';
+  const lines = [];
+  const line = text => lines.push(text);
+  const title = 'Why did '+names[round.winner]+' win the seat?';
   line('The runoff tied '+round.votes.join('–')+'. Equal ratings give neither finalist a vote.');
   line('First compare stars on all ballots. '+names[a]+' received '+unit(scores[a],'star')+' and '+names[b]+' received '+unit(scores[b],'star')+'.');
   if (round.runoff.length > 1) line('Those totals tied. Count five-star ratings. '+names[a]+' received '+fives[a]+' and '+names[b]+' received '+fives[b]+'.');
@@ -106,16 +106,40 @@ function explain(round) {
     line('Full order · '+lot.join(' → '));
   }
   line(round.result);
-  dialog('tie-help');
+  return {title,lines};
+}
+
+function tieLink(parent,round,{title,lines},label) {
+  const heading = 'Seat '+round.seat+' · '+title;
+  const button = add(parent,'button',label ?? heading,'tie-link');
+  button.title = heading;
+  if (label) button.setAttribute('aria-label',label+' · '+heading);
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-controls','tie-help');
+  button.onclick = () => {
+    el('tie-title').textContent = heading;
+    el('tie-steps').replaceChildren();
+    for (const text of lines) add(el('tie-steps'),'p',text);
+    dialog('tie-help');
+  };
+}
+
+function tieRules() {
+  el('order-source').textContent = report.recordedDraw
+    ? 'This lesson uses a recorded draw. Skip anyone outside the tie.'
+    : 'This lesson has no recorded draw. The Lab uses ballot column order for practice.';
+  el('order-names').textContent = report.lot.join(' → ');
+  const cases = el('tie-cases');
+  cases.replaceChildren();
+  for (const r of report.rounds) {
+    if (r.scoring.length) tieLink(cases,r,finalistTie(report,r));
+    if (r.runoff.length) tieLink(cases,r,runoffTie(r));
+  }
 }
 
 function resultLink(parent,r) {
   if (!r.runoff.length) return parent.append(r.result);
-  const button = add(parent,'button',r.result,'tie-link');
-  button.title = 'What broke the tie?';
-  button.setAttribute('aria-haspopup','dialog');
-  button.setAttribute('aria-controls','tie-help');
-  button.onclick = () => explain(r);
+  tieLink(parent,r,runoffTie(r),r.result);
 }
 
 function filename() {
@@ -131,10 +155,14 @@ function textReport(title) {
   download('save-text',text,filename());
   const pre = el('live-text');
   pre.replaceChildren();
+  const scoringTies = report.rounds.filter(r => r.scoring.length);
   for (const [i,line] of text.split('\n').entries()) {
     if (i) pre.append('\n');
     const result = report.rounds.find(r => r.result === line);
-    if (result) resultLink(pre,result);
+    if (line==='[Scoring tiebreak]') {
+      const r = scoringTies.shift();
+      tieLink(pre,r,finalistTie(report,r),line);
+    } else if (result) resultLink(pre,result);
     else if (isOrder(line)) add(pre,'strong',line,'draw');
     else pre.append(line);
   }
@@ -157,6 +185,7 @@ function chartReport() {
     add(section,'h3','Seat '+r.seat+' · '+names[r.winner]);
     add(section,'p',r.seat===1?'Scoring round · The two highest totals advance.':'Scoring round · Remove '+names[rounds[r.seat-2].winner]+'. Keep all ballots.');
     for (const i of r.remaining) bar(section,i,scores[i],rows.length*5,unit(scores[i],'star'));
+    if (r.scoring.length) tieLink(section,r,finalistTie(report,r),'Scoring tiebreak');
     for (const line of r.scoring) add(section,'p',line,isOrder(line)?'draw':'');
     const total = rows.length-r.equal;
     add(section,'p','Automatic runoff · '+total+' of '+rows.length+' preferred a finalist. Equal support · '+r.equal);
@@ -182,6 +211,7 @@ function render() {
   el('try').textContent = 'Try '+(report.seats===2 ? 3 : 2)+' winners';
   el('walk-title').textContent = rows.length ? 'Winners · '+report.rounds.map(r => item.names[r.winner]).join(', ') : 'No ballots';
   editor();
+  tieRules();
   textReport(title);
   chartReport();
   showView();

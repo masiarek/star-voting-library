@@ -48,6 +48,48 @@ def test_lesson_sources(lessons):
             assert lesson["lot"] == [names[k] for k in export["Results"][0]["perm"]]
 
 
+def test_finalist_tie_explanations():
+    javascript("""
+        import {lessons} from './scenarios.mjs';
+        import {count, finalistTie, transcript} from './count.mjs';
+        import assert from 'node:assert/strict';
+        const item = lessons.committee;
+        const report = count(item,item.rows,2);
+        const [first,second] = report.rounds;
+        assert.equal(first.scoringSteps.length,0);
+        assert.equal(second.runoff.length,0);
+        assert.deepEqual(second.pair,[2,0]);
+        const explanation = finalistTie(report,second);
+        assert.equal(explanation.title,'Why did Ann advance?');
+        assert.match(explanation.lines.join(' '),/Ann 0, Bob 0.*column order.*Ann → Bob.*Cal wins the runoff 2–0.*if Bob/);
+
+        // Change only the recorded order. Cal still wins against Bob.
+        const drawn = {...item,lot:['Don','Bob','Ann','Cal']};
+        const replay = count(drawn,item.rows,2);
+        assert.deepEqual(replay.rounds[1].pair,[2,1]);
+        assert.equal(replay.rounds[1].winner,2);
+        assert.match(finalistTie(replay,replay.rounds[1]).lines.join(' '),/recorded draw.*Bob → Ann/);
+
+        // Stop at the first decisive test, even with a recorded order.
+        for (const [rows,n] of [
+          [[[3,2,5,0],[3,2,5,0],[0,2,5,0]],1],
+          [[[5,4,5,0],[1,2,5,0]],2]
+        ]) {
+          const run = count(drawn,rows,2);
+          const seat = run.rounds[0];
+          assert.equal(seat.scoringSteps.length,n);
+          assert.deepEqual(seat.pair,[2,0]);
+          assert.doesNotMatch(finalistTie(run,seat).lines.join(' '),/recorded draw/);
+        }
+        const rows = [[0,0,0,0]];
+        const tied = count(item,rows,2);
+        assert.equal(finalistTie(tied,tied.rounds[0]).title,'Why did Ann and Bob advance?');
+        assert.match(transcript(item.title,rows,tied),/Ann wins seat 1 by column order/);
+        assert.doesNotMatch(transcript(item.title,rows,tied),/by lot/);
+        console.log('true');
+    """)
+
+
 def test_bloc_counts(lessons):
     rng = random.Random(37)
     inputs = []
