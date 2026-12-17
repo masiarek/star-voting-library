@@ -31,7 +31,7 @@ ballots: |-
 
 | File check | What to expect |
 |---|---|
-| Method and seats | A YAML file needs a [single-winner STAR name](YAML_authoring_template.md#voting_method-values) and one seat. A simple CSV uses the same grid of names and scores in the STAR exercise. |
+| Method and seats | A YAML file needs a [single-winner STAR name](YAML_authoring_template.md#star-method-names) and one seat. A simple CSV uses the same grid of names and scores in the STAR exercise. |
 | Choice names | Give 2–5 distinct names, up to 32 characters each. For the Lab use letters A–Z, digits, hyphens or underscores, starting with a letter or digit. |
 | Scores | Use whole numbers from 0 to 5. In YAML, `9: 5,3,1` means nine identical practice ballots. Check the expanded total. |
 | Size | A file can be up to 32 KB. The Lab accepts up to 100 ballots and the Room up to 50. |
