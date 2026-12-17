@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>STAR Voting Room · Practice and check a count</title>
+<style>
+:root{font:100%/1.55 system-ui,sans-serif;color:#14333c;background:#f4f7f5;--green:#006b60}
+*{box-sizing:border-box}body{margin:0}nav{background:#103641;padding:15px 4%}nav div,main{max-width:760px;margin:auto}nav div,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav a{color:white;text-decoration:none}nav b{color:#ffbf47;font-size:1.4em}main{width:92%;padding:1rem 0 4rem}h1,h2,h3{letter-spacing:-.035em;line-height:1.16;text-wrap:balance}h1{font-size:clamp(2.1rem,6vw,3rem);margin:.55em 0 .25em}h2{font-size:1.5rem;margin:0 0 .6em}h3{font-size:1.12rem;margin-bottom:.3em}p{margin:.5em 0 1em}a,summary{font-weight:650;color:var(--green);text-underline-offset:4px}section{background:white;border-radius:18px;padding:clamp(16px,4vw,30px);border:1px solid #d3e1df;margin:22px 0}summary{cursor:pointer}details{margin:15px 0 0;border-top:1px solid #d3e1df;padding-top:13px}.go,button,input::file-selector-button{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--green);color:white;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;border:0}button,input::file-selector-button{font-size:.95rem;padding:10px 14px}button,.aside{color:var(--green);background:#e4f3ef}input{max-width:100%;font:inherit}input::file-selector-button{margin-right:10px}button:hover,.go:hover,input::file-selector-button:hover{background:#124941;color:white}.tools{justify-content:flex-start;gap:14px;margin:1.1em 0}.aside,#answer:not(:empty){padding:15px 17px;border-radius:10px;margin-top:1em}#answer:not(:empty){background:#eef7f5}#answer.bad{background:#fff1db;color:#7c3302}#answer h3{margin-top:0;font-size:1.38em}#answer p:last-child{margin-bottom:0}table{width:100%;border-collapse:collapse;text-align:center}th,td{padding:7px 4px;border-bottom:1px solid #c8d8d7;overflow-wrap:anywhere}th:first-child{text-align:left}.muted{color:#50656c;font-size:.94rem}section,li,h3{scroll-margin-top:15px}li{margin:.7em 0}ol{padding-left:1.3em}.matrix{overflow-x:auto}#check:target{border-color:#4a938b}nav a:focus-visible{outline:3px solid #ffbf47}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc740a;outline-offset:3px}
+</style>
+<script type="module" src="room-check.mjs"></script>
+</head>
+<body>
+<nav><div><a href="../../../index.html"><b>★</b> STAR Voting Library</a><a href="https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise">Individual practice</a></div></nav>
+<main>
+<h1>STAR Voting Room</h1>
+<p>Run a practice poll with friends. Each person scores the choices on their own phone. Everyone follows the same count.</p>
+<div class="tools"><a class="go" href="https://star-voting-room.mobileoleander3.chatgpt.site/">Start or join a room</a><a href="#check">Check a saved result</a></div>
+<p class="muted">For fictional exercises only. Anyone with a room code can vote more than once. Small groups may reveal how someone voted.</p>
+<section id="lesson">
+<h2>Can the flavor with fewer stars win?</h2>
+<p>In STAR (Score Then Automatic Runoff), the two highest star totals advance. Each ballot then gives one vote to the finalist it rated higher. Equal scores give neither finalist a vote.</p>
+<ol>
+<li id="start"><strong>Set up.</strong> Choose Ice cream, keep Vanilla, Chocolate and Mint, and close after five ballots. Copy the room link. Keep the private organizer link to yourself.</li>
+<li id="join"><strong>Join.</strong> Open the link or enter the code under Join a room. Give each flavor 0 to 5 stars. Review and cast your scores. Each blank you confirm counts as zero.</li>
+<li id="close"><strong>Close.</strong> The room closes at the chosen limit. The organizer can close early. Anyone with the room link can return to the final results.</li>
+</ol>
+<details><summary>Try the five ballots from the Lab</summary>
+<table><thead><tr><th>Ballot</th><th>Vanilla</th><th>Chocolate</th><th>Mint</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>5</td><td>0</td><td>0</td></tr>
+<tr><th>2</th><td>5</td><td>4</td><td>1</td></tr>
+<tr><th>3</th><td>5</td><td>4</td><td>1</td></tr>
+<tr><th>4</th><td>0</td><td>5</td><td>2</td></tr>
+<tr><th>5</th><td>0</td><td>5</td><td>2</td></tr>
+<tr><th>Stars</th><td>15</td><td>18</td><td>6</td></tr>
+</tbody></table>
+<p>Chocolate has three more stars than Vanilla. Ballots 1, 2 and 3 prefer Vanilla. It wins 3–2. <a href="../../../method_comparisons/ice_cream/index.html">Try two other counting methods</a>.</p></details>
+</section>
+<section id="check">
+<h2>Check a saved result</h2>
+<p>Choose a Room JSON file with progress totals, final totals or individual practice ballots. This page calculates the outcome on your device. Your file stays in this browser.</p>
+<div class="tools"><input id="input" aria-label="Room JSON file" type="file" accept=".json,application/json"><button id="example">Try the five ballots</button></div>
+<div id="answer" role="status" aria-live="polite"></div>
+<p class="muted">Compare the outcome with the Room’s text report. These calculations cannot establish who voted, whether any ballots are missing or whether the file was changed.</p>
+<details><summary>How do ties work?</summary><p>For a tie across the cutoff, compare tied choices in pairs. Give priority to more head-to-head wins. For a tie in the runoff, compare the finalists’ total stars. In either case, use more five-star ratings next, then the room’s original draw order for any remaining tie.</p></details>
+</section>
+<section id="reports">
+<h2>Which report should I share?</h2>
+<h3>Before the first ballot</h3><p>Under <strong>Download reports</strong>, save the setup to show the choices, rules, ballot limit and fallback draw. That file contains no results.</p>
+<h3>While people vote</h3><p>Results opens with the <strong>Text report</strong>. Switch to <strong>Charts</strong> to compare choices visually. Use <strong>Progress</strong> to check how many ballots arrived. The report contains the room code. Anyone with that code can vote while the room is open. The leader can change. The number of submissions cannot tell you how many people took part.</p>
+<h3>After closing</h3><p>Use <strong>Final</strong>. Check the room code when matching files for the same question. Read the text report for the runoff and any tiebreak, open CSV for one row per choice, or check the JSON totals above. A totals file has no individual ballot rows.</p>
+<h3 id="privacy">Who can save individual ballots?</h3><p>The organizer must enable that option before creating the room. Participants see a notice before voting. After closing, only the organizer can download the score rows. Each row is one ballot. The order does not show when it arrived.</p>
+<p>Most readers will find the words version easiest to read. New rooms preserve a blank separately from a marked zero. <a href="https://masiarek.github.io/star-secure-spec/data/star-ballot/">See the STAR Ballot Format draft and paper exercises</a>.</p>
+</section>
+<p class="muted">This educational Room runs separately from the <a href="https://masiarek.github.io/star-secure-spec/">STAR Secure research project</a>. No certification or ballot secrecy is offered.</p>
+</main></body></html>

@@ -2,6 +2,8 @@
 
 **[Start with Snacks](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks)** · [Open the teaching guide](https://masiarek.github.io/star-secure-spec/phase1/play.html?guide=scenarios) · [Learn the count](../../01_Learn/STAR_start_here.md)
 
+**Practicing together?** [Start a STAR Voting Room or check a saved count](room.html). Share one ice cream poll with friends, then compare the two rounds.
+
 **More than one winner?** Choose **Bloc STAR Voting** in the Lab or [start with the two-seat committee](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html). Remove the first winner and count all the ballots again for the next seat. The six Bloc lessons have their own starting scores and seat counts.
 
 **Prefer a checklist?** [Try Approval Voting](../../../04_Approval/02_Examples/voting_lab/play.html). Each check gives that choice one vote, and the highest total wins.
