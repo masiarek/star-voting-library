@@ -1,6 +1,6 @@
 # Ranked Robin, Copeland and STAR
 
-[**Compare 15 voting criteria →**](compare.html) · [Edit the 100 rankings](../../05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=schulze) · [Try STAR with the same preferences](https://masiarek.github.io/star-secure-spec/phase1/play.html#compare-cycle)
+[**Compare 15 voting criteria →**](compare.html) · [Edit the 100 rankings](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=schulze) · [Try STAR with the same preferences](https://masiarek.github.io/star-secure-spec/phase1/play.html#compare-cycle)
 
 ## Is Ranked Robin the same as Copeland?
 
@@ -48,7 +48,7 @@ These [Condorcet.Vote teaching rankings](https://condorcet.vote/en/condorcet-ran
 - **Ranked Robin elects Adèle.** The largest total margin among the three tied leaders is +20.
 - **Schulze elects Camille.** A path is a chain of wins. Its strength is the smallest winning vote count along it. Camille → Adèle → Sophie has strength 65, the smaller of 65 and 75. Sophie’s direct victory over Camille has strength 60. Camille also beats Adèle directly at 65, stronger than Adèle → Sophie → Camille at 60.
 
-**Can the methods agree without anyone changing favorites?** In the [editable exercise](../../05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=schulze), use the button below the ballots to switch second and third for Sophie’s 25 voters. Adèle now beats Camille 60–40 and Sophie 75–25. All three methods choose Adèle.
+**Can the methods agree without anyone changing favorites?** In the [editable exercise](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=schulze), use the button below the ballots to switch second and third for Sophie’s 25 voters. Adèle now beats Camille 60–40 and Sophie 75–25. All three methods choose Adèle.
 
 ### Where STAR enters
 

@@ -66,7 +66,7 @@ Want the whole count — the pairwise matrix, the [Smith set](../07_Concepts/top
 
 ### Compare the count with Condorcet PHP
 
-[**Is Copeland the same as Ranked Robin?**](../method_comparisons/robin_star/README.md) The [Condorcet.Vote guide](https://condorcet.vote/en/condorcet-ranking/copeland-method) and [Condorcet PHP documentation](https://docs.condorcet.io/gh/VotingMethods#copeland) use wins minus losses. Try [a three-way tie](02_Examples/voting_lab/play.html?scenario=schulze) where Ranked Robin and Schulze elect different winners or [compare 15 criteria with STAR](../method_comparisons/robin_star/compare.html).
+[**Is Copeland the same as Ranked Robin?**](../method_comparisons/robin_star/README.md) The [Condorcet.Vote guide](https://condorcet.vote/en/condorcet-ranking/copeland-method) and [Condorcet PHP documentation](https://docs.condorcet.io/gh/VotingMethods#copeland) use wins minus losses. Try [a three-way tie](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=schulze) where Ranked Robin and Schulze elect different winners or [compare 15 criteria with STAR](../method_comparisons/robin_star/compare.html).
 
 [Julien Boudry’s Condorcet PHP](https://github.com/julien-boudry/Condorcet) lets you try Copeland, Ranked Pairs and Schulze on the same rankings. For this example, choose [Copeland](https://github.com/julien-boudry/Condorcet/blob/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Algo/Methods/Copeland/Copeland.php#L24-L29) and compare the six head-to-head results first.
 

@@ -15,7 +15,7 @@ A single BetterVoting election (`ykjjhy`, Test ID **BV2132**) with **four races*
 
 ## Why Schulze chooses Cat
 
-[Open the Pets text report](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=pets&report=text) · [Edit the 22 rankings](../../05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=pets&compare=irv)
+[Open the Pets text report](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=pets&report=text) · [Edit the 22 rankings](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=pets&compare=irv)
 
 **Cat wins both head-to-head comparisons.** Read each of the [original STAR ballots](cases/cases_pages/bv2132_ykjjhy_pet_star.md#what-the-engine-says) in order from highest to lowest score. The following comparisons are derived from those scores. The four original races are unchanged.
 
@@ -29,7 +29,7 @@ A single BetterVoting election (`ykjjhy`, Test ID **BV2132**) with **four races*
 - **Cat beats Fish 15–7.** The nine Dog fans and six Cat fans all prefer Cat to Fish.
 - **Fish beats Dog 13–9.** The seven Fish fans and six Cat fans prefer Fish to Dog.
 
-**Ranked Robin** gives Cat two wins, Fish one and Dog none. **Schulze** follows chains of victories. Every winning arrow involving Cat points away from Cat. Neither rival can reach Cat even through the third pet. That makes Cat the **Condorcet winner**, the choice that beats every rival directly.
+Cat is the **Condorcet winner** because Cat beats every rival directly. **Ranked Robin** gives Cat two wins, Fish one and Dog none. **Schulze** follows chains of victories. Imagine drawing an arrow from the winner of each matchup to the loser. Both arrows touching Cat point away from Cat. Neither Dog nor Fish has a winning path back to Cat, so Schulze also chooses Cat.
 
 **Why Fish in RCV-IRV?** Cat has only six first choices, so Cat drops out. All six of those ballots transfer to Fish, who beats Dog 13–9. **STAR** adds the scores first. Cat has 78 stars, Fish 62 and Dog 45. Cat and Fish meet in the runoff, where the nine Dog fans help Cat win 15–7.
 
