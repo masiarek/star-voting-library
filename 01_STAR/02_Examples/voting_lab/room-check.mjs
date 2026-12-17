@@ -109,6 +109,25 @@ if (typeof document!=='undefined') {
     if(needsTie) line('A tie for a finalist place required the room’s tie rules.');
     line('Runoff · '+names[a]+' '+x+' · '+names[b]+' '+y+' · Equal '+equal);
     if (t.blanks) line('Blank / marked zero · '+names.map((name,i)=>name+' '+t.blanks[i]+' / '+t.zeros[i]).join(' · '));
+    if (raw) {
+      const rows=line('','details');
+      line('Read the saved ballot marks','summary',rows);
+      line('^ means blank. 0 means marked zero. Both count as zero stars. Each row shows the ballot’s vote between the finalists.','p',rows);
+      const marks=line('','table',line('','div',rows));
+      marks.parentNode.className='matrix';
+      const labels=line('','tr',marks);
+      for (const name of ['Row',...names,'Runoff'])line(name,'th',labels);
+      const ids=Object.keys(file.setup.candidates).sort();
+      for (const ballot of file.ballots) {
+        const tr=line('','tr',marks);
+        line(ballot.row,'th',tr);
+        const scores=ids.map(id=>ballot.marks[id]);
+        for (const score of scores)line(score==='BLANK'?'^':score,'td',tr);
+        const left=scores[a]==='BLANK'?0:scores[a];
+        const right=scores[b]==='BLANK'?0:scores[b];
+        line(left===right?'Equal':names[left>right?a:b],'td',tr);
+      }
+    }
     const more=line('','details');
     line('Read the head-to-head table','summary',more);
     line('Each cell counts how many ballots rated the row higher than the column.', 'p',more);
