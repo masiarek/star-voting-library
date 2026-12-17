@@ -1,8 +1,48 @@
-# Run a paper-ballot STAR demo (from a BetterVoting election)
+# Run a paper-ballot STAR demo
 
-*The complete hands-on loop for a teacher, workshop leader, or anyone running a demo election. **One route:** create the election on **BetterVoting**, export its JSON, and print matching **paper ballots** (a print-ready PDF) from that export — then the room votes on paper and/or via the QR, you **hand-count**, and check it against BetterVoting's official tally. Two independent counts (paper + platform) that agree. (Everything the ballot needs — title, candidates, id, descriptions — comes from the BV export, so the ballot's QR and results link are always real.)*
+Teach **STAR** (Score Then Automatic Runoff) with a stack of paper ballots. Add the stars for each choice. The top two become finalists. Compare their scores on each sheet. A higher score gives that finalist one vote. Equal scores give neither finalist a vote.
 
 **Level: reference · for presenters** Companions: [Teaching STAR Voting](teaching_star_voting.md) · [Count a STAR election by hand](count_star_by_hand.md).
+
+## Paper ballots in STAR Voting Room
+
+1. Start a [STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/) with fictional choices. Set a limit large enough for the class. If you want to review the individual sheets after closing, turn on **Save individual practice ballots** before creating the room.
+2. In the organizer’s browser, open **Paper ballots** under the room code. Select **Print blank ballot** and choose the number of copies in the print dialog. Each copy shows the same question, choices and room code.
+3. Collect the sheets and [count them by hand](count_star_by_hand.md). Ask the class to predict the runoff. Set aside any sheet you can’t read. Each sheet should enter the Room only once, so ask paper voters to skip online voting.
+4. Enter one row per sheet. Type **0–5** or use the menus. Type **B** for a blank and **0** for a marked zero. A dash means the cell still needs an entry. Press **Enter** or choose **Add row** for the next sheet.
+5. Check the rows, then select **Cast**. Each row uses one ballot slot. Compare **Results** with the hand count. The room closes at its limit or when the organizer selects **Close voting**.
+
+### What does a 5 mean opposite an abstention?
+
+Try this optional discussion exercise with the Ice cream topic. In **Practice rules** enable both types of abstention. Create one room with **Skip the comparison** and another with **Compare as zero**. These are experimental classroom settings. The standard room leaves both options off.
+
+| Sheet | Vanilla | Chocolate | Mint | Abstain from race |
+| --- | --- | --- | --- | --- |
+| 1 | 5 | Abstain | Blank | No |
+| 2 | 4 | Abstain | 0 | No |
+| 3 | 1 | 5 | 0 | No |
+| 4 | | | | Yes |
+
+Use **A** for a candidate abstention. For sheet 4, check **Abstain from race** alone. It uses one slot and contributes no stars or comparisons.
+
+**Ask before you count** — Does the person who marked sheet 1 want Vanilla to beat Chocolate, or did they decline to compare those two?
+
+Both rooms give Vanilla 10 stars, Chocolate 5 and Mint 0. The finalists are identical. The comparison rule changes the winner.
+
+- **Skip the comparison** leaves sheets 1 and 2 out of this runoff. Sheet 3 gives **Chocolate a 1–0 win**.
+- **Compare as zero** gives Vanilla the votes on sheets 1 and 2. Sheet 3 still favors Chocolate. **Vanilla wins 2–1**.
+
+### Optional PDF from a saved setup
+
+The browser’s print link works on its own. To generate a stack locally with the [Python ballot printer](../../../STARVote_LH_tabulation_engine/tools_adam/bv_ballot_sheet.py), save **Download reports → Setup · JSON** as `setup.json`. Run this command from the library root with Playwright and Chromium installed.
+
+```bash
+python3 STARVote_LH_tabulation_engine/tools_adam/bv_ballot_sheet.py --room-setup setup.json --copies 10 --out class.pdf
+```
+
+## Paper ballots for a BetterVoting election
+
+Use this route when the class will compare its hand count with an election on BetterVoting. The PDF can include the election’s QR code.
 
 ![A generated STAR paper ballot (this image predates the 2026-07-25 single-QR layout) — a "scan to vote" QR (left) and "scan for results" QR (right) flanking the STAR VOTING logo, the four instruction bullets, a Worst→Best 0–5 scale with star column headers, one 0–5 bubble row per candidate (zebra-striped), the finalist explanation, and the election id + results link once in the footer.](../img/star_paper_ballot_example.png)
 

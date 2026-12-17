@@ -20,6 +20,12 @@ Let a teacher / workshop leader / demo runner turn a STAR election into **printa
 - **Extra ballot *options* — parked "someday, if asked":** other ballot *types* (Approval checkboxes, ranked-order grids), tear-off receipt stubs, localization (`--lang`), custom logos/branding, and multi-race-per-sheet ballots. Each is real polish or added capability but adds no *lesson* the single-race STAR paper ballot doesn't already teach; multi-race printing complicates both the sheet and the hand-count, and the "run 4 separate demos and compare" framing teaches the same thing with no code. (Revisit *only* if there's a concrete need — e.g. teaching the meta method-comparison **on paper**.)
 - The compass for every call above: **"does this add education, or just engineering?"** Education → build; engineering-only → drop.
 
+### Classroom sheets for STAR Voting Room
+
+The independent `--room-setup` route reads the public Setup JSON from the [Room](https://star-voting-room.mobileoleander3.chatgpt.site/). It prints one sheet per page, with one copy by default. The [Room renderer](room_ballot.py) uses the question, shared room code and two to five choices in letter order, regardless of the tiebreak draw. It accepts single-winner STAR-SETUP 0.1 with an explicit, blank-aware or experimental abstention rule. Unknown or inconsistent rule settings stop the print run.
+
+Candidate and whole-race abstentions appear only when enabled. The sheet describes the selected comparison rule. The renderer also generates the Room’s browser print template. The local PDF needs no network connection, organizer credential, ballot data or BetterVoting election. The teacher checks the sheets and enters them under **Paper ballots** in the organizer’s browser. See the [four-sheet exercise](../../01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md#paper-ballots-in-star-voting-room).
+
 ## 3. Workflow supported
 
 **One route to a REAL ballot** (simplified 2026-07 — see §5.1), preceded since 2026-07-25 by a **pre-mint preview** (§5.7), because step 1 is irreversible:

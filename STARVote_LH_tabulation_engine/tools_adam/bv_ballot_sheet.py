@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """
-bv_ballot_sheet.py — generate printable STAR paper ballots for a demo / classroom
-hand-count exercise, tied to a BetterVoting (BV) election.
+bv_ballot_sheet.py — print STAR paper ballots for a classroom hand count.
 
-The teacher's front-of-workflow tool: you make a real election on BetterVoting,
-then print matching paper ballots so a room can vote by hand, hand-count the result
-(see 01_STAR/01_Learn/hands_on/count_star_by_hand.md), and compare to BV's official
-tally. Output is a **print-ready PDF** (the only format), rendered from the ballot
-HTML via headless Chromium. Each ballot carries the STAR instructions, a 0-5 bubble
-grid per candidate, ONE big "scan to vote" QR (--results-qr adds a small results
-code in the footer), and the BV election id — so paper and platform stay linked.
-Default is one ballot per page.
+Use a STAR Voting Room setup or a BetterVoting (BV) election. The tool renders
+a PDF via headless Chromium, with one ballot per page by default. For the count,
+see 01_STAR/01_Learn/hands_on/count_star_by_hand.md.
 
-TWO routes — one prints a REAL ballot, one previews before the election exists
-(see bv_ballot_sheet_FSD.md §5.1 and §5.7):
+For a STAR Voting Room classroom exercise, choose Download reports → Setup · JSON.
+  --room-setup FILE    Print a Room handout with the public code, original choice
+                       order and scoring rules. One copy by default. Use --copies N
+                       for a stack. No BetterVoting account, link or QR is used.
+
+BetterVoting sheets can include the election ID, a "scan to vote" QR code and
+a smaller results code. See bv_ballot_sheet_FSD.md §5.1 and §5.7.
   --bv-export FILE     a BetterVoting export JSON. Everything the ballot needs —
                        title, candidates, election id, and the election + race
                        descriptions — comes from the export. So the workflow is
@@ -51,6 +50,7 @@ Examples
       --title "Best Ice Cream Flavor" --serials --logo assets/BW_long_form.jpg \\
       --verify-bv --out ballots.pdf
   python3 bv_ballot_sheet.py --bv-export <election>_bv_export.json --cover --out b.pdf
+  python3 bv_ballot_sheet.py --room-setup setup.json --copies 10 --out class.pdf
   python3 bv_ballot_sheet.py --selftest
 """
 
@@ -865,11 +865,54 @@ def selftest():
     return ok
 
 
+def save_pdf(sheet, out):
+    # APPEND .pdf; never rewrite the stem. Swapping the extension collapses any
+    # name with a dot in it — `ballots_v1.2_classroom` became `ballots_v1.pdf`, so
+    # two deliberately-different print runs silently overwrote each other. Only a
+    # recognized document extension is replaced; anything else keeps its whole name.
+    SWAPPABLE = (".html", ".htm", ".txt", ".md")
+    if not out.lower().endswith(".pdf"):
+        stem, ext = os.path.splitext(out)
+        out = (stem + ".pdf") if ext.lower() in SWAPPABLE else (out + ".pdf")
+    if not html_to_pdf(sheet, out):
+        raise SystemExit(
+            "PDF render needs `playwright`. Install it once:\n"
+            "    uv pip install playwright && playwright install chromium")
+    return out
+
+
+def print_room(args, defaults):
+    if __package__:
+        from .room_ballot import read_setup, render
+    else:
+        from room_ballot import read_setup, render
+
+    allowed = {"room_setup", "out", "copies", "open_pdf", "no_qr"}
+    if any(k not in allowed and v != getattr(defaults, k) for k, v in vars(args).items()):
+        raise SystemExit("Room sheets use the room's choices and layout. Use --copies, --out or --open.")
+    setup = read_setup(args.room_setup)
+    code = setup["code"]
+    copies = 1 if args.copies is None else args.copies
+    if copies < 1:
+        raise SystemExit("Choose at least one copy.")
+    sheet = render(**setup, copies=copies)
+    out = save_pdf(sheet, args.out or f"STAR-{code}-classroom.pdf")
+    pages = pdf_page_count(out)
+    if pages is not None and pages != copies:
+        raise SystemExit(f"Check the layout before printing. Expected {copies} pages, found {pages}.")
+    print(f"Wrote {copies} classroom ballot(s) for room {code} to {os.path.abspath(out)}")
+    if args.open_pdf:
+        open_in_viewer(os.path.abspath(out))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--bv-export", metavar="FILE",
-                    help="a BetterVoting export JSON — the ONLY input route. Title, "
+    inputs = ap.add_mutually_exclusive_group()
+    inputs.add_argument("--room-setup", metavar="FILE",
+                        help="print score sheets from a STAR Voting Room setup JSON")
+    inputs.add_argument("--bv-export", metavar="FILE",
+                    help="a BetterVoting export JSON. Title, "
                          "candidates, election id, and descriptions all come from it. "
                          "Create the election on BV first, then print from its export.")
     ap.add_argument("--race", type=int, default=0, metavar="N",
@@ -879,7 +922,7 @@ def main():
     ap.add_argument("--title", help="optional: override the ballot title (e.g. a cleaner "
                                     "name than the verbose BV title)")
     ap.add_argument("--question", help="optional: override the ballot question line")
-    ap.add_argument("--spec", nargs="?", const="", metavar="NAME",
+    inputs.add_argument("--spec", nargs="?", const="", metavar="NAME",
                     help="PRE-MINT PREVIEW: print from an election spec in "
                          "bv_election_specs.py instead of a BV export — BEFORE the "
                          "election exists on BetterVoting. No id, so no QR and no "
@@ -914,7 +957,7 @@ def main():
                     help="keep a leading repo Test ID (\"BV2252 — \") in the printed "
                          "title. Off by default: BV<n> is an internal cross-reference, "
                          "meaningless to a voter; the footer election id is the real one.")
-    ap.add_argument("--copies", type=int, default=30)
+    ap.add_argument("--copies", type=int, help="default 1 for Room sheets, 30 for BetterVoting")
     ap.add_argument("--per-page", type=int, default=1,
                     help="ballots per printed page (default 1 — one ballot per page, "
                          "the right choice for ballots you hand out individually)")
@@ -978,13 +1021,10 @@ def main():
     if args.selftest:
         raise SystemExit(0 if selftest() else 1)
 
-    # TWO routes, and the distinction is when in the workflow you are:
-    #   --bv-export  the real ballot for an election that EXISTS (id, QR, results).
-    #   --spec       a PREVIEW of an election that doesn't exist yet — the dry run
-    #                you want before an irreversible, permanent BV create.
-    if args.bv_export and args.spec is not None:
-        raise SystemExit("Pick one route: --bv-export (a real, created election) or "
-                         "--spec (a pre-mint preview of a spec).")
+    if args.room_setup is not None:
+        return print_room(args, ap.parse_args([]))
+    if args.copies is None:
+        args.copies = 30
     preview = args.spec is not None
     # A real ballot's QR must point at its own election — never a stand-in.
     if args.preview_qr and not preview:
@@ -995,9 +1035,7 @@ def main():
     elif args.bv_export:
         t2, bv_id, candidates, edesc, rdesc = from_bv_export(args.bv_export, args.race)
     else:
-        raise SystemExit("Provide --bv-export FILE (a BetterVoting export JSON) for a "
-                         "real ballot, or --spec [NAME] to preview an election spec "
-                         "before it's created on BV. Run --selftest to verify the tool.")
+        raise SystemExit("Provide --room-setup FILE, --bv-export FILE or --spec [NAME].")
     title = args.title or t2
     # A voter's ballot doesn't carry our internal BV<n> Test ID (see strip_test_id).
     if not args.keep_test_id:
@@ -1093,18 +1131,7 @@ def main():
     default_out = (f"{(args.spec or 'spec').lower()}_preview.pdf" if preview
                    else "ballots.pdf")
     out = args.out or default_out
-    # APPEND .pdf; never rewrite the stem. Swapping the extension collapses any
-    # name with a dot in it — `ballots_v1.2_classroom` became `ballots_v1.pdf`, so
-    # two deliberately-different print runs silently overwrote each other. Only a
-    # recognized document extension is replaced; anything else keeps its whole name.
-    SWAPPABLE = (".html", ".htm", ".txt", ".md")
-    if not out.lower().endswith(".pdf"):
-        stem, ext = os.path.splitext(out)
-        out = (stem + ".pdf") if ext.lower() in SWAPPABLE else (out + ".pdf")
-    if not html_to_pdf(sheet, out):
-        raise SystemExit(
-            "PDF render needs `playwright`. Install it once:\n"
-            "    uv pip install playwright && playwright install chromium")
+    out = save_pdf(sheet, out)
 
     pp = max(1, args.per_page)
     layout = "one per page" if pp == 1 else f"{pp} per page"
