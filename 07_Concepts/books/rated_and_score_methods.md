@@ -8,12 +8,11 @@ The *cardinal* family: ballots where you **grade** candidates (approve / score 0
 
 ---
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/approval_voting_brams_fishburn.jpg" width="130" alt="Cover of Approval Voting by Brams and Fishburn"></td>
-<td valign="top">
+<div class="book-entry" id="approval-voting-brams-fishburn" markdown="1">
 
-### Approval Voting — Steven J. Brams & Peter C. Fishburn (1983; 2nd ed. 2007)
+## Approval Voting — Steven J. Brams & Peter C. Fishburn (1983; 2nd ed. 2007)
+
+<img src="img/approval_voting_brams_fishburn.jpg" width="130" loading="lazy" alt="Cover of Approval Voting by Brams and Fishburn">
 
 The founding text of modern approval voting: mark every candidate you approve of, most marks wins. Brams and Fishburn coined the name and made the theoretical case, and this is where it's laid out first and most fully. The 2007 edition adds two decades of adoption experience.
 
@@ -21,16 +20,13 @@ The founding text of modern approval voting: mark every candidate you approve of
 
 **In this repo:** [Approval voting](../../04_Approval/01_Learn/approval_voting.md) · [Approval's honest limits](../../04_Approval/01_Learn/approval_honest_limits.md) · [scores vs. ranks](../scores_and_ranks/scores_vs_ranks.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/handbook_approval_voting_laslier_sanver.jpg" width="130" alt="Cover of Handbook on Approval Voting"></td>
-<td valign="top">
+<div class="book-entry" id="handbook-approval-voting-laslier-sanver" markdown="1">
 
-### Handbook on Approval Voting — Jean-François Laslier & M. Remzi Sanver, eds. (2010)
+## Handbook on Approval Voting — Jean-François Laslier & M. Remzi Sanver, eds. (2010)
+
+<img src="img/handbook_approval_voting_laslier_sanver.jpg" width="130" loading="lazy" alt="Cover of Handbook on Approval Voting">
 
 The scholarly reference: an edited volume collecting the theory, experiments, and real-world trials of approval voting in one place. Denser than Brams & Fishburn and multi-author, so it also surfaces the *critiques* — useful when you want the debate, not just the pitch.
 
@@ -38,16 +34,13 @@ The scholarly reference: an edited volume collecting the theory, experiments, an
 
 **In this repo:** [Approval voting](../../04_Approval/01_Learn/approval_voting.md) · [multi-winner approval](../../04_Approval/01_Learn/Multiwinner_Approval/README.md) · the repo cross-checks approval counts against the [`abcvoting` engine](../tabulation_engines/README.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/majority_judgment_balinski_laraki.jpg" width="130" alt="Cover of Majority Judgment by Balinski and Laraki"></td>
-<td valign="top">
+<div class="book-entry" id="majority-judgment-balinski-laraki" markdown="1">
 
-### Majority Judgment — Michel Balinski & Rida Laraki (2010; MIT Press)
+## Majority Judgment — Michel Balinski & Rida Laraki (2010; MIT Press)
+
+<img src="img/majority_judgment_balinski_laraki.jpg" width="130" loading="lazy" alt="Cover of Majority Judgment by Balinski and Laraki">
 
 *Measuring, Ranking, and Electing.* A full-length case for a rated method built on **median grades** rather than sums: voters grade every candidate on a verbal scale (Excellent … Reject) and the highest *median* grade wins. Rigorous and self-contained — it develops the theory from scratch and confronts Arrow's theorem head-on.
 
@@ -55,16 +48,13 @@ The scholarly reference: an edited volume collecting the theory, experiments, an
 
 **In this repo:** [Majority judgment](../voting_paradoxes/majority_judgment.md) · [what makes a voting method good](../topics/what_makes_a_voting_method_good.md) · [scores vs. ranks](../scores_and_ranks/scores_vs_ranks.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/mathematics_and_democracy_brams.jpg" width="130" alt="Cover of Mathematics and Democracy by Steven Brams"></td>
-<td valign="top">
+<div class="book-entry" id="mathematics-and-democracy-brams" markdown="1">
 
-### Mathematics and Democracy — Steven J. Brams (2008; Princeton)
+## Mathematics and Democracy — Steven J. Brams (2008; Princeton)
+
+<img src="img/mathematics_and_democracy_brams.jpg" width="130" loading="lazy" alt="Cover of Mathematics and Democracy by Steven Brams">
 
 *Designing Better Voting and Fair-Division Procedures.* Broader than a single method — Brams treats voting **and** fair division (cake-cutting, apportionment) as one design problem: how do you build procedures with good properties? A bridge from "which method wins?" to "how are procedures engineered?"
 
@@ -72,9 +62,7 @@ The scholarly reference: an edited volume collecting the theory, experiments, an
 
 **In this repo:** [electing more than one](../topics/electing_more_than_one.md) · [proportional representation](../../03_STAR_PR/01_Learn/README.md) · [Who's who](../topics/whos_who_voting_reform.md)
 
-</td>
-</tr>
-</table>
+</div>
 
 ---
 

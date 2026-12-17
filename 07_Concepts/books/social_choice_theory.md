@@ -6,12 +6,11 @@ These are the books the whole field cites: *why* no voting method is perfect, pr
 
 ---
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/social_choice_individual_values_arrow.jpg" width="130" alt="Cover of Social Choice and Individual Values by Kenneth Arrow"></td>
-<td valign="top">
+<div class="book-entry" id="social-choice-individual-values-arrow" markdown="1">
 
-### Social Choice and Individual Values — Kenneth J. Arrow (1951; 2nd ed. 1963; 3rd ed. 2012)
+## Social Choice and Individual Values — Kenneth J. Arrow (1951; 2nd ed. 1963; 3rd ed. 2012)
+
+<img src="img/social_choice_individual_values_arrow.jpg" width="130" loading="lazy" alt="Cover of Social Choice and Individual Values by Kenneth Arrow">
 
 The book that founded modern social choice theory and won a Nobel Prize. Arrow's **impossibility theorem**: no *ranked* voting method can satisfy a short list of obviously-reasonable fairness conditions at once. Slim and formal — you can read the key argument in an afternoon, and everything else on this shelf is a response to it.
 
@@ -19,16 +18,13 @@ The book that founded modern social choice theory and won a Nobel Prize. Arrow's
 
 **In this repo:** [Arrow's theorem](../GLOSSARY.md) (glossary) · [Gibbard–Satterthwaite](../topics/gibbard_satterthwaite_theorem.md) · [what makes a voting method good](../topics/what_makes_a_voting_method_good.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/theory_of_committees_black.jpg" width="130" alt="Cover of The Theory of Committees and Elections by Duncan Black"></td>
-<td valign="top">
+<div class="book-entry" id="theory-of-committees-black" markdown="1">
 
-### The Theory of Committees and Elections — Duncan Black (1958)
+## The Theory of Committees and Elections — Duncan Black (1958)
+
+<img src="img/theory_of_committees_black.jpg" width="130" loading="lazy" alt="Cover of The Theory of Committees and Elections by Duncan Black">
 
 The book that pulled **Condorcet** — and Borda, and Lewis Carroll's forgotten pamphlets — back into modern analysis, seven years after Arrow. It is also where the **[median voter theorem](../topics/spatial_voting_model.md)** is proved: if voters' preferences are *single-peaked* along one dimension, the candidate at the median beats every other head-to-head, so a [Condorcet winner](../topics/condorcet/README.md) is guaranteed to exist. Short, and still the clearest account of why "the center wins" under majority rule.
 
@@ -36,16 +32,13 @@ The book that pulled **Condorcet** — and Borda, and Lewis Carroll's forgotten 
 
 **In this repo:** [The spatial model & median voter](../topics/spatial_voting_model.md) · [Condorcet](../topics/condorcet/README.md) · [Condorcet reading list](../topics/condorcet/condorcet_reading_list.md) · [who's who](../topics/whos_who_voting_reform.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/collective_choice_social_welfare_sen.jpg" width="130" alt="Cover of Collective Choice and Social Welfare by Amartya Sen"></td>
-<td valign="top">
+<div class="book-entry" id="collective-choice-social-welfare-sen" markdown="1">
 
-### Collective Choice and Social Welfare — Amartya Sen (1970; expanded ed. 2017)
+## Collective Choice and Social Welfare — Amartya Sen (1970; expanded ed. 2017)
+
+<img src="img/collective_choice_social_welfare_sen.jpg" width="130" loading="lazy" alt="Cover of Collective Choice and Social Welfare by Amartya Sen">
 
 Another Nobel laureate's classic, and the most *humane* book on the shelf — Sen connects the formal theory to welfare, rights, and what it even means for a group to "prefer" something. The 2017 expanded edition roughly doubles the original with newer chapters. Alternating formal/informal chapters let you read it at the depth you want.
 
@@ -53,16 +46,13 @@ Another Nobel laureate's classic, and the most *humane* book on the shelf — Se
 
 **In this repo:** [what makes a good winner](../topics/what_makes_a_good_winner.md) · [preference](../topics/preference.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/decisions_and_elections_saari.jpg" width="130" alt="Cover of Decisions and Elections by Donald Saari"></td>
-<td valign="top">
+<div class="book-entry" id="decisions-and-elections-saari" markdown="1">
 
-### Decisions and Elections: Explaining the Unexpected — Donald G. Saari (2001)
+## Decisions and Elections: Explaining the Unexpected — Donald G. Saari (2001)
+
+<img src="img/decisions_and_elections_saari.jpg" width="130" loading="lazy" alt="Cover of Decisions and Elections by Donald Saari">
 
 The deeper companion to Saari's popular [*Chaotic Elections!*](popular_introductions.md). Same geometric toolkit, more thoroughly developed: how paradoxes arise, why aggregation is so slippery, and a fresh look at Arrow's and Sen's theorems.
 
@@ -70,16 +60,13 @@ The deeper companion to Saari's popular [*Chaotic Elections!*](popular_introduct
 
 **In this repo:** [voting paradoxes](../voting_paradoxes/README.md) · [Borda](../../06_Other/other_ranked_methods/borda.md) · [Condorcet](../topics/condorcet/README.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/social_choice_manipulation_taylor.jpg" width="130" alt="Cover of Social Choice and the Mathematics of Manipulation by Alan Taylor"></td>
-<td valign="top">
+<div class="book-entry" id="social-choice-manipulation-taylor" markdown="1">
 
-### Social Choice and the Mathematics of Manipulation — Alan D. Taylor (2005)
+## Social Choice and the Mathematics of Manipulation — Alan D. Taylor (2005)
+
+<img src="img/social_choice_manipulation_taylor.jpg" width="130" loading="lazy" alt="Cover of Social Choice and the Mathematics of Manipulation by Alan Taylor">
 
 The clearest book-length treatment of **strategic voting** and the Gibbard–Satterthwaite theorem: *every* reasonable method can sometimes be gamed by insincere voting. Written as an accessible undergraduate text, so it's the friendliest rigorous entry point to the manipulation results that apply to score and STAR.
 
@@ -87,16 +74,13 @@ The clearest book-length treatment of **strategic voting** and the Gibbard–Sat
 
 **In this repo:** [strategic voting](../topics/strategic_voting.md) · [Gibbard–Satterthwaite](../topics/gibbard_satterthwaite_theorem.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><!-- cover pending: img/mathematics_of_social_choice_borgers.jpg — Open Library candidate: https://covers.openlibrary.org/b/isbn/9780898716955-M.jpg --></td>
-<td valign="top">
+<div class="book-entry" id="mathematics-of-social-choice-borgers" markdown="1">
 
-### Mathematics of Social Choice: Voting, Compensation, and Division — Christoph Börgers (2010)
+## Mathematics of Social Choice: Voting, Compensation, and Division — Christoph Börgers (2010)
+
+<!-- cover pending: img/mathematics_of_social_choice_borgers.jpg — Open Library candidate: https://covers.openlibrary.org/b/isbn/9780898716955-M.jpg -->
 
 The gentlest *rigorous* book on the shelf — an undergraduate text (SIAM, from a Tufts course) that actually proves the things the others cite, in short chapters with exercises. Part I is the voting theory: Condorcet winners and cycles, Borda, IRV, and one of the few textbook-level treatments of the **[Smith set](../topics/smith_set.md)** — Börgers builds it as the "**generalized Condorcet candidates**," proving existence and uniqueness via nested dominating sets in a couple of pages you can follow with a pencil. Parts II–III widen out to fair division and apportionment.
 
@@ -104,16 +88,13 @@ The gentlest *rigorous* book on the shelf — an undergraduate text (SIAM, from 
 
 **In this repo:** [The Smith set](../topics/smith_set.md) · [the math behind Condorcet](../../05_Ranked_Robin/01_Learn/the_math_behind_condorcet.md) · [Condorcet](../topics/condorcet/README.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/voting_paradoxes_nurmi.jpg" width="130" alt="Cover of Voting Paradoxes and How to Deal with Them by Hannu Nurmi"></td>
-<td valign="top">
+<div class="book-entry" id="voting-paradoxes-nurmi" markdown="1">
 
-### Voting Paradoxes and How to Deal with Them — Hannu Nurmi (1999)
+## Voting Paradoxes and How to Deal with Them — Hannu Nurmi (1999)
+
+<img src="img/voting_paradoxes_nurmi.jpg" width="130" loading="lazy" alt="Cover of Voting Paradoxes and How to Deal with Them by Hannu Nurmi">
 
 A field guide to the paradoxes themselves: Condorcet cycles, monotonicity failures, no-show paradoxes, and more — catalogued, illustrated, and cross-referenced against which methods suffer which. The book to keep at hand when a specific paradox comes up and you want it stated precisely.
 
@@ -121,16 +102,13 @@ A field guide to the paradoxes themselves: Condorcet cycles, monotonicity failur
 
 **In this repo:** [voting paradoxes](../voting_paradoxes/README.md) · [monotonicity](../topics/monotonicity/README.md) · [participation](../topics/participation/README.md) · [center squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/collective_decisions_voting_tideman.jpg" width="130" alt="Cover of Collective Decisions and Voting by Nicolaus Tideman"></td>
-<td valign="top">
+<div class="book-entry" id="collective-decisions-voting-tideman" markdown="1">
 
-### Collective Decisions and Voting — Nicolaus Tideman (2006)
+## Collective Decisions and Voting — Nicolaus Tideman (2006)
+
+<img src="img/collective_decisions_voting_tideman.jpg" width="130" loading="lazy" alt="Cover of Collective Decisions and Voting by Nicolaus Tideman">
 
 *The Potential for Public Choice.* The most comprehensive single-author survey on the shelf — Tideman works through criteria, methods, and the design of collective decision procedures with unusual care about *what we should want* from them before asking which method delivers it.
 
@@ -138,16 +116,13 @@ A field guide to the paradoxes themselves: Condorcet cycles, monotonicity failur
 
 **In this repo:** [Ranked Robin](../../05_Ranked_Robin/01_Learn/ranked_robin.md) · [Condorcet](../topics/condorcet/README.md) · [criteria at a glance](../topics/criteria_at_a_glance.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/handbook_social_choice_welfare_arrow_sen_suzumura.jpg" width="130" alt="Cover of Handbook of Social Choice and Welfare, Volume 1"></td>
-<td valign="top">
+<div class="book-entry" id="handbook-social-choice-welfare-arrow-sen-suzumura" markdown="1">
 
-### Handbook of Social Choice and Welfare, Vols. 1–2 — Kenneth J. Arrow, Amartya Sen & Kotaro Suzumura (eds.) (2002, 2011)
+## Handbook of Social Choice and Welfare, Vols. 1–2 — Kenneth J. Arrow, Amartya Sen & Kotaro Suzumura (eds.) (2002, 2011)
+
+<img src="img/handbook_social_choice_welfare_arrow_sen_suzumura.jpg" width="130" loading="lazy" alt="Cover of Handbook of Social Choice and Welfare, Volume 1">
 
 The field's comprehensive academic reference: survey chapters written, in many cases, by the people who proved the results — Arrovian impossibility, strategy-proofness, social welfare functionals, fair allocation, and the voting rules themselves. Two volumes, nine years apart.
 
@@ -155,9 +130,7 @@ The field's comprehensive academic reference: survey chapters written, in many c
 
 **In this repo:** [Arrow's theorem & STAR](../topics/arrow_theorem_and_star.md) · [Gibbard–Satterthwaite](../topics/gibbard_satterthwaite_theorem.md) · [the social welfare function](../topics/social_welfare_function.md) · [May's theorem](../topics/mays_theorem.md)
 
-</td>
-</tr>
-</table>
+</div>
 
 ---
 

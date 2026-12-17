@@ -6,12 +6,11 @@ The books to read first, and the ones to lend. Narrative, example-driven, writte
 
 ---
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/gaming_the_vote_poundstone.jpg" width="130" alt="Cover of Gaming the Vote by William Poundstone"></td>
-<td valign="top">
+<div class="book-entry" id="gaming-the-vote-poundstone" markdown="1">
 
-### Gaming the Vote — William Poundstone (2008)
+## Gaming the Vote — William Poundstone (2008)
+
+<img src="img/gaming_the_vote_poundstone.jpg" width="130" loading="lazy" alt="Cover of Gaming the Vote by William Poundstone">
 
 *Why Elections Aren't Fair (and What We Can Do About It).* The most readable popular book in the field: spoilers, strategy, and a tour of real elections that went sideways, building to a case for **range (score) voting**. If you read one book off this whole shelf, read this one — it's the closest popular title to this repo's own outlook.
 
@@ -19,16 +18,13 @@ The books to read first, and the ones to lend. Narrative, example-driven, writte
 
 **In this repo:** [Range voting](../../06_Other/Range/concepts/range_voting.md) · [scores vs. ranks](../scores_and_ranks/scores_vs_ranks.md) · [the spoiler effect](../topics/spoiler_effect.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/numbers_rule_szpiro.jpg" width="130" alt="Cover of Numbers Rule by George Szpiro"></td>
-<td valign="top">
+<div class="book-entry" id="numbers-rule-szpiro" markdown="1">
 
-### Numbers Rule — George G. Szpiro (2010)
+## Numbers Rule — George G. Szpiro (2010)
+
+<img src="img/numbers_rule_szpiro.jpg" width="130" loading="lazy" alt="Cover of Numbers Rule by George Szpiro">
 
 *The Vexing Mathematics of Democracy, from Plato to the Present.* A history told through its characters — Pliny, Ramon Llull, Borda, Condorcet, Laplace, Dodgson (Lewis Carroll), Arrow — each chapter a person and the paradox they wrestled with. The gentlest on-ramp to *why* the mathematics is hard.
 
@@ -36,16 +32,13 @@ The books to read first, and the ones to lend. Narrative, example-driven, writte
 
 **In this repo:** [Who's who in voting reform](../topics/whos_who_voting_reform.md) · [voting paradoxes](../voting_paradoxes/README.md) · [Borda](../../06_Other/other_ranked_methods/borda.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/chaotic_elections_saari.jpg" width="130" alt="Cover of Chaotic Elections! by Donald Saari"></td>
-<td valign="top">
+<div class="book-entry" id="chaotic-elections-saari" markdown="1">
 
-### Chaotic Elections! A Mathematician Looks at Voting — Donald G. Saari (2001)
+## Chaotic Elections! A Mathematician Looks at Voting — Donald G. Saari (2001)
+
+<img src="img/chaotic_elections_saari.jpg" width="130" loading="lazy" alt="Cover of Chaotic Elections! by Donald Saari">
 
 Short, vivid, and slightly more mathematical than the two above — Saari uses geometry to show how the *same ballots* can hand victory to different candidates depending only on the counting rule. The book that makes "the method is the message" click.
 
@@ -53,16 +46,13 @@ Short, vivid, and slightly more mathematical than the two above — Saari uses g
 
 **In this repo:** [Borda](../../06_Other/other_ranked_methods/borda.md) · [what makes a good winner](../topics/what_makes_a_good_winner.md) · [voting paradoxes](../voting_paradoxes/README.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/wisdom_of_crowds_surowiecki.jpg" width="130" alt="Cover of The Wisdom of Crowds by James Surowiecki"></td>
-<td valign="top">
+<div class="book-entry" id="wisdom-of-crowds-surowiecki" markdown="1">
 
-### The Wisdom of Crowds — James Surowiecki (2004)
+## The Wisdom of Crowds — James Surowiecki (2004)
+
+<img src="img/wisdom_of_crowds_surowiecki.jpg" width="130" loading="lazy" alt="Cover of The Wisdom of Crowds by James Surowiecki">
 
 *Why the Many Are Smarter Than the Few.* The popular case for **aggregation**: pool enough independent, diverse judgments and the average beats almost every individual in it — the ox-weight guessing contest at the county fair, prediction markets, the submarine found by a committee of guesses. It's the intuition underneath *ask everyone and add it up*, which is what a score ballot does with more resolution than a single X.
 
@@ -70,16 +60,13 @@ Short, vivid, and slightly more mathematical than the two above — Saari uses g
 
 **In this repo:** [What makes a good winner](../topics/what_makes_a_good_winner.md) · [scores vs. ranks](../scores_and_ranks/scores_vs_ranks.md) · [simulate utilities, not ballots](../topics/simulate_utilities_not_ballots.md) · [the social welfare function](../topics/social_welfare_function.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/democracy_for_realists_achen_bartels.jpg" width="130" alt="Cover of Democracy for Realists by Christopher Achen and Larry Bartels"></td>
-<td valign="top">
+<div class="book-entry" id="democracy-for-realists-achen-bartels" markdown="1">
 
-### Democracy for Realists — Christopher H. Achen & Larry M. Bartels (2016)
+## Democracy for Realists — Christopher H. Achen & Larry M. Bartels (2016)
+
+<img src="img/democracy_for_realists_achen_bartels.jpg" width="130" loading="lazy" alt="Cover of Democracy for Realists by Christopher Achen and Larry Bartels">
 
 *Why Elections Do Not Produce Responsive Government.* A systematic demolition of what the authors call the **folk theory** of democracy — the picture in which voters hold considered policy views and elections translate those views into government. Decades of survey evidence say group loyalty and partisan identity do most of the work, and that retrospective "throw them out" voting is far blunter than it looks.
 
@@ -87,9 +74,7 @@ Short, vivid, and slightly more mathematical than the two above — Saari uses g
 
 **In this repo:** [Does better voting end polarization?](../topics/does_better_voting_end_polarization.md) · [two-party dominance](../topics/two_party_dominance.md) · [STAR for skeptics](../../01_STAR/01_Learn/getting_started/star_for_skeptics.md) · [the problem in four causes](../topics/the_problem_in_four_causes.md)
 
-</td>
-</tr>
-</table>
+</div>
 
 ---
 

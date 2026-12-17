@@ -1,16 +1,15 @@
 # 01_STAR — single-winner STAR Voting
 
-*One ballot, two rounds: score everyone 0–5, then an automatic runoff between the top two scorers.*
+**STAR** stands for **Score Then Automatic Runoff**. You give each candidate 0 to 5 stars. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. Equal scores give neither a vote. The finalist with more votes wins.
+
+[Try the STAR Voting Lab](02_Examples/voting_lab/README.md) · [Follow a lunch vote](01_Learn/STAR_start_here.md) · [Count by hand](01_Learn/hands_on/count_star_by_hand.md)
 
 <img src="01_Learn/img/star_ballot_official_evc.png" width="460" alt="A STAR Voting ballot: five candidates — Andre, Blake, Carmen, David, Erin — each scored 0 to 5. Instructions at top: give your favorite five stars, give your last choice zero or leave blank, equal scores are allowed, score other candidates as desired. This voter marks Andre 5, Blake 0, Carmen 4, David 4, Erin 1. Footer: the two highest scoring candidates are finalists, your full vote goes to the finalist you prefer, and the finalist with the most votes wins.">
 
 *The ballot ([Equal Vote](https://www.equal.vote/star)) — note Carmen and David both score 4: equal scores are allowed, so you are never forced to invent a preference you don't feel. And Erin's 1 still outranks Blake's 0 — the ballot records **how much** you like each candidate, not just the order.*
 
-The library's headline method: **STAR** (Score Then Automatic Runoff) for one seat. You score every candidate **0–5**; the two highest-scoring candidates become finalists, and an **automatic runoff** gives each ballot's full vote to whichever finalist it scored higher. Two rounds, one ballot.
+[Learn the basics](01_Learn/README.md) or go straight to the [worked examples](02_Examples/README.md).
 
-Everything about STAR lives in this one folder: the *concept* explanations in [`01_Learn/`](01_Learn/README.md), and the **runnable examples** — tiny elections you can tabulate yourself, each isolating one idea — in the subfolders below. New to STAR? Read the concepts first:
-
-- **New here? — the gentle on-ramp** (what STAR is and why it matters, before any mechanics) → **[STAR — start here](01_Learn/STAR_start_here.md)**
 - **Why STAR? — the quick, exciting wins** → [the benefits of STAR](01_Learn/getting_started/STAR_benefits.md); then the *complete* case in plain points → [Why STAR Voting](../07_Concepts/topics/Why_STAR_Voting.md). *Prefer ranked ballots?* → [Why Ranked Robin](../05_Ranked_Robin/01_Learn/why_ranked_robin.md).
 - **How the count works** → [the Scoring Round](01_Learn/the_count/STAR_Scoring_Round.md) + [the Automatic Runoff](01_Learn/the_count/STAR_Automatic_Runoff.md) (two rounds, one ballot), and the objections answered honestly in [the second-round FAQ](01_Learn/the_count/STAR_second_round_FAQ.md)
 - **Have a specific question?** → [STAR FAQ — mechanics, with worked examples](01_Learn/getting_started/STAR_FAQ.md). **Skeptical?** → [STAR for skeptics](01_Learn/getting_started/star_for_skeptics.md)
@@ -49,7 +48,7 @@ Follow the examples roughly in this order. The levels (101 → 201 → 301) matc
 
 ## How this folder is arranged
 
-Five numbered buckets, in reading order. **Every method folder in the library uses the same five**, so once you know the shape here you know it for [Bloc STAR](../02_STAR_Bloc/README.md), [Proportional STAR](../03_STAR_PR/README.md), [Approval](../04_Approval/README.md) and [Ranked Robin](../05_Ranked_Robin/README.md) too. Difficulty is *not* in the folder names — a case can be 101 for its basic idea and 301 for the deep dive — so levels are marked per set, and the authoritative sequence stays in the [curriculum](../07_Concepts/CURRICULUM.md).
+The first five sections follow a learning sequence. Section 09 holds material outside it. You’ll find the same organization, with some sections omitted, for [Bloc STAR](../02_STAR_Bloc/README.md), [Proportional STAR](../03_STAR_PR/README.md), [Approval](../04_Approval/README.md) and [Ranked Robin](../05_Ranked_Robin/README.md) too. Difficulty is *not* in the folder names — a case can be 101 for its basic idea and 301 for the deep dive — so levels are marked per set, and the authoritative sequence stays in the [curriculum](../07_Concepts/CURRICULUM.md).
 
 | | Bucket | What lives there |
 |---|---|---|

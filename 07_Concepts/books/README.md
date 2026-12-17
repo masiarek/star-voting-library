@@ -14,51 +14,43 @@ It's organized into four shelves by how you'd actually use them, not by method. 
 
 The books to read first, and the ones to lend. Narrative, example-driven, written for a general audience.
 
-<p>
-<a href="popular_introductions.md"><img src="img/gaming_the_vote_poundstone.jpg" width="96" alt="Gaming the Vote — Poundstone"></a>
-<a href="popular_introductions.md"><img src="img/numbers_rule_szpiro.jpg" width="96" alt="Numbers Rule — Szpiro"></a>
-<a href="popular_introductions.md"><img src="img/chaotic_elections_saari.jpg" width="96" alt="Chaotic Elections! — Saari"></a>
-<a href="popular_introductions.md"><img src="img/wisdom_of_crowds_surowiecki.jpg" width="96" alt="The Wisdom of Crowds — Surowiecki"></a>
-<a href="popular_introductions.md"><img src="img/democracy_for_realists_achen_bartels.jpg" width="96" alt="Democracy for Realists — Achen &amp; Bartels"></a>
-</p>
+[<img src="img/gaming_the_vote_poundstone.jpg" width="96" alt="Gaming the Vote — Poundstone">](popular_introductions.md#gaming-the-vote-poundstone)
+[<img src="img/numbers_rule_szpiro.jpg" width="96" alt="Numbers Rule — Szpiro">](popular_introductions.md#numbers-rule-szpiro)
+[<img src="img/chaotic_elections_saari.jpg" width="96" alt="Chaotic Elections! — Saari">](popular_introductions.md#chaotic-elections-saari)
+[<img src="img/wisdom_of_crowds_surowiecki.jpg" width="96" alt="The Wisdom of Crowds — Surowiecki">](popular_introductions.md#wisdom-of-crowds-surowiecki)
+[<img src="img/democracy_for_realists_achen_bartels.jpg" width="96" alt="Democracy for Realists — Achen &amp; Bartels">](popular_introductions.md#democracy-for-realists-achen-bartels)
 
 ### ⭐ [Rated & score methods](rated_and_score_methods.md) — this repo's home turf
 
 Approval, score/range, and majority judgment — the *cardinal* family STAR belongs to. Where the case for scoring-not-ranking is made in full.
 
-<p>
-<a href="rated_and_score_methods.md"><img src="img/approval_voting_brams_fishburn.jpg" width="96" alt="Approval Voting — Brams &amp; Fishburn"></a>
-<a href="rated_and_score_methods.md"><img src="img/handbook_approval_voting_laslier_sanver.jpg" width="96" alt="Handbook on Approval Voting"></a>
-<a href="rated_and_score_methods.md"><img src="img/majority_judgment_balinski_laraki.jpg" width="96" alt="Majority Judgment — Balinski &amp; Laraki"></a>
-<a href="rated_and_score_methods.md"><img src="img/mathematics_and_democracy_brams.jpg" width="96" alt="Mathematics and Democracy — Brams"></a>
-</p>
+[<img src="img/approval_voting_brams_fishburn.jpg" width="96" alt="Approval Voting — Brams &amp; Fishburn">](rated_and_score_methods.md#approval-voting-brams-fishburn)
+[<img src="img/handbook_approval_voting_laslier_sanver.jpg" width="96" alt="Handbook on Approval Voting">](rated_and_score_methods.md#handbook-approval-voting-laslier-sanver)
+[<img src="img/majority_judgment_balinski_laraki.jpg" width="96" alt="Majority Judgment — Balinski &amp; Laraki">](rated_and_score_methods.md#majority-judgment-balinski-laraki)
+[<img src="img/mathematics_and_democracy_brams.jpg" width="96" alt="Mathematics and Democracy — Brams">](rated_and_score_methods.md#mathematics-and-democracy-brams)
 
 ### 🎓 [Social choice theory](social_choice_theory.md) — the impossibility results and the paradoxes
 
 Arrow, Sen, Saari, and the rest: *why* no method is perfect, worked rigorously. Read these when the "no voting system is fair" objection comes up — they're where it comes from, stated precisely.
 
-<p>
-<a href="social_choice_theory.md"><img src="img/social_choice_individual_values_arrow.jpg" width="96" alt="Social Choice and Individual Values — Arrow"></a>
-<a href="social_choice_theory.md"><img src="img/collective_choice_social_welfare_sen.jpg" width="96" alt="Collective Choice and Social Welfare — Sen"></a>
-<a href="social_choice_theory.md"><img src="img/decisions_and_elections_saari.jpg" width="96" alt="Decisions and Elections — Saari"></a>
-<a href="social_choice_theory.md"><img src="img/social_choice_manipulation_taylor.jpg" width="96" alt="Social Choice and the Mathematics of Manipulation — Taylor"></a>
-<a href="social_choice_theory.md"><img src="img/voting_paradoxes_nurmi.jpg" width="96" alt="Voting Paradoxes — Nurmi"></a>
-<a href="social_choice_theory.md"><img src="img/collective_decisions_voting_tideman.jpg" width="96" alt="Collective Decisions and Voting — Tideman"></a>
-<a href="social_choice_theory.md"><img src="img/theory_of_committees_black.jpg" width="96" alt="The Theory of Committees and Elections — Black"></a>
-<a href="social_choice_theory.md"><img src="img/handbook_social_choice_welfare_arrow_sen_suzumura.jpg" width="96" alt="Handbook of Social Choice and Welfare"></a>
-</p>
+[<img src="img/social_choice_individual_values_arrow.jpg" width="96" alt="Social Choice and Individual Values — Arrow">](social_choice_theory.md#social-choice-individual-values-arrow)
+[<img src="img/collective_choice_social_welfare_sen.jpg" width="96" alt="Collective Choice and Social Welfare — Sen">](social_choice_theory.md#collective-choice-social-welfare-sen)
+[<img src="img/decisions_and_elections_saari.jpg" width="96" alt="Decisions and Elections — Saari">](social_choice_theory.md#decisions-and-elections-saari)
+[<img src="img/social_choice_manipulation_taylor.jpg" width="96" alt="Social Choice and the Mathematics of Manipulation — Taylor">](social_choice_theory.md#social-choice-manipulation-taylor)
+[<img src="img/voting_paradoxes_nurmi.jpg" width="96" alt="Voting Paradoxes — Nurmi">](social_choice_theory.md#voting-paradoxes-nurmi)
+[<img src="img/collective_decisions_voting_tideman.jpg" width="96" alt="Collective Decisions and Voting — Tideman">](social_choice_theory.md#collective-decisions-voting-tideman)
+[<img src="img/theory_of_committees_black.jpg" width="96" alt="The Theory of Committees and Elections — Black">](social_choice_theory.md#theory-of-committees-black)
+[<img src="img/handbook_social_choice_welfare_arrow_sen_suzumura.jpg" width="96" alt="Handbook of Social Choice and Welfare">](social_choice_theory.md#handbook-social-choice-welfare-arrow-sen-suzumura)
 
 ### 🗳️ [Electoral systems & proportional representation](electoral_systems_and_pr.md) — the comparative and civic view
 
 Zoom out from single-winner: how whole systems compare, how seats get apportioned, and a citizen's guide to the trade-offs.
 
-<p>
-<a href="electoral_systems_and_pr.md"><img src="img/electoral_systems_farrell.jpg" width="96" alt="Electoral Systems — Farrell"></a>
-<a href="electoral_systems_and_pr.md"><img src="img/patterns_of_democracy_lijphart.jpg" width="96" alt="Patterns of Democracy — Lijphart"></a>
-<a href="electoral_systems_and_pr.md"><img src="img/politics_of_electoral_systems_gallagher_mitchell.jpg" width="96" alt="The Politics of Electoral Systems — Gallagher &amp; Mitchell"></a>
-<a href="electoral_systems_and_pr.md"><img src="img/behind_the_ballot_box_amy.jpg" width="96" alt="Behind the Ballot Box — Amy"></a>
-<a href="electoral_systems_and_pr.md"><img src="img/fair_representation_balinski_young.jpg" width="96" alt="Fair Representation — Balinski &amp; Young"></a>
-</p>
+[<img src="img/electoral_systems_farrell.jpg" width="96" alt="Electoral Systems — Farrell">](electoral_systems_and_pr.md#electoral-systems-farrell)
+[<img src="img/patterns_of_democracy_lijphart.jpg" width="96" alt="Patterns of Democracy — Lijphart">](electoral_systems_and_pr.md#patterns-of-democracy-lijphart)
+[<img src="img/politics_of_electoral_systems_gallagher_mitchell.jpg" width="96" alt="The Politics of Electoral Systems — Gallagher &amp; Mitchell">](electoral_systems_and_pr.md#politics-of-electoral-systems-gallagher-mitchell)
+[<img src="img/behind_the_ballot_box_amy.jpg" width="96" alt="Behind the Ballot Box — Amy">](electoral_systems_and_pr.md#behind-the-ballot-box-amy)
+[<img src="img/fair_representation_balinski_young.jpg" width="96" alt="Fair Representation — Balinski &amp; Young">](electoral_systems_and_pr.md#fair-representation-balinski-young)
 
 ---
 
