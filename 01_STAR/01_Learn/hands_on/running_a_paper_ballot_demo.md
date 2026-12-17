@@ -1,16 +1,18 @@
 # Run a paper-ballot STAR demo
 
-Teach **STAR** (Score Then Automatic Runoff) with a stack of paper ballots. Add the stars for each choice. The top two become finalists. Compare their scores on each sheet. A higher score gives that finalist one vote. Equal scores give neither finalist a vote.
+Teach **STAR** (Score Then Automatic Runoff) with a stack of paper ballots. Add the stars for each choice. The top two become finalists. Compare their scores on each sheet. A higher score gives that finalist one vote. Matching scores show equal support in the runoff. Both scores count toward the star totals.
 
 **Level: reference · for presenters** Companions: [Teaching STAR Voting](teaching_star_voting.md) · [Count a STAR election by hand](count_star_by_hand.md).
 
 ## Paper ballots in STAR Voting Room
 
+[Print a sample book-club ballot](https://star-voting-room.mobileoleander3.chatgpt.site/classroom) to practice without starting a room. The example uses fictional names and has no room code. For another printable design, explore [Equal Vote’s BetterVoting templates](https://github.com/Equal-Vote/bettervoting-typst).
+
 1. Start a [STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/) with fictional choices. Set a limit large enough for the class. If you want to review the individual sheets after closing, turn on **Save individual practice ballots** before creating the room.
 2. In the organizer’s browser, open **Paper ballots** under the room code. Select **Print blank ballot** and choose the number of copies in the print dialog. Each copy shows the same question, choices and room code.
 3. Collect the sheets and [count them by hand](count_star_by_hand.md). Ask the class to predict the runoff. Set aside any sheet you can’t read. Each sheet should enter the Room only once, so ask paper voters to skip online voting.
 4. Enter one row per sheet. Type **0–5** or use the menus. Type **B** for a blank and **0** for a marked zero. A dash means the cell still needs an entry. Press **Enter** or choose **Add row** for the next sheet.
-5. Check the rows, then select **Cast**. Each row uses one ballot slot. Compare **Results** with the hand count. The room closes at its limit or when the organizer selects **Close voting**.
+5. Check the rows, then select **Cast**. Each row uses one ballot slot. Compare **Results** with the hand count. The room closes at its limit or when the organizer selects **Close voting** and confirms. [Find your organizer controls](https://star-voting-room.mobileoleander3.chatgpt.site/teacher-help) if you see the participant view.
 
 ### What does a 5 mean opposite an abstention?
 

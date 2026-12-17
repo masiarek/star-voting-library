@@ -1,6 +1,6 @@
 # 01_STAR — single-winner STAR Voting
 
-**STAR** stands for **Score Then Automatic Runoff**. You give each candidate 0 to 5 stars. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. Equal scores give neither a vote. The finalist with more votes wins.
+**STAR** stands for **Score Then Automatic Runoff**. You give each candidate 0 to 5 stars. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. Matching scores show [equal support](04_Real_Elections/abstain_bugs/bv11_6xhfp8_full_equal_support.md). Both finalists keep their stars. The finalist with more votes wins.
 
 [Try the STAR Voting Lab](02_Examples/voting_lab/README.md) · [Follow a lunch vote](01_Learn/STAR_start_here.md) · [Count by hand](01_Learn/hands_on/count_star_by_hand.md)
 
