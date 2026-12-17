@@ -1,73 +1,63 @@
-# Start Here
+# Start here
 
-This is the **STAR Voting education library** — for learning, teaching, and debating **[STAR Voting](../01_STAR/01_Learn/STAR_start_here.md)** (Score Then Automatic Runoff). STAR comes first here. What makes the case for it trustworthy is that we *don't hide the ball*: STAR is tested honestly against every method it's compared to, with a real tabulation engine and runnable example elections behind every claim. The even-handedness **is** the argument — the STAR case is stronger because you can check it yourself.
+In [STAR Voting](../01_STAR/README.md), you score each candidate from 0 to 5 stars. **STAR** stands for **Score Then Automatic Runoff**. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. If you gave them equal scores, neither gets your runoff vote. The finalist with more votes wins.
 
-**Pick your path — what brings you here?**
+## Learn STAR Voting
 
----
+- **[Follow five coworkers choosing lunch](../01_STAR/01_Learn/STAR_start_here.md).** Read a ballot, add the stars and follow that same ballot through the runoff.
+- **[Try the voting labs](../voting_lab/README.md).** Change one score in an ice cream election and see which parts of the result change.
+- **[Count by hand](../01_STAR/01_Learn/hands_on/count_star_by_hand.md).** Check each step with pencil and paper.
+- **[Practice with a group](../01_STAR/01_Learn/hands_on/README.md).** Find a paper demonstration and teaching notes.
 
-## ⭐ Learn STAR Voting
+For a longer course, start with [Voting 101](curriculum/CURRICULUM_101.md). The [curriculum](CURRICULUM.md) also covers reading results, comparing methods and choosing several winners.
 
-The main event — and it has its own front door now. **[01_STAR](../01_STAR/README.md)** carries the whole STAR reading path in one place: the gentle on-ramp, why STAR, how the two rounds work, the FAQ, the hands-on demos, and the runnable example elections, with the concept pages beside them in [`01_STAR/01_Learn/`](../01_STAR/01_Learn/README.md).
+<a id="whats-wrong-with-how-we-vote-now"></a>
 
-Straight to the on-ramp → **[STAR — start here](../01_STAR/01_Learn/STAR_start_here.md)**. The full course → [Curriculum — Voting 101 / 201 / 301](CURRICULUM.md).
+## Why can a winner change?
 
-Everything below this line is the **cross-method** material: the problem STAR is built to fix, the honest comparisons, and the library itself.
+In [Plurality](topics/plurality.md), also called choose-one voting, you mark one candidate. The candidate with the most votes wins, even if that is less than half. If two similar candidates split their supporters’ votes, another candidate can win. See [the spoiler effect](topics/spoiler_effect.md).
 
-## What's wrong with how we vote now?
+[RCV-IRV](../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) uses ranked ballots and an instant runoff. When your first choice leaves the count, your vote can move to your next remaining choice. A candidate with broad second-choice support can leave early if too few voters put them first. That is one form of [center squeeze](../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md).
 
-The problem STAR is built to fix — start here if you're new to voting reform.
+<a id="why-star-over-the-alternatives"></a>
 
-- [Choose-One / Plurality (FPTP)](topics/plurality.md) — the status quo, and why it breaks with more than two candidates
-- [The spoiler effect](topics/spoiler_effect.md) — the core failure
-- [Center squeeze](../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) — how even ranked methods can eliminate the consensus candidate
-- [Two-party dominance](topics/two_party_dominance.md) — is it good or bad, and what actually changes it
-- [Alaska 2022](../06_Other/RCV_IRV/concepts/case_studies/RCV_IRV_alaska_2022.md) — a real RCV-IRV failure (spoiler + center squeeze + non-monotonicity in one race)
+## Compare the counting rules
 
-## Why STAR over the alternatives?
+Start with [five friends choosing ice cream](../method_comparisons/ice_cream/README.md). The friends’ preferences stay the same, but the marks they can make depend on the ballot. For another example, look at the [difference between scores and ranks](scores_and_ranks/scores_vs_ranks.md).
 
-The honest comparison — where STAR's case is actually made.
+- Compare [STAR, Approval and Ranked Robin](topics/choosing_among_evc_methods.md) for a single seat.
+- See how [RCV-IRV and STAR](topics/rcv_irv_vs_star.md) narrow the field by eliminating candidates or picking two finalists by total stars.
+- Explore why a group might choose [Bloc STAR or a proportional method](topics/electing_more_than_one.md) for several seats.
+- [The comparison library](../method_comparisons/README.md) includes worked examples and [paradoxes](../method_comparisons/paradoxes_and_whoops/README.md).
 
-- [Scores vs. ranks](scores_and_ranks/scores_vs_ranks.md) — the ballot distinction everything turns on
-- [Choosing among the Equal Vote methods](topics/choosing_among_evc_methods.md) — STAR vs. Approval vs. Ranked Robin, the tradeoff triangle, even-handed
-- [RCV-IRV vs. STAR](topics/rcv_irv_vs_star.md) — head-to-head with the method most people mean by "RCV"
-- [Strategic voting](topics/strategic_voting.md) — the four kinds of insincere vote, and why honesty pays in STAR
-- **Skeptical?** [STAR for skeptics — the honest 5-minute path](../01_STAR/01_Learn/getting_started/star_for_skeptics.md) — "you think this is weird, what's the catch?", answered without cheerleading
-- **More than one seat?** [Electing more than one, simply](topics/electing_more_than_one.md) — majoritarian vs. proportional, in plain language
+<a id="the-whole-field-even-handed"></a>
 
-## The whole field, even-handed
+## Questions and limits
 
-The credibility layer — read the arguments *against*, too.
+- [STAR for skeptics](../01_STAR/01_Learn/getting_started/star_for_skeptics.md) covers common objections. Explore the limits of [STAR](../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md), [Approval](../04_Approval/01_Learn/approval_honest_limits.md) and [Ranked Robin](../05_Ranked_Robin/01_Learn/RCV_RR_honest_limits.md).
+- [Strategic voting](topics/strategic_voting.md) asks when a voter might benefit by changing how they mark a ballot.
+- [Two-party dominance](topics/two_party_dominance.md) examines the connection between voting rules and party competition.
+- [Reading guide](topics/how_to_learn_about_voting_methods.md) · [Books](books/README.md) · [Mathematics of social choice](topics/math_for_social_choice.md) · [Which groups advocate for which methods](topics/advocacy_organizations.md)
 
-- [How to Learn About Voting Methods](topics/how_to_learn_about_voting_methods.md) — a method-neutral reading path, beginner → advanced (after Marcus Ogren)
-- [The mathematics of social choice](topics/math_for_social_choice.md) — which maths each branch of the field actually needs, in study order, with the proportional-representation stack broken out
-- [Books on Voting Methods](books/README.md) — an annotated shelf of the popular and scholarly books, with covers and an honest "the lean" on each
-- [Same ballots, different methods](../method_comparisons/README.md) — where methods disagree, worked (center squeeze, monotonicity, the divergence ledger, [paradoxes & whoops](../method_comparisons/paradoxes_and_whoops/README.md))
-- **Honest limits** — every method's weaknesses, stated plainly: [STAR](../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md) · [Approval](../04_Approval/01_Learn/approval_honest_limits.md) · [Ranked Robin](../05_Ranked_Robin/01_Learn/RCV_RR_honest_limits.md)
-- [Who champions each method](topics/advocacy_organizations.md) — FairVote, CES, the Equal Vote Coalition
+<a id="run-verify-elections-the-library-engine"></a>
 
-## Run & verify elections (the library + engine)
+## Check a result
 
-The thing that makes every claim above checkable.
+**In your browser**, open [the three-voter example](../01_STAR/02_Examples/cases/cases_pages/bv2187_qrw6wb_ann-bob-cal.md). Add each column, pick the two finalists and compare them on each row. Scroll down to check the report.
 
-- [Repository & Engine Guide](about_this_repo/repository_guide.md) — how to tabulate a file, import a BetterVoting export, run the tests
-- [The YAML test-case index](YAML_test_case_index/README.md) — every example election, grouped by method · [BetterVoting-backed cases](YAML_test_case_index/BV_registry.md)
-- [Why YAML?](../YAML_library/why_yaml_test_cases.md) — one file a person reads and a computer runs
+**On your computer**, the [repository guide](about_this_repo/repository_guide.md) explains how to run the counting software. [YAML](../YAML_library/why_yaml_test_cases.md) is the text format used to save the examples. Browse the [example index](YAML_test_case_index/README.md) or the [BetterVoting registry](YAML_test_case_index/BV_registry.md).
 
 ## Reference
 
-- [Glossary](GLOSSARY.md) — every term, precisely defined
-- [Ballot & terminology basics](topics/ballot_and_terminology_basics.md) — the four "RCV" confusions people get wrong
+[Glossary](GLOSSARY.md) · [Ballot and terminology basics](topics/ballot_and_terminology_basics.md) · [STAR questions and answers](../01_STAR/01_Learn/getting_started/STAR_FAQ.md)
 
-**The methods, one page each:**
-
-| Method | Ballot | Learn more |
+| Method | What you mark | How the count works |
 |---|---|---|
-| **STAR** | score 0–5, then automatic runoff | [STAR — start here →](../01_STAR/01_Learn/STAR_start_here.md) |
-| **Approval** | approve any number (0/1) | [Approval overview →](../04_Approval/01_Learn/approval_voting.md) |
-| **Range / Score** | grade each; highest total wins | [Range / Score overview →](../06_Other/Range/concepts/range_voting.md) |
-| **Ranked Robin** (Condorcet) | rank; every pair head-to-head | [Ranked Robin overview →](../05_Ranked_Robin/01_Learn/ranked_robin.md) |
-| **RCV-IRV** | rank; instant runoff | [RCV-IRV (Hare) →](../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md) |
-| **3-2-1** | Good / OK / Bad | [3-2-1 overview →](../06_Other/three_two_one/README.md) |
+| [STAR](../01_STAR/01_Learn/README.md) | 0 to 5 stars per candidate | The top two scorers face an automatic runoff. |
+| [Approval](../04_Approval/01_Learn/approval_voting.md) | Each candidate you approve | The candidate with the most approvals wins. |
+| [Range or Score](../06_Other/Range/concepts/range_voting.md) | A score for each candidate | The highest total wins. |
+| [Ranked Robin](../05_Ranked_Robin/01_Learn/ranked_robin.md) | A ranking that can include ties | Compare every pair, counting a win as one point and a draw as half a point. |
+| [RCV-IRV](../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md) | A ranking in order of preference | Count each ballot for its highest remaining choice as candidates leave. |
+| [3-2-1](../06_Other/three_two_one/README.md) | Good, OK or Bad | Good ratings select three semifinalists. The two with the fewest Bad ratings face a runoff. |
 
 # file: 00_START_HERE.md

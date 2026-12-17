@@ -156,6 +156,10 @@ from pathlib import Path
 # mkdocs-same-dir drops root non-documents. See the module docstring.
 SITE_VERIFICATION_GLOB = "google*.html"
 
+# A saved article used as an engine fixture. Adjust only the published copy.
+RRV_ARTICLE = ("STARVote_LH_tabulation_engine/test_elections/"
+               "test_election_reweighted_range_sample_election.html")
+
 # Pages that stay built, linked and clickable but must not appear in search
 # results, keyed by src_uri. See the module docstring.
 NOINDEX_PAGES = {"CLAUDE.md"}
@@ -173,6 +177,17 @@ _noindex_urls: set[str] = set()
 SPINE_BREAK = "--- reference below ---"
 
 NAV_ORDER: dict[str, list[str]] = {
+    # Direct routes for readers arriving anywhere in the site. Files in
+    # subfolders keep their published URLs. The method folders follow in
+    # their existing numbered order.
+    "": [
+        SPINE_BREAK,
+        "07_Concepts/00_START_HERE.md",
+        "voting_lab",
+        "method_comparisons",
+        "07_Concepts/GLOSSARY.md",
+        "tags.md",
+    ],
     # The STAR lesson tree. Spine: what STAR is → the ballot you fill out → how
     # it is counted → doing it yourself → the awkward corners. Then the shelf:
     # the FAQ/objections bucket, result reporting, glossary and resources, and
@@ -448,7 +463,9 @@ def folder_of(item) -> str:
 def order_key(item, folder: str) -> str:
     """The on-disk name `item` is listed under in `NAV_ORDER`."""
     if item.is_page:
-        return posixpath.basename(item.file.src_uri) if item.file else ""
+        if not item.file:
+            return ""
+        return posixpath.basename(item.file.src_uri) if folder else item.file.src_uri
     sub = folder_of(item)
     if not sub.startswith(folder + "/" if folder else ""):
         return ""
@@ -510,10 +527,57 @@ def _order(items: list, folder: str) -> None:
             _order(item.children, folder_of(item))
 
 
+def _pages(items):
+    for item in items:
+        if item.is_page:
+            yield item
+        elif item.is_section:
+            yield from _pages(item.children)
+
+
 def on_nav(nav, config, files):
+    # Reuse the Page objects so Material highlights the active page exactly
+    # once and generates correct relative links at every nesting depth.
+    for page in nav.pages:
+        if page.parent and page.file.src_uri in NAV_ORDER[""]:
+            page.parent.children.remove(page)
+            page.parent = None
+            nav.items.append(page)
+            if page.file.src_uri == "07_Concepts/GLOSSARY.md":
+                page.title = "Glossary"
     _retitle(nav.items)
     _order(nav.items, "")
+    # A section containing only its overview needs no empty submenu.
+    for i, item in enumerate(nav.items):
+        if (item.is_section and len(item.children) == 1
+                and item.children[0].is_page and item.children[0].is_index):
+            nav.items[i] = item.children[0]
+            nav.items[i].parent = None
+    # MkDocs sets prev/next before hooks run. Keep these links in sync
+    # with the visible sequence, including within the numbered lessons.
+    nav.pages[:] = _pages(nav.items)
+    for i, page in enumerate(nav.pages):
+        page.previous_page = nav.pages[i - 1] if i else None
+        page.next_page = nav.pages[i + 1] if i + 1 < len(nav.pages) else None
     return nav
+
+
+def on_page_markdown(markdown, page, config, files):
+    # Material has its own search index, separate from the web sitemap.
+    # The homepage already includes the README. Both files remain linkable.
+    src = page.file.src_uri
+    if src in NOINDEX_PAGES or src == "readme.md":
+        page.meta.setdefault("search", {})["exclude"] = True
+
+    # Some source files end in a filename marker. Keep the old fragment,
+    # without adding a spurious second H1 to the article, TOC and search.
+    marker = f"file: {posixpath.basename(src)}"
+    body, sep, last = markdown.rstrip().rpartition("\n")
+    if sep and last == f"# {marker}":
+        from markdown.extensions.toc import slugify
+
+        return f'{body}\n\n<span id="{slugify(marker, "-")}"></span>\n'
+    return markdown
 
 
 def on_pre_build(config):
@@ -573,10 +637,20 @@ def on_post_build(config):
 
 
 def on_files(files, config):
-    """Re-admit root-level site-verification files. See the module docstring."""
+    """Prepare the archived example and re-admit site-verification files."""
     from mkdocs.structure.files import File
 
     docs_dir = Path(config["docs_dir"])
+    article = files.get_file_from_path(RRV_ARTICLE)
+    if article is not None:
+        # The three sibling pages live at the source site. Do not copy
+        # its visitor counter into the Library or edit the vendored file.
+        html = re.sub(r"<!-- Start of StatCounter Code -->.*?<!-- End of StatCounter Code.*?-->",
+                      "", article.content_string, flags=re.DOTALL)
+        for name in ("PropRep", "RRV", "RangeVoting"):
+            html = html.replace(f'href="{name}.html"', f'href="https://rangevoting.org/{name}.html"')
+        article.content_string = html
+
     present = {f.src_uri for f in files}
 
     for path in sorted(docs_dir.glob(SITE_VERIFICATION_GLOB)):

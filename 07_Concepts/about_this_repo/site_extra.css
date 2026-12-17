@@ -2,9 +2,8 @@
    Wired in via `extra_css` in the repo-root mkdocs.yml. */
 
 /* Hide the footer previous/next page navigation site-wide.
-   There is no curated `nav:` in mkdocs.yml, so Material walks files
-   alphabetically — which made the homepage's "Next" point at CLAUDE.md
-   (internal working guidance), shoving new readers straight into it.
+   The sidebar orders the whole library, including reference material.
+   Individual lessons supply their own next steps.
    The `.md-footer-meta` copyright/footer bar is intentionally kept.
 
    The `navigation.footer` feature stays enabled, so a single page can
@@ -15,52 +14,115 @@
   display: none !important;
 }
 
-/* Site-only homepage hero (index.md) — big headline + CTA buttons on the left,
-   the official EVC ballot image on the right; stacks on mobile. Everything uses
-   Material's theme variables so light and dark schemes both work. */
+/* Amber stays on the masthead. Its default link shade is too light for
+   body text on white. Keep links distinct in both Material palettes. */
+[data-md-color-primary="amber"][data-md-color-scheme="default"] {
+  --md-typeset-a-color: #00655e;
+  --md-accent-fg-color: #874000;
+}
+[data-md-color-primary="amber"][data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #75decf;
+  --md-accent-fg-color: #ffcf72;
+}
+.md-typeset :is(p, li, td, th) a:not(.md-button, .headerlink) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.17em;
+}
+.md-typeset a:focus-visible,
+.md-typeset summary:focus-visible,
+.md-nav__link:focus-visible {
+  outline: 0.12rem solid currentColor;
+  outline-offset: 0.13rem;
+}
+
+/* The ballot keeps its aspect ratio and moves below the lesson on phones. */
 .star-hero {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 2.8rem);
   align-items: center;
-  margin: 0.8rem 0 2rem;
-}
-.star-hero-kicker {
-  color: var(--md-typeset-a-color);
-  font-weight: 700;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 0 0 0.2rem;
 }
 .star-hero h1 {
-  font-size: 2.6em;
-  font-weight: 700; /* Roboto's heaviest loaded weight — 800 would render synthetic */
-  line-height: 1.12;
+  font-size: clamp(1.55rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
   color: var(--md-typeset-color);
-  margin: 0.15em 0 0.45em;
+  line-height: 1.12;
+  margin: 0 0 0.5em;
 }
-.star-hero-text > p {
-  font-size: 1.05em;
+.star-hero-text > p:first-of-type {
+  font-size: 1.18em;
+  line-height: 1.45;
 }
-.star-hero .md-button {
-  margin: 0.3em 0.6em 0.3em 0;
+.star-hero-text li::marker {
+  color: var(--md-typeset-a-color);
+  font-weight: 700;
+}
+.star-hero-img {
+  width: 100%;
+  max-width: 17rem;
+  margin-inline: auto;
 }
 .star-hero-img img {
   display: block;
-  width: 100%;
-  max-width: 24rem;
-  margin: 0 auto;
-  border: 0.05rem solid var(--md-default-fg-color--lightest);
-  border-radius: 0.4rem;
+  height: auto;
+  background: white;
+  border-radius: 0.35rem;
   box-shadow: var(--md-shadow-z2);
 }
+.star-hero-img details {
+  font-size: 0.88em;
+  border-color: var(--md-typeset-a-color);
+  box-shadow: none;
+}
+.md-typeset .star-hero-img details summary {
+  background: transparent;
+  padding-left: 0.65rem;
+}
+.star-hero-img details summary::before {
+  display: none;
+}
+.star-hero-img details summary::after {
+  background-color: var(--md-typeset-a-color);
+}
+
+/* The shared README list remains a normal bulleted list on GitHub. */
+.md-typeset .library-routes ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  list-style: none;
+}
+.md-typeset .library-routes ul li {
+  margin: 0;
+  border-top: 0.1rem solid var(--md-default-fg-color--lightest);
+  padding-top: 0.55rem;
+}
+.library-routes strong {
+  font-size: 1.08em;
+}
 @media screen and (max-width: 44.9375em) {
-  .star-hero {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
+  .star-hero,
+  .md-typeset .library-routes ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
   }
-  .star-hero h1 {
-    font-size: 2em;
-  }
+}
+
+/* Keep each cover with its description, including when a short entry
+   is followed immediately by another title. */
+.book-entry {
+  display: flow-root;
+  scroll-margin-top: 4rem;
+}
+.md-typeset .book-entry h2 {
+  margin-top: 0.9rem;
+}
+.book-entry img {
+  float: left;
+  width: min(6.5rem, 28%);
+  margin: 0.3rem 1rem 0.6rem 0;
 }

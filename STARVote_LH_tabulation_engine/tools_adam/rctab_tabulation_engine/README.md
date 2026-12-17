@@ -49,7 +49,7 @@ Our engine's vanishing elimination round looks like a consequence of the exact q
 
 RCTab refuses a config claiming a version newer than itself (`Unable to process a config file with version 2.1.0 using older version 2.0.0`), so `rctab_crosscheck.py` asks the installed app for its version and writes that into the config. `--pin-version` opts out. Two 2.0.0-vs-2.1.0 differences are handled for you: the version string, and `idColumnIndex`, which 2.0.0 rejects outright on a `CSV` source. `RCTAB_HOME` may point at an unpacked release (`bin/RCTab`) **or** at a macOS `RCTab.app`.
 
-Converted inputs for the cases run so far are committed under [`rctab_cases/`](rctab_cases/) — small, and they make the result reproducible without re-running the converter.
+Converted inputs for the cases run so far are committed under [`rctab_cases/`](https://github.com/masiarek/star-voting-library/tree/master/STARVote_LH_tabulation_engine/tools_adam/rctab_tabulation_engine/rctab_cases) — small, and they make the result reproducible without re-running the converter.
 
 ## Getting RCTab
 
