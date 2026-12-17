@@ -102,11 +102,20 @@ def _matrix_header(text):
 
 
 def _starred(header):
-    return {c.replace("*", "").strip() for c in header.split("|") if "*" in c}
+    # The engine prefixes finalists with "* ". A trailing asterisk can
+    # belong to a candidate's name, including the name of a finalist.
+    return {c.strip().removeprefix("* ") for c in header.split("|")
+            if c.lstrip().startswith("* ")}
 
 
 def _columns(header):
-    return {c.replace("*", "").strip() for c in header.split("|") if c.strip()}
+    return {c.strip().removeprefix("* ") for c in header.split("|") if c.strip()}
+
+
+def test_finalist_marker_is_a_prefix_and_preserves_name_suffixes():
+    header = "    |  * Ada*  |   Ben*   |  * Cleo   |"
+    assert _starred(header) == {"Ada*", "Cleo"}
+    assert _columns(header) == {"Ada*", "Ben*", "Cleo"}
 
 
 def _note(text):
