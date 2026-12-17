@@ -32,6 +32,21 @@ for (const folder of [cases,"../1_positive"]) {
     else assert.deepEqual(parse(source,file,"room"),data);
   });
 }
+test("BV11 uses the three equal ballots and ignores the issue link and expected winner",()=>{
+  const file="01_STAR/04_Real_Elections/abstain_bugs/cases/bv11_6xhfp8_full_equal_support.yaml";
+  const example=read("../../"+file);
+  const expected={choices:["Ann","Bob"],rows:[[5,5],[5,5],[5,5]],draw:undefined};
+  const altered=example.replace(/^bv_github_issue:.*$/m,"bv_github_issue: https://example.invalid/")
+    .replace(/expected_winners:\s*- Ann/,"expected_winners: [Bob]");
+  assert.ok(altered.includes("example.invalid") && altered.includes("[Bob]"));
+  for (const target of ["lab","room"]) {
+    for (const fn of [parse,bundled]) {
+      assert.deepEqual(fn(example,file,target),expected);
+      assert.deepEqual(fn(altered,file,target),expected);
+      assert.throws(()=>fn(example+"\nunknown_rule: yes\n",file,target),/unsupported field/);
+    }
+  }
+});
 test("single winner synonyms, declarations and boundaries",()=>{
   for(const name of ["STAR","Star Voting","Single Winner STAR","Single-Winner STAR Voting","single_winner_star_voting"]) {
     const s=sample.replace("voting_method: STAR","voting_method: "+name);

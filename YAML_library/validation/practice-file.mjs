@@ -5,7 +5,7 @@ import {isMap, isScalar, isSeq, parseDocument} from "yaml";
 
 const fields = new Set(["voting_method", "num_winners", "ballots", "election_title",
   "scenario_description", "election_description", "expected_winners", "bv_test_id",
-  "bv_election_id", "bv_results_url", "lot_numbers"]);
+  "bv_election_id", "bv_results_url", "bv_github_issue", "lot_numbers"]);
 const names = new Set(["star", "star_voting", "single_winner_star", "single_winner_star_voting"]);
 const maxBytes = 32 * 1024;
 

@@ -8,6 +8,12 @@
 
 Three voters each give **both** candidates the maximum score (`5,5`) — full, equal support. A valid STAR ballot. BetterVoting counts every one of them as an **abstention**.
 
+## Try the same ballots
+
+Save [the three-ballot YAML file](cases/bv11_6xhfp8_full_equal_support.yaml). Open the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html#practice-file), choose the file and select **Load practice ballots**. Each candidate gets 15 stars. All three ballots show equal support, so the runoff is tied 0–0. The file supplies no draw order. The Lab stops at that tie. The report below uses column order to break it.
+
+For a class, [preview the file in a STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/#practice-file). A new room draws its own order. Compare the stars and equal support before looking at the winner. The [file guide](../../../YAML_library/README.md#practice-files) explains what each tool reads.
+
 ## What it teaches
 
 1. **Full equal support is a cast vote, not an abstention.** Each `5,5` contributes 5 to both candidates in the scoring round. BetterVoting's policy ([#884](https://github.com/Equal-Vote/bettervoting/issues/884)) treats any all-equal ballot as an abstention, so it reports `nTallyVotes = 0`, `nAbstentions = 3`, and the submit dialog warns "Abstained / No preference" on a full-support ballot ([#1053](https://github.com/Equal-Vote/bettervoting/issues/1053)).
