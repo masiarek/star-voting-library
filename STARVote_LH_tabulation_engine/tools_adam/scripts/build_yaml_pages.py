@@ -786,7 +786,10 @@ def render(yaml_path, siblings):
                     f"teaching context for every case in this folder")
     div = _divergence_case(stem)
     if div:
-        refs.append(f"[Methods disagree on this election]({_rel(div, page_dir)}) — "
+        with open(os.path.join(REPO, div), encoding="utf-8") as review:
+            label = ("Why there are no rankings to compare" if "<!-- no-rankings -->" in review.read()
+                     else "Methods disagree on this election")
+        refs.append(f"[{label}]({_rel(div, page_dir)}) — "
                     f"its entry in the divergence review ledger")
     hay = " ".join([stem, str(title), str(desc or "")]).lower()
     seen = set()

@@ -1,6 +1,6 @@
 # Cross-checking the LH engine with `pref_voting`
 
-**One line:** an independent referee. The repo's results are checked against [`pref_voting`](https://github.com/voting-tools/pref_voting) (Eric Pacuit's peer-reviewed Python social-choice library), so we know the LH engine's ranked-ballot machinery — **Condorcet, RCV-IRV, Plurality** — is correct, not just internally consistent.
+The Library checks selected counts with [`pref_voting`](https://github.com/voting-tools/pref_voting), a separate implementation of voting methods. For [RCV-IRV](../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md), which counts ranked ballots by instant runoff, a tie for last place can change which answers are possible.
 
 → engine: [the pref_voting engine](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/README.md) · test: [`tests/test_pref_voting_crosscheck.py`](../../STARVote_LH_tabulation_engine/tests/test_pref_voting_crosscheck.py).
 
@@ -8,41 +8,44 @@
 
 ## Why have a second engine at all?
 
-A tabulation engine that only checks itself can be *consistently wrong*. `pref_voting` is written by a different author, on different code, for academic social-choice research — so when it agrees with the LH engine on the same ballots, that agreement is real evidence. This is the same logic behind reconciling against BetterVoting, but `pref_voting` is a **neutral third party** (it isn't STAR-affiliated) and covers the classic ranked methods in depth.
+The Library’s counting program builds on Larry Hastings’ `starvote` and uses `pyrankvote` for instant runoff. The comparison program prepares the same preferences for a second count in `pref_voting`. Agreement provides evidence about the tested examples. The programs share some input preparation, so they can still share a mistake there.
 
 ## What it can and can't check
 
 | Method | Cross-checked? | Notes |
 |--------|:---:|-------|
-| **Condorcet winner** | ✅ always | tie-aware on both sides (equal scores = no preference) |
+| **[Condorcet winner](../topics/condorcet/README.md)** | ✅ always | tie-aware on both sides (equal scores = no preference) |
 | **RCV-IRV** | ✅ | truncation preserved (unranked = exhausted, like the LH engine) |
 | **Plurality** | ✅ | first-choice (top score) winner |
-| **Copeland (= Ranked Robin)** | ➕ bonus | `pref_voting` computes it; the LH engine doesn't — shown for interest |
-| **Borda** | ➕ bonus | same |
+| **Copeland** | Extra result | See the separate [Ranked Robin report](../../STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/README.md#ranked-robin-report-independent-cross-check) for a comparison of head-to-head wins |
+| **Borda** | Extra result | Only the second program reports it here |
 | **STAR** | ❌ not wired | `pref_voting` **does** have STAR — `grade_methods.star` on a `GradeProfile` (verified on 1.18.1) — but our guard script doesn't feed it scores yet (it derives rankings). Until it's wired, STAR's runoff is covered by the [STAR positive tests](../../STARVote_LH_tabulation_engine/tests/test_single_winner_positive.py). |
 
-So this validates the *machinery around* STAR (the pairwise matrix, the RCV-IRV cross-count, first-choice tallies) — exactly the parts most prone to subtle bugs.
+For instant runoff, a score of zero leaves a candidate unranked. Equal positive scores follow the example’s priority order. A ballot with no remaining ranked choice stops contributing to that count. Pairwise comparisons keep equal scores tied. With [zero scores throughout](../../method_comparisons/zero_support_election/README.md), neither instant runoff nor Plurality has a first choice to compare. The tool labels both rows “no rankings to compare” and still checks the head-to-head result.
 
 ## How ties are handled (the important subtlety)
 
-`pref_voting` methods return the **set of co-winners**. When that set has more than one member, the election is genuinely tied under that method, and different engines break the tie by different rules — both legitimate. So the cross-check only requires the LH engine's single winner to be **among** `pref_voting`'s co-winners; it does *not* demand the same tie-break. (Two real cases this matters: a 1–1 IRV final round, and bullet/truncated ballots where unranked candidates are exhausted.)
+In the [seven-ballot chocolate example](../../method_comparisons/split_voting/_main/_main_pages/08b_smallest_spoiler_star.md), Vanilla has three first choices. Milk Chocolate and Dark Chocolate have two each. Each chocolate voter prefers the other chocolate to Vanilla.
+
+- **Eliminate one candidate at a time.** Whichever chocolate stays gains two votes and wins 4–3. Either chocolate can win, depending on the tie decision.
+- **Eliminate both tied candidates together.** Vanilla is the only choice left. The comparison prints this separate result when it differs.
+
+The check uses [`instant_runoff_put`](https://pref-voting.readthedocs.io/en/latest/iterative_methods.html#pref_voting.iterative_methods.instant_runoff_put) to try each possible single elimination at a tie. The Library’s winner must be reachable by this rule. A match checks the outcome against the set of possible winners. It leaves the choice of tiebreak unverified. Many tied candidates can make this check slow.
 
 ## Current status
 
-Run across **87 single-winner elections** in the repo (every ranked file plus every STAR score file, rankings derived from the scores): **0 mismatches.** Every Condorcet, IRV, and Plurality winner the LH engine reports is confirmed by `pref_voting`.
+The [automated comparison](../../STARVote_LH_tabulation_engine/tests/test_pref_voting_crosscheck.py) names the example sets it checks and reports any winner outside the allowed set. The result applies to those cases and counting conventions.
 
 ## Run it yourself
 
-```
-pip install pref_voting            # optional dev dependency
-cd STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine
-python pref_voting_tabulation.py --all                     # full repo
-python pref_voting_tabulation.py ../path/to/election.yaml
-# the guard (from the LH engine dir):
-pytest ../STARVote_LH_tabulation_engine/tests/test_pref_voting_crosscheck.py
+From the repository root with [uv](https://docs.astral.sh/uv/) installed, try the chocolate case and the comparison tests.
+
+```bash
+./star compare method_comparisons/split_voting/_main/08b_smallest_spoiler_star.yaml
+uv run --group docs pytest -q STARVote_LH_tabulation_engine/tests/test_pref_voting_crosscheck.py
 ```
 
-Two companion reports live in the same folder, for the methods the LH engine doesn't implement at all:
+Two companion reports cover additional methods and checks.
 
 ```bash
 uv run …/pref_voting_tabulation_engine/ranked_robin_report.py FILE.yaml         # the independent Copeland third opinion

@@ -6,15 +6,13 @@ Cross-checks the LH `starvote_larry_hastings` engine against Eric Pacuit's
 ranked-ballot methods both can compute: **Plurality, RCV-IRV, Condorcet**, plus
 **Copeland (= Ranked Robin)** and **Borda** as bonus columns pref_voting provides.
 
-Why: pref_voting is a mature, peer-reviewed social-choice library, so it's an
-independent witness that the LH engine's IRV / Condorcet / pairwise machinery is
-correct. (pref_voting has **no STAR**, so STAR's runoff itself is *not* cross-checked
-here — that's what the STAR positive tests are for. This validates the surrounding
-ranked machinery.)
+For RCV-IRV we check the possible winners under single eliminations.
+The default simultaneous elimination can produce a different result.
+STAR's runoff is covered separately by the STAR positive tests.
 
 Usage (CLI):
     python pref_voting_tabulation_engine/pref_voting_tabulation.py FILE.yaml [...]
-    python pref_voting_tabulation_engine/pref_voting_tabulation.py --all   # whole repo
+    python pref_voting_tabulation_engine/pref_voting_tabulation.py --all   # curated comparison sets
 
 Programmatic:
     from pref_voting_tabulation import crosscheck
@@ -46,7 +44,7 @@ import starvote_larry_hastings as LH  # noqa: E402
 try:
     from pref_voting.profiles import Profile
     from pref_voting.profiles_with_ties import ProfileWithTies
-    from pref_voting.iterative_methods import instant_runoff
+    from pref_voting.iterative_methods import instant_runoff, instant_runoff_put
     from pref_voting.scoring_methods import plurality, borda
     from pref_voting.c1_methods import copeland
     PREF_VOTING_AVAILABLE = True
@@ -163,7 +161,6 @@ def ranked_profile(cands, dicts, drop=None):
 def lh_results(cands, dicts, priority):
     from collections import Counter
     cw = LH.condorcet_winner(cands, dicts)
-    irv = LH.compute_irv_winner(cands, dicts, priority)[0]
     fc = Counter()
     for b in dicts:
         mx = max(b.values()) if b else 0
@@ -171,6 +168,7 @@ def lh_results(cands, dicts, priority):
             tops = sorted([c for c in cands if b.get(c, 0) == mx],
                           key=lambda c: priority.index(c) if c in priority else 1e9)
             fc[tops[0]] += 1
+    irv = LH.compute_irv_winner(cands, dicts, priority)[0] if fc else None
     plur = (max(fc, key=lambda c: (fc[c], -(priority.index(c) if c in priority else 1e9)))
             if fc else None)
     return {"Condorcet": cw, "IRV": irv, "Plurality": plur}
@@ -202,8 +200,8 @@ def _pv_ties(cands, dicts):
 
 
 def pv_results(cands, dicts, ranks, priority):
-    """Each method maps to a *set* of co-winners (pref_voting returns all winners
-    that tie under the method, so a set of size > 1 means a genuine tie).
+    """Each method maps to its possible winners, including alternatives
+    reachable by resolving ties for last place differently in RCV-IRV.
 
     Everything is derived from the per-voter score dicts (ranked ballots were
     already converted to descending-score dicts upstream, with unranked = 0).
@@ -216,10 +214,19 @@ def pv_results(cands, dicts, ranks, priority):
     ties = _pv_ties(cands, dicts)                 # Condorcet / Copeland / Borda
     names = lambda xs: [inv[x] for x in xs] if xs else []
     cw = ties.condorcet_winner()
+    # instant_runoff drops *all* candidates tied for last at once. That can
+    # eliminate both choices before either receives the other's transfers.
+    # PUT branches on one tied elimination at a time, independently of LH.
+    # On these strict rankings zero-first candidates have no votes to move.
+    # Drop them together to avoid exploring every permutation of empty piles.
+    first = irv_prof.plurality_scores()
+    active = [i for i, votes in first.items() if votes]
+    possible = instant_runoff_put(irv_prof, curr_cands=active) if active else []
     return {
         "Condorcet": ([inv[cw]] if cw is not None else []),
-        "IRV": names(instant_runoff(irv_prof)),
-        "Plurality": names(plurality(irv_prof)),
+        "IRV": names(possible),
+        "IRV-batch": names(instant_runoff(irv_prof)) if active else [],
+        "Plurality": names(plurality(irv_prof)) if active else [],
         "Copeland": names(copeland(ties)),   # = Ranked Robin
         "Borda": names(borda(ties)),
     }
@@ -231,8 +238,9 @@ def pv_results(cands, dicts, ranks, priority):
 def crosscheck(path):
     """Return {method: (lh_winner, pv_winner, status)} for one election.
 
-    status: 'ok' (agree) | 'mismatch' | 'report' (tie present: not asserted) |
-            'pv-only' (Copeland/Borda; LH doesn't compute it).
+    status: 'ok' (agree) | 'ok-tie' (one of the possible winners) |
+            'mismatch' | 'no-rankings' (no positive scores on either side) |
+    'pv-only' (extra columns outside this comparison).
     """
     cands, dicts, ranks, priority, has_ties, vm = parse_election(path)
     lh = lh_results(cands, dicts, priority)
@@ -240,7 +248,10 @@ def crosscheck(path):
     out = {}
     for m in ("Condorcet", "IRV", "Plurality"):
         lh_w, pv_set = lh[m], pv[m]
-        if len(pv_set) > 1:
+        if m in ("IRV", "Plurality") and not pv_set and lh_w is None:
+            # An empty ranking supplies no first choice on either side.
+            status = "no-rankings"
+        elif len(pv_set) > 1:
             # pref_voting reports a tie (>1 co-winner). Cross-engine tiebreaks
             # legitimately differ, so we only require LH's pick to be *among*
             # the tied co-winners; not a hard assertion of one name.
@@ -250,6 +261,8 @@ def crosscheck(path):
         else:
             status = "ok" if (lh_w == pv_set[0]) else "mismatch"
         out[m] = (lh_w, pv_set, status)
+    if pv["IRV-batch"] != pv["IRV"]:
+        out["IRV-batch"] = (None, pv["IRV-batch"], "pv-only")
     for m in ("Copeland", "Borda"):
         out[m] = (None, pv[m], "pv-only")
     return out
@@ -290,12 +303,14 @@ def _print_table(path):
     base = os.path.basename(path)
     print(f"\n=== {base} ===")
     res = crosscheck(path)
-    mark = {"ok": "✓", "ok-tie": "✓ (tie — LH picks among co-winners)",
+    mark = {"ok": "✓", "ok-tie": "✓ (LH picks a possible winner)",
+            "no-rankings": "(no rankings to compare)",
             "mismatch": "✗ MISMATCH", "pv-only": "(pref_voting only)"}
     for m, (lh, pv, st) in res.items():
         lh_s = "-" if st == "pv-only" else str(lh)
         pv_s = pv[0] if len(pv) == 1 else (str(pv) if pv else "None")
-        print(f"  {m:10} LH={lh_s:11} pref_voting={str(pv_s):14} {mark[st]}")
+        label = {"IRV": "RCV-IRV", "IRV-batch": "RCV-IRV (eliminate all tied for last)"}.get(m, m)
+        print(f"  {label:10} LH={lh_s:11} pref_voting={str(pv_s):14} {mark[st]}")
     return res
 
 

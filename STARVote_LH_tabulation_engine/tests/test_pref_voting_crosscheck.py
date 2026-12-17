@@ -12,8 +12,7 @@ engine and pref_voting agree:
     *tie* (a set of co-winners), we only require LH's pick to be *among* them,
     since cross-engine tie-breaking legitimately differs.
 
-pref_voting has no STAR, so STAR's runoff itself isn't checked here — that's the
-job of the STAR positive tests. This validates the surrounding ranked machinery.
+STAR's runoff itself is checked separately by the STAR positive tests.
 
 Skipped entirely if `pref_voting` isn't installed (it's an optional dev dep:
 `pip install pref_voting`).
@@ -98,3 +97,33 @@ def test_equal_rank_levels_are_parsed_as_ties_not_phantom_candidates(tmp_path):
     assert prof.margin(ix["A"], ix["B"]) == 1
     # Copeland (wins + ½·ties) leaders: A and D, matching the LH engine.
     assert sorted(keep[x] for x in copeland(prof)) == ["A", "D"]
+
+
+def test_irv_checks_single_eliminations_and_reports_batch_difference(tmp_path):
+    # A and B each have two votes. Eliminating either transfers two votes to
+    # the other for a 4-3 win. Eliminating both at once hands C the election.
+    case = tmp_path / "last_place.yaml"
+    case.write_text("voting_method: RCV_IRV\nnum_winners: 1\nballots: |-\n"
+                    "  A>B>C\n  A>B>C\n  B>A>C\n  B>A>C\n  C>A>B\n  C>A>B\n  C>B>A\n")
+    result = crosscheck(str(case))
+    winner, possible, status = result["IRV"]
+    assert possible == ["A", "B"]
+    assert winner in possible and status == "ok-tie"
+    assert result["IRV-batch"] == (None, ["C"], "pv-only")
+
+
+def test_irv_rejects_unreachable_winner(tmp_path, monkeypatch):
+    import pref_voting_tabulation as pv
+
+    case = tmp_path / "transfer.yaml"
+    case.write_text("voting_method: RCV_IRV\nnum_winners: 1\nballots: |-\n"
+                    "  A>C>B\n  A>C>B\n  B>A>C\n")
+    monkeypatch.setattr(pv.LH, "compute_irv_winner", lambda *args: ("B", 0, 3))
+    assert crosscheck(str(case))["IRV"] == ("B", ["A"], "mismatch")
+
+
+def test_no_positive_score_gives_no_first_choice_to_compare():
+    path = REPO_ROOT / "method_comparisons/zero_support_election/cases/zero_support_star.yaml"
+    result = crosscheck(str(path))
+    assert result["IRV"] == result["Plurality"] == (None, [], "no-rankings")
+    assert result["Condorcet"] == (None, [], "ok")
