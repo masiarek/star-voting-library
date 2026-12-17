@@ -46,7 +46,6 @@ Round-Robin — every pair, head-to-head (For – Against):
    Ben   beats Dan    9 – 4
    Cara  beats Dan    9 – 4
 
-The **Copeland score** gives one credit per win and half per draw. The Library [breaks ties](03_Criteria/rr_tiebreaks/degrees_of_ties.md) by adding each leader’s margins against the other tied leaders, then against everyone if needed. A margin is votes for minus votes against. A fixed order resolves any remaining tie.
     #  Candidate  W–L–T  Copeland  Margin  Beats
     1  Ben        3–0–0         3     +11  Cara, Ada, Dan
     2  Cara       2–1–0         2      +9  Ada, Dan
@@ -59,9 +58,19 @@ Winner — Ranked Robin (RCV-RR): Ben
 
 **Ben wins 3–0.** A majority prefers him to each rival, one on one — so he's the Condorcet winner, and Ranked Robin elects him. The lesson: RR elects the **consensus** candidate, not the largest faction's favorite. Nobody had to be eliminated, and no ballot went uncounted.
 
+The **Copeland score** gives one credit per win and half per draw. The Library [breaks ties](03_Criteria/rr_tiebreaks/degrees_of_ties.md) by adding each leader’s margins against the other tied leaders, then against everyone if needed. A margin is votes for minus votes against. A fixed order resolves any remaining tie.
+
 *(Honest footnote: RCV-IRV elects Ben here too — Cara is eliminated first and her ballots flow to Ben. This election separates Ranked Robin from **plurality**, not from IRV. For the case where RR and IRV genuinely part ways, see the Tennessee [center squeeze](../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) in the examples below.)*
 
 Want the whole count — the pairwise matrix, the [Smith set](../07_Concepts/topics/smith_set.md), the audit trail? → the full report: [`ranked_robin_consensus_center.md`](02_Examples/cases/cases_pages/ranked_robin_consensus_center.md) · run it yourself: [`.yaml`](02_Examples/cases/ranked_robin_consensus_center.yaml)
+
+### Compare the count with Condorcet PHP
+
+[Julien Boudry’s Condorcet PHP](https://github.com/julien-boudry/Condorcet) lets you try Copeland, Ranked Pairs and Schulze on the same rankings. For this example, choose [Copeland](https://github.com/julien-boudry/Condorcet/blob/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Algo/Methods/Copeland/Copeland.php#L24-L29) and compare the six head-to-head results first.
+
+**Why does Cara have 2 points here and +1 there?** She won twice and lost once. Condorcet PHP [subtracts losses from wins](https://github.com/julien-boudry/Condorcet/blob/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Algo/Tools/PairwiseStats.php#L50-L64). With three opponents each, double the Library score and subtract three. Ben, Cara, Ada and Dan go from 3, 2, 1, 0 to +3, +1, −1, −3. The order stays the same. If the leaders tie, check the tiebreak rules separately.
+
+**Sharing the rankings?** The [Condorcet Election Format](https://github.com/CondorcetVote/CondorcetElectionFormat) uses `>` for preference, `=` for equal rank and `* 4` for four identical ballots. Its `^2` means a vote of weight two when weights are enabled. Keep the original STAR scores if you also want to count STAR. A ranking alone loses the difference between a 5–4 preference and a 5–0 preference.
 
 ## How it differs from RCV-IRV
 
