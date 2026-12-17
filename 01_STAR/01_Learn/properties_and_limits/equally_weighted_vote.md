@@ -2,7 +2,7 @@
 
 **Level: 201 · deep dive**
 
-**One line:** a method gives an **equally weighted vote** if, however you fill out your ballot, someone else can fill out the *exact opposite* ballot and the two together change nothing. STAR passes this (so do Score and Approval); **Choose-One** and **RCV-IRV** do not — and that failure is precisely what causes vote-splitting and the spoiler effect.
+**Try the Test of Balance.** Can a second voter fill out a ballot that offsets the first? In STAR, subtract each score from 5. Together the ballots add 5 stars to every choice and preserve every head-to-head margin. A rule that counts five-star ratings separately [can still break a tie differently](../../03_Criteria/equal_and_opposite/README.md#what-if-a-tiebreak-is-needed).
 
 → Curriculum: [301.5 — honest limits & theory](../../../07_Concepts/CURRICULUM.md) (the "Test of Balance"). Glossary: [`Equally Weighted Vote`](../../../07_Concepts/GLOSSARY.md). The narrow leftover STAR *doesn't* erase: [residual vote-splitting](residual_vote_splitting.md). Why RCV-IRV fails the same test: [RCV-IRV fails the Equal Vote](../../../06_Other/RCV_IRV/concepts/RCV_IRV_equal_vote.md).
 
@@ -34,14 +34,9 @@ Line them up and every row sums to 5 (an opposite score is `5 − s`):
 | Eric | 5 | 0 | 5 |
 | Freya | 4 | 1 | 5 |
 
-Add both ballots to *any* election and nothing moves:
+**Follow two pairs.** Every candidate gains five stars, so the gaps between totals stay the same. Eric and Freya get one runoff vote each from the two ballots. Ben and DeAndre get none because both voters score them equally. Either way the gap in votes stays the same.
 
-- **Scoring round:** every candidate gains exactly **5** stars (Voter 1 + Voter 2 = 5 for each). Everyone rises by the same amount, so the ordering is untouched.
-- **Automatic runoff:** whichever finalist Voter 1 prefers, Voter 2 prefers the other by the same margin — they cancel **1–1**.
-
-So if the race was tied before these two ballots, it is still tied after. Neither ballot outweighed the other. That is an equally weighted vote, demonstrated.
-
-**Run it:** [the equal & opposite case](../../03_Criteria/equal_and_opposite/README.md) makes this tabulatable — a base election with a decisive winner, then the *same* election with two mirror ballots added, and STAR elects the same candidate either way (every score total just rises by 5, and the runoff cancels 1–1).
+[Try a five-ballot example in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise&report=steps#balance) or [check all six candidates](../../03_Criteria/equal_and_opposite/README.md). A clear lead survives. An exact tie can still reach a separate five-star check.
 
 ## Why this is the root of vote-splitting
 
@@ -51,7 +46,7 @@ Choose-One (plurality) **fails** the Test of Balance. If you vote for A, there i
 
 | Method | Equal Vote / Test of Balance |
 |--------|------------------------------|
-| **STAR**, Score, Approval | ✅ pass — every ballot has an exact opposite that cancels (see the *pass vs. guarantee* note below) |
+| **STAR**, Score, Approval | Opposite ballots balance the main counts. For STAR, check the five-star tiebreak separately. |
 | Condorcet methods that allow equal ranks and read every rank (e.g. **Ranked Robin**) | ✅ generally pass |
 | Ranked STAR (ranked ballot, added up) | ✅ passes |
 | **Choose-One plurality** | ❌ fails whenever there are 3+ candidates — the structural source of vote-splitting |
@@ -59,13 +54,10 @@ Choose-One (plurality) **fails** the Test of Balance. If you vote for A, there i
 
 One caveat both sides agree on: with only **two** candidates, *every* method passes — the equal-vote problem only appears once there are three or more.
 
-### Pass vs. guarantee — a distinction worth keeping
+<a id="pass-vs-guarantee-a-distinction-worth-keeping"></a>
+### What does one runoff vote mean?
 
-*Passing* the Test of Balance and *guaranteeing* every cast ballot equal weight are two different bars, and STAR clears both.
-
-**Score passes** balance — a ballot scoring Abby 2 / Ben 3 has an exact opposite (3 / 2) that cancels it. But *influence* still varies with how you score: that voter moved the Abby-vs-Ben margin by **1 point**, while a voter scoring 0 / 5 moved it by **5**. Both ballots are cancellable; they are not equally weighted. Score only **guarantees** an equal vote if ballots are **normalized** — every voter actually using the minimum and maximum.
-
-**STAR guarantees it without asking anything of the voter**: the automatic runoff is binary, so a 2-vs-3 ballot and a 0-vs-5 ballot each count exactly **1–0** in the deciding round. Your honest, moderate scores carry the same final weight as someone else's maxed-out ones. **Approval** guarantees it too (a mark is a mark). This is one of the substantive reasons to prefer STAR over pure Score — and it's the flip side of [residual vote-splitting](residual_vote_splitting.md), where the scoring round *does* still reward exaggeration.
+A voter who gives the two finalists 2 and 3 stars has the same runoff vote as one who gives them 0 and 5. Both prefer the second finalist. In the scoring round, those ballots contribute different leads of one and five stars. That difference can affect [who advances](residual_vote_splitting.md).
 
 ## One person, one vote (the legal thread)
 
@@ -81,6 +73,8 @@ The informal Test of Balance has been formalized two ways (BTernaryTau):
 
 - **Cancellation criterion** — for every ballot there exists *some* other ballot such that adding both never changes the result.
 - **Opposite cancellation criterion** — stronger: that other ballot must be the *literal opposite* set of preferences (the picture above). It implies the plain cancellation criterion, and it rules out ballot formats where no true opposite exists.
+
+A claim about the final winner must specify the entire rule, including tiebreaks. The [ice cream example](../../03_Criteria/equal_and_opposite/README.md#what-if-a-tiebreak-is-needed) shows why preserving margins alone cannot prove that stronger claim.
 
 Keep this distinct from **reversal symmetry**, a *different* criterion (if every voter flips their preferences, the winner should flip). Equality/balance is about one ballot having an equal-and-opposite partner; reversal symmetry is about flipping the *whole* electorate.
 

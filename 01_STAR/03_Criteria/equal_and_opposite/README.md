@@ -1,8 +1,16 @@
 # Equal & opposite — the equally weighted vote, made runnable
 
-**Level: 201 · deep dive**
+**Can two extra voters leave the lead unchanged?** [Try Ice cream in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise&report=steps#balance). Start with Vanilla winning 3–2. Predict what happens when two new voters give every flavor opposite scores, then add both ballots together.
 
-*The Equal Vote Coalition's "Test of Balance" in one picture: **two voters with exact-opposite opinions on every candidate cancel out completely.** If a race was tied before their two ballots, it's tied after — neither outweighed the other. That's what an **equally weighted vote** means, and it's the reason STAR has no forced vote-splitting. This folder makes the demonstration runnable: a base election, then the same election with the two mirror ballots added — the winner never moves. The concept, in full: [The Equally Weighted Vote — the Test of Balance](../../01_Learn/properties_and_limits/equally_weighted_vote.md).*
+| Ballot | Vanilla | Chocolate | Mint | Runoff vote |
+|---|---:|---:|---:|---|
+| First new voter | 5 | 2 | 1 | Vanilla |
+| Opposite voter | 0 | 3 | 4 | Chocolate |
+| **Stars added** | **5** | **5** | **5** | **One vote each** |
+
+Vanilla wins 4–3. The vote count changed, but the lead stayed at one. Notice that the second voter likes Mint best. Which of the two finalists did they score higher?
+
+This illustrates the Equal Vote Coalition’s [Test of Balance](../../01_Learn/properties_and_limits/equally_weighted_vote.md). The six-candidate example below shows how it works for every pair of choices. [What about a tiebreak?](#what-if-a-tiebreak-is-needed)
 
 **▶ Live on BetterVoting:** base — [vote](https://bettervoting.com/36f4v2) · **[results ↗](https://bettervoting.com/36f4v2/results)** (`36f4v2`, BV2219) · plus-cancel — [vote](https://bettervoting.com/q8q9m7) · **[results ↗](https://bettervoting.com/q8q9m7/results)** (`q8q9m7`, BV2220). Two elections differing only by the two mirror ballots — both elect Comet.
 
@@ -23,10 +31,10 @@ Six candidates — **Astra, Bolt, Comet, Dune, Echo, Flux** — on a 0–5 ballo
 | Echo | 5 | 0 | 5 |
 | Flux | 4 | 1 | 5 |
 
-Add both to *any* election and nothing moves, for two reasons that together are the whole point:
+A **margin** is the difference between the two counts. Check both kinds of margin.
 
-- **Scoring round:** every candidate gains exactly **5** stars (A + B = 5 each). Everyone rises by the same amount, so the ordering — and the top-two finalists — are untouched.
-- **Automatic runoff:** whichever finalist Voter A prefers, Voter B prefers the other *by the same margin* (their scores are opposite). They cancel **1–1**.
+- **Stars.** Every candidate gains five stars. The gaps between totals stay the same.
+- **Votes.** For any pair scored differently, one new ballot favors each side. If the first voter gives two choices equal scores, the opposite voter does too. For instance, Bolt and Dune each get 1 from the first voter and 4 from the second. Neither voter prefers one to the other.
 
 ## The demonstration — before and after
 
@@ -54,11 +62,24 @@ Automatic Runoff
    Comet  -- 3 -- First place   vs   Echo -- 2        → Comet wins
 ```
 
-Every score total rose by exactly **5**; the runoff went **3–2** instead of 2–1 — the two ballots put one vote on *each* side and cancelled. **Same winner, Comet.** The two voters had maximal, perfectly-opposed opinions, and their combined effect on the outcome was *zero*. (Full detail in the `_tabulated` mirrors: [base election](cases/cases_tabulated/bv2219_36f4v2_equal_opposite_base_tabulated.txt) · [with the opposed pair](cases/cases_tabulated/bv2220_q8q9m7_equal_opposite_plus_cancel_tabulated.txt).)
+**Comet wins both times.** Its lead over Echo stays at two stars and one runoff vote. Check the [original count](cases/cases_tabulated/bv2219_36f4v2_equal_opposite_base_tabulated.txt) and the [count with both ballots added](cases/cases_tabulated/bv2220_q8q9m7_equal_opposite_plus_cancel_tabulated.txt).
 
 ## Why a clear-winner base, and not just the two ballots?
 
-The [source graphic](../../01_Learn/properties_and_limits/equally_weighted_vote.md#the-picture-two-exactly-opposite-ballots) shows the two mirror ballots *alone* — which produces a **perfect six-way tie** (every candidate totals 5), decided only by lot. That's the cleanest statement of balance, but a pure tie has no reproducible winner to freeze or test against. So this case pairs the mirror ballots with a small decisive base: the property it proves — *"add an exact-opposite pair to any election and the winner is unchanged"* — is the same balance, but now **deterministic**, checkable by the test suite, and safe to freeze against BetterVoting.
+The [two mirror ballots by themselves](../../01_Learn/properties_and_limits/equally_weighted_vote.md#the-picture-two-exactly-opposite-ballots) give all six candidates 5 stars each. Every head-to-head comparison ties. Only Comet and Echo receive a five-star rating, so the Library’s five-star check picks them as finalists. Their runoff ties and the draw decides the winner. Starting with three more ballots lets us see whether a clear lead survives.
+
+## What if a tiebreak is needed?
+
+**Optional challenge.** Keep the Ice cream draw order with Chocolate ahead of Vanilla. Start a different election with just two ballots in Vanilla, Chocolate, Mint order. They are **5, 4, 0** and **4, 5, 0**.
+
+| Check | Two starting ballots | Add the opposite pair above |
+|---|---|---|
+| Stars for Vanilla and Chocolate | 9–9 | 14–14 |
+| Runoff votes | 1–1 | 2–2 |
+| Five-star ratings | 1–1 | 2–1 |
+| Winner with the Lab rules | Chocolate by draw | Vanilla by five-star ratings |
+
+The new ballots preserve every score difference and head-to-head margin. They add a five-star rating to Vanilla alone. That can decide a [tiebreak](../../01_Learn/Tie_Breaking_STAR/README.md) even when the two finalists stay tied on stars and votes.
 
 ## The parallel in ranked methods
 
