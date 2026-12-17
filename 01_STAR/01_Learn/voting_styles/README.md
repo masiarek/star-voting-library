@@ -1,35 +1,36 @@
 # The STAR Ballot — and every legal way to fill it out
 
-**Level: 101 · for voters**
+[Try one score](#how-many-stars-should-i-give) · [See a filled ballot](#what-the-ballot-looks-like) · [Browse 13 voting styles](#the-style-gallery-thirteen-voters-thirteen-legal-ballots)
 
-*One ballot, scored 0–5. This page shows what a STAR ballot actually looks like, then the gallery of legal ways to fill it out — from a plain choose-one vote to a fully expressive spread — and what each one says to the count. There is no wrong way to fill out a STAR ballot. Thirteen named styles here; [the ballot itself allows 4,650](#is-that-all-of-them).*
+## How many stars should I give?
 
----
+Score each choice from **0 to 5**. Give 5 to a favorite, 0 to a choice you don’t support and a score in between to show how much you like the others. You can use a score more than once.
+
+**Open [Snacks in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks&report=steps).** On the first ballot, leave Popcorn at 5 and Chips at 1. Change only Pretzels. What happens in the **Prefers** column?
+
+| Pretzels on ballot 1 | Pretzels total | Ballot 1 prefers |
+|---|---:|---|
+| 4 stars to start | 10 | Popcorn |
+| 1 star | 7 | Popcorn |
+| 5 stars | 11 | Equal |
+
+**Why does Popcorn get one vote either way?** The stars help decide which two choices reach the [automatic runoff](../the_count/STAR_Automatic_Runoff.md). Here Popcorn has 14 stars and Chips has 3, so Popcorn and Pretzels advance every time. The first ballot counts once for Popcorn whenever it scores Popcorn higher.
+
+At **5 and 5**, both finalists get five stars. That ballot gives neither a runoff vote. The result changes from 4–0 to 3–0 with one ballot showing **Equal Support**. Use **Undo** to go back one change.
+
+The Lab shows a number for every choice. In the paper examples below, an empty row counts as zero.
 
 ## What the ballot looks like
 
-STAR uses a **5-star ballot**: you give every candidate an independent score from 0 to 5, exactly like rating movies or restaurants. Here is a finished one — this voter gave their favorite (Andre) a 5, their last choice (Ella) a 0, and scored everyone else honestly in between:
+Here Andre gets 5 stars and Ella gets 0. Carmen and David both get 4. If they face each other in the runoff, this voter has given them equal support.
 
 <img src="../../../07_Concepts/img/star_ballot_example.png" width="460" alt="A filled-in STAR ballot: five candidates scored 0–5 stars — Andre 5, Blake 1, Carmen 4, David 4, Ella 0. Instructions at top: give your favorite(s) five stars, your last choice(s) zero, equal scores allowed, blanks receive zero. Footer: the two highest-scoring candidates are finalists and your full vote goes to the finalist you prefer.">
 
-The instructions printed on it are the whole method:
-
-- Give your **favorite(s) five stars**.
-- Give your **last choice(s) zero stars** — or just leave them blank.
-- **Show preference order and level of support** — order *and* strength, on one ballot.
-- **Equal scores indicate no preference.**
-- **Those left blank receive zero stars.**
-
-Two of those rules do most of the work on this page:
-
-- **Equal scores are allowed.** Two candidates can both get a 5 (or a 0). You're never forced to invent a difference you don't feel.
-- **Skipping is allowed.** A candidate you leave blank simply counts as 0 — skipping can't spoil anything. On a **digital** ballot there is no way to mis-mark at all, since each row takes one score. On **paper** exactly one error is possible: marking *two bubbles in the same row*, which spoils **that candidate's score** (counted 0) — not the ballot. Even then the damage is *contained to one candidate*, where a ranked-ballot overvote can stop the count for the whole ballot from that rank on. See [running a paper-ballot demo](../hands_on/running_a_paper_ballot_demo.md).
-
-Because each score stands alone, filling the ballot out is quick: give your favorite a 5, your least favorite a 0, then place everyone else relative to those two. You never have to hold the whole field in your head at once — even in a 20-candidate race you're only ever comparing a candidate against your two anchors. (Contrast a ranked ballot, where each slot means re-scanning everyone you haven't ranked yet.)
+You can give two choices the same score even if they both deserve a 5. If you prefer one, scoring it higher shows which one you would back in a runoff between the two. For paper instructions, see [running a paper-ballot demo](../hands_on/running_a_paper_ballot_demo.md).
 
 ## The style gallery — thirteen voters, thirteen legal ballots
 
-Thirteen ways people fill out that same ballot — same five candidates, every one legal, every one counted. They're ordered so that styles you might mistake for each other sit side by side: a bullet vote next to the partial ballot that looks identical, a slate next to the threshold that marks the same bubbles, the full range next to the compressed one. **Click any style for its own page:** what the ballot says, when it fits, the honest trade-off, and how that exact ballot fared in a real election.
+Start with [a strong second choice](decent_backup.md) and [a slight preference](not_much_of_a_backup.md). Both voters give Carmen 5. One gives Ella 4 and the other gives her 1. Choose any style name below to see how that ballot counts.
 
 | Ballot | Style | What the voter is saying |
 |---|---|---|
@@ -47,14 +48,9 @@ Thirteen ways people fill out that same ballot — same five candidates, every o
 | <img src="img/style_anyone_but.png" width="190" alt="Anyone-but ballot: everyone 5 except Blake, who is left blank"> | **[Anyone But…](anyone_but.md)** | "Anyone but Blake." |
 | <img src="img/style_protest_vote.png" width="190" alt="Protest ballot: Blake 1, everyone else blank"> | **[Protest Vote](protest_vote.md)** | "I dislike them all; Blake is the least bad." |
 
-Every one of these is legal, none can spoil the ballot, and none carries secret extra weight. Four things are worth knowing before you pick one:
+**Can a backup score change who wins?** Yes. Giving Ella 4 leaves Carmen’s 5 intact. It can help Ella reach the runoff, where other voters may prefer her to Carmen. If they both advance, your 5 for Carmen still gives Carmen your runoff vote. See [how a second choice can affect the result](../properties_and_limits/STAR_honest_limits.md).
 
-- **A backup score can never hurt your favorite.** The 4 you give your second choice does nothing to your favorite's 5 in the scoring round, so honest rating is also the smart rating — you never have to exaggerate or hold back.
-- **Scoring both finalists the same forfeits the runoff.** That ballot lands as [Equal Support](../the_count/STAR_Automatic_Runoff.md) — it still helped choose the finalists, it just voices no preference between them. It's the price the Exaggerated Compromise pays for its insurance, and the standing risk in Approval-style and Partisan ballots. The fix is one mark: favorite 5, next-best 4.
-- **A blank is a zero, not an abstention.** A Partial Ballot's empty rows count against candidates the voter may simply never have heard of. Score an unknown candidate in the middle if that's what you actually mean.
-- **A ballot with no gaps has no voice.** Give everyone the same score and you've cast the Null Ballot — the one style here that cannot affect any election, ever.
-
-None of that makes any of them *wrong* ballots; it makes them ballots whose consequences are worth knowing before you cast one. The per-style pages hold the full discussion: the fine print on backups, where equal scores land, why the ranked style volunteers a constraint the ballot doesn't impose, and how quiet a protest vote really is.
+**What if every score is the same?** Each choice gains the same number of stars and the ballot expresses no preference between any pair. A blank row in these examples gives that choice 0. See [how blanks are recorded](#blanks-and-what-they-mean).
 
 ## The gallery, run as real elections
 
@@ -124,13 +120,11 @@ Full report: [`03c_c6_b8_style-gallery_tabulated.txt`](../../02_Examples/cases/c
 
 ## Is that all of them?
 
-No — and it isn't close. Thirteen is a gallery of recognizable habits, not an inventory of the possibilities.
+The 13 styles are examples. Five choices with six possible scores each give **6⁵ = 7,776** filled ballots.
 
-Count the actual space. Five candidates, each scored 0–5 independently, gives **6⁵ = 7,776** legal ballots. Many of those are the same vote wearing different numbers, though: adding the same amount to every row raises every candidate's total equally, so it changes no ranking in the scoring round, and it moves no gap, so it changes nothing in the runoff either. Only the *differences* between your scores do any work. Collapse each ballot to its differences — slide it down until your lowest score is 0 — and the count of genuinely distinct ballots is
+For an optional counting puzzle, group ballots by the **gaps between scores**. Subtract the lowest score on a ballot from every score. This leaves at least one zero and preserves every point difference and every head-to-head preference. There are **6⁵ − 5⁵ = 4,651** patterns with at least one zero. Set aside the [all-equal pattern](null_ballot.md) and **4,650** patterns express some preference.
 
-**6⁵ − 5⁵ = 7,776 − 3,125 = 4,651**
-
-and one of those is the [Null Ballot](null_ballot.md), which says nothing. So a five-candidate STAR ballot has **4,650 meaningfully different things it can say** — each of which differs from every other in at least one election.
+**Keep the original scores for a count.** Shifting 5 and 4 down to 4 and 3 keeps the one-star gap but removes a five-star rating. That can matter under a [five-star tiebreak](../Tie_Breaking_STAR/tie_breaking.md#the-ladder-both-rounds).
 
 ```python
 from itertools import product
@@ -139,11 +133,7 @@ distinct = {tuple(s - min(b) for s in b) for b in ballots}
 print(len(ballots), len(distinct), len(distinct) - 1)  # 7776 4651 4650
 ```
 
-Two things follow, and they pull in opposite directions in a way worth sitting with.
-
-The space is enormous, so **any list of styles is a teaching device**, not a taxonomy — the thirteen here were chosen because voters recognize themselves in them, not because they partition anything. Several overlap in their marks and differ only in the voter's reason: [Partisan](partisan.md) and [Approval-style](approval_style.md) can produce the identical ballot from a team loyalty and a quality threshold; [Traditional](traditional.md) and the [Partial Ballot](partial_ballot.md) can be the same marks made by decision and by ignorance. The count cannot tell those apart, which is the honest reason the styles are described by intent rather than by pattern.
-
-And yet the ballot is small enough to hold in your head. The instructions printed on it — favorite 5, last choice 0, equal scores allowed, blanks are zeros — reach all 4,650 of those ballots without a single extra rule, and the [Equally Weighted Vote](../properties_and_limits/equally_weighted_vote.md) means no corner of that space out-muscles another. You are never picking a style. You are just answering, five times, how much you like someone.
+The same marks can reflect different reasons. [Partisan](partisan.md) and [Approval-style](approval_style.md) voters may both give the same three choices 5 stars. One supports a team and the other finds all three acceptable. You can read the scores from a ballot, but only the voter knows why they chose them.
 
 ## Blanks, and what they mean
 

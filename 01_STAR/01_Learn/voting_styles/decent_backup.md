@@ -19,7 +19,7 @@
 
 ## The trade-off, honestly
 
-Here's the part worth saying carefully. **In the scoring round, the 4 can never hurt Carmen** — her 5 is a 5 no matter what else you mark; scores are independent. What the 4 does do: it helps Ella climb — possibly past a candidate you scored 0, and that's exactly what you asked it to do. And *if Carmen and Ella both reach the [runoff](../the_count/STAR_Automatic_Runoff.md)*, your ballot says "Carmen over Ella, but Ella is fine" — the 5-vs-4 gap is a full vote for Carmen in that head-to-head. The backup only "costs" you anything in the one scenario where it also just saved your election. The fine print, stated fairly: [STAR's honest limits](../properties_and_limits/STAR_honest_limits.md).
+Giving Ella 4 leaves Carmen’s 5 unchanged. Those four points could put Ella into the top two, which can change who wins. If Carmen and Ella both reach the [automatic runoff](../the_count/STAR_Automatic_Runoff.md), your ballot backs Carmen because 5 is higher than 4. Other voters could still elect Ella. [Explore the trade-off](../properties_and_limits/STAR_honest_limits.md).
 
 ## This exact style in a real election
 
