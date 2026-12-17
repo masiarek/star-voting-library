@@ -157,7 +157,7 @@ def _ballot(code, question, choices, race, candidate, explicit, web):
 </table>
 {rule}{sit_out}
 <h2>Score Then Automatic Runoff</h2>
-<p>Add the stars for each choice. The two highest totals advance. When comparing those finalists on a sheet, give one vote to the higher score. Equal scores give neither finalist a vote.</p>
+<p>The two choices with the most stars advance. Your runoff vote goes to the finalist you scored higher. <strong>Equal scores count as equal support.</strong> If you give both finalists 5, each gets 5 stars and your ballot shows no preference between them in the runoff.</p>
 <p class="end">Practice only. Use fictional preferences. Return your sheet to the teacher.</p>
 </article>"""
 
@@ -174,6 +174,7 @@ def render(code, question, choices, copies=1, *, race=False, candidate="off", ex
     credit = ""
     if web:
         credit = """<footer class="help">
+<a href="https://masiarek.github.io/star-voting-library/01_STAR/04_Real_Elections/abstain_bugs/bv11_6xhfp8_full_equal_support.html" target="_blank" rel="noreferrer">What if everyone gives both finalists 5 stars?</a><br>
 This classroom ballot comes from the <a href="https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/tools_adam/room_ballot.py" target="_blank" rel="noreferrer">STAR Voting Library</a>.
 For more printable ballot designs, see Equal Vote’s <a href="https://github.com/Equal-Vote/bettervoting-typst" target="_blank" rel="noreferrer">BetterVoting templates on GitHub</a>.
 </footer>"""
