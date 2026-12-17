@@ -8,9 +8,18 @@ Explore STAR Voting with practice ballots and counts you can check by hand.
 **STAR** means **Score Then Automatic Runoff**. Both rounds use the same ballot.
 
 1. **Score.** Give each candidate 0 to 5 stars. You can give several candidates the same score. A blank counts as zero. The two candidates with the most stars become finalists.
-2. **Runoff.** Your ballot gives one vote to the finalist you scored higher. Equal scores give neither finalist a vote. The finalist with more votes wins.
+2. **Runoff.** Your ballot gives one vote to the finalist you scored higher. Matching scores show equal support. Both finalists keep their stars. The finalist with more votes wins.
 
-**[Try a STAR ballot](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks)** · [Follow a lunch vote](01_STAR/01_Learn/STAR_start_here.md)
+<div class="star-practice" markdown="1">
+
+- **[STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks&report=steps)**<br>
+  Practice on your own. Change a score and watch the count update.
+- **[STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/)**<br>
+  Practice together. Start a poll or join with a room code.
+
+</div>
+
+[Follow a lunch vote](01_STAR/01_Learn/STAR_start_here.md) · [Print a sample ballot](https://star-voting-room.mobileoleander3.chatgpt.site/classroom)
 <!-- --8<-- [end:what-this-is] -->
 
 <!-- --8<-- [start:below-hero] -->
@@ -76,7 +85,7 @@ The four pet examples use method-specific ballots. With a file argument, `compar
 
 ## The YAML election file
 
-[YAML](YAML_library/README.md) is a text format for storing an example election. In [this three-voter example](01_STAR/02_Examples/cases/cases_pages/bv2187_qrw6wb_ann-bob-cal.md), each row below the names is one ballot. Read across to see how one voter scored Ann, Bob and Cal.
+[YAML](YAML_library/README.md) is a text format for storing an example election. [Check a practice file in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html#practice-file) or [see which files work in each tool](YAML_library/README.md#practice-files). In [this three-voter example](01_STAR/02_Examples/cases/cases_pages/bv2187_qrw6wb_ann-bob-cal.md), each row below the names is one ballot. Read across to see how one voter scored Ann, Bob and Cal.
 
 ```yaml
 voting_method: STAR

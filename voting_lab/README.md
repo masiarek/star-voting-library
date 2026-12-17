@@ -6,7 +6,7 @@ Edit fictional ballots in your browser and see how the count changes. You can st
 
 **[Open the STAR ice cream election](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise)** or [follow the same five ballots on paper](../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md).
 
-In [STAR Voting](../01_STAR/01_Learn/STAR_start_here.md), you give each choice 0 to 5 stars. STAR stands for **Score Then Automatic Runoff**. The two choices with the most stars become finalists. Each ballot then gives one vote to the finalist it scored higher. Equal scores give neither a vote.
+In [STAR Voting](../01_STAR/01_Learn/STAR_start_here.md), you give each choice 0 to 5 stars. STAR stands for **Score Then Automatic Runoff**. The two choices with the most stars become finalists. Each ballot then gives one vote to the finalist it scored higher. Matching scores show equal support in the runoff. Both scores count toward the star totals.
 
 1. Add the stars for each flavor. Which two reach the runoff?
 2. On ballots 2 and 3, compare just those two flavors. Which one gets each vote?
@@ -43,6 +43,8 @@ Each lab opens with its own invented ballots. Changing methods can change what v
 
 ## Practice with a group
 
-A [STAR Voting Room](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/room.html) lets a group try the same poll on different devices. Use fictional choices and practice votes only. A room allows repeat voting, and a small group may be able to infer who voted how.
+[Start or join a STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/) to try the same poll on different devices. [The Room guide](../01_STAR/02_Examples/voting_lab/room.html) covers setup, closing and checking the result. Use fictional choices and practice votes only. A room allows repeat voting, and a small group may be able to infer who voted how.
+
+To start with your own fictional scores, [check a file in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html#practice-file) or [preview a batch in the Room](https://star-voting-room.mobileoleander3.chatgpt.site/#practice-file). See the [file guide](../YAML_library/README.md#practice-files) for examples.
 
 For an offline exercise, [print and count paper ballots](../01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md).

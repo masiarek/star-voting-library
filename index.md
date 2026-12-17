@@ -23,7 +23,7 @@ hide:
 
 <details>
 <summary>If Carmen and David are finalists, where does this voter’s runoff vote go?</summary>
-<p>Neither gets it. Both received 4 stars, so this voter expressed equal support. The 4 stars for each still counted in the first round.</p>
+<p>This ballot shows equal support. Carmen and David each get 4 stars in the scoring round. The voter shows no preference between them in the runoff.</p>
 </details>
 
 </div>

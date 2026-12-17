@@ -36,6 +36,38 @@
   outline-offset: 0.13rem;
 }
 
+/* The two practice links stay usable as a simple list in the GitHub README. */
+.md-typeset .star-practice ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.6rem;
+  margin: 1em 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .star-practice ul li {
+  position: relative;
+  margin: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-top: 0.16rem solid var(--md-typeset-a-color);
+  border-radius: 0.3rem;
+  line-height: 1.4;
+}
+.star-practice a {
+  display: inline-block;
+  margin-bottom: 0.24rem;
+  font-size: 1.06em;
+}
+.star-practice a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.star-practice li:is(:hover, :focus-within) {
+  background: var(--md-default-fg-color--lightest);
+}
+
 /* The ballot keeps its aspect ratio and moves below the lesson on phones. */
 .star-hero {
   display: grid;
