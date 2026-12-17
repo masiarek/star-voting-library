@@ -6,12 +6,11 @@ Most of this repo is about picking **one** winner well. This shelf zooms out: ho
 
 ---
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/electoral_systems_farrell.jpg" width="130" alt="Cover of Electoral Systems by David Farrell"></td>
-<td valign="top">
+<div class="book-entry" id="electoral-systems-farrell" markdown="1">
 
-### Electoral Systems: A Comparative Introduction — David M. Farrell (2001; 2nd ed. 2011)
+## Electoral Systems: A Comparative Introduction — David M. Farrell (2001; 2nd ed. 2011)
+
+<img src="img/electoral_systems_farrell.jpg" width="130" loading="lazy" alt="Cover of Electoral Systems by David Farrell">
 
 The standard survey course in a book: plurality, majority (including the alternative vote / IRV), list-PR, and the single transferable vote, each with real-country evidence and a fair accounting of consequences. If you want *one* book on how the world's actual systems work and differ, this is it.
 
@@ -19,16 +18,13 @@ The standard survey course in a book: plurality, majority (including the alterna
 
 **In this repo:** [electing more than one](../topics/electing_more_than_one.md) · [two-party dominance](../topics/two_party_dominance.md) · [STV vs. proportional STAR](../../method_comparisons/stv_vs_star_pr/README.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/patterns_of_democracy_lijphart.jpg" width="130" alt="Cover of Patterns of Democracy by Arend Lijphart"></td>
-<td valign="top">
+<div class="book-entry" id="patterns-of-democracy-lijphart" markdown="1">
 
-### Patterns of Democracy — Arend Lijphart (1999; 2nd ed. 2012)
+## Patterns of Democracy — Arend Lijphart (1999; 2nd ed. 2012)
+
+<img src="img/patterns_of_democracy_lijphart.jpg" width="130" loading="lazy" alt="Cover of Patterns of Democracy by Arend Lijphart">
 
 *Government Forms and Performance in Thirty-Six Countries.* The standard empirical comparison of **majoritarian** against **consensus** democracy. Lijphart places 36 democracies (1945–2010 in the second edition) on two dimensions — executives-and-parties, federal-and-unitary — and then asks the question most comparisons dodge: which pattern actually *performs* better, on representation, on economic management, and on what he calls the kinder, gentler qualities.
 
@@ -36,16 +32,13 @@ The standard survey course in a book: plurality, majority (including the alterna
 
 **In this repo:** [Two-party dominance](../topics/two_party_dominance.md) · [electing more than one](../topics/electing_more_than_one.md) · [proportional STAR](../../03_STAR_PR/01_Learn/README.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/politics_of_electoral_systems_gallagher_mitchell.jpg" width="130" alt="Cover of The Politics of Electoral Systems edited by Michael Gallagher and Paul Mitchell"></td>
-<td valign="top">
+<div class="book-entry" id="politics-of-electoral-systems-gallagher-mitchell" markdown="1">
 
-### The Politics of Electoral Systems — Michael Gallagher & Paul Mitchell (eds.) (2005)
+## The Politics of Electoral Systems — Michael Gallagher & Paul Mitchell (eds.) (2005)
+
+<img src="img/politics_of_electoral_systems_gallagher_mitchell.jpg" width="130" loading="lazy" alt="Cover of The Politics of Electoral Systems edited by Michael Gallagher and Paul Mitchell">
 
 One chapter per country, each written by a specialist on that country: how its rules actually work, and what they do to parties, candidates, and campaigns in practice. Where Farrell gives you the thematic tour, this gives you the case studies at depth — the book to reach for when someone asks "but how does that work in Ireland / Germany / Japan?"
 
@@ -53,16 +46,13 @@ One chapter per country, each written by a specialist on that country: how its r
 
 **In this repo:** [Electing more than one](../topics/electing_more_than_one.md) · [STV vs. proportional STAR](../../method_comparisons/stv_vs_star_pr/README.md) · [RCV-IRV](../../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/behind_the_ballot_box_amy.jpg" width="130" alt="Cover of Behind the Ballot Box by Douglas Amy"></td>
-<td valign="top">
+<div class="book-entry" id="behind-the-ballot-box-amy" markdown="1">
 
-### Behind the Ballot Box: A Citizen's Guide to Voting Systems — Douglas J. Amy (2000)
+## Behind the Ballot Box: A Citizen's Guide to Voting Systems — Douglas J. Amy (2000)
+
+<img src="img/behind_the_ballot_box_amy.jpg" width="130" loading="lazy" alt="Cover of Behind the Ballot Box by Douglas Amy">
 
 Exactly what the subtitle says — the most accessible *civic* book on the shelf. Amy walks a general reader through how different systems shape representation, turnout, and fairness, in plain language and with a reformer's eye.
 
@@ -70,16 +60,13 @@ Exactly what the subtitle says — the most accessible *civic* book on the shelf
 
 **In this repo:** [two-party dominance](../topics/two_party_dominance.md) · [wasted votes](../topics/wasted_votes.md) · [proportional representation](../../03_STAR_PR/01_Learn/README.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"><img src="img/fair_representation_balinski_young.jpg" width="130" alt="Cover of Fair Representation by Balinski and Young"></td>
-<td valign="top">
+<div class="book-entry" id="fair-representation-balinski-young" markdown="1">
 
-### Fair Representation: Meeting the Ideal of One Man, One Vote — Michel L. Balinski & H. Peyton Young (1982; 2nd ed. 2001)
+## Fair Representation: Meeting the Ideal of One Man, One Vote — Michel L. Balinski & H. Peyton Young (1982; 2nd ed. 2001)
+
+<img src="img/fair_representation_balinski_young.jpg" width="130" loading="lazy" alt="Cover of Fair Representation by Balinski and Young">
 
 The definitive book on **apportionment** — how a fixed number of seats gets divided among states or parties by population — and the **readable** one, which is why it sits before Pukelsheim below rather than after him. Balinski and Young tell the story of how the United States argued about this for two centuries — Jefferson against Hamilton, Webster, the Alabama paradox of 1880, the Oklahoma paradox of 1907 — and build the mathematics out of that narrative rather than the other way round. It is the source of the **Balinski–Young impossibility theorem**: no apportionment rule can both stay within quota and avoid all the paradoxes. Pukelsheim, who cites it throughout, says it tells the tale "in a vivid and enlightening manner" — a generous verdict from the man who wrote the technical version instead.
 
@@ -89,16 +76,11 @@ The definitive book on **apportionment** — how a fixed number of seats gets di
 
 **In this repo:** [the math behind proportional STAR](../../03_STAR_PR/01_Learn/STAR_PR/the_math_behind_proportional_star.md) · [what "proportional" actually means](../../03_STAR_PR/01_Learn/what_proportional_means.md) · [electing more than one](../topics/electing_more_than_one.md)
 
-</td>
-</tr>
-</table>
+</div>
 
-<table>
-<tr>
-<td width="150" valign="top"></td>
-<td valign="top">
+<div class="book-entry" id="apportionment-pukelsheim" markdown="1">
 
-### Proportional Representation: Apportionment Methods and Their Applications — Friedrich Pukelsheim (2nd ed. 2017)
+## Proportional Representation: Apportionment Methods and Their Applications — Friedrich Pukelsheim (2nd ed. 2017)
 
 The definitive mathematical treatment of the problem underneath every proportional system: given each group's claim, how do you turn fractions into whole seats *fairly*? Pukelsheim builds the whole apparatus — rounding rules, the split between **quota methods** ("divide and rank") and **divisor methods** ("divide and round"), seat bias, and the classical paradoxes (Alabama, population, new-states, no-show) — then applies it to real European Parliament and Bundestag elections. Chapter 16 is a biographical digest of the people whose names the vocabulary carries: Hare, Droop, Hagenbach-Bischoff, D'Hondt, Sainte-Laguë, Jefferson, Webster.
 
@@ -120,9 +102,7 @@ Mostly skip chapters 1, 6, 12 and 13 (country-specific party-list law). Chapters
 
 **In this repo:** [the math behind proportional STAR](../../03_STAR_PR/01_Learn/STAR_PR/the_math_behind_proportional_star.md) · [what "proportional" actually means](../../03_STAR_PR/01_Learn/what_proportional_means.md) · [glossary — apportionment vocabulary](../GLOSSARY.md)
 
-</td>
-</tr>
-</table>
+</div>
 
 ---
 

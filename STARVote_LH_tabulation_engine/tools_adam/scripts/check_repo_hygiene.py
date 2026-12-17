@@ -373,6 +373,11 @@ _ATX = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _EXPLICIT_ID = re.compile(r"\{#([\w-]+)\}|\{:\s*#([\w-]+)")  # {#id} / {: #id }
 
 
+# Stable fragments for book entries and links kept after heading changes.
+_HTML_ANCHOR = re.compile(
+    r"""(?i)<(?:a|div|span)\b[^>]*?\sid\s*=\s*(["'])([^"'\s>]+)\1""")
+
+
 def _slugify(value, sep="-"):
     """Python-Markdown's default `toc` slugify — what MkDocs uses to mint ids."""
     value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
@@ -384,7 +389,7 @@ _ANCHOR_CACHE = {}
 
 
 def _page_anchors(path):
-    """The set of anchor slugs a rendered .md page exposes (heading ids), with
+    """Explicit HTML anchors and heading IDs of a rendered .md page, with
     Python-Markdown's duplicate-heading suffixing (`slug`, `slug_1`, `slug_2`…)."""
     if path in _ANCHOR_CACHE:
         return _ANCHOR_CACHE[path]
@@ -394,7 +399,9 @@ def _page_anchors(path):
     except OSError:
         _ANCHOR_CACHE[path] = anchors
         return anchors
-    for line in _FENCED.sub("", text).splitlines():
+    text = _HTML_COMMENT.sub("", _FENCED.sub("", text))
+    anchors.update(m.group(2) for m in _HTML_ANCHOR.finditer(_INLINE_CODE.sub("", text)))
+    for line in text.splitlines():
         m = _ATX.match(line)
         if not m:
             continue
@@ -417,7 +424,7 @@ def _page_anchors(path):
 
 def check_anchors():
     """Return sorted [(md_file, raw_link, suggestion)] for every relative link
-    whose #anchor matches no heading on the (existing) target page. `suggestion`
+    whose #anchor matches no heading or explicit HTML ID on the target page. `suggestion`
     is the hyphen-collapsed anchor when that one *would* resolve, else None."""
     from urllib.parse import unquote
     broken = []
@@ -1772,7 +1779,7 @@ def main(argv):
             print(line)
     bad_anchors = check_anchors()
     if not bad_anchors:
-        print("repo-hygiene: ✓ every #anchor link points at a real heading.")
+        print("repo-hygiene: ✓ every #anchor link points at a heading or an explicit HTML ID.")
     else:
         rc = 1
         print(f"repo-hygiene: ⚠️  links to nonexistent #anchors ({len(bad_anchors)}) — "

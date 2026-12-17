@@ -657,11 +657,11 @@ def _probe(tmp_path, files):
     return mod
 
 
-def test_every_anchor_link_points_at_a_real_heading():
+def test_every_anchor_link_has_a_destination():
     mod = _load_hygiene()
     broken = mod.check_anchors()
     assert not broken, (
-        f"{len(broken)} link(s) whose #anchor matches no heading:\n" +
+        f"{len(broken)} link(s) whose #anchor matches no heading or HTML ID:\n" +
         "\n".join(f"  {f}  ->  ({raw})" + (f"   did you mean #{fix}?" if fix else "")
                   for f, raw, fix in broken)
     )
@@ -676,6 +676,30 @@ def test_anchor_check_is_not_vacuous(tmp_path):
     assert [h[1] for h in hits] == ["b.md#no-such-heading"], (
         f"exactly the dangling anchor must be caught, got {hits}"
     )
+
+
+def test_explicit_html_destinations_must_be_visible_in_the_rendered_page(tmp_path):
+    targets = ["entry", "old", "fenced", "comment", "inline", "metadata"]
+    mod = _probe(tmp_path, {
+        "a.md": "\n".join(f"[{t}](b.md#{t})" for t in targets),
+        "b.md": """<div class="book-entry" id="entry" markdown="1">
+
+## A book
+
+</div>
+
+<a id='old'></a>
+```html
+<div id="fenced"></div>
+```
+<!-- <div id="comment"></div> -->
+`<span id="inline"></span>`
+<div data-id="metadata"></div>
+""",
+    })
+    assert {raw for _, raw, _ in mod.check_anchors()} == {
+        "b.md#fenced", "b.md#comment", "b.md#inline", "b.md#metadata",
+    }
 
 
 def test_every_level_tag_uses_the_canonical_shape():
