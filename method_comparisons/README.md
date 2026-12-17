@@ -1,6 +1,16 @@
 # method_comparisons — same ballots, different methods
 
-The library's crown jewels: teaching sets where the *contrast between methods* is the lesson. Each set keeps its matched files together — splitting them into per-method folders would destroy the pedagogy.
+## Start here · Same voters, three ways to count
+
+[**Try nine voters in the Voting Lab**](https://masiarek.github.io/star-secure-spec/phase1/play.html?v=compare-1#compare-nine). Each voter gives their favorite 5 stars, their second choice 3 and their last choice 1. The ranked methods use that order. You can follow all three counts side by side.
+
+- **[STAR](../01_STAR/01_Learn/the_count/STAR_Automatic_Runoff.md)** adds the stars. The two highest scorers face each other, and each ballot backs the finalist it rated higher.
+- **[Ranked Robin](../05_Ranked_Robin/01_Learn/ranked_robin.md)** compares every pair. The candidate who wins the most matchups takes the seat. A draw counts as half a win for each.
+- **[Instant runoff (IRV)](../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md)** counts first choices. If nobody has more than half the active votes, the candidate with the fewest drops out. Those votes move to the next remaining choice. Repeat until someone wins.
+
+[Add two voters](https://masiarek.github.io/star-secure-spec/phase1/play.html?v=compare-1#compare-eleven) and see who drops out first. Then [try equal favorites](https://masiarek.github.io/star-secure-spec/phase1/play.html?v=compare-1#compare-equal) or [change the stars without changing the rankings](https://masiarek.github.io/star-secure-spec/phase1/play.html?v=compare-1#compare-scores).
+
+## More comparisons
 
 | Set | The lesson |
 |---|---|
