@@ -72,6 +72,22 @@ def test_source_ballots_lh_and_bettervoting(lessons):
             matrix = lh.calculate_preference_matrix(names, ballots)
             for p in r["pairs"]:
                 assert matrix[names[p["a"]]][names[p["b"]]] == (p["left"], p["right"], p["equal"])
+        if key == "pets":
+            # Read the STAR source, since there is no additional ranked race.
+            raw = ROOT / "method_comparisons/pet_poll_four_methods/cases/bv2132_ykjjhy_pet_star.yaml"
+            header, *groups = yaml.safe_load(raw.read_text())["ballots"].splitlines()
+            assert names == header.split(",")
+            orders = []
+            for group in groups:
+                number, values = group.split(":")
+                scores = list(map(int, values.split(",")))
+                orders.extend([[sorted(scores, reverse=True).index(v)+1 for v in scores]] * int(number))
+            assert item["rows"] == orders
+            assert start["r"]["matrix"] == [[0, 9, 9], [13, 0, 15], [13, 7, 0]]
+            assert start["r"]["schulze"]["paths"] == [[0, 0, 0], [13, 0, 15], [13, 0, 0]]
+            assert [x["r"]["winner"] for x in (start, trial)] == [1, 1]
+            assert [x["irv"]["winner"] for x in (start, trial)] == [2, 0]
+            continue
         if key in ("empty", "schulze"):  # Local exercises with no BetterVoting export.
             continue
         stem = LAB.parent / item["source"]
@@ -113,7 +129,7 @@ def test_pref_voting_leader_sets(lessons):
         if key == "empty":
             continue
         item = case["item"]
-        if key == "schulze":
+        if key in ("schulze", "pets"):
             for result in case["results"]:
                 # Strict complete rankings make margins and winning votes order
                 # victories identically, so pref_voting is an independent check.

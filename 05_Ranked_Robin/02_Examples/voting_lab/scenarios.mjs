@@ -87,6 +87,15 @@ export const lessons = {
     action: 'Add Cleo › Anika › Beto', append: [2,3,1],
     after: 'Each still wins once. Cleo wins by three and loses by one, for a net margin of +2. The margins break the tie.'
   },
+  pets: {
+    title:'Pets · Why Cat wins', names:['Dog','Cat','Fish'], compare:true, pair:true,
+    rows:[...copies(9,1,2,3),...copies(7,3,2,1),...copies(6,3,1,2)],
+    replace:[...copies(9,1,2,3),...copies(7,3,2,1),...copies(6,2,1,3)],
+    question:'Why do Ranked Robin and Schulze choose Cat?',
+    lesson:'Read the 22 STAR ballots in order of preference. The 13 voters who like Cat or Fish best prefer Cat to Dog. Nine Dog fans join the six Cat fans to put Cat over Fish. No winning path can lead back to Cat.',
+    action:'Move Dog above Fish for the six Cat fans',
+    after:'Cat still beats both rivals. In instant runoff, Cat drops out first and all six votes now transfer to Dog, who wins 15–7.'
+  },
   schulze: {
     title: 'Cycle · Different winners',
     names: ['Adèle','Camille','Sophie'],

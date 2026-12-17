@@ -1,6 +1,6 @@
 import {add,el,params} from '../../../voting_lab/practice.mjs?v=4';
 import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=2';
-import {lessons} from './scenarios.mjs?v=2';
+import {lessons} from './scenarios.mjs?v=3';
 import {count,transcript,preference,instantRunoff,comparison} from './count.mjs?v=2';
 
 const pair = el('pair');
@@ -10,6 +10,7 @@ let expanded;
 let lines = [];
 
 function setup(item) {
+  el('pet-source').hidden = item!==lessons.pets;
   pair.replaceChildren();
   const {names} = item;
   names.forEach((a,i)=>names.slice(i+1).forEach(b=>pair.add(new Option(a+' vs '+b))));
