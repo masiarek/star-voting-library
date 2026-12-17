@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:#132f39;--quiet:#45606b;--bg:#f5f7f5;--panel:#fff;--line:#cddedc;--accent:#08695b;--wash:#e8f5f1;--on:#fff;--yes:#105f40;--ybg:#d9f5e4;--no:#9b371a;--nbg:#ffebe2}
+@media(prefers-color-scheme:dark){
+:root{--ink:#e9f0f7;--quiet:#b4c2d3;--bg:#0d1522;--panel:#152135;--line:#304159;--accent:#7fe0cc;--wash:#19333e;--on:#0b2927;--yes:#87e4ab;--ybg:#0c422e;--no:#ffa88b;--nbg:#512d27}
+}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+main,nav{max-width:1080px;width:94%;margin:auto}
+header{background:#102d38}
+nav,.controls,.filters,.key{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+nav{padding:15px 0}
+nav a{color:#e4f6f3;font-size:.9rem}
+nav a:first-child{font-weight:760;letter-spacing:-.5px;font-size:1.16rem;margin-right:auto;text-decoration:none}
+nav span{color:#ffc151}
+a{color:var(--accent);font-weight:630;text-underline-offset:3px}
+.eyebrow{margin:36px 0 8px;color:var(--accent);font:650 .8rem ui-monospace,monospace;letter-spacing:.095em}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.16}
+h1{font-size:clamp(2rem,4vw,3rem);margin:0}
+.lead{max-width:72ch;font-size:1.09rem;color:var(--quiet);margin:12px 0 20px}
+.note{padding:15px 20px;border-left:4px solid var(--accent);background:var(--wash);border-radius:5px}
+.controls{justify-content:space-between;margin-top:24px}
+.filters{gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;font-weight:640}
+.filters button{padding:8px 14px;font-size:.94rem;border-radius:8px}
+button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+button:hover,a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #e39424;outline-offset:3px}
+#amount,.key,.scope,.question small{font-size:.92rem;color:var(--quiet)}
+.key{gap:5px;margin:14px 0 5px}
+.key b:not(:first-child){margin-left:12px}
+.scope{margin:5px 0 14px}
+table{width:100%;border-spacing:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);table-layout:fixed}
+thead th{position:sticky;top:0;z-index:1;padding:17px 8px;line-height:1.25;background:#153643;color:#fff}
+thead th:first-child{width:48%;text-align:left;padding-left:24px;border-top-left-radius:13px}
+thead th:last-child{border-top-right-radius:13px}
+thead th:nth-child(3){background:#0f5651}
+td,tbody th{border-top:1px solid var(--line);text-align:center;padding:0}
+td:nth-child(3){background:var(--wash)}
+tr:last-of-type td:nth-child(3){border-radius:0 0 8px 8px}
+.question{display:block;width:100%;text-align:left;padding:17px 12px 17px 24px;font-weight:710;line-height:1.38}
+.question:before{content:'+';display:inline-block;color:var(--accent);width:1.4em}
+.question[aria-expanded=true]:before{content:'−'}
+.question small{display:block;font-weight:400;margin:5px 0 0 1.52em}
+.y,.n,.x{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;font:700 1.27rem/1 system-ui,sans-serif}
+.y{background:var(--ybg);color:var(--yes)}
+.n{background:var(--nbg);color:var(--no)}
+.x{border:1px dashed var(--quiet);color:var(--quiet)}
+.key b{width:1.45rem;height:1.45rem;font-size:1rem}
+.reason td{text-align:left;background:var(--bg);padding:18px 24px;border-left:4px solid var(--accent);overflow-wrap:anywhere}
+.reason p{max-width:80ch;margin:0 0 8px}
+.trial{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:14px}
+.trial h3{font-size:1rem;margin:0 0 5px;letter-spacing:0}
+.trial ol{margin:0;padding-left:1.45rem}
+.trial li+li{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+.trial code{display:block;font-size:.93rem;line-height:1.9;color:var(--quiet);word-spacing:.2em}
+#notes{margin:32px auto 60px;max-width:78ch}
+@media(max-width:680px){
+body{font-size:15px}
+nav{gap:7px 15px}
+nav a:first-child{flex-basis:100%}
+.eyebrow{margin-top:24px}
+.filters button{padding:8px;font-size:.86rem}
+thead th{font-size:.8rem;padding:14px 2px;overflow-wrap:anywhere}
+thead th:first-child{width:43%;padding-left:10px}
+.question{font-size:.94rem;padding:13px 6px 13px 9px;overflow-wrap:anywhere}
+.question:before{width:1em}
+.question small{margin:4px 0 0;font-size:.82rem}
+.key b:not(:first-child){margin-left:4px}
+.key{font-size:.79rem}
+.note,.reason td,.trial{padding:12px}
+}
+@media(max-width:440px){thead th:nth-child(2){width:22%}thead th:first-child{width:42%}thead th:last-child{width:15%}}

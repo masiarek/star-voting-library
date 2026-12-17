@@ -14,6 +14,8 @@
 
 [Add two voters](https://masiarek.github.io/star-secure-spec/phase1/play.html?v=compare-1#compare-eleven) and see who drops out first. Then [try equal favorites](https://masiarek.github.io/star-secure-spec/phase1/play.html?v=compare-1#compare-equal) or [change the stars without changing the rankings](https://masiarek.github.io/star-secure-spec/phase1/play.html?v=compare-1#compare-scores).
 
+[**Ranked Robin, Copeland and STAR**](robin_star/README.md) · [Compare 15 criteria with worked ballots](robin_star/compare.html). See where Schulze and Ranked Robin differ on a three-way cycle.
+
 ## More comparisons
 
 | Set | The lesson |

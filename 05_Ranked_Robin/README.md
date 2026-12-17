@@ -66,6 +66,8 @@ Want the whole count — the pairwise matrix, the [Smith set](../07_Concepts/top
 
 ### Compare the count with Condorcet PHP
 
+[**Is Copeland the same as Ranked Robin?**](../method_comparisons/robin_star/README.md) The [Condorcet.Vote guide](https://condorcet.vote/en/condorcet-ranking/copeland-method) and [Condorcet PHP documentation](https://docs.condorcet.io/gh/VotingMethods#copeland) use wins minus losses. Try [a three-way tie](02_Examples/voting_lab/play.html?scenario=schulze) where Ranked Robin and Schulze elect different winners or [compare 15 criteria with STAR](../method_comparisons/robin_star/compare.html).
+
 [Julien Boudry’s Condorcet PHP](https://github.com/julien-boudry/Condorcet) lets you try Copeland, Ranked Pairs and Schulze on the same rankings. For this example, choose [Copeland](https://github.com/julien-boudry/Condorcet/blob/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Algo/Methods/Copeland/Copeland.php#L24-L29) and compare the six head-to-head results first.
 
 **Why does Cara have 2 points here and +1 there?** She won twice and lost once. Condorcet PHP [subtracts losses from wins](https://github.com/julien-boudry/Condorcet/blob/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Algo/Tools/PairwiseStats.php#L50-L64). With three opponents each, double the Library score and subtract three. Ben, Cara, Ada and Dan go from 3, 2, 1, 0 to +3, +1, −1, −3. The order stays the same. If the leaders tie, check the tiebreak rules separately.

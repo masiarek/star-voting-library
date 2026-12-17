@@ -18,6 +18,8 @@ So use this table to *navigate to the worked cases*, not to crown a winner.
 
 ## The table
 
+[**Compare Ranked Robin, Copeland and STAR on 15 criteria**](../../method_comparisons/robin_star/compare.html). Filter to differences and open a row for the reasons and example ballots.
+
 Each **criterion name** links to an explanation of that criterion; where a cell's **✗ is itself a link** (blue), it opens a *runnable* election demonstrating that failure. (More below in [Watch the failures happen](#watch-the-failures-happen-runnable).)
 
 | Criterion | Approval | STAR | Ranked Robin | RCV-IRV |

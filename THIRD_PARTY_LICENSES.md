@@ -7,6 +7,7 @@ Everything — runtime, tooling, and vendored code — is permissive (MIT / BSD 
 
 | Project | Where | License | Notice file |
 |---------|-------|---------|-------------|
+| [Condorcet PHP](https://github.com/julien-boudry/Condorcet/tree/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Algo/Methods/Schulze) (Julien Boudry) | Schulze winning votes, adapted to JavaScript | MIT | Included in [schulze.mjs](05_Ranked_Robin/02_Examples/voting_lab/schulze.mjs) |
 | `starvote` (Larry Hastings) | `STARVote_LH_tabulation_engine/starvote/` | MIT | [`STARVote_LH_tabulation_engine/LICENSE`](STARVote_LH_tabulation_engine/LICENSE) |
 | `pyrankvote` (Jon Tingvold) | `06_Other/RCV_IRV/RCV_IRV_tabulation_engine/pyrankvote/` | MIT | [`LICENSE.txt`](06_Other/RCV_IRV/RCV_IRV_tabulation_engine/pyrankvote/LICENSE.txt) in its directory |
 | `tabulate` (Sergey Astanin and contributors) | `06_Other/RCV_IRV/RCV_IRV_tabulation_engine/tabulate/` | MIT | [`LICENSE`](06_Other/RCV_IRV/RCV_IRV_tabulation_engine/tabulate/LICENSE) in its directory |

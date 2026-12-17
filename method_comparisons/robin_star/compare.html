@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranked Robin, Copeland and STAR · Voting criteria</title>
+<link rel="stylesheet" href="compare.css">
+<script type="module" src="table.mjs"></script>
+</head>
+<body>
+<header><nav><a href="../../index.html"><span>★</span> STAR Voting Library</a><a href="../../05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=schulze">Ranked Robin Lab ↗</a><a href="https://masiarek.github.io/star-secure-spec/phase1/play.html#compare-cycle">STAR Lab ↗</a></nav></header>
+<main>
+<p class="eyebrow">SINGLE WINNER &nbsp; / &nbsp; VOTING CRITERIA</p>
+<h1>What does each method guarantee?</h1>
+<p class="lead">Copeland and Ranked Robin compare every pair. STAR adds scores, then compares the two highest scorers. Select any row to see why a rule holds or count a case where it fails.</p>
+<div class="note"><strong>Where Ranked Robin differs</strong> &nbsp; In a three-way cycle, Copeland can leave all three tied. Our Ranked Robin rule adds victory and defeat margins to separate them. <a href="index.html">See the 100 ballots →</a></div>
+<section aria-label="Compare voting methods">
+<div class="controls">
+<div class="filters" role="group" aria-label="Show criteria"><button aria-pressed="true">All criteria</button><button aria-pressed="false">Differences</button><button aria-pressed="false">With ballots</button></div>
+<div id="amount" role="status"></div>
+</div>
+<p class="key"><b class="y">✓</b> Guaranteed <b class="n">×</b> Can fail <b class="x">—</b> Outside the definition</p>
+<p class="scope" id="scope">One seat, before any draw. STAR assumes a clear finalist cutoff and runoff. Resolvability uses its own model. A failure shows a possibility, never its frequency.</p>
+<noscript>Enable JavaScript for the interactive rows or <a href="../../07_Concepts/topics/criteria_at_a_glance.html">read the Library’s criteria guide</a>.</noscript>
+<table aria-label="Voting criteria" aria-describedby="scope">
+<thead><tr><th scope="col">Criterion</th><th scope="col">Copeland</th><th scope="col">Ranked Robin</th><th scope="col">STAR</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+</section>
+<section id="notes">
+<h2>How to read the results</h2>
+<p><strong>Copeland</strong> uses wins minus losses and shares first place. <strong>Ranked Robin (RR)</strong> here means the Library’s count with half a point for a draw, then net margins among tied leaders and, if needed, against everyone. Results stop before any final draw. Equal ranks contribute to neither side. Unranked choices tie at the bottom.</p>
+<p><strong>STAR</strong> means Score Then Automatic Runoff. Higher scores imply stronger preferences in each comparison. “First” and “last” mean strictly above or below all rivals on that ballot, even if the voter used only part of the 0–5 scale. For a strict claim about winners, the examples avoid tied cutoffs and tied runoffs.</p>
+<p>These are mathematical checks of specified rules. The examples use invented ballots. The three-candidate model in the tie row is one way to study chance. A count of checkmarks gives no measure of how well a method suits a group.</p>
+<h2>Definitions and further reading</h2>
+<ul>
+<li><a href="index.html">Copeland scoring and Ranked Robin tiebreaks</a> · <a href="https://condorcet.vote/en/condorcet-ranking/copeland-method">Condorcet.Vote’s Copeland rule</a></li>
+<li><a href="../../07_Concepts/topics/criteria_at_a_glance.html">Library guide with Approval and RCV-IRV</a> · <a href="https://en.wikipedia.org/wiki/Comparison_of_electoral_systems">Voting criteria overview</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Condorcet_paradox">Probability of a cycle under random rankings</a> · <a href="../../method_comparisons/reversal_symmetry/index.html">Reversing a STAR election</a></li>
+<li><a href="https://github.com/masiarek/star-voting-library/blob/master/method_comparisons/robin_star/criteria.mjs">Example ballots</a> · <a href="https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/tests/test_ranked_robin_lab.py">Independent calculation checks</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>
