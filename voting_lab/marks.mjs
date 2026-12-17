@@ -1,4 +1,4 @@
-import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from './practice.mjs?v=3';
+import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from './practice.mjs?v=4';
 
 // Approval permits independent checks. Plurality uses one radio group per
 // ballot, including an explicit blank option for clearing a vote.
@@ -153,8 +153,6 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
     el('add').disabled = el('add-random').disabled = rows.length >= 100;
     el('sums').hidden = !rows.length;
     el('references').hidden = !standard || !item.source;
-    el('source-note').textContent = el('references').hidden ? '' :
-      (item.race ? 'BetterVoting · Race '+item.race+'. ' : '')+'Public votes can change the charts.'+(item.note?' '+item.note:'');
     if (single) {
       el('paired').hidden = !standard || !item.pair;
       if (item.pair && standard) {

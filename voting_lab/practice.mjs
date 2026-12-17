@@ -48,6 +48,10 @@ function neighbor(delta) {
   return (scenario.selectedIndex+delta+scenario.length)%scenario.length;
 }
 
+// Only link to elections checked as closed with the original practice ballots.
+// Other lessons still have their saved Library reports.
+const closedExamples = new Set(['9cff2d', 'xbk9bq', 'vxwjc4', 'xpr4wk']);
+
 export function startLab(lessons, method, load, fullReport) {
   for (const [key,example] of Object.entries(lessons)) {
     scenario.add(new Option(example.title,key));
@@ -70,10 +74,15 @@ export function startLab(lessons, method, load, fullReport) {
     el('next').title = 'Next · '+scenario.options[neighbor(1)].text;
     const item = lessons[scenario.value];
     el('tip').textContent = item.question;
+    el('references').open = false;
+    const bv = el('bettervoting');
+    bv.hidden = !item.source || !closedExamples.has(item.bv);
+    if (bv.hidden) bv.removeAttribute('href');
+    else bv.href = 'https://bettervoting.com/'+item.bv+'/results';
     if (item.source) {
       el('hastings').href = '../'+item.source.replace('cases/','cases/cases_pages/').replace('_main/','_main/_main_pages/')+'.html#what-the-engine-says';
-      el('bettervoting').hidden = !item.bv;
-      if (item.bv) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
+      el('source-note').textContent = bv.hidden ? 'The Library report uses the starting ballots.' :
+        item.race ? 'See race '+item.race+' on BetterVoting.' : 'Both reports use the starting ballots.';
     }
     load(item, requested);
   }

@@ -59,6 +59,12 @@ BetterVoting's **Ballot Data** export (the per-ballot CSV, `Ballot Data - <title
 
 So the `temp_id` is **server-side only** (dedup / vote-changing while voting); it is **not written into the exported ballot**. The tally export is a set of **anonymous ballots** — random `ballot_id` + scores, with nothing tying a ballot back to a voter. This is the good half of the secret-ballot property, and it complements the paper-side discussion in the [paper-ballot demo](../../../01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md) (serials / E2E-V): distinguishing ballots *while voting* without letting the tally re-identify a voter. (One residual: `ballot_id` is a stable handle for *that ballot*, so an external "voter X → ballot_id Y" record could re-link them — but the export itself provides no such map.)
 
+## How to close a teaching example
+
+Check the number of ballots and the scores in every race against the saved example. For an unscheduled election, sign in as the owner, open **Publish & Share**, turn off **Open for votes** and choose **Submit**. Confirm the [election state](https://docs.bettervoting.com/help/election_states.html) is **Closed** and the results still match. **Archive** is a separate action. The original description can still mention voting after the election closes.
+
+For example, [BV2307](https://bettervoting.com/qfd68v/results) closed with the [same five practice ballots](../../../method_comparisons/ice_cream/README.md) in all three races. If **Publish & Share** denies access on an older example, keep the saved count as the teaching reference. A matching owner field alone cannot confirm access.
+
 ## The /admin gate and how it was closed
 
 **Until 2026-08-15, you could not administer an API-created election from the UI**, even though you owned it. `/<id>/admin` answered *"Only the users with admin access on the election can view this page,"* and — the symptom that finally exposed the cause — the whole **admin sidebar vanished** from `/<id>` and `/<id>/results` as well.

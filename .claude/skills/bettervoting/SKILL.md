@@ -186,7 +186,7 @@ only what is BV-specific, so non-BV sessions don't pay for it.
     elections carry several `races[]`; each voter votes every race — grouped in
     `07_Concepts/YAML_test_case_index/multirace_elections.md`.
   - **BV titles are PERMANENT and PUBLIC.** API-created elections can't be
-    renamed, closed, or deleted (only a BV admin with DB access can purge them),
+    renamed or deleted (only a BV admin with DB access can purge them),
     and the title shows on the public results page — so give a real, meaningful
     title on the FIRST create (no "trash/delete/test" junk). The script prepends
     only the `BV<n>` Test ID and runs a pre-check that blocks junk/placeholder
@@ -200,8 +200,13 @@ only what is BV-specific, so non-BV sessions don't pay for it.
     that put an id there *and* set `auth_key`. Corrected write-up:
     [`bv_api_election_creation_notes.md`](../../07_Concepts/tabulation_engines/BV/bv_api_election_creation_notes.md).
   - **What is still permanent:** an election minted **open** can never be renamed,
-    re-described, closed or deleted — `editElection` takes drafts only, and there is
+    re-described or deleted — `editElection` takes drafts only, and there is
     no delete button in the UI. Mint `state: "draft"` when the run is a rehearsal.
+  - **Closing voting is separate.** For an unscheduled Lab example with owner
+    access, check each race against the saved ballots, then use Publish & Share
+    → Open for votes → off → Submit. Check for Closed and compare again. Link
+    to results only for matching closed examples. With no access, use the
+    saved Library count. Avoid time-sensitive warnings in the description.
 
 ## Workflow — building a BV-backed test case
 

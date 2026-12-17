@@ -1,4 +1,4 @@
-import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from './practice.mjs?v=3';
+import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from './practice.mjs?v=4';
 
 // The two numeric ballot editors share controls, history and report handling.
 // Their counting rules and method-specific displays live in the respective labs.
@@ -104,8 +104,6 @@ export function startNumbers(method, lessons, {count, transcript, setup, update,
     el('add').disabled = el('add-random').disabled = rows.length>=100;
     el('sums').hidden = !rows.length;
     el('references').hidden = !standard || !item.source;
-    el('source-note').textContent = el('references').hidden ? '' :
-      (item.bv ? 'BetterVoting · Race '+item.race+'. Public votes can change the charts.' : 'Starting ballots · '+item.title);
     el('tip').textContent = standard || tried ? item.question : 'Your practice ballots';
     el('lesson').textContent = standard ? item.lesson : tried ? item.after :
       'Change another '+(ranking?'rank':'score')+' to see how the count responds. Reset restores the starting example.';

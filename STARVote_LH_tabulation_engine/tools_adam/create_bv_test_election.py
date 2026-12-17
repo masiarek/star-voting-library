@@ -617,7 +617,7 @@ def _preflight_test_id_collisions(elections, fatal=True):
 
 def _preflight_test_ids(elections):
     """PRE-CHECK (before any network call). Elections created via the API are
-    PUBLIC and CANNOT be renamed, closed, or deleted afterward (only a BV admin
+    PUBLIC and CANNOT be renamed or deleted afterward (only a BV admin
     with DB access can purge them), so the title has to be right the FIRST time.
     This gate:
       • requires a BV Test ID (`test_id`, e.g. 'BV2132') — embedded in the title

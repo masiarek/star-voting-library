@@ -1,5 +1,5 @@
-import {add,el,scenario} from '../../../voting_lab/practice.mjs?v=3';
-import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=1';
+import {add,el,scenario} from '../../../voting_lab/practice.mjs?v=4';
+import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=2';
 import {lessons} from './scenarios.mjs?v=1';
 import {count,transcript} from './count.mjs?v=1';
 

@@ -1,7 +1,7 @@
 import {lessons} from './scenarios.mjs?v=1';
 import {count, finalistTie, share, unit, transcript} from './count.mjs?v=2';
 
-import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from '../../../voting_lab/practice.mjs?v=3';
+import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from '../../../voting_lab/practice.mjs?v=4';
 
 const seats = el('seats');
 const seat = el('seat');
@@ -205,8 +205,6 @@ function render() {
   const title = original ? item.title : item.title.split(' · ')[0]+' · Edited ballots';
   scenario.selectedOptions[0].text = title;
   el('references').hidden = !standard || !item.source;
-  el('source-note').textContent = el('references').hidden ? '' :
-    item.bv ? 'Starting ballots only. Public votes can change the BetterVoting charts.' : 'Starting ballots · Library example';
   el('lesson').textContent = (standard?'':'Original example · ')+item.lesson;
   el('try').textContent = 'Try '+(report.seats===2 ? 3 : 2)+' winners';
   el('walk-title').textContent = rows.length ? 'Winners · '+report.rounds.map(r => item.names[r.winner]).join(', ') : 'No ballots';

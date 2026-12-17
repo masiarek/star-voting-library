@@ -14,7 +14,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 **What breaks a tie?** The Lab follows the [Library’s tiebreaks](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). A tie for a finalist spot starts with head-to-head comparisons. A runoff tie starts with total stars. If a tie remains, count five-star ratings, then use the recorded draw if needed. The Lab keeps each example’s original draw order when you edit scores. BetterVoting has its own [tie rules](https://docs.bettervoting.com/help/ties.html).
 
-**Comparing results.** Each BetterVoting link opens a separate public demonstration. New votes can change the charts. The library reports preserve the original synthetic scores. **Full count** opens the step-by-step report from the Library’s version of Larry Hastings’ [starvote](https://github.com/larryhastings/starvote). **Text report** opens the same example in plain text, including its input and preference matrix. Edits in the Lab stay in your tab.
+**Comparing results.** Open **Original example** in the Lab to check the starting ballots. The BetterVoting results here come from closed examples. For Pets, use the saved Library count. **Full count** opens the step-by-step report from the Library’s version of Larry Hastings’ [starvote](https://github.com/larryhastings/starvote). **Text report** opens the same example in plain text, including its input and preference matrix. Edits in the Lab stay in your tab.
 
 ## Snacks
 
@@ -114,7 +114,7 @@ In Plurality, each person picks one favorite. Vanilla wins 3–2–2. The separa
 
 **10 of 11 · Can nine Dog fans decide between Cat and Fish?**
 
-[Try Pets in STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=pets) · [Try Pets in Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=pets) · [Full count](../../../method_comparisons/pet_poll_four_methods/cases/cases_pages/bv2132_ykjjhy_pet_star.md) · [BetterVoting results, race 4](https://bettervoting.com/ykjjhy/results)
+[Try Pets in STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=pets) · [Try Pets in Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=pets) · [Full count](../../../method_comparisons/pet_poll_four_methods/cases/cases_pages/bv2132_ykjjhy_pet_star.md)
 
 Dog wins Plurality with nine votes to Fish’s seven and Cat’s six. In STAR, Cat earns 78 stars, Fish 62 and Dog 45. All nine Dog voters prefer Cat to Fish. Cat wins 15–7.
 
@@ -124,9 +124,9 @@ Dog wins Plurality with nine votes to Fish’s seven and Cat’s six. In STAR, C
 
 **11 of 11 · Can you design a runoff surprise?**
 
-[Try Bakery in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=empty) · **[BetterVoting results ↗](https://bettervoting.com/d96kcr/results)** · [Public election](https://bettervoting.com/d96kcr)
+[Try Bakery in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=empty) · **[BetterVoting results ↗](https://bettervoting.com/d96kcr/results)**
 
-**BV2306 starts with no ballots.** The [original export](cases/bv2306_d96kcr_lab_bakery_bv_export.json) has an empty ballot list. BetterVoting’s results page waits for votes. Its raw export contains a draw at zero votes, which gives no evidence of a preference. There is no winner to teach here.
+**BV2306 starts with no ballots.** The [original export](cases/bv2306_d96kcr_lab_bakery_bv_export.json) has an empty ballot list. Voting closed with zero ballots. Its raw export contains a draw at zero votes, which gives no evidence of a preference. There is no winner to teach here.
 
 In the Lab, use **Add ballot** three times. Make Muffin lead on points and Bagel win the runoff. Donut is the third choice.
 

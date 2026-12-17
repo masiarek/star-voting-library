@@ -50,7 +50,7 @@ The plain API GET the script saves lacks `Ballots`/`Results`. For the **frozen `
 
 ## Known limitation
 
-An election minted **open** is permanent: it can never be renamed, re-described, closed or deleted. `editElection` accepts only elections whose `state` is `draft`, and the UI has no delete control at all. So the title, the description and its backlink have to be right on the first create.
+Choose the title, description and backlink before opening. Editing the setup requires a draft. Closing voting is a separate action. For an unscheduled election with owner access, use [Publish & Share](../../07_Concepts/tabulation_engines/BV/bv_api_election_creation_notes.md#how-to-close-a-teaching-example) to close it and keep the results available.
 
 Two things that are *no longer* limitations. API-created elections **are** administrable from the account named in `owner_id` — the sidebar was missing only because this script used to set the election's `auth_key`, which makes BV substitute a custom-token identity for your Keycloak one ([the full story](../../07_Concepts/tabulation_engines/BV/bv_api_election_creation_notes.md#the-admin-gate-and-how-it-was-closed)). And a spec may carry `state: "draft"`, which mints a private rehearsal that stays editable and archivable — the way to try something without leaving a permanent public artifact.
 

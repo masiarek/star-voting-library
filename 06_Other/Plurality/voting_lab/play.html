@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plurality Voting Lab · STAR Voting Library</title>
-<link rel="stylesheet" href="../../../voting_lab/lab.css?v=4">
+<link rel="stylesheet" href="../../../voting_lab/lab.css?v=5">
 <link rel="stylesheet" href="../../../voting_lab/marks.css?v=1">
-<script type="module" src="lab.mjs?v=2"></script>
+<script type="module" src="lab.mjs?v=3"></script>
 </head>
 <body>
 <header>
   <div class="wrap line">
     <button id="help" aria-haspopup="dialog" aria-controls="instructions">How to play</button>
     <nav class="lab-links" aria-label="Voting labs">
-      <a id="lab-star" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-4" target="_blank" rel="noopener noreferrer" aria-label="Single Winner STAR (opens in a new tab)"><span>Single Winner </span>STAR</a>
-      <a id="lab-bloc" href="https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html?v=labs-4" target="_blank" rel="noopener noreferrer" aria-label="Bloc STAR (opens in a new tab)">Bloc STAR</a>
-      <a id="lab-approval" href="https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?v=labs-4" target="_blank" rel="noopener noreferrer" aria-label="Approval Voting (opens in a new tab)">Approval<span> Voting</span></a>
-      <a id="lab-robin" href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?v=labs-4" target="_blank" rel="noopener noreferrer" aria-label="Ranked Robin (opens in a new tab)">Ranked Robin</a>
+      <a id="lab-star" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Single Winner STAR (opens in a new tab)"><span>Single Winner </span>STAR</a>
+      <a id="lab-bloc" href="https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Bloc STAR (opens in a new tab)">Bloc STAR</a>
+      <a id="lab-approval" href="https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Approval Voting (opens in a new tab)">Approval<span> Voting</span></a>
+      <a id="lab-robin" href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Ranked Robin (opens in a new tab)">Ranked Robin</a>
     </nav>
     <a class="create" href="https://bettervoting.com/" target="_blank" rel="noopener noreferrer" aria-label="Create on BetterVoting.com (opens in a new tab)"><span class="create-action">Create on </span>BetterVoting.com ↗</a>
     <nav class="resources" aria-label="Learn more about STAR Voting">
@@ -35,8 +35,8 @@
         <option value="bloc">Bloc STAR Voting</option>
         <option value="approval">Approval Voting</option>
         <option value="robin">Ranked Robin</option>
-        <option value="range" data-url="https://masiarek.github.io/star-voting-library/06_Other/Range/voting_lab/play.html?v=labs-4">Range (Score Voting)</option>
-        <option value="plurality" data-url="https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?v=labs-4" selected>Plurality (Choose One)</option>
+        <option value="range" data-url="https://masiarek.github.io/star-voting-library/06_Other/Range/voting_lab/play.html?v=labs-5">Range (Score Voting)</option>
+        <option value="plurality" data-url="https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?v=labs-5" selected>Plurality (Choose One)</option>
       </select></label>
       <label>Scenario <span id="position" aria-live="polite"></span><select id="scenario"></select></label>
       <button id="reset">↺ Reset</button>
@@ -91,16 +91,19 @@
         <button id="try"></button>
       </aside>
       <button id="advanced" aria-controls="report" aria-haspopup="dialog">Advanced · Full tabulation</button>
-      <nav id="references" aria-label="Starting example" hidden>
-        <a id="bettervoting" target="_blank" rel="noopener noreferrer">BetterVoting results ↗</a>
-        <a id="hastings" target="_blank" rel="noopener noreferrer">Plurality report ↗</a>
-      </nav>
-      <p id="source-note"></p>
+      <details id="references" hidden>
+        <summary>Original example</summary>
+        <nav aria-label="Starting example">
+          <a id="bettervoting" target="_blank" rel="noopener noreferrer">BetterVoting results ↗</a>
+          <a id="hastings" target="_blank" rel="noopener noreferrer">Plurality report ↗</a>
+        </nav>
+        <p id="source-note"></p>
+      </details>
     </div>
   </div>
   <footer><button id="guide" aria-haspopup="dialog" aria-controls="lessons">Why these scenarios?</button>
     <a href="../index.html" target="_blank" rel="noopener">Learn Plurality ↗</a>
-    <a id="other-lab" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-4" target="_blank" rel="noopener noreferrer" aria-label="Try Single Winner STAR (opens in a new tab)">Try Single Winner STAR ↗</a>
+    <a id="other-lab" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Try Single Winner STAR (opens in a new tab)">Try Single Winner STAR ↗</a>
     <a class="donate" href="https://www.equalvote.org/donate" target="_blank" rel="noopener noreferrer">Donate to Equal Vote ↗</a>
   </footer>
 </main>
