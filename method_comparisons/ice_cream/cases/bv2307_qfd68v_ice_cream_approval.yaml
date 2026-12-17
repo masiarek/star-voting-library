@@ -1,0 +1,22 @@
+election_title: BV2307 — Ice cream by Approval Voting
+
+bv_test_id: BV2307
+bv_election_id: qfd68v
+bv_results_url: https://bettervoting.com/qfd68v/results
+
+scenario_description: |-
+  For this example each score of 3 or more becomes a check. Two Vanilla fans also approve Chocolate, which wins 4–3. Each voter can set their own cutoff on a real ballot.
+
+voting_method: Approval
+num_winners: 1
+ballots: |-
+  Vanilla,Chocolate,Mint
+  1,0,0
+  1,1,0
+  1,1,0
+  0,1,0
+  0,1,0
+expected_winners:
+  - Chocolate
+
+# file: bv2307_qfd68v_ice_cream_approval.yaml

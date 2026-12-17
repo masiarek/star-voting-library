@@ -8,14 +8,14 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**675 election files** (552 single-winner, 123 multi-winner) across 18 method(s).
+**678 election files** (555 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 299 |
+| STAR | 300 |
 | RCV-IRV (Hare) | 56 |
 | Ranked Robin (RCV-RR / Copeland) | 107 |
-| Approval | 31 |
+| Approval | 32 |
 | STV (proportional RCV) | 11 |
 | Bloc STAR | 2 |
 | STAR-PR (Sequential Selection) | 8 |
@@ -26,12 +26,12 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | BLOC STAR | 41 |
 | CAV | 1 |
 | IRV | 19 |
-| PLURALITY | 39 |
+| PLURALITY | 40 |
 | RANGE | 4 |
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (299)
+## STAR  (300)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -274,6 +274,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2167_f3dxq9_star`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2167_f3dxq9_star.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Minimax Ex.29 — STAR: elects B, a top-cycle member, not the universal loser → _B_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/bv2167_f3dxq9_star.yaml) |
 | [`hillinger_t4_affine`](../../method_comparisons/hillinger_evaluative_voting/cases/cases_pages/hillinger_t4_affine.md) | `method_comparisons/hillinger_evaluative_voting/cases/` | 1 | Hillinger Table 4, rescaled — what 'cardinal' actually guarantees → _Ana_ | [`.yaml`](../../method_comparisons/hillinger_evaluative_voting/cases/hillinger_t4_affine.yaml) |
 | [`hillinger_t4_ev3`](../../method_comparisons/hillinger_evaluative_voting/cases/cases_pages/hillinger_t4_ev3.md) | `method_comparisons/hillinger_evaluative_voting/cases/` | 1 | Hillinger Table 4 — three methods, three winners (EV-3 scale) → _Ana_ | [`.yaml`](../../method_comparisons/hillinger_evaluative_voting/cases/hillinger_t4_ev3.yaml) |
+| [`bv2307_qfd68v_ice_cream_star`](../../method_comparisons/ice_cream/cases/cases_pages/bv2307_qfd68v_ice_cream_star.md) | `method_comparisons/ice_cream/cases/` | 1 | BV2307 — Ice cream by STAR Voting → _Vanilla_ | [`.yaml`](../../method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_star.yaml) |
 | [`bv2275_6mcgkq_a0_plurality`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_a0_plurality.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=0 — the middle choice is worth nothing (Plurality) → _Cocoa_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_a0_plurality.yaml) |
 | [`bv2275_6mcgkq_a1_negative`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_a1_negative.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=1 — the middle choice is worth everything (Negative voting) → _Berry_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_a1_negative.yaml) |
 | [`bv2275_6mcgkq_ahalf_borda`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_ahalf_borda.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=1/2 — the middle choice is worth half (Borda) → _Almond_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_ahalf_borda.yaml) |
@@ -508,7 +509,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`zero_support_ranked_robin`](../../method_comparisons/zero_support_election/cases/cases_pages/zero_support_ranked_robin.md) | `method_comparisons/zero_support_election/cases/` | 1 | Zero support — nobody scored anybody (RankedRobin) → _Ada_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/zero_support_ranked_robin.yaml) |
 | [`bv2210_fvg8y8_bloc_rr_sweep`](../../method_comparisons/food_truck_row/cases/cases_pages/bv2210_fvg8y8_bloc_rr_sweep.md) | `method_comparisons/food_truck_row/cases/` | 2 | Food-Truck Row — Bloc Ranked Robin: ranked ballots sweep too → _Arepa, Bao_ | [`.yaml`](../../method_comparisons/food_truck_row/cases/bv2210_fvg8y8_bloc_rr_sweep.yaml) |
 
-## Approval  (31)
+## Approval  (32)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -533,6 +534,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2154_wq6yv7_approval`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2154_wq6yv7_approval.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Felsenthal Ex.8 — Approval: the absolute loser wins on one strategic ballot → _April_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/bv2154_wq6yv7_approval.yaml) |
 | [`felsenthal_ex6_pareto_approval`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/felsenthal_ex6_pareto_approval.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Felsenthal Ex.6 — Approval can elect a Pareto-dominated candidate (LH-only) → _Beau_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/felsenthal_ex6_pareto_approval.yaml) |
 | [`hillinger_t3_arbitrariness`](../../method_comparisons/hillinger_evaluative_voting/cases/cases_pages/hillinger_t3_arbitrariness.md) | `method_comparisons/hillinger_evaluative_voting/cases/` | 1 | Hillinger Table 3 — one approval result, two opposite Borda winners → _Ada_ | [`.yaml`](../../method_comparisons/hillinger_evaluative_voting/cases/hillinger_t3_arbitrariness.yaml) |
+| [`bv2307_qfd68v_ice_cream_approval`](../../method_comparisons/ice_cream/cases/cases_pages/bv2307_qfd68v_ice_cream_approval.md) | `method_comparisons/ice_cream/cases/` | 1 | BV2307 — Ice cream by Approval Voting → _Chocolate_ | [`.yaml`](../../method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_approval.yaml) |
 | [`bv2275_6mcgkq_approval_intense`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_approval_intense.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=0/B=1 — Approval, when second choices are intense → _Berry_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_approval_intense.yaml) |
 | [`bv2275_6mcgkq_approval_lukewarm`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_approval_lukewarm.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=0/B=1 — Approval, when second choices are lukewarm → _Almond_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_approval_lukewarm.yaml) |
 | [`bv2279_qywq7d_approval`](../../method_comparisons/majoritarian_vs_utilitarian/cases/cases_pages/bv2279_qywq7d_approval.md) | `method_comparisons/majoritarian_vs_utilitarian/cases/` | 1 | Three brothers, one fruit — Approval lands on the utilitarian winner → _Orange_ | [`.yaml`](../../method_comparisons/majoritarian_vs_utilitarian/cases/bv2279_qywq7d_approval.yaml) |
@@ -729,7 +731,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2178_8kg698_irv`](../../method_comparisons/postit_rcv_example/cases/cases_pages/bv2178_8kg698_irv.md) | `method_comparisons/postit_rcv_example/cases/` | 1 | The Post-it switch, made real — RCV-IRV: Green eliminated, Blue 10, Purple 9 → _Blue_ | [`.yaml`](../../method_comparisons/postit_rcv_example/cases/bv2178_8kg698_irv.yaml) |
 | [`bv2170_pp2q4q_irv`](../../method_comparisons/symmetric_centrist_bv2170/cases/cases_pages/bv2170_pp2q4q_irv.md) | `method_comparisons/symmetric_centrist_bv2170/cases/` | 1 | Symmetric centrist (47/47/3/3) — RCV-IRV: the centrist is squeezed, the poles deadlock → _Avery_ | [`.yaml`](../../method_comparisons/symmetric_centrist_bv2170/cases/bv2170_pp2q4q_irv.yaml) |
 
-## PLURALITY  (39)
+## PLURALITY  (40)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -745,6 +747,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2165_9vxcj7_plurality`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2165_9vxcj7_plurality.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Coombs Ex.19 full — Choose-One: Cass on first choices → _Cass_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/bv2165_9vxcj7_plurality.yaml) |
 | [`bv2166_b7b8dv_plurality`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2166_b7b8dv_plurality.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Coombs Ex.19 no-show — Choose-One: still Cass, unmoved → _Cass_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/bv2166_b7b8dv_plurality.yaml) |
 | [`bv2167_f3dxq9_plurality`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2167_f3dxq9_plurality.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Minimax Ex.29 — Choose-One: agrees with Minimax, elects the absolute loser D → _D_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/bv2167_f3dxq9_plurality.yaml) |
+| [`bv2307_qfd68v_ice_cream_plurality`](../../method_comparisons/ice_cream/cases/cases_pages/bv2307_qfd68v_ice_cream_plurality.md) | `method_comparisons/ice_cream/cases/` | 1 | BV2307 — Ice cream by Plurality → _Vanilla_ | [`.yaml`](../../method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_plurality.yaml) |
 | [`bv2277_tqfdbg_mayor_plurality`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2277_tqfdbg_mayor_plurality.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | BV2277 — The mayor's race (Choose-One): Ada wins on 33% → _Ada_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2277_tqfdbg_mayor_plurality.yaml) |
 | [`bv2278_8cdkkc_five_way_plurality`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2278_8cdkkc_five_way_plurality.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | BV2278 — Kissel's five-way example (Choose-One): A wins on 30.6% → _A_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2278_8cdkkc_five_way_plurality.yaml) |
 | [`bv2286_p2wggg_a1_one_dog_plurality`](../../method_comparisons/pet_poll_breed_split/cases/cases_pages/bv2286_p2wggg_a1_one_dog_plurality.md) | `method_comparisons/pet_poll_breed_split/cases/` | 1 | BV2286 — Ballot A (one dog on the paper): Choose-One elects Dog outright → _Dog_ | [`.yaml`](../../method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_a1_one_dog_plurality.yaml) |

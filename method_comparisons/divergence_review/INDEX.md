@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **274** single-winner STAR elections (skipped 253 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- **158** (58%) diverge from STAR under at least one method; **116** agree across the board.
+- Scanned **275** single-winner STAR elections (skipped 255 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- **159** (58%) diverge from STAR under at least one method; **116** agree across the board.
 
 | Bucket | Count |
 |---|---:|
@@ -15,7 +15,7 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 | STAR_OUTLIER_RR_WITH_IRV | 10 |
 | IRV_DIFFERS_ARTIFACT | 20 |
 | CYCLE_OR_THREE_WAY | 39 |
-| APPROVAL_OR_MINOR | 57 |
+| APPROVAL_OR_MINOR | 58 |
 
 ## Score→rank conversion (recorded both ways)
 
@@ -320,7 +320,8 @@ _Only Approval (or a minor method) differs — usually a threshold story, not an
 - **[bakery_worked_example](cases/APPROVAL_OR_MINOR/bakery_worked_example.md)** — `01_STAR/02_Examples/voting_lab/cases/bakery_worked_example.yaml` (3c/3b)  
     STAR=**Bagel** · IRV=Bagel · RR=Bagel · Approval=Muffin · Score=Muffin · Condorcet=Bagel
 - **[bv2299_77qq74_lab_ice_cream](cases/APPROVAL_OR_MINOR/bv2299_77qq74_lab_ice_cream.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/77qq74/results)  
-    STAR=**Vanilla** · IRV=Vanilla · RR=Vanilla · Approval=Chocolate · Score=Chocolate · Condorcet=Vanilla
+    STAR=**Vanilla** · IRV=Vanilla · RR=Vanilla · Approval=Chocolate · Score=Chocolate · Condorcet=Vanilla  
+    _also at: `method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_star.yaml`_
 - **[bv2300_qdpg77_lab_lunch](cases/APPROVAL_OR_MINOR/bv2300_qdpg77_lab_lunch.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2300_qdpg77_lab_lunch.yaml` (3c/3b)  ·  [BV ↗](https://bettervoting.com/qdpg77/results)  
     STAR=**Pizza** · IRV=Pizza · RR=Pizza · Approval=Tacos · Score=Tacos · Condorcet=Pizza
 - **[bv2207_b6xrdr_fbc_betrayal_pays](cases/APPROVAL_OR_MINOR/bv2207_b6xrdr_fbc_betrayal_pays.md)** — `01_STAR/03_Criteria/favorite_betrayal/cases/bv2207_b6xrdr_fbc_betrayal_pays.yaml` (3c/57b)  ·  [BV ↗](https://bettervoting.com/b6xrdr/results)  

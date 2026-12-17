@@ -25,6 +25,8 @@ STAR, RCV-IRV and Ranked Robin all agree on **Vanilla**. Only **Approval** diffe
 
 **Source election:** [`01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml`](../../../../01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml)  ·  **STAR tabulated mirror:** [`bv2299_77qq74_lab_ice_cream_tabulated.txt`](../../../../01_STAR/02_Examples/voting_lab/cases/cases_tabulated/bv2299_77qq74_lab_ice_cream_tabulated.txt)
 
+_Also present (identical ballots) at: `method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_star.yaml`._
+
 _3 candidates, 5 ballots._
 
 ## The ballots

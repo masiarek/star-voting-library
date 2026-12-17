@@ -1,0 +1,22 @@
+election_title: BV2307 — Ice cream by STAR Voting
+
+bv_test_id: BV2307
+bv_election_id: qfd68v
+bv_results_url: https://bettervoting.com/qfd68v/results
+
+scenario_description: |-
+  Chocolate earns 18 stars, Vanilla 15 and Mint 6. Three voters prefer Vanilla to Chocolate, so Vanilla wins the runoff 3–2.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Vanilla,Chocolate,Mint
+  5,0,0
+  5,4,1
+  5,4,1
+  0,5,2
+  0,5,2
+expected_winners:
+  - Vanilla
+
+# file: bv2307_qfd68v_ice_cream_star.yaml

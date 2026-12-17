@@ -948,6 +948,16 @@ Every race row carries a **results ↗** link to the live tabulation. BetterVoti
 | BV2297 — Consecutive scores - 74 voters, four candidates | STAR | 4 | **Alice** | [results ↗](https://bettervoting.com/j9wvv4/results) |
 | BV2297 — Wide gaps - the SAME 74 voters, the SAME order | STAR | 4 | **Delia** | [results ↗](https://bettervoting.com/j9wvv4/results) |
 
+## BV2307 — Ice cream — five voters, three ways to count
+
+**Election** [`qfd68v`](https://bettervoting.com/qfd68v/results) · **3 races** · **5 ballots** · [frozen export](../../method_comparisons/ice_cream/cases/bv2307_qfd68v_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2307 — Ice cream by STAR Voting | STAR | 3 | **Vanilla** | [results ↗](https://bettervoting.com/qfd68v/results) |
+| BV2307 — Ice cream by Approval Voting | Approval | 3 | **Chocolate** | [results ↗](https://bettervoting.com/qfd68v/results) |
+| BV2307 — Ice cream by Plurality | Plurality | 3 | **Vanilla** | [results ↗](https://bettervoting.com/qfd68v/results) |
+
 ## BV655 - “equal opposition” vote - the “Same-Score Ballots” 
 
 **Election** [`jfrk9t`](https://bettervoting.com/jfrk9t/results) · **2 races** · **2 ballots** · [frozen export](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bv655_jfrk9t_equal_opposition_bv_export.json)
