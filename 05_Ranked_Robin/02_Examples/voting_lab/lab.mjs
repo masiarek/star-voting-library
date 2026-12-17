@@ -1,7 +1,7 @@
 import {add,el,params} from '../../../voting_lab/practice.mjs?v=4';
 import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=2';
-import {lessons} from './scenarios.mjs?v=1';
-import {count,transcript,preference,instantRunoff,comparison} from './count.mjs?v=1';
+import {lessons} from './scenarios.mjs?v=3';
+import {count,transcript,preference,instantRunoff,comparison} from './count.mjs?v=2';
 
 const pair = el('pair');
 const irv = el('irv');
@@ -10,6 +10,7 @@ let expanded;
 let lines = [];
 
 function setup(item) {
+  el('pet-source').hidden = item!==lessons.pets;
   pair.replaceChildren();
   const {names} = item;
   names.forEach((a,i)=>names.slice(i+1).forEach(b=>pair.add(new Option(a+' vs '+b))));
@@ -39,6 +40,10 @@ function matchup(parent, names, {a,b,left,right,equal}) {
 }
 
 function update({names},rows,r) {
+  const flag = el('schulze');
+  flag.hidden = !rows.length;
+  flag.textContent = r.schulze?.summary ?? '';
+  flag.classList.toggle('different',Boolean(r.schulze?.different));
   function inspect() {
     const p = r.pairs[pair.selectedIndex];
     const {a,b} = p;
@@ -95,6 +100,8 @@ function charts({names},rows,r) {
   add(scores,'h3','Standings');
   add(scores,'p','A win counts as 1. A draw gives both choices ½. Each choice faces '+(names.length-1)+' rivals.');
   for (const i of r.ranked) bar(scores,names[i],i,r.scores[i],names.length-1,r.scores[i]+' of '+(names.length-1));
+  add(scores,'p','Copeland · wins minus losses · '+r.ranked.map(i=>names[i]+' '+r.copeland[i]).join(', '));
+  if (r.schulze.detail) add(scores,'p',r.schulze.detail);
 }
 
 function random({names}) {

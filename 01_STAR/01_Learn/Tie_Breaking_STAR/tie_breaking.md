@@ -1,6 +1,6 @@
 # STAR Tie-Breaking — The Full Chain
 
-**Level: 201 → 301 · deep dive**
+**New to STAR ties?** [Start with three small examples](README.md#which-round-tied). Then use this page to check the full sequence.
 
 **One line:** ties don't get resolved by a coin flip first — they fall through a **fixed ladder** of deterministic tests (pairwise → five-star → …), and only if *every* rung is still tied does a pre-drawn **lot order** decide it. Most elections never reach the lot.
 

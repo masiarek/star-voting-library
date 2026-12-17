@@ -6,7 +6,13 @@
 <title>Ranked Robin Lab · STAR Voting Library</title>
 <link rel="stylesheet" href="../../../voting_lab/lab.css?v=5">
 <link rel="stylesheet" href="../../../voting_lab/numbers.css?v=1">
-<script type="module" src="lab.mjs?v=2"></script>
+<style>
+#schulze{color:#17564c;font-weight:650;margin:10px 0}
+#schulze.different{background:#fff1d6;color:#753b04;border-left:4px solid #c56c0d;padding:9px 12px;border-radius:4px}
+#method-notes{font-size:14px;margin:10px 0}
+.text #pet-source a,.text #method-notes summary,.text #method-notes a,.text #schulze:not(.different){color:#a7e8dc}
+</style>
+<script type="module" src="lab.mjs?v=4"></script>
 </head>
 <body>
 <header>
@@ -86,6 +92,14 @@
           </div>
         </div>
       </div>
+      <p id="pet-source" hidden>Derived from <a href="../../../method_comparisons/pet_poll_four_methods/index.html#why-schulze-chooses-cat">the original STAR scores</a>. Edits change only this exercise.</p>
+      <p id="schulze" role="status" hidden></p>
+      <details id="method-notes">
+        <summary>Compare Copeland, Ranked Robin and Schulze</summary>
+        <p>Copeland subtracts losses from wins and leaves equal scores tied. The Library’s Ranked Robin count gives the same initial order, then breaks ties using margins.</p>
+        <p>Schulze uses the same rankings. Follow a chain of wins and take the smallest winning vote count along it. Compare the strongest chains in both directions. A candidate wins if no rival has a stronger path back. Several can tie.</p>
+        <p><a href="../../../method_comparisons/robin_star/index.html">How the rules compare</a> · <a href="?scenario=schulze">Try a cycle with different winners</a> · <a href="../../../method_comparisons/robin_star/compare.html">Compare voting criteria</a></p>
+      </details>
       <pre id="live-text" aria-label="Live tabulation" tabindex="0"></pre>
       <div id="charts" hidden></div>
     </section>

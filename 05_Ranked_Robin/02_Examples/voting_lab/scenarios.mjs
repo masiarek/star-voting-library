@@ -87,6 +87,25 @@ export const lessons = {
     action: 'Add Cleo › Anika › Beto', append: [2,3,1],
     after: 'Each still wins once. Cleo wins by three and loses by one, for a net margin of +2. The margins break the tie.'
   },
+  pets: {
+    title:'Pets · Why Cat wins', names:['Dog','Cat','Fish'], compare:true, pair:true,
+    rows:[...copies(9,1,2,3),...copies(7,3,2,1),...copies(6,3,1,2)],
+    replace:[...copies(9,1,2,3),...copies(7,3,2,1),...copies(6,2,1,3)],
+    question:'Why do Ranked Robin and Schulze choose Cat?',
+    lesson:'Read the 22 STAR ballots in order of preference. The 13 voters who like Cat or Fish best prefer Cat to Dog. Nine Dog fans join the six Cat fans to put Cat over Fish. No winning path can lead back to Cat.',
+    action:'Move Dog above Fish for the six Cat fans',
+    after:'Cat still beats both rivals. In instant runoff, Cat drops out first and all six votes now transfer to Dog, who wins 15–7.'
+  },
+  schulze: {
+    title: 'Cycle · Different winners',
+    names: ['Adèle','Camille','Sophie'],
+    rows: [...copies(40,2,1,3), ...copies(35,1,3,2), ...copies(25,3,2,1)],
+    replace: [...copies(40,2,1,3), ...copies(35,1,3,2), ...copies(25,2,3,1)],
+    question: 'How can the same matchups give two winners?',
+    lesson: 'Each candidate wins once. Ranked Robin uses the net margins. Schulze follows the strongest paths. Camille beats Adèle with 65 votes and Adèle beats Sophie with 75. The weaker win, 65, still beats Sophie’s 60 over Camille.',
+    action: 'Swap second and third on Sophie’s 25 ballots',
+    after: 'All 100 voters kept their first choice. Adèle now beats Camille 60–40 and Sophie 75–25. Both methods elect Adèle.'
+  },
   empty: {
     title: 'Music · Start empty', names: ['Jazz','Rock','Folk'], rows: [],
     question: 'Can one ranking change the winner?',

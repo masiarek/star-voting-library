@@ -1,3 +1,5 @@
+import {compareSchulze} from './schulze.mjs?v=1';
+
 // A smaller rank is preferred. Blank (0) is below every marked rank.
 export function preference(row, a, b) {
   const left = row[a] || Infinity, right = row[b] || Infinity;
@@ -78,6 +80,8 @@ export function count({names,lot}, rows) {
     if (cycle) break;
   }
   return {pairs,matrix,wins,draws,scores,ranked,leaders,among,total,tie,order,winner,result,note,condorcet,
+    copeland:scores.map(s=>2*s-(n-1)),
+    schulze:compareSchulze(names,matrix,[winner]),
     cycle:cycle && 'Cycle · '+cycle.slice(1).map((j,k)=>names[cycle[k]]+' beats '+names[j]).join(', ')+'.'};
 }
 
@@ -161,7 +165,9 @@ export function transcript(title, {names}, rows, r, full=false) {
     const losses = names.length-1-r.wins[i]-r.draws[i];
     out.push(label(i)+String(r.wins[i]).padStart(6)+String(r.draws[i]).padStart(7)+String(losses).padStart(8)+String(r.scores[i]).padStart(7));
   }
-  out.push('',r.note);
+  out.push('','[Copeland · wins minus losses]',r.ranked.map(i=>names[i]+' '+signed(r.copeland[i])).join(', '),
+    (r.leaders.length>1 ? 'Shared first place' : 'First place')+' · '+r.leaders.map(i=>names[i]).join(', '),
+    'Both scales give the same standings before any tiebreak.','',r.note);
   if (r.cycle) out.push(r.cycle);
   if (r.tie.length) {
     out.push('','[Tiebreak]','Margin = votes for minus votes against.','Add margins against tied leaders first. Use all rivals only if needed.',...r.tie);
@@ -178,6 +184,13 @@ export function transcript(title, {names}, rows, r, full=false) {
         for (const i of stillTied) margins(i,names.map((_,j)=>j),r.total[i]);
       }
     }
+  }
+  out.push('','[Schulze · winning votes]',r.schulze.summary);
+  if (r.schulze.detail) out.push(r.schulze.detail);
+  if (full) {
+    out.push('Each path counts as much as its weakest win. A zero means no winning path.',
+      ' '.repeat(width+2)+names.map(s=>s.padStart(width)).join(' '));
+    r.schulze.paths.forEach((row,i)=>out.push(label(i)+'  '+row.map((v,j)=>String(i===j?'–':v).padStart(width)).join(' ')));
   }
   return [...out,'','[Result]',r.result+'.'].join('\n');
 }
