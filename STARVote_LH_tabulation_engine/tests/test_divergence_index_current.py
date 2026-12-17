@@ -110,3 +110,17 @@ def test_divergence_ledger_is_current(tmp_path):
         "Regenerate it with:\n"
         "    python STARVote_LH_tabulation_engine/tools_adam/scripts/build_divergence_index.py"
     )
+
+
+def test_zero_scores_are_draws_and_supply_no_rankings():
+    generator = _load_generator()
+    source = REPO_ROOT / "method_comparisons/zero_support_election/cases/zero_support_star.yaml"
+    row = generator.analyze(source)
+    assert generator.classify(row) == "NO_RANKINGS"
+    assert row["IRV"] is row["IRV_rev"] is None
+    assert row["cycle"] is False
+    assert row["STAR"] == row["RR_weak"] == row["Approval"] == row["Score"] == "Ada"
+    # The ordinary scored case still supplies rankings to count.
+    supported = generator.analyze(REPO_ROOT / "01_STAR/02_Examples/cases/bv2187_qrw6wb_ann-bob-cal.yaml")
+    assert not supported["no_rankings"]
+    assert supported["IRV"] is not None

@@ -1,41 +1,31 @@
 # pref_voting Tabulation Engine (independent cross-check)
 
-A third tabulation engine for the repo — but with a job the other two don't have: it's the **independent referee.** It wraps Eric Pacuit's [`pref_voting`](https://github.com/voting-tools/pref_voting) library (a peer-reviewed Python social-choice package) and runs it on the *same* YAML elections as the LH and RCV-IRV engines, then **compares the results** so we know our winners are right, not just self-consistent.
-
-Unlike the [RCV-IRV engine](../../../06_Other/RCV_IRV/RCV_IRV_tabulation_engine/README.md), `pref_voting` is **not vendored** — it's a large, actively-maintained PyPI package, so it's an optional dependency:
-
-```bash
-pip install pref_voting        # or: pip install -e STARVote_LH_tabulation_engine[crosscheck]
-```
+This tool compares the Library’s results with [`pref_voting`](https://github.com/voting-tools/pref_voting). It checks first choices, head-to-head preferences and instant runoff on selected examples. See [how the comparison works](../../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md) for the assumptions and a worked tie.
 
 ## Usage
 
+From the repository root, use the launcher to compare one election. The second command runs the tool’s built-in sample sets.
+
 ```bash
-# one election — shows each method's winner from BOTH engines, side by side
-python pref_voting_tabulation.py example_tennessee.yaml
-
-# cross-check every single-winner election in the repo
-python pref_voting_tabulation.py --all
+./star compare method_comparisons/split_voting/_main/08b_smallest_spoiler_star.yaml
+uv run python STARVote_LH_tabulation_engine/tools_adam/pref_voting_tabulation_engine/pref_voting_tabulation.py --all
 ```
-
-Any STAR-style (score) **or** ranked (`A>B>C`) YAML works — score ballots are converted to rankings the same way the engines do (higher score = higher preference, 0 = unranked).
 
 ## What it checks
 
-| Method | Role |
-|--------|------|
-| **Condorcet** | cross-checked vs LH (tie-aware) — always |
-| **RCV-IRV** | cross-checked vs LH (truncation preserved; unranked = exhausted) |
-| **Plurality** | cross-checked vs LH |
-| **Copeland (= Ranked Robin)** | bonus — `pref_voting` computes it, the LH engine doesn't |
-| **Borda** | bonus |
-| **STAR** | *not available* — `pref_voting` has no STAR; the runoff is covered by the STAR positive tests |
+| Method | Comparison |
+|--------|------------|
+| [Condorcet winner](../../../07_Concepts/topics/condorcet/README.md) | Does one candidate beat each rival head-to-head? Equal scores count as a tie. |
+| [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) | Can the reported winner win under instant runoff when one lowest candidate leaves at each step? |
+| [Plurality](../../../07_Concepts/topics/plurality.md) | Is the winner among the candidates with the most first choices? |
+| Copeland and Borda | The tool also prints these results from `pref_voting`. The separate Ranked Robin report below checks Copeland. |
+| STAR | The [STAR tests](../../tests/test_single_winner_positive.py) check the runoff separately. |
 
-When `pref_voting` reports a **tie** (a set of co-winners), the cross-check only requires the LH engine's pick to be *among* them — cross-engine tie-breaking legitimately differs (e.g. a 1–1 IRV final round, or bullet/truncated ballots).
+For instant runoff, zero means unranked and priority order breaks equal positive scores. The check explores each way to eliminate one candidate tied for last. The output also shows the default `pref_voting` result with simultaneous elimination whenever that gives a different set of winners.
 
 ## Status
 
-Run across the repo's single-winner elections: **0 mismatches** — the LH engine's Condorcet / IRV / Plurality machinery is independently confirmed. Wired into [`tests/test_pref_voting_crosscheck.py`](../../tests/test_pref_voting_crosscheck.py) (skips cleanly if `pref_voting` isn't installed). Full write-up: [Cross-checking the LH engine with pref_voting](../../../07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md).
+[The comparison tests](../../tests/test_pref_voting_crosscheck.py) list the folders under test. A match means the Library’s result is one of the possible outcomes on that input. It does not validate a particular tiebreak.
 
 ## Ranked Robin report (independent cross-check)
 

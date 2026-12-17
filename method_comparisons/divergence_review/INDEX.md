@@ -7,14 +7,16 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 ## Base rate
 
 - Scanned **275** single-winner STAR elections (skipped 255 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- **159** (58%) diverge from STAR under at least one method; **116** agree across the board.
+- Of **274** elections with at least one ranked choice, **158** (58%) have a different winner under at least one method. The remaining **116** agree.
+
+[zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
 | Bucket | Count |
 |---|---:|
 | IRV_OUTLIER_RR_WITH_STAR | 32 |
 | STAR_OUTLIER_RR_WITH_IRV | 10 |
 | IRV_DIFFERS_ARTIFACT | 20 |
-| CYCLE_OR_THREE_WAY | 39 |
+| CYCLE_OR_THREE_WAY | 38 |
 | APPROVAL_OR_MINOR | 58 |
 
 ## Score→rank conversion (recorded both ways)
@@ -26,9 +28,9 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (155 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (154 cases; identical library copies merged).
 
-**90 of these 155 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**90 of these 154 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
 ### IRV_OUTLIER_RR_WITH_STAR — 31
 
@@ -194,7 +196,7 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
     STAR=**Labrador** · IRV=Golden Retriever · RR=Labrador · Approval=Labrador · Score=Labrador · Condorcet=Labrador  
     _flags: 26 tied-score ballot(s)_
 
-### CYCLE_OR_THREE_WAY — 37
+### CYCLE_OR_THREE_WAY — 36
 
 _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
 
@@ -277,8 +279,6 @@ _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
     STAR=**Ana** · IRV=Ana · RR=Beth · Approval=Ana · Score=Ana · Condorcet=Beth
 - **[star_elects_a_covered_candidate_c4_b5](cases/CYCLE_OR_THREE_WAY/star_elects_a_covered_candidate_c4_b5.md)** — `method_comparisons/tournament_solutions/cases/star_elects_a_covered_candidate_c4_b5.yaml` (4c/5b)  
     STAR=**Denver** · IRV=Chicago · RR=Chicago · Approval=Austin · Score=Austin · Condorcet=none
-- **[zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md)** — `method_comparisons/zero_support_election/cases/zero_support_star.yaml` (5c/3b)  
-    STAR=**Ada** · IRV=Dev · RR=Ada · Approval=Ada · Score=Ada · Condorcet=none
 
 ### APPROVAL_OR_MINOR — 57
 

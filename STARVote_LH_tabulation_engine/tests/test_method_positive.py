@@ -22,6 +22,7 @@ Single-winner STAR files in the folders test_single_winner_positive.py already
 covers are skipped here so each case runs once per suite.
 """
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -173,8 +174,12 @@ def _elected(stdout):
 
 
 @pytest.mark.parametrize("path,expected", CASES, ids=IDS)
-def test_method_case_elects_expected(path, expected):
-    r = subprocess.run([sys.executable, str(WRAPPER), str(path)],
+def test_method_case_elects_expected(path, expected, tmp_path):
+    # The CLI writes reports next to its input. Exercise the full CLI without
+    # overwriting the published reports before the page-freshness tests read them.
+    work = tmp_path / path.name
+    shutil.copyfile(path, work)
+    r = subprocess.run([sys.executable, str(WRAPPER), str(work)],
                        capture_output=True, text=True, cwd=str(ENGINE_DIR))
     assert r.returncode == 0, f"{path.name} exited {r.returncode}:\n{r.stderr or r.stdout}"
     elected = _elected(r.stdout)
