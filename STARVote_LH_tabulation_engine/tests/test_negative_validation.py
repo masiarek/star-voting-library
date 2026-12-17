@@ -129,3 +129,19 @@ def test_yaml_library_negative(fname, needles):
     assert "Error" in out or "error" in out, f"{fname}: no error message:\n{out}"
     for needle in needles:
         assert needle in out, f"{fname}: expected {needle!r} in:\n{out}"
+
+
+@pytest.mark.parametrize("name", [
+    "Star", "STAR Voting", "Single Winner STAR", "Single Winner STAR Voting",
+    "Single-Winner STAR Voting", "single_winner_star_voting",
+])
+def test_single_winner_names_load_as_star(tmp_path, name):
+    import starvote_larry_hastings as engine
+    case = tmp_path / "snacks.yaml"
+    case.write_text(f"voting_method: {name}\nnum_winners: 1\nballots: |-\n  Ada,Ben\n  5,3\n")
+    election = engine.load_election(case)
+    assert election["method"] is engine.starvote.star
+    classification = engine.classify_method(election["method_name"])
+    assert classification["known"]
+    assert classification["normalized"] == "star"
+    assert engine.classify_method("Bloc STAR")["normalized"] == "bloc_star"

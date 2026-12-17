@@ -73,7 +73,7 @@ main, nav, .help { width: min(46rem, 94%); margin: auto }
 nav, .brand, .identity, .race { display: flex; align-items: center; gap: .6rem }
 nav, .identity { justify-content: space-between; flex-wrap: wrap }
 nav { padding: 1.1rem 0 .8rem }
-nav a, button { font: inherit; color: #00685e; font-weight: 700 }
+nav a, footer a, button { font: inherit; color: #00685e; font-weight: 700 }
 button { border: none; background: #00685e; color: white; padding: .7rem 1.2rem; border-radius: .6rem; cursor: pointer }
 button:disabled { opacity: .55 }
 .help { padding-bottom: 1rem; color: #38535b }
@@ -171,7 +171,12 @@ ZERO = "Treat it as zero in comparisons."
 def render(code, question, choices, copies=1, *, race=False, candidate="off", explicit=False, web=False):
     """The web version starts hidden until the Room's own setup is applied."""
     controls = ""
+    credit = ""
     if web:
+        credit = """<footer class="help">
+This classroom ballot comes from the <a href="https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/tools_adam/room_ballot.py" target="_blank" rel="noreferrer">STAR Voting Library</a>.
+For more printable ballot designs, see Equal Vote’s <a href="https://github.com/Equal-Vote/bettervoting-typst" target="_blank" rel="noreferrer">BetterVoting templates on GitHub</a>.
+</footer>"""
         controls = f"""<script defer src="/classroom.js"></script>
 <nav><a href="/">Back to room</a><button disabled>Print or save PDF</button></nav>
 <p class="help" role="status" data-required="{REQUIRED}" data-skip="{SKIP}">Preparing the classroom ballot…</p>"""
@@ -182,7 +187,7 @@ def render(code, question, choices, copies=1, *, race=False, candidate="off", ex
 <title>STAR classroom ballot {escape(code)}</title>
 <style>{STYLE}</style></head><body>
 {controls}
-<main{' hidden' if web else ''}>{sheet * copies}</main>
+<main{' hidden' if web else ''}>{sheet * copies}</main>{credit}
 </body></html>"""
 
 

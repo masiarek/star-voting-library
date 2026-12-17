@@ -109,7 +109,13 @@ in the lint.
 
 > **Richer, converter-produced files.** Elections imported from BetterVoting (via the [JSON→YAML converter](1_positive/01_convert_json_yaml.py)) carry a fuller shape than a hand-written case: candidates as objects with **explicit IDs** (not just a name row), more `election_*` context, and an **`expected_results:`** block that pins per-round detail. You don't hand-write these — the converter emits them — but the flat, hand-authored fields above are all you need to write a case yourself.
 
+<a id="star-method-names"></a>
+
 ## `voting_method` values
+
+**Single Winner STAR Voting** uses `voting_method: STAR` and `num_winners: 1`. Keep that short spelling when writing a file. The Library reader also recognizes `STAR Voting`, `Single Winner STAR` and `Single Winner STAR Voting`, ignoring case and accepting hyphens or underscores between words. A second seat needs a separate method. The reader never turns STAR into Bloc STAR by changing the seat count.
+
+For a browser exercise, see [the file checks](README.md#practice-files) and [how the Room handles abstentions](README.md#practice-abstentions).
 
 | Value | Ballot | Counts as |
 |---|---|---|

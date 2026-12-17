@@ -27,6 +27,15 @@ def write(tmp_path, data):
     return path
 
 
+def test_web_references_stay_off_student_handouts():
+    html = room_ballot.render("", "", [""] * 5, web=True)
+    assert 'href="https://github.com/Equal-Vote/bettervoting-typst"' in html
+    assert 'tools_adam/room_ballot.py"' in html
+    assert html.count('rel="noreferrer"') == 2
+    assert html.index('<footer class="help">') > html.index("</main>")
+    assert 'nav, .help { display: none }' in html.split("@media print")[1]
+
+
 def test_order_and_escape(tmp_path):
     setup = room_ballot.read_setup(write(tmp_path, sample()))
     html = room_ballot.render(**setup, copies=2)

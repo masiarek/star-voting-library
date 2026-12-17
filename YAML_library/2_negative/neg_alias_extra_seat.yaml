@@ -1,0 +1,8 @@
+# expect: elects a single winner
+voting_method: Single-Winner STAR Voting
+num_winners: 2
+ballots: |-
+  Ada,Ben,Cal
+  5,4,0
+
+# file: neg_alias_extra_seat.yaml

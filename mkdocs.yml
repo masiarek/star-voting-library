@@ -968,6 +968,7 @@ markdown_extensions:
 # (dot-files/dirs: .git, .venv, .claude, .idea, …) must stay first.
 exclude_docs: |
   .*
+  /YAML_library/validation/
   /site
   /AGENTS.md
   /mkdocs_hooks.py

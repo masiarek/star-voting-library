@@ -1,5 +1,7 @@
 # YAML election files — why, what, how
 
+For a first file, [check a practice example](#practice-files) or [look up abstentions](#practice-abstentions).
+
 Every claim in this library is backed by a **runnable election**: one small text file that a person can read and a tabulation engine can count. That file is YAML. This page explains **why** the format is YAML, **what** is actually in one of these files, and **how** a file travels from the moment you write it to the result you see on this website.
 
 The folder you're standing in holds the two *ends* of that journey — the importer that brings real BetterVoting elections **in**, and the deliberately-broken files that prove bad input fails **politely**. Both are described [at the bottom](#whats-in-this-folder).
@@ -7,6 +9,51 @@ The folder you're standing in holds the two *ends* of that journey — the impor
 > **Teaching elections don't live here.** They live next to the lessons they teach — [`01_STAR/`](../01_STAR/README.md), [`02_STAR_Bloc/`](../02_STAR_Bloc/README.md), [`03_STAR_PR/`](../03_STAR_PR/README.md), [`method_comparisons/`](../method_comparisons/README.md) — one canonical copy each. Browse them all in the [test-case catalog](../07_Concepts/YAML_test_case_index/README.md).
 
 ---
+
+## Practice files
+
+**Single Winner STAR Voting** fills one seat. Write `STAR` for the method and `1` for the number of winners. The first line under `ballots` names the choices. Each line below it gives one voter’s scores in that same order. The vertical bar in `|-` keeps the rows on separate lines.
+
+```yaml
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Popcorn,Pretzels,Chips
+  5,4,1
+  4,3,0
+  3,2,2
+  2,1,0
+```
+
+[Download the Snacks example](../01_STAR/02_Examples/voting_lab/cases/bv2298_xwr4m3_lab_snacks.yaml) or [try the Snacks lesson](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks&report=steps). The totals are 14, 10 and 3. All four voters prefer Popcorn over Pretzels, so Popcorn wins 4–0.
+
+**Try a mistake.** In a copy, change the first ballot to `5,,1`. The middle cell could mean a missing mark or a missing entry. The browser checker stops at score row 1, column 2. Restore the 4 and check again. Enter 0 only if the voter gave zero stars.
+
+| File check | What to expect |
+|---|---|
+| Method and seats | A YAML file needs a [single-winner STAR name](YAML_authoring_template.md#star-method-names) and one seat. A simple CSV uses the same grid of names and scores in the STAR exercise. |
+| Choice names | Give 2–5 distinct names, up to 32 characters each. For the Lab use letters A–Z, digits, hyphens or underscores, starting with a letter or digit. |
+| Scores | Use whole numbers from 0 to 5. In YAML, `9: 5,3,1` means nine identical practice ballots. Check the expanded total. |
+| Size | A file can be up to 32 KB. The Lab accepts up to 100 ballots and the Room up to 50. |
+| Draw | A Lab file can list every choice once in `lot_numbers` for a final tie. A new Room makes its own draw and declines a file that specifies one. |
+| Answer key | The checker reads the ballots. A saved winner cannot supply the result. Compare the count with a separate calculation. |
+
+The browser accepts a small part of the Library format. Use synthetic examples only. A file that passes these checks can still contain a transcription error.
+
+## Practice abstentions
+
+A **mark** says what a voter did. A **rule** tells the counter how to use that mark. This distinction matters when moving a [Library example](YAML_authoring_template.md#ballot-grid-rules) to the [STAR Voting Room](../01_STAR/02_Examples/voting_lab/room.html#abstentions).
+
+| In a three-choice YAML block | What the Room needs before setup |
+|---|---|
+| `0,5,1` | An explicit zero for the first choice. No extra rule. |
+| `-,5,1` | A blank for the first choice. It contributes zero stars and remains a blank in the record. |
+| `5,&,1` | Enable **Allow candidate abstention**. Choose whether the 5 beats the abstention as a zero or whether the pair is skipped. |
+| `~,~,~` | Enable **Allow whole-race abstention**. One slot is used. The ballot takes no part in scoring or comparisons. |
+
+These symbols belong inside the indented text block. Mixing `~` with a score is an error. The Room asks the organizer to choose the rules before opening. Keep the setup with the ballots. The Lab accepts explicit numeric scores only.
+
+**Why can the reports differ?** The Library’s Python counter preserves these symbols for display and scores them as zeros. In the Room, somebody sitting out a race contributes no runoff comparison. [Compare both rules on eight invented ballots](https://masiarek.github.io/star-secure-spec/data/star-ballot/index.html#room).
 
 ## Why YAML
 
@@ -206,6 +253,9 @@ Two jobs, at opposite ends of the pipeline above.
 Guarded end to end by [`tests/test_json_to_yaml_conversion.py`](../STARVote_LH_tabulation_engine/tests/test_json_to_yaml_conversion.py) and [`tests/test_lot_number_tiebreak.py`](../STARVote_LH_tabulation_engine/tests/test_lot_number_tiebreak.py) (export → converter → YAML → engine).
 
 ### `2_negative/` — the validation safety net
+
+A **negative test** passes when the checker rejects a deliberately bad file for the expected reason. The [browser validator](https://github.com/masiarek/star-voting-library/tree/master/YAML_library/validation) runs against the same folder in automated tests. In the Lab and Room it checks only the file you choose. Tests cover fractional and yes/no seat counts, repeated fields even in quotes, unnamed columns, zero copies and single-winner aliases with extra seats.
+
 
 Every file here is a deliberately broken election that must make the engine **reject it with a plain-language, user-friendly error and no traceback** — which is what makes stage 2 above trustworthy for anyone writing YAML by hand. Every realistic mistake gets a fixture, and the fixture pins the exact message the author will see.
 

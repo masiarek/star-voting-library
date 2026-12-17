@@ -1,0 +1,8 @@
+# expect: num_winners must be a whole number
+voting_method: STAR
+num_winners: true
+ballots: |-
+  Ada,Ben
+  5,4
+
+# file: neg_boolean_seats.yaml
