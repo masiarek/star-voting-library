@@ -11,13 +11,12 @@ search:
 
 ## Scenario
 
-Three candidates on a line — Ada (left), Bruno (center), Cyrus (right). Bruno is
-the Condorcet winner (beats Ada 6-3, Cyrus 7-2) and RCV-IRV elects him too:
-Cyrus has the fewest first-choices and is eliminated, his ballots flow to Bruno,
-who wins 6-3. The twin file adds three EXACT-OPPOSITE ballot pairs; they cancel
-under Condorcet / Ranked Robin / STAR (Bruno stays the winner) but under RCV-IRV
-they squeeze Bruno out and elect Ada — so RCV-IRV fails the Equal Vote / Test of
-Balance. Lesson: 06_Other/RCV_IRV/concepts/RCV_IRV_equal_vote.md
+Bruno beats Ada 6–3 and Cyrus 7–2 in head-to-head comparisons.
+In the instant runoff, Cyrus has the fewest first choices. His two
+ballots transfer to Bruno, who wins 6–3. The companion case adds
+three pairs of opposite rankings. Those pairs preserve Bruno’s leads
+in Ranked Robin but change who gets eliminated in the instant runoff.
+Testing the same idea in STAR Voting requires scores.
 
 ## Ballots
 
@@ -108,6 +107,7 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 06_Other/RCV_IRV
 ## See also
 
 - [Condorcet efficiency (topic hub)](../../../../../07_Concepts/topics/condorcet/README.md)
+- [Runoff reversal (worked set)](../../../../../01_STAR/02_Examples/runoff_overturns_leader/README.md)
 - [Glossary](../../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../../07_Concepts/YAML_test_case_index/README.md)
 
 More cases in this set: [balance_plus_opposite_c3_b15](balance_plus_opposite_c3_b15.md)

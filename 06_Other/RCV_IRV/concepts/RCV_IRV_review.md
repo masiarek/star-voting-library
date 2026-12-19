@@ -73,9 +73,11 @@ The head-to-head table gives the runoff totals for each pair. These examples hol
 
 The [Equal Vote Coalition’s Test of Balance](https://www.equalvote.org/equalvote) asks whether every ballot has a fixed opposite that leaves the result unchanged when the two are added together. This is an advocacy group’s test of voting methods. It asks a different question from whether every voter gets one ballot.
 
-In the [Library’s nine-voter example](RCV_IRV_equal_vote.md), Bruno wins 6–3. Add three pairs of exact opposites. In each pair one voter ranks Ada above Bruno above Cyrus, and the other reverses that order. **Ada and Cyrus each gain three first choices. Bruno gains none.** He drops out and Ada wins 10–5. Everyone ranked all three candidates.
+**Try it on the Alaska reconstruction.** Add two hypothetical ballots. One ranks Begich first, Palin second and Peltola third. The other ranks Peltola first, Palin second and Begich third. They disagree on every pair. Yet each gives a first choice to one of Palin’s rivals.
 
-Ranked Robin still elects Bruno because each pair cancels in every matchup. With STAR, [opposite scores](../../../01_STAR/03_Criteria/equal_and_opposite/README.md) such as 5, 4, 0 and 0, 1, 5 add five stars to everyone and preserve every runoff margin. A separate tiebreak that counts five-star ratings can still change.
+If the ballots always canceled, repeating the pair would also leave the winner unchanged. Palin started 5,163 votes ahead of Begich. **Add 5,164 such pairs** and Begich has 58,974 first choices to Palin’s 58,973. Now Palin goes out and Begich wins the instant runoff. [See the same problem with just 15 ballots](RCV_IRV_equal_vote.md).
+
+Ranked Robin still elects Begich. Every pair adds one vote to each side of every matchup, preserving his leads. With STAR, [opposite scores](../../../01_STAR/03_Criteria/equal_and_opposite/README.md) such as 5, 4, 0 and 0, 1, 5 add five stars to everyone and preserve every runoff margin. A separate tiebreak that counts five-star ratings can still change.
 
 ## Which rule fits the goal?
 
