@@ -158,11 +158,11 @@ With only two candidates the Scoring Round is just a formality (both advance), s
 
 **"If Austin has the most stars, isn't he the most popular — how can he lose?"** Most stars ≠ most preferred. Stars say *how much*; the runoff counts *how many*. Austin was a lot of people's strong **second** choice, so asked to pick between the two finalists, the majority chose the other.
 
-**"Then why not just skip the runoff and crown the highest total?"** Because then the smart move is to score only 5s and 0s — and STAR collapses into Approval. The runoff lets you score honestly *and* guarantees a majority winner.
+**"Then why not just skip the runoff and crown the highest total?"** That would be Score voting. A few large score differences can outweigh several small ones. The runoff gives each voter who distinguishes the finalists one vote between them.
 
 **"Isn't it unfair to whoever won the scoring round?"** They didn't win — they earned a **spot in the runoff**. Leading the score round makes you a finalist, not the office-holder.
 
-**"Could the runoff winner be almost nobody's favorite?"** No. They're preferred **head-to-head by a majority** of the voters who expressed a preference — a real majority, not a fluke.
+**"Could the runoff winner be nobody’s first choice?"** Yes. In [this five-voter example](../properties_and_limits/STAR_three_winner_notions.md#one-election-three-winners), everyone puts Bob second. Three voters prefer him to Carl, the other finalist. Bob wins 3–2 even though those same three voters prefer Ann to Bob.
 
 **"Does my in-between score — a 3 — even matter?"** Yes: it helps choose the two finalists, and it sets which finalist you back in the runoff. You never need to inflate it to 5.
 
