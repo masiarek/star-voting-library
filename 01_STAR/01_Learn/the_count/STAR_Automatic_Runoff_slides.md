@@ -178,9 +178,9 @@ A presentation deck for STAR's second step, built to **scale 101 → 201 → 301
 ## 17 · Devil's advocate — the questions you'll get
 
 - *"Most stars = most popular, how can he lose?"* — Most stars ≠ most preferred. Stars say *how much*; the runoff counts *how many*.
-- *"Then just crown the highest total!"* — Then everyone votes 5s-and-0s and STAR becomes Approval. The runoff keeps scoring honest **and** guarantees a majority winner.
+- *"Then just crown the highest total!"* That would be Score voting. The runoff asks which finalist more voters prefer, regardless of the size of each score gap.
 - *"Isn't it unfair to the score leader?"* — They didn't win; they earned a **spot** in the runoff. Leading the scores makes you a finalist, not the office-holder.
-- *"Could the winner be almost nobody's favorite?"* — No: preferred **head-to-head by a majority** of decided voters.
+- *"Could the winner be nobody’s first choice?"* Yes. [All five voters put Bob second](../properties_and_limits/STAR_three_winner_notions.md#one-election-three-winners). Three prefer him to the other finalist, so Bob wins 3–2.
 
 > Notes: These are verbatim the questions audiences ask. Full list with answers: [Quick questions](STAR_Automatic_Runoff.md#quick-questions-the-ones-learners-actually-ask).
 
