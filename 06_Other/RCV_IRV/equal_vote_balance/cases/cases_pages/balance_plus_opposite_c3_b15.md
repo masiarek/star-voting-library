@@ -11,15 +11,16 @@ search:
 
 ## Scenario
 
-The base election plus three exact-opposite ballot pairs (each Ada>Bruno>Cyrus
-matched by its reverse Cyrus>Bruno>Ada). The pairs are perfectly balanced — under
-Condorcet / Ranked Robin / STAR they cancel and Bruno stays the winner (margins
-just grow to 9-6 and 10-5). But RCV-IRV counts only first-choices, so the six new
-ballots pile onto the extremes (Ada +3, Cyrus +3) and none onto the center
-(Bruno +0): Bruno now has the fewest first-choices, is eliminated first, and Ada
-wins 10-5. Balanced ballots that should cancel instead flip the winner — RCV-IRV
-fails the Test of Balance, by the center-squeeze mechanism. Lesson:
-06_Other/RCV_IRV/concepts/RCV_IRV_equal_vote.md
+Add three pairs of opposite rankings to the nine starting ballots.
+Each pair ranks Ada, Bruno, Cyrus on one ballot and Cyrus, Bruno, Ada
+on the other. Each candidate gains one vote against each rival per
+pair. Bruno still wins both matchups in Ranked Robin, 9–6 and 10–5.
+His leads stay at three and five votes.
+
+In the instant runoff, Ada and Cyrus each gain three first choices.
+Bruno gains none and drops out first. Ada wins 10–5. The paired
+rankings changed the winner. STAR Voting uses scores, so these
+rankings alone cannot determine a STAR result.
 
 ## Ballots
 
@@ -111,8 +112,7 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 06_Other/RCV_IRV
 
 ## See also
 
-- [Center squeeze (topic hub)](../../../../../07_Concepts/topics/center_squeeze/README.md)
-- [Condorcet efficiency (topic hub)](../../../../../07_Concepts/topics/condorcet/README.md)
+- [Runoff reversal (worked set)](../../../../../01_STAR/02_Examples/runoff_overturns_leader/README.md)
 - [Glossary](../../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../../07_Concepts/YAML_test_case_index/README.md)
 
 More cases in this set: [balance_base_irv_c3_b9](balance_base_irv_c3_b9.md)

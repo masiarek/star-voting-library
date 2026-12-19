@@ -2,6 +2,8 @@
 
 Everything explaining **RCV-IRV** — ranked ballots counted by **instant runoff** (IRV): rank the candidates, eliminate the last-place candidate each round, transfer their ballots, repeat until someone has a majority of continuing ballots.
 
+**[RCV-IRV in review — when does your second choice count?](RCV_IRV_review.md)** Compare the strengths and drawbacks of instant runoff, Ranked Robin and STAR Voting using Alaska’s 2022 special election.
+
 **First, the word.** "RCV" names a *ballot* (ranked); "IRV" names *one tabulation* of it. Start here so the rest reads precisely:
 
 - [Is it RCV or IRV? (and why "RCV-IRV")](RCV_or_IRV_whats_the_right_word.md) — the house-terminology page
@@ -25,7 +27,7 @@ These are properties of **IRV the tabulation**, not of ranked ballots in general
 
 - [Center squeeze](RCV_IRV_center_squeeze.md) — the moderate eliminated early
 - [Non-monotonicity](RCV_IRV_non_monotonicity.md) — when *more* support makes you lose
-- [Not summable](RCV_IRV_lack_of_summability.md) — every ballot must be counted centrally, and [that central count has costs](../../../07_Concepts/topics/central_tabulation.md)
+- [Not summable](RCV_IRV_lack_of_summability.md) — local first-choice totals alone cannot determine the transfers. See [the costs of a central count](../../../07_Concepts/topics/central_tabulation.md)
 - [Fails the Equal Vote criterion](RCV_IRV_equal_vote.md)
 - [Exhausted ballots (301)](exhausted_ballots_301.md) · [forced vs. voluntary exhaustion](forced_vs_voluntary_exhaustion.md)
 - [Misconceptions & false claims — an index](rcv_irv_false_claims.md)

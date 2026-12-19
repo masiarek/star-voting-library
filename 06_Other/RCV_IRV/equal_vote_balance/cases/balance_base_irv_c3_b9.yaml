@@ -1,13 +1,12 @@
 election_title: "Equal-vote balance — base (IRV elects the Condorcet winner, Bruno)"
 
 scenario_description: |-
-  Three candidates on a line — Ada (left), Bruno (center), Cyrus (right). Bruno is
-  the Condorcet winner (beats Ada 6-3, Cyrus 7-2) and RCV-IRV elects him too:
-  Cyrus has the fewest first-choices and is eliminated, his ballots flow to Bruno,
-  who wins 6-3. The twin file adds three EXACT-OPPOSITE ballot pairs; they cancel
-  under Condorcet / Ranked Robin / STAR (Bruno stays the winner) but under RCV-IRV
-  they squeeze Bruno out and elect Ada — so RCV-IRV fails the Equal Vote / Test of
-  Balance. Lesson: 06_Other/RCV_IRV/concepts/RCV_IRV_equal_vote.md
+  Bruno beats Ada 6–3 and Cyrus 7–2 in head-to-head comparisons.
+  In the instant runoff, Cyrus has the fewest first choices. His two
+  ballots transfer to Bruno, who wins 6–3. The companion case adds
+  three pairs of opposite rankings. Those pairs preserve Bruno’s leads
+  in Ranked Robin but change who gets eliminated in the instant runoff.
+  Testing the same idea in STAR Voting requires scores.
 
 video_script: |-
   Base of the balance pair. IRV and Condorcet agree here: Bruno, the center, wins.

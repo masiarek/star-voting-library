@@ -1,10 +1,8 @@
 # Alaska 2022 — a real RCV-IRV center squeeze, spoiler, *and* monotonicity failure
 
-*Alaska's August 2022 U.S. House special election is the most-cited real-world example of RCV-IRV misfiring — because it hit **three** of IRV's pathologies at once, in a high-profile federal race. It's the case advocates on both sides keep pointing to.*
+Mary Peltola won the August 2022 U.S. House special election under Alaska’s rules. The published rankings also show why a different count could favor Nick Begich. In the [November general election](../../../../method_comparisons/alaska_2022_general/README.md), Peltola won the instant runoff and beat every rival head-to-head. See [Alaska’s other ranked elections](alaska_rcv_elections.md).
 
-> **Which Alaska election is this?** The **August 2022 US House *special*** — the one that misfired. Alaska has run many other RCV races (the Nov 2022 general, the 2022 Senate, 2024) that worked fine. For the full map and honest scorecard, see **[Alaska's RCV elections — the whole picture](alaska_rcv_elections.md)**.
-
-→ **Run it yourself:** [Alaska 2022 — reduced 200-voter model, four counts](../../../../method_comparisons/alaska_2022/README.md) (BV-backed; STAR & Ranked Robin elect the Condorcet winner IRV cut) · Interactive breakdown (Equal Vote): [realrcv.equal.vote/alaska22](https://realrcv.equal.vote/alaska22) · concepts: [center squeeze](../RCV_IRV_center_squeeze.md) · [non-monotonicity](../RCV_IRV_non_monotonicity.md) · [the spoiler effect](../../../../07_Concepts/topics/spoiler_effect.md)
+**[Compare RCV-IRV, Ranked Robin and STAR Voting](../RCV_IRV_review.md)** using the full three-candidate totals. For a smaller example, try the Library’s [200-voter model](../../../../method_comparisons/alaska_2022/README.md) or advocacy group Equal Vote’s [interactive walkthrough](https://realrcv.equal.vote/?/alaska22).
 
 ---
 
@@ -23,22 +21,22 @@ The count, round by round (certified results):
 | **First choices** | 40.2% | 31.3% | **28.5%** ← fewest, eliminated |
 | **After Begich's ballots transfer** | 51.5% ✅ | 48.5% | — |
 
-Begich had the fewest first choices, so RCV-IRV eliminated him. His ballots split roughly half to Palin, under a third to Peltola, and about a fifth **exhausted** (those voters ranked only Begich). Peltola won the runoff over Palin.
+The [Alaska Division of Elections report, page 2](https://www.elections.alaska.gov/results/22SSPG/RcvDetailedReport.pdf#page=2) shows where Begich’s 53,810 ballots went. Palin received 27,053 and Peltola received 15,467. The state recorded 11,243 exhausted ballots and 47 overvotes at transfer. Peltola won 91,266 to 86,026.
 
 ## Why it's a teaching case: three failures in one election
 
-**1. Center squeeze — the Condorcet winner was eliminated.** Head-to-head, **Begich beat *both* Peltola and Palin** — he was the [Condorcet winner](../../../../05_Ranked_Robin/01_Learn/ranked_robin.md), the candidate a majority preferred over each rival one-on-one. But because he was too few voters' *first* choice, IRV cut him in the first round. That's the textbook [center squeeze](../RCV_IRV_center_squeeze.md): the broadly-acceptable middle candidate is knocked out for lacking first-place "core support," even though he'd have won every direct matchup.
+**1. [Center squeeze](../RCV_IRV_center_squeeze.md).** Using the three-candidate profile in [Graham-Squire and McCune, Table 1](https://arxiv.org/pdf/2209.04764#page=2), Begich beats Peltola 87,859 to 79,451 and Palin 101,217 to 63,618. That makes him the [Condorcet winner](../../../../07_Concepts/topics/condorcet/README.md). Having the fewest first choices still eliminated him.
 
-**2. Spoiler — Palin spoiled the race for Begich.** Had Palin not run, Begich would have won (his support plus Palin's beats Peltola). Palin couldn't win, but her presence changed *who did* — the definition of a [spoiler](../../../../07_Concepts/topics/spoiler_effect.md). So RCV-IRV did **not** deliver the spoiler-free election it's marketed as.
+**2. [Spoiler effect](../../../../07_Concepts/topics/spoiler_effect.md).** Remove Palin’s name and leave the remaining preferences unchanged. Begich now wins. A real campaign with only two candidates could have changed voter behavior.
 
-**3. Non-monotonicity / favorite betrayal.** The result was also a documented [monotonicity](../RCV_IRV_non_monotonicity.md) failure: a bloc of Palin-first voters would have gotten a **preferred** outcome (Begich instead of Peltola) by ranking Peltola *higher* — i.e. by **not** putting their favorite first. IRV punished sincere voting, exactly the [favorite-betrayal](../../../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md) incentive reform is supposed to remove.
+**3. [Non-monotonicity](../RCV_IRV_non_monotonicity.md).** In a hypothetical change, 6,000 Palin-only ballots rank Peltola first and Palin second. Palin would then have the fewest first choices, with 52,973 to Begich’s 53,810. Begich would beat Peltola by 2,408 votes. Moving the original winner up would make her lose.
 
 ## Why it matters
 
-Alaska 2022 isn't a contrived textbook ballot — it's a **real federal election** where the winner was not the candidate a majority preferred head-to-head, and where a losing candidate flipped the result. Methods that read the whole ballot handle this cleanly: [Ranked Robin](../../../../05_Ranked_Robin/01_Learn/ranked_robin.md) (and any Condorcet method) would have elected Begich, and [STAR](../../../../01_STAR/01_Learn/STAR_start_here.md) resolves the squeeze through its automatic runoff rather than by first-choice elimination. The lesson isn't "ranked ballots are bad" — it's that the **tabulation** matters, and Hare elimination is the part that failed here.
+[Ranked Robin](../../../../05_Ranked_Robin/01_Learn/ranked_robin.md) elects Begich on those rankings because he wins both matchups. [STAR Voting](../../../../01_STAR/01_Learn/STAR_start_here.md) selects finalists by stars. Alaska voters supplied rankings, so a STAR comparison needs assumptions about their scores. [Two sets of scores that preserve the rankings](../RCV_IRV_review.md#what-if-alaska-had-used-star-voting) produce different winners.
 
-For a follow-on: after 2022, party elites pressured a Republican to drop out of the 2024 race to avoid a repeat — the real-world "exit incentive" a spoiler-prone method creates (see [origins & spread](RCV_IRV_history.md)).
+For background on why a party might ask a candidate to withdraw, see [the history of instant runoff](RCV_IRV_history.md).
 
-Sources: [Alaska 2022 — Equal Vote realrcv](https://realrcv.equal.vote/alaska22), [2022 Alaska's at-large special election — Wikipedia](https://en.wikipedia.org/wiki/2022_Alaska%27s_at-large_congressional_district_special_election), [Graham-Squire & McCune, "An Examination of the 2022 Alaska Special Election"](https://arxiv.org/abs/2209.04764)
+Further reading includes the [official election results](https://www.elections.alaska.gov/election-results/e/?id=22sspg) and Graham-Squire and McCune’s [mathematical analysis](https://arxiv.org/abs/2209.04764).
 
 # file: RCV_IRV_alaska_2022.md

@@ -266,6 +266,7 @@ NAV_ORDER: dict[str, list[str]] = {
         "RCV-IRV-Hare.md",
         "why_rcv_irv.md",
         SPINE_BREAK,
+        "RCV_IRV_review.md",
         "RCV_IRV_is_simple.md",
         "RCV_IRV_exhausted_ballots.md",
         "RCV_IRV_center_squeeze.md",
