@@ -1,36 +1,26 @@
 # RCV-IRV Fails the Equal Vote (Equality) Criterion
 
-**One line:** RCV-IRV does **not** deliver an equally weighted vote. Because it counts only one ranking at a time and eliminates candidates sequentially, two voters with exactly opposite preferences often **cannot cancel each other out** — so vote-splitting and the spoiler effect survive. STAR, Score, and Approval pass this test; RCV-IRV does not.
+**Two voters can rank every candidate in opposite order and still change the winner together.** The reason is visible in the first round. The two candidates at the ends each gain one vote. The candidate in the middle gains none.
 
-→ The property itself, and why STAR passes it: [The Equally Weighted Vote](../../../01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.md). Related IRV-specific failures: [center squeeze](RCV_IRV_center_squeeze.md) · [exhausted ballots](RCV_IRV_exhausted_ballots.md). Curriculum: [301.5](../../../07_Concepts/CURRICULUM.md).
-
----
+[Back to the RCV-IRV review](RCV_IRV_review.md#can-two-opposite-ballots-cancel) · [Try opposite scores in STAR Voting](../../../01_STAR/03_Criteria/equal_and_opposite/README.md)
 
 ## The test it fails
 
-The **Equal Vote Criterion** (the "Test of Balance") asks: for any ballot one voter casts, can another voter cast an *equal-and-opposite* ballot so the two together change nothing? If yes, no voter's ballot outweighs another's. The full concept — and the worked example where two opposite score ballots cancel — is on the STAR page, [The Equally Weighted Vote](../../../01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.md). RCV-IRV fails it for two connected reasons: **vote-splitting** and **ballot exhaustion**.
+The [Equal Vote Coalition](https://www.equalvote.org/equalvote), a STAR Voting advocacy group, proposes a **Test of Balance**. For each possible ballot, is there one other ballot that will cancel its effect when both are added to any election? Keep the candidates, counting rules and any tie order fixed. More people have voted, but the winner should stay the same.
 
-## Why RCV-IRV fails: one active ranking at a time
+## Why RCV-IRV fails — one active ranking at a time
 
-Under RCV-IRV your ballot only counts for one candidate at a time, and candidates are eliminated round by round. Whether your later preferences ever get counted depends on the *order* others are eliminated — which is outside your control. So two opposite voters don't reliably net to zero the way two opposite score ballots do.
+Instant runoff counts each ballot for its highest-ranked remaining candidate. A second choice helps a candidate only if that candidate survives long enough to receive the transfer.
 
 ### A worked scenario
 
-Three candidates, A, B, C. Two voters hold opposite views of the front-runners:
+Take a ballot ranking Ada first, Bruno second and Cyrus third. Its reverse puts Cyrus first, Bruno second and Ada third. The voters disagree about every pair. Yet both put Bruno behind someone else. In a close first round, both can help eliminate him.
 
-- **Voter X** loves **A**, hates **B**.
-- **Voter Y** loves **B**, hates **A**.
-
-Under a method that passes the Equal Vote (Score or STAR), X and Y cancel **perfectly** on A-vs-B and weigh C equally — balance holds. Under **RCV-IRV** they often can't:
-
-- X ranks **A > C**, Y ranks **B > C**.
-- A and B split the anti-C support. If both are eliminated before consolidating, **both ballots transfer to C** — and **C wins**.
-
-X and Y did *not* have an equal-and-opposite effect. They inadvertently **both helped C** by splitting the opposition. Their votes were not equally weighted — the hallmark failure of the Equality Criterion.
+If adding one pair always left the winner unchanged, adding three pairs in succession would also leave the winner unchanged. The following example shows why that guarantee fails.
 
 ### The same failure, counted — balanced ballots flip the winner
 
-Here it is with real numbers — the exact mirror of the STAR case where opposite ballots *do* cancel ([equal & opposite](../../../01_STAR/03_Criteria/equal_and_opposite/README.md)). Three candidates on a line — **Ada** (left), **Bruno** (center), **Cyrus** (right) — and a small electorate where Bruno is the compromise:
+These are the nine starting ballots. The number on the left tells how many voters chose each order.
 
 ```
 4: Bruno > Ada  > Cyrus
@@ -38,50 +28,48 @@ Here it is with real numbers — the exact mirror of the STAR case where opposit
 2: Cyrus > Bruno > Ada
 ```
 
-**Before.** Bruno is the [Condorcet winner](../../../07_Concepts/topics/condorcet/README.md) — he beats Ada 6–3 and Cyrus 7–2 — *and* RCV-IRV elects him too: Cyrus has the fewest first-choices (2) and is eliminated, his ballots flow to Bruno, Bruno wins 6–3. IRV and the head-to-head agree.
+**Before.** Cyrus has the fewest first choices. His two ballots transfer to Bruno, who beats Ada **6–3**. Bruno also beats Cyrus 7–2 head-to-head.
 
-Now add **three exact-opposite pairs** — each `Ada > Bruno > Cyrus` matched by its perfect reverse `Cyrus > Bruno > Ada`. Under Score, STAR, or [Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md) these **cancel**: every pairwise margin just grows symmetrically and **Bruno stays the Condorcet winner** (now 9–6 and 10–5). The balanced ballots changed nothing about whom a majority prefers.
+**Add three pairs.** Three new voters rank Ada above Bruno above Cyrus. Three more reverse that order.
 
-But watch RCV-IRV:
+| Instant runoff | Nine ballots | Fifteen ballots |
+|---|---|---|
+| First choices | Bruno 4, Ada 3, Cyrus 2 | Ada 6, Cyrus 5, Bruno 4 |
+| Eliminated | Cyrus | Bruno |
+| Final | **Bruno** 6–3 over Ada | **Ada** 10–5 over Cyrus |
 
-```
-Round 1:  Ada 6   Cyrus 5   Bruno 4     ← Bruno now has the FEWEST first-choices
-          → Bruno eliminated
-Round 2:  Ada 10  Cyrus 5               → Ada wins
-```
+Under [Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md), every pair adds one vote to each side of every matchup. Bruno’s totals change to 9–6 against Ada and 10–5 against Cyrus. His leads stay at three and five votes. He wins both times. [Compare both elections](../equal_vote_balance/README.md).
 
-The six new ballots put their first-choices on the two **extremes** (Ada +3, Cyrus +3) and *none* on the **center** (Bruno +0) — because IRV only ever counts the top of each ballot. Perfectly balanced ballots, which cancel under every other method, **squeezed the center candidate out and handed the win to an extreme.** Equal and opposite in, a flipped winner out — the effect was not zero.
+<details markdown="1">
+<summary>Could a different ballot cancel the original in every election?</summary>
 
-That is the Test of Balance failing in a single election, and the mechanism is exactly [center squeeze](RCV_IRV_center_squeeze.md): under sequential elimination it's *first-choice* counts that decide who survives, so opposite ballots don't cancel — they pile onto the ends and starve the middle. **Run it:** [`06_Other/RCV_IRV/equal_vote_balance/`](../equal_vote_balance/README.md) (base → Bruno, plus-balanced → Ada).
+To offset **every** head-to-head preference, the other ballot has to put Cyrus above Bruno and Bruno above Ada. Listing Cyrus then Bruno and leaving Ada blank has the same effect here. Any other set of preferences leaves at least one matchup with a net gain of one or two votes for one side.
 
-**Is this a fair test, or an anti-IRV gotcha?** Fair — and the fairness is in *what passes*: **[Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md) is also a ranked method**, and the opposite ballots cancel under it perfectly. So the lesson is *not* "ranks are worse than scores" — it's that **summable and pairwise counts cancel opposites, while sequential elimination doesn't.** A score ballot cancels in the *sum*; a ranked-Condorcet count cancels in the *pairwise matrix*; only IRV's round-by-round elimination breaks the symmetry. That's also why Ranked Robin is the natural olive branch to ranked-choice voters — the *same ranked ballot*, counted in a way that keeps every voter's weight equal. (And this is a constructed illustration; center squeeze is a genuine IRV property but concentrated in competitive 3-way races — the honest scope is spelled out just below.)
+Imagine that matchup starts 20–19 against the side that gains, with all 39 voters placing the third candidate last. Add two copies of the proposed pair. The third candidate can have at most four first choices and cannot reach the final. The side that trailed by one gains at least two votes in the margin and wins. Even if someone wins outright in the first round, that majority also wins the matchup.
+
+So every other proposed opposite fails for some two-finalist contest. The nine-voter example shows why reversing all the preferences fails too, even if Ada is left blank on the Cyrus-first ballots. Cyrus stays in the race and those ballots never transfer.
+
+</details>
 
 ## Vote-splitting and exhaustion, precisely
 
-- **Vote-splitting.** Elimination order means a faction that runs *more* candidates is statistically disadvantaged; opposite preferences don't cancel, they interact with who gets eliminated when. (This is the same root cause as [center squeeze](RCV_IRV_center_squeeze.md).)
-- **Ballot exhaustion.** In the deciding round, some voters' later choices are never counted because their ballot already **exhausted** — so those voters get no equal-and-opposite say at the moment it matters. See [exhausted ballots](RCV_IRV_exhausted_ballots.md).
+The switch above comes entirely from [center squeeze](RCV_IRV_center_squeeze.md). All 15 voters rank everyone, so no ballot runs out of choices. [Ballot exhaustion](RCV_IRV_exhausted_ballots.md) is a separate issue.
 
 ## The other side, fairly stated
 
-FairVote argues RCV-IRV *upholds* "one person, one vote" better than Choose-One: voters can name a favorite without wasting the vote and still weigh in on the front-runners ([their essay](https://fairvote.org/how_ranked_choice_voting_survives_the_one_person_one_vote_challenge/)). The equal-vote reply: that defends RCV-IRV against *Choose-One*, not against the Test of Balance — RCV-IRV still discards some voters' later rankings in the deciding round, so the balance fails precisely in the competitive, 3+-candidate races where it matters.
+Every active ballot contributes one vote per round. When a choice drops out, the ballot can move to a backup. That is an important improvement over a choose-one ballot for voters who want to support a less popular favorite. [The case for instant runoff](why_rcv_irv.md) explains the benefits.
 
 ## Is this a fair criticism? (the honest version)
 
-Mostly **yes — when stated precisely**, with two caveats worth stating out loud:
-
-- **Fair:** it is *provably* true that RCV-IRV fails the cancellation / Equal-Vote criterion that Score, STAR, and Approval pass, and this isn't abstract — it lines up with real, documented behavior (center squeeze and spoilers in competitive 3+-candidate races, and ballot exhaustion in the deciding round).
-- **Caveat 1 — don't overstate it.** "RCV-IRV gives some people an unequal vote" can mislead a lay listener into thinking some voters literally get *more ballots*. They don't. Every voter casts one ballot and every first choice is counted equally; the inequality is subtler — it's about *whose later preferences get counted* once elimination starts. RCV-IRV does satisfy "one person, one vote" in the ordinary **legal** sense (courts have upheld it), which is a different bar than the Test of Balance.
-- **Caveat 2 — the criterion isn't neutral.** The Equal-Vote / cancellation criterion is promoted mainly by cardinal-method advocates (the Equal Vote Coalition), and cardinal methods pass it essentially by construction; even its formalizer notes it may not fully capture the informal intent. So "RCV-IRV fails *our* criterion" carries some method-favoring flavor, and it's largely the spoiler/center-squeeze critique in equal-vote language rather than a wholly separate defect.
-
-Bottom line: precise and fair as "RCV-IRV fails a specific, well-defined balance property that cardinal methods pass, with real spoiler/exhaustion consequences." It tips into unfair if sold as "IRV literally weights some votes more" or as a neutral, method-agnostic gold standard.
+The example shows a specific failure of cancellation. It does not show that some voters got extra ballots or that election officials counted anyone’s ballot incorrectly. Whether cancellation matters more than other goals, such as the freedom to add a backup without hurting a favorite, is a value judgment.
 
 ## Keep the scope precise
 
-This is an **RCV-IRV** failure, not a property of ranked ballots in general. With only **two** candidates every method passes. And **Ranked Robin** — also an RCV (ranked) method — reads every rank and compares pairwise, so it *passes* the Equal Vote. "RCV fails the equal vote" would be the imprecise overclaim; it's **RCV-IRV's sequential-elimination count** specifically that fails. <!-- terminology-ok: teaches the RCV-vs-RCV-IRV distinction -->
+With two candidates, opposite votes cancel in the head-to-head count. With three or more, the elimination order matters. Ranked Robin handles the same complete rankings differently. STAR uses scores, so an opposite ballot replaces each score with five minus that score. This preserves score differences and runoff margins. A [five-star tiebreak](../../../01_STAR/03_Criteria/equal_and_opposite/README.md#what-if-a-tiebreak-is-needed) can still change.
 
 ## Sources
 
-- Equal Vote Coalition — the Equal Vote / Test of Balance: <https://www.equal.vote/equalvote>
-- electowiki — [Equal Vote Criterion](https://electowiki.org/wiki/Equal_Vote_Criterion)
-- FairVote (contrasting view) — [How RCV survives the one-person-one-vote challenge](https://fairvote.org/how_ranked_choice_voting_survives_the_one_person_one_vote_challenge/)
-- Companion page: [The Equally Weighted Vote (STAR)](../../../01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.md)
+- The Equal Vote Coalition explains [its Test of Balance](https://www.equalvote.org/equalvote).
+- The community-edited voting methods wiki [defines the Equal Vote Criterion](https://electowiki.org/wiki/Equal_Vote_Criterion)
+- FairVote, an advocate for instant runoff, explains [its view of one person, one vote](https://fairvote.org/how_ranked_choice_voting_survives_the_one_person_one_vote_challenge/)
+- The Library explores [equally weighted votes in STAR Voting](../../../01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.md)

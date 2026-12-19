@@ -45,7 +45,7 @@ Explore STAR Voting with practice ballots and counts you can check by hand.
 - [STAR Voting](01_STAR/README.md) combines star totals with a runoff. See [what happens in a tie](01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) and [where STAR has limits](01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md).
 - [Approval Voting](04_Approval/README.md) lets you check as many candidates as you like. The candidate with the most approvals wins.
 - [Ranked Robin](05_Ranked_Robin/README.md) uses rankings to compare candidates in pairs.
-- [Other methods](06_Other/README.md) include choose-one voting, score voting and [RCV-IRV](06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md), which counts ranked ballots by instant runoff.
+- [Other methods](06_Other/README.md) include choose-one voting, score voting and [RCV-IRV](06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md), which counts ranked ballots by instant runoff. [Compare instant runoff, Ranked Robin and STAR in Alaska](06_Other/RCV_IRV/concepts/RCV_IRV_review.md).
 
 ### More than one winner
 

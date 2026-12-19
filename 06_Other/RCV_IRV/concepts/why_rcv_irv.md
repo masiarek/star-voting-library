@@ -56,7 +56,7 @@ Stated plainly, because a page that only flattered would be worth nothing:
 - **[Not summable](RCV_IRV_lack_of_summability.md)** — precincts cannot report subtotals that add up, so the count has to be central.
 - **Favorite betrayal** — despite point 2, IRV *does* fail this ([the 301 page](../../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md)), and center squeeze is how. Later-no-harm protects your favorite from your *own backup*; it does not protect them from being squeezed out early.
 
-**And keep it in proportion.** Condorcet failures turned up in **2 of 182** US RCV elections studied (Graham-Squire & McCune). The failure mode is predictable in close three-way races, not routine — overstating its frequency is the fastest way to lose a technical audience, and this repo grades *"IRV usually elects the wrong winner"* as **false**. → [Alaska 301](../../../method_comparisons/alaska_2022/alaska_301.md) keeps the rarity numbers in view throughout.
+**How often did the head-to-head winner lose?** In [Graham-Squire and McCune’s sample of 182 U.S. elections, Table 7](https://arxiv.org/pdf/2301.12075#page=12), 181 had a Condorcet winner. Instant runoff elected someone else in **two of those 181**. The [RCV-IRV review](RCV_IRV_review.md) shows how this happened in Alaska and why the November election came out differently.
 
 ## The scoreboard cuts both ways
 

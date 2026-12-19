@@ -9,7 +9,7 @@ Three candidates on a line: **Ada** (left), **Bruno** (center), **Cyrus** (right
 | [page](cases/cases_pages/balance_base_irv_c3_b9.md) · [`balance_base_irv_c3_b9.yaml`](cases/balance_base_irv_c3_b9.yaml) | 9 | **Bruno** (6–3) | **Bruno** (beats Ada 6–3, Cyrus 7–2) |
 | [page](cases/cases_pages/balance_plus_opposite_c3_b15.md) · [`balance_plus_opposite_c3_b15.yaml`](cases/balance_plus_opposite_c3_b15.yaml) | 15 | **Ada** (10–5) | **still Bruno** (9–6, 10–5) |
 
-The only difference between the two files is **three exact-opposite ballot pairs** (`Ada>Bruno>Cyrus` + its reverse `Cyrus>Bruno>Ada`). Those pairs are perfectly balanced — they cancel under Condorcet/Ranked Robin/STAR, leaving Bruno the winner. But RCV-IRV counts only first-choices, so they pile onto the two extremes and none onto the center: Bruno is squeezed out and Ada wins. **Balanced ballots, flipped winner** — the Test of Balance failing, via [center squeeze](../concepts/RCV_IRV_center_squeeze.md).
+The only difference is three pairs of opposite ballots. Each pair adds one first choice for Ada, one for Cyrus and none for Bruno. **Bruno loses under instant runoff, even though his lead over each rival stays the same.** Ranked Robin counts both matchups. The [STAR example](../../../01_STAR/03_Criteria/equal_and_opposite/README.md) uses complementary scores to illustrate the same test on a score ballot.
 
 ```
 # see the same ballots stay Bruno under the pairwise count:
