@@ -1,0 +1,114 @@
+======================================================================
+SOURCE FILE:     bv2338_vch6mr_one_backup.yaml
+TABULATED FILE:  bv2338_vch6mr_one_backup_tabulated.txt
+======================================================================
+
+election_title: "STAR — one Amir voter gives Bess 3 stars"
+bv_test_id: BV2338
+bv_election_id: vch6mr
+bv_results_url: https://bettervoting.com/vch6mr/results
+scenario_description: |-
+  One Amir voter adds three stars for Bess to the BV2195 ballot. Bess reaches 16 and replaces Cato in the runoff. The other eight ballots are fixed.
+  https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html
+  Live results for race 1 of BV2338 at https://bettervoting.com/vch6mr/results
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Amir,Bess,Cato
+  5,3,0
+  5,0,0
+  5,0,0
+  5,0,0
+  2,5,0
+  2,5,0
+  0,1,5
+  0,1,5
+  0,1,5
+expected_winners: [Bess]
+
+# file: bv2338_vch6mr_one_backup.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== STAR — one Amir voter gives Bess 3 stars ===
+  One Amir voter adds three stars for Bess to the BV2195 ballot. Bess reaches 16 and replaces Cato in the runoff. The other eight ballots are fixed.
+  https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html
+  Live results for race 1 of BV2338 at https://bettervoting.com/vch6mr/results
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Amir   |  * Bess   |    Cato   |
+-----------------------------------------------------
+      * Amir > |    ---     |4 - 0 - 5  |6 - 0 - 3  |
+      * Bess > | 5 - 0 - 4  |   ---     |3 - 3 - 3  |
+        Cato > | 3 - 0 - 6  |3 - 3 - 3  |   ---     |
+
+[Condorcet Winner]
+  No strict Condorcet winner; weak Condorcet winner: Bess — matches the STAR winner
+
+[Condorcet Loser]
+  No strict Condorcet loser; weak Condorcet loser: Cato (never wins a matchup)
+
+[Divergence from STAR]
+  STAR                   = Bess
+  Choose-One (Plurality) = Amir   (differs from STAR)
+  RCV-IRV                = Amir   (differs from STAR)
+  Approval               = Amir   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+  Full round-by-round reports (generated for review):
+  RCV-IRV rounds: cases_tabulated/bv2338_vch6mr_one_backup_RCV-IRV_tabulated.txt
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Amir)
+ - Runoff Round Winner   = (Bess)
+  Candidate Amir earned the highest total score, but
+  Candidate Bess won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Amir,Bess,Cato
+    3 ×    5,   0,   0
+    3 ×    0,   1,   5
+    2 ×    2,   5,   0
+    1 ×    5,   3,   0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Amir       4  0  0  2  0  3  |    24   2.7
+Bess       2  0  1  0  3  3  |    16   1.8
+Cato       3  0  0  0  0  6  |    15   1.7
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Amir          -- 24 -- First place
+   Bess          -- 16 -- Second place
+   Cato          -- 15
+ Amir and Bess advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Bess          -- 5 -- First place
+   Amir          -- 4
+   Equal Support -- 0
+ Bess wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Bess 5 (56%)  ·  Amir 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Bess

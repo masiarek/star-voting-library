@@ -1,5 +1,7 @@
 # Concepts — by topic (cross-method view)
 
+**Can I safely add a backup? Do I ever need to put my favorite second?** [Try Favorite Betrayal and Later-No-Harm with nine voters](favorite_betrayal_and_later_no_harm.md).
+
 This folder holds the library's **cross-method concept pages** — the ideas that don't belong to any single method — in two forms: the flat **concept pages** (below) and the **topic hubs** (subfolders): thin index pages that gather one cross-method idea and link out to each method's authoritative treatment. Method-specific concept pages stay in the per-method folders under [07_Concepts](../README.md) (STAR_Voting/, RCV_IRV/, RCV_Ranked_Robin/…), because that's how most people arrive.
 
 **The hubs don't duplicate content** — the detailed write-ups stay in the per-method folders. A hub is just the shared definition plus a "which methods, and where" table, so there's almost nothing to keep in sync. Browse by method *or* by topic, whichever fits.

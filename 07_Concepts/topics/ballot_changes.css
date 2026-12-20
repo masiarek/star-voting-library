@@ -1,0 +1,16 @@
+.md-typeset .ballot-change {border:1px solid #90a8aa88;border-radius:.55rem;padding:.85rem;min-width:0;margin:1.3em 0}
+.ballot-change legend {font-weight:700;padding:0 .3rem}
+.ballot-options {display:flex;gap:.35rem;flex-wrap:wrap}
+.ballot-options label {display:flex;align-items:center;gap:.35rem;flex:1 0 auto;justify-content:center;cursor:pointer;padding:.5rem;border-radius:.3rem;border:1px solid #78918e99}
+.ballot-options label:has(:checked) {color:white;background:#065950}
+.ballot-options label:focus-within {outline:3px solid #d59832;outline-offset:2px}
+.ballot-options input {appearance:auto;accent-color:#ffa525;width:.8rem;height:.8rem}
+.ballot-result {margin-top:.75rem}
+.ballot-result .tally-line {display:grid;grid-template-columns:5.5em 1fr 2em;gap:.5em;align-items:center;line-height:1.75;font-variant-numeric:tabular-nums}
+.ballot-result .track {background:#668f8d22}
+.ballot-result i {display:block;background:#269287;height:.52rem;border-radius:0 .35em .35em 0}
+.ballot-result .out i {background:repeating-linear-gradient(130deg,#c97852 0 4px,#c9785266 4px 7px)}
+.ballot-result .finalists {margin-top:.5em}
+.ballot-result .outcome {font-weight:700}
+@media (prefers-reduced-motion:no-preference) {.ballot-result i {transition:width .22s}}
+@media print {.ballot-change {display:none}}

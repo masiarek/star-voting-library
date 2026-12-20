@@ -164,4 +164,4 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 01_STAR/03_Crite
 - [Runoff reversal (worked set)](../../../../02_Examples/runoff_overturns_leader/README.md)
 - [Glossary](../../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../../07_Concepts/YAML_test_case_index/README.md)
 
-More cases in this set: [bv2207_b6xrdr_fbc_betrayal_pays](bv2207_b6xrdr_fbc_betrayal_pays.md)
+More cases in this set: [bv2207_b6xrdr_fbc_betrayal_pays](bv2207_b6xrdr_fbc_betrayal_pays.md) · [bv2339_6q238g_aster_five](bv2339_6q238g_aster_five.md) · [bv2339_6q238g_aster_three](bv2339_6q238g_aster_three.md)

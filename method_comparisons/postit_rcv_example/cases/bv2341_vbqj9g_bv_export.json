@@ -1,0 +1,1544 @@
+{
+  "Election": {
+    "election_id": "vbqj9g",
+    "title": "BV2341 — Four colors — what if all 20 voters filled three spaces?",
+    "description": "Two hypothetical completions of the Equal Vote Coalition’s Post-it example. Keep first choices and earlier transfers fixed. Give the Pink-only voter and both Blue-then-Pink voters Purple next in race 1 and Green next in race 2. Unseen rankings are invented for teaching. [Full lesson & tabulation](https://masiarek.github.io/rcv-irv-library/post-its.html#fill-every-space)",
+    "frontend_url": "",
+    "start_time": "2026-12-20T23:09:53.035Z",
+    "end_time": "2026-12-20T23:12:38.035Z",
+    "owner_id": "ea09e7c7-b00d-427a-bef8-32ade437d49d",
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "open",
+    "races": [
+      {
+        "title": "BV2341 — RCV-IRV — three more rank Purple next",
+        "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+        "num_winners": 1,
+        "voting_method": "IRV",
+        "candidates": [
+          {
+            "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+            "candidate_name": "Purple"
+          },
+          {
+            "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+            "candidate_name": "Green"
+          },
+          {
+            "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+            "candidate_name": "Blue"
+          },
+          {
+            "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+            "candidate_name": "Pink"
+          }
+        ],
+        "description": "",
+        "enable_write_in": false,
+        "max_rankings": 3
+      },
+      {
+        "title": "BV2341 — RCV-IRV — three more rank Green next",
+        "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+        "num_winners": 1,
+        "voting_method": "IRV",
+        "candidates": [
+          {
+            "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+            "candidate_name": "Purple"
+          },
+          {
+            "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+            "candidate_name": "Green"
+          },
+          {
+            "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+            "candidate_name": "Blue"
+          },
+          {
+            "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+            "candidate_name": "Pink"
+          }
+        ],
+        "description": "",
+        "enable_write_in": false,
+        "max_rankings": 3
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {
+        "ip_address": false,
+        "voter_id": false,
+        "email": false
+      },
+      "ballot_updates": false,
+      "public_results": true,
+      "time_zone": "America/Los_Angeles",
+      "random_candidate_order": false,
+      "require_instruction_confirmation": true
+    },
+    "claim_key_hash": null,
+    "is_public": null,
+    "create_date": "2026-12-20T23:10:08.693Z",
+    "update_date": "1797808208693",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [
+    {
+      "ballot_id": "b-cb6gv34b",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 2
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 3
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 1
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 2
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 3
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 1
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-cg8kcpf4",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 0
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 1
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 2
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 0
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 1
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 2
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-qcb9gd9v",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 0
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 1
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 2
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 0
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 1
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 2
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-ggqqfhgc",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 1
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 3
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 1
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 3
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-43yfgy3p",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 0
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 1
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 2
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 0
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 1
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 2
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-km6qdy9c",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 3
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 0
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 3
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 0
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-hkmmw8vh",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 3
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 1
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 3
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 1
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-d2mydjxb",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 3
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 0
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 1
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 0
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 3
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 1
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-46vcdym9",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 1
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 3
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 1
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 3
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-hhhyq736",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 2
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 3
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 0
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 2
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 3
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 0
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-h9gmjp9t",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 2
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 3
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 0
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 3
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 0
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-b3mtrrd6",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 1
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 3
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 1
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 3
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-yd4fqm86",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 1
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 3
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 1
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 3
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-kmqxqbbq",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 3
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 1
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 3
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 1
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-c9ccphwb",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 3
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 0
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 1
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 0
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 3
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 1
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-f9w288pk",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 0
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 1
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 2
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 0
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 1
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 2
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-g9wq6dcb",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 1
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 3
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 1
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 3
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-9vmq98jc",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 0
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 1
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 2
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 0
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 1
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 2
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-9dfbghc2",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 1
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 3
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 1
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 3
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-wfmkyw7y",
+      "election_id": "vbqj9g",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "ca7934ee-d44f-4147-a541-f7bfffe7ae3d",
+          "scores": [
+            {
+              "candidate_id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "score": 1
+            },
+            {
+              "candidate_id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+              "score": 2
+            },
+            {
+              "candidate_id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "score": 3
+            },
+            {
+              "candidate_id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "race_id": "7dd47615-25e6-4c4c-9bfc-2e9a06653989",
+          "scores": [
+            {
+              "candidate_id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+              "score": 1
+            },
+            {
+              "candidate_id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "score": 2
+            },
+            {
+              "candidate_id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "score": 3
+            },
+            {
+              "candidate_id": "c63d690f-a424-459b-88a3-229385439a51",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Results": [
+    {
+      "votingMethod": "IRV",
+      "elected": [
+        {
+          "id": "5ad80c91-1fed-44ed-be62-20621496a000",
+          "name": "Purple",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "1c55bde0-b186-44f5-9855-40af90d89128": 10,
+            "5ad80c91-1fed-44ed-be62-20621496a000": 0,
+            "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 12,
+            "b5184806-fa68-41d6-90f4-86b1ab368a4a": 10
+          },
+          "winsAgainst": {
+            "1c55bde0-b186-44f5-9855-40af90d89128": false,
+            "5ad80c91-1fed-44ed-be62-20621496a000": false,
+            "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": true,
+            "b5184806-fa68-41d6-90f4-86b1ab368a4a": false
+          },
+          "hareScores": [
+            7,
+            9,
+            12
+          ]
+        }
+      ],
+      "tied": [],
+      "other": [],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "5ad80c91-1fed-44ed-be62-20621496a000",
+            "name": "Purple",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": 10,
+              "5ad80c91-1fed-44ed-be62-20621496a000": 0,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 12,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": 10
+            },
+            "winsAgainst": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": false,
+              "5ad80c91-1fed-44ed-be62-20621496a000": false,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": true,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": false
+            },
+            "hareScores": [
+              7,
+              9,
+              12
+            ]
+          },
+          {
+            "id": "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+            "name": "Green",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": 15,
+              "5ad80c91-1fed-44ed-be62-20621496a000": 8,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 0,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": 15
+            },
+            "winsAgainst": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": true,
+              "5ad80c91-1fed-44ed-be62-20621496a000": false,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": false,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": true
+            },
+            "hareScores": [
+              5,
+              6,
+              8
+            ]
+          },
+          {
+            "id": "1c55bde0-b186-44f5-9855-40af90d89128",
+            "name": "Blue",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": 0,
+              "5ad80c91-1fed-44ed-be62-20621496a000": 10,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 5,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": 17
+            },
+            "winsAgainst": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": false,
+              "5ad80c91-1fed-44ed-be62-20621496a000": false,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": false,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": true
+            },
+            "hareScores": [
+              5,
+              5,
+              0
+            ]
+          },
+          {
+            "id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+            "name": "Pink",
+            "tieBreakOrder": 3,
+            "votesPreferredOver": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": 3,
+              "5ad80c91-1fed-44ed-be62-20621496a000": 10,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 5,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": 0
+            },
+            "winsAgainst": {
+              "1c55bde0-b186-44f5-9855-40af90d89128": false,
+              "5ad80c91-1fed-44ed-be62-20621496a000": false,
+              "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": false,
+              "b5184806-fa68-41d6-90f4-86b1ab368a4a": false
+            },
+            "hareScores": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 20
+      },
+      "roundResults": [
+        {
+          "winners": [],
+          "runner_up": [],
+          "tied": [],
+          "tieBreakType": "none",
+          "eliminated": [
+            {
+              "id": "b5184806-fa68-41d6-90f4-86b1ab368a4a",
+              "name": "Pink",
+              "tieBreakOrder": 3,
+              "votesPreferredOver": {
+                "1c55bde0-b186-44f5-9855-40af90d89128": 3,
+                "5ad80c91-1fed-44ed-be62-20621496a000": 10,
+                "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 5,
+                "b5184806-fa68-41d6-90f4-86b1ab368a4a": 0
+              },
+              "winsAgainst": {
+                "1c55bde0-b186-44f5-9855-40af90d89128": false,
+                "5ad80c91-1fed-44ed-be62-20621496a000": false,
+                "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": false,
+                "b5184806-fa68-41d6-90f4-86b1ab368a4a": false
+              },
+              "hareScores": [
+                3,
+                0,
+                0
+              ]
+            }
+          ],
+          "logs": []
+        },
+        {
+          "winners": [],
+          "runner_up": [],
+          "tied": [],
+          "tieBreakType": "none",
+          "eliminated": [
+            {
+              "id": "1c55bde0-b186-44f5-9855-40af90d89128",
+              "name": "Blue",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "1c55bde0-b186-44f5-9855-40af90d89128": 0,
+                "5ad80c91-1fed-44ed-be62-20621496a000": 10,
+                "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 5,
+                "b5184806-fa68-41d6-90f4-86b1ab368a4a": 17
+              },
+              "winsAgainst": {
+                "1c55bde0-b186-44f5-9855-40af90d89128": false,
+                "5ad80c91-1fed-44ed-be62-20621496a000": false,
+                "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": false,
+                "b5184806-fa68-41d6-90f4-86b1ab368a4a": true
+              },
+              "hareScores": [
+                5,
+                5,
+                0
+              ]
+            }
+          ],
+          "logs": []
+        },
+        {
+          "winners": [
+            {
+              "id": "5ad80c91-1fed-44ed-be62-20621496a000",
+              "name": "Purple",
+              "tieBreakOrder": 1,
+              "votesPreferredOver": {
+                "1c55bde0-b186-44f5-9855-40af90d89128": 10,
+                "5ad80c91-1fed-44ed-be62-20621496a000": 0,
+                "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": 12,
+                "b5184806-fa68-41d6-90f4-86b1ab368a4a": 10
+              },
+              "winsAgainst": {
+                "1c55bde0-b186-44f5-9855-40af90d89128": false,
+                "5ad80c91-1fed-44ed-be62-20621496a000": false,
+                "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb": true,
+                "b5184806-fa68-41d6-90f4-86b1ab368a4a": false
+              },
+              "hareScores": [
+                7,
+                9,
+                12
+              ]
+            }
+          ],
+          "runner_up": [],
+          "tied": [],
+          "tieBreakType": "none",
+          "eliminated": [],
+          "logs": []
+        }
+      ],
+      "exhaustedVoteCounts": [
+        0,
+        0,
+        0
+      ],
+      "tieBreakType": "none",
+      "nExhaustedViaOvervote": 0,
+      "nExhaustedViaSkippedRank": 0,
+      "nExhaustedViaDuplicateRank": 0,
+      "perm": [
+        "1c55bde0-b186-44f5-9855-40af90d89128",
+        "5ad80c91-1fed-44ed-be62-20621496a000",
+        "e32bc9b6-f8f9-45ed-9bdb-b2d4fbf402bb",
+        "b5184806-fa68-41d6-90f4-86b1ab368a4a"
+      ]
+    },
+    {
+      "votingMethod": "IRV",
+      "elected": [
+        {
+          "id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+          "name": "Green",
+          "tieBreakOrder": 3,
+          "votesPreferredOver": {
+            "c63d690f-a424-459b-88a3-229385439a51": 15,
+            "eeef541d-cafb-4fda-850c-d095fbb853f7": 11,
+            "c3f268de-4eee-4112-bd73-1eae26dadb59": 15,
+            "6868c19f-c8da-44c3-83b4-2669fe69a584": 0
+          },
+          "winsAgainst": {
+            "c63d690f-a424-459b-88a3-229385439a51": true,
+            "eeef541d-cafb-4fda-850c-d095fbb853f7": true,
+            "c3f268de-4eee-4112-bd73-1eae26dadb59": true,
+            "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+          },
+          "hareScores": [
+            5,
+            7,
+            11
+          ]
+        }
+      ],
+      "tied": [],
+      "other": [],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+            "name": "Green",
+            "tieBreakOrder": 3,
+            "votesPreferredOver": {
+              "c63d690f-a424-459b-88a3-229385439a51": 15,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": 11,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": 15,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": 0
+            },
+            "winsAgainst": {
+              "c63d690f-a424-459b-88a3-229385439a51": true,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": true,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": true,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+            },
+            "hareScores": [
+              5,
+              7,
+              11
+            ]
+          },
+          {
+            "id": "eeef541d-cafb-4fda-850c-d095fbb853f7",
+            "name": "Purple",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "c63d690f-a424-459b-88a3-229385439a51": 10,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": 0,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": 10,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": 9
+            },
+            "winsAgainst": {
+              "c63d690f-a424-459b-88a3-229385439a51": false,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": false,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": false,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+            },
+            "hareScores": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+            "name": "Blue",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "c63d690f-a424-459b-88a3-229385439a51": 17,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": 10,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": 0,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": 5
+            },
+            "winsAgainst": {
+              "c63d690f-a424-459b-88a3-229385439a51": true,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": false,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": false,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+            },
+            "hareScores": [
+              5,
+              5,
+              0
+            ]
+          },
+          {
+            "id": "c63d690f-a424-459b-88a3-229385439a51",
+            "name": "Pink",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "c63d690f-a424-459b-88a3-229385439a51": 0,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": 10,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": 3,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": 5
+            },
+            "winsAgainst": {
+              "c63d690f-a424-459b-88a3-229385439a51": false,
+              "eeef541d-cafb-4fda-850c-d095fbb853f7": false,
+              "c3f268de-4eee-4112-bd73-1eae26dadb59": false,
+              "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+            },
+            "hareScores": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 20
+      },
+      "roundResults": [
+        {
+          "winners": [],
+          "runner_up": [],
+          "tied": [],
+          "tieBreakType": "none",
+          "eliminated": [
+            {
+              "id": "c63d690f-a424-459b-88a3-229385439a51",
+              "name": "Pink",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "c63d690f-a424-459b-88a3-229385439a51": 0,
+                "eeef541d-cafb-4fda-850c-d095fbb853f7": 10,
+                "c3f268de-4eee-4112-bd73-1eae26dadb59": 3,
+                "6868c19f-c8da-44c3-83b4-2669fe69a584": 5
+              },
+              "winsAgainst": {
+                "c63d690f-a424-459b-88a3-229385439a51": false,
+                "eeef541d-cafb-4fda-850c-d095fbb853f7": false,
+                "c3f268de-4eee-4112-bd73-1eae26dadb59": false,
+                "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+              },
+              "hareScores": [
+                3,
+                0,
+                0
+              ]
+            }
+          ],
+          "logs": []
+        },
+        {
+          "winners": [],
+          "runner_up": [],
+          "tied": [],
+          "tieBreakType": "none",
+          "eliminated": [
+            {
+              "id": "c3f268de-4eee-4112-bd73-1eae26dadb59",
+              "name": "Blue",
+              "tieBreakOrder": 2,
+              "votesPreferredOver": {
+                "c63d690f-a424-459b-88a3-229385439a51": 17,
+                "eeef541d-cafb-4fda-850c-d095fbb853f7": 10,
+                "c3f268de-4eee-4112-bd73-1eae26dadb59": 0,
+                "6868c19f-c8da-44c3-83b4-2669fe69a584": 5
+              },
+              "winsAgainst": {
+                "c63d690f-a424-459b-88a3-229385439a51": true,
+                "eeef541d-cafb-4fda-850c-d095fbb853f7": false,
+                "c3f268de-4eee-4112-bd73-1eae26dadb59": false,
+                "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+              },
+              "hareScores": [
+                5,
+                5,
+                0
+              ]
+            }
+          ],
+          "logs": []
+        },
+        {
+          "winners": [
+            {
+              "id": "6868c19f-c8da-44c3-83b4-2669fe69a584",
+              "name": "Green",
+              "tieBreakOrder": 3,
+              "votesPreferredOver": {
+                "c63d690f-a424-459b-88a3-229385439a51": 15,
+                "eeef541d-cafb-4fda-850c-d095fbb853f7": 11,
+                "c3f268de-4eee-4112-bd73-1eae26dadb59": 15,
+                "6868c19f-c8da-44c3-83b4-2669fe69a584": 0
+              },
+              "winsAgainst": {
+                "c63d690f-a424-459b-88a3-229385439a51": true,
+                "eeef541d-cafb-4fda-850c-d095fbb853f7": true,
+                "c3f268de-4eee-4112-bd73-1eae26dadb59": true,
+                "6868c19f-c8da-44c3-83b4-2669fe69a584": false
+              },
+              "hareScores": [
+                5,
+                7,
+                11
+              ]
+            }
+          ],
+          "runner_up": [],
+          "tied": [],
+          "tieBreakType": "none",
+          "eliminated": [],
+          "logs": []
+        }
+      ],
+      "exhaustedVoteCounts": [
+        0,
+        0,
+        0
+      ],
+      "tieBreakType": "none",
+      "nExhaustedViaOvervote": 0,
+      "nExhaustedViaSkippedRank": 0,
+      "nExhaustedViaDuplicateRank": 0,
+      "perm": [
+        "c63d690f-a424-459b-88a3-229385439a51",
+        "eeef541d-cafb-4fda-850c-d095fbb853f7",
+        "c3f268de-4eee-4112-bd73-1eae26dadb59",
+        "6868c19f-c8da-44c3-83b4-2669fe69a584"
+      ]
+    }
+  ]
+}

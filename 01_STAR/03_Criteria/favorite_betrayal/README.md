@@ -2,13 +2,18 @@
 
 **Level: 301 · for debaters**
 
-The rare construction [favorite_betrayal_voting_301.md](../../01_Learn/properties_and_limits/favorite_betrayal_voting_301.md) describes but — until now — never showed with numbers: **STAR is not formally FBC-compliant, and its leak lives in the runoff.** Your scores don't just support candidates; they pick the two *finalists*. In a delicately balanced electorate, the score you give your favorite can be exactly what keeps your compromise **out** of the runoff — and then the only repair is scoring your favorite lower. That's a favorite betrayal, it happens here, and it pays.
+**Start here** · [Can one voter change the outcome?](../../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md#can-star-also-create-an-incentive-to-betray-a-favorite) Keep 56 ballots fixed. One person prefers Aster, then Bluebell, then Clover. Compare the best possible outcome with Aster at five stars against the outcome with Aster at three.
 
-This is the repo's concession case. We show STAR's own criterion failure at full volume, with the live elections to click — because the credibility of every center-squeeze page in this repo is bought by pages like this one.
+[BetterVoting · BV2339](https://bettervoting.com/6q238g/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2339_6q238g_tabulated.txt)
+
+- [Aster at five](cases/cases_pages/bv2339_6q238g_aster_five.md) · [YAML](cases/bv2339_6q238g_aster_five.yaml)
+- [Aster at three](cases/cases_pages/bv2339_6q238g_aster_three.md) · [YAML](cases/bv2339_6q238g_aster_three.yaml)
+
+The older example below changes nine ballots together. It illustrates how coordinated changes can affect the runoff. The single-voter example above tests the individual guarantee.
 
 **▶ Live on BetterVoting:**
-- Half 1, honest: [vote](https://bettervoting.com/7mckyg) · **[results ↗](https://bettervoting.com/7mckyg/results)** (election `7mckyg`, Test ID BV2206)
-- Half 2, betrayal: [vote](https://bettervoting.com/b6xrdr) · **[results ↗](https://bettervoting.com/b6xrdr/results)** (election `b6xrdr`, Test ID BV2207)
+- Nine voters give Aster and Bluebell five stars. [BetterVoting · BV2206](https://bettervoting.com/7mckyg/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2206_7mckyg_tabulated.txt)
+- Nine voters give Aster four stars. [BetterVoting · BV2207](https://bettervoting.com/b6xrdr/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2207_b6xrdr_tabulated.txt)
 
 BetterVoting agrees with the LH engine on both halves (Clover; Bluebell) — no tiebreaks anywhere.
 
@@ -158,17 +163,11 @@ The runoff pairing flips from Aster-vs-Clover to Clover-vs-Bluebell, and the Con
 
 ## Why this is a lab specimen, not a strategy
 
-The [301 page](../../01_Learn/properties_and_limits/favorite_betrayal_voting_301.md) claims STAR's FBC failures are "fragile and unactionable." This case *demonstrates* the fragility rather than asserting it:
-
-- **It takes 7 of the 9.** Each betrayer moves Aster down one point. Seven or more: the flip works. Exactly six: Aster and Bluebell **tie at 69** for the last runoff seat and the outcome falls to a tie-break. Five or fewer: nothing changes — Clover still wins, and the betrayers gave up score-support for their favorite for free.
-- **It needs the standings to 3 points.** The whole construction balances on Aster 75 / Clover 72 / Bluebell 69. Real electorates don't publish their totals in advance; polling error alone swamps a 3-point gap in a 57-voter race.
-- **It needs the compromise pre-maxed.** If the nine had any room to raise Bluebell instead, that honest, non-betrayal repair would come first — STAR's equal-top is free. The betrayal is only *forced* because the honest fix is already spent.
-
-Measured across thousands of random elections, betrayals that actually pay are the ~2% tail in STAR — the other ~98% backfire ([fbc_simulation.py](../../../06_Other/simulations/fbc_simulation.py)). This page is what one of the 2% looks like: engineered, coordinated, knife-edged. Compare the RCV-IRV failure mode — the [center squeeze](../../../07_Concepts/topics/center_squeeze/README.md) — which is *systematic*, arrives in ordinary competitive three-way races, and gives a whole political wing a standing reason to betray (Alaska 2022, worked on the 301 page).
+Aster starts with 75 stars and Bluebell with 69. Each of the nine voters can take one star away from Aster. Five such changes leave Aster ahead. Six produce a tie. Seven put Bluebell ahead outright. This calculation only covers this particular one-star change. It does not tell a voter how well it would work given a poll.
 
 ## Reading this fairly
 
-Both sides of the honesty ledger, in one breath: **STAR fails FBC** — this pair is the proof, concede it without a number attached. **And** the failure needed a 3-point knife edge, a pre-maxed compromise, and 7-of-9 coordination to appear, while the same electorate under RCV-IRV rules would have been an ordinary center-squeeze setup. Neither method is betrayal-proof; the theorem says something had to give (no method satisfies both Favorite Betrayal and Later-No-Harm). What differs is whether the failure is a lab specimen or a repeating pattern.
+The simulation [counts deviations](../../../06_Other/simulations/fbc_simulation.py) from an initial ballot. A percentage among deviations that change the winner does not measure how often voters need to put a favorite second. To test that, hold the other 56 ballots fixed and check **every** way to keep a favorite at five. [See the 36 possibilities explained](../../01_Learn/properties_and_limits/favorite_betrayal_voting_301.md).
 
 ## Run it yourself
 

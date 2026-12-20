@@ -1,5 +1,13 @@
 # Exercise 10 — Later-no-harm: did the threes harm Amir, or did the zeros hide Bess?
 
+**Change one ballot at a time.** [Try the nine-voter lesson](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md). A single Amir voter can change the STAR runoff. A single Cato voter can change who leaves first in [RCV-IRV](../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md).
+
+[BetterVoting · BV2338](https://bettervoting.com/vch6mr/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2338_vch6mr_tabulated.txt)
+
+- [One backup](cases/cases_pages/bv2338_vch6mr_one_backup.md) · [YAML](cases/bv2338_vch6mr_one_backup.yaml)
+- [Cato only](cases/cases_pages/bv2338_vch6mr_cato_only.md) · [YAML](cases/bv2338_vch6mr_cato_only.yaml)
+- [Bess first](cases/cases_pages/bv2338_vch6mr_bess_first.md) · [YAML](cases/bv2338_vch6mr_bess_first.yaml)
+
 *Nine voters, three candidates. Amir's four fans face the classic scored-ballot dilemma: they honestly like Bess second — should they say so? Run it both ways: first with the fans scoring nothing below their favorite, then with their honest 3s for Bess. One of those elections is a textbook **later-no-harm failure**. The exercise is deciding what it means.*
 
 **▶ Live on BetterVoting:** reticent [vote](https://bettervoting.com/g6q42v) · **[results ↗](https://bettervoting.com/g6q42v/results)** · generous [vote](https://bettervoting.com/yyhj9x) · **[results ↗](https://bettervoting.com/yyhj9x/results)** (elections `g6q42v` / `yyhj9x`, Test IDs BV2195–96; each carries an RCV-IRV race — no Ranked Robin races on purpose: the reticent profile's rank conversion hides a Condorcet cycle BetterVoting would resolve at random).
@@ -24,7 +32,7 @@ Nine voters, scores 0–5. Only the first column changes between the two runs:
 - **(b)** Before computing: the fans now add an honest **Bess 3** to their ballots — twelve points that can only help Bess. **Write down** your prediction, and what you'd tell the fans.
 - **(c)** Tabulate the **generous** profile. Name the criterion whose failure you just watched, precisely.
 - **(d)** Now argue the other side: what do the honest ballots *reveal* that the reticent ones concealed? (Check Bess head-to-head against both rivals, and check what RCV-IRV does on the honest profile.)
-- **(e)** Keep the ledger straight: which criterion did STAR just fail, which one does RCV-IRV fail instead, and why can't a method simply keep both?
+- **(e)** Which earlier choice lost after a backup gained stars? What would you have to change to test Favorite Betrayal?
 
 ## Solutions
 
@@ -140,9 +148,9 @@ Look at what the honest ballots reveal: **every one of the nine voters scores Be
 <details>
 <summary><b>(e) The ledger</b></summary>
 
-- **STAR fails later-no-harm** (this exercise) — knowingly: [equal.vote's own materials concede it](../01_Learn/properties_and_limits/STAR_honest_limits.md), because honoring compromise support is the design goal.
-- **RCV-IRV keeps later-no-harm but fails [favorite betrayal](../01_Learn/properties_and_limits/favorite_betrayal_voting_301.md)** structurally (center squeeze pushes lesser-evil ranking), plus the squeeze itself — the price of not counting lower preferences until eliminations force it.
-- They can't both be had in a method worth having: later-no-harm *requires* the count to ignore your compromise until your favorite is dead; using that information *at all* — which is what makes broad winners findable — is what LNH forbids. Keep the two criteria distinct (the repo's standing rule): LNH is about your *lower* rankings hurting your *top*; favorite betrayal is about needing to *demote your top* to get a tolerable result. A method's choice between them is a values statement, not a bug on either side.
+- **STAR fails Later-No-Harm here.** Amir keeps all 24 stars. Adding support for Bess changes the opponent in the runoff, and Amir loses.
+- **RCV-IRV protects earlier choices on valid strict rankings.** The lower choice waits until the higher ones are out. A voter might still prefer the result of putting a compromise first.
+- [Favorite Betrayal](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md) asks a different question. Can any ballot keeping your favorite on top do as well as the best ballot you could cast? Comparing just two sincere ballots cannot answer that.
 
 </details>
 

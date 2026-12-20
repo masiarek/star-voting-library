@@ -156,4 +156,4 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 01_STAR/03_Crite
 - [Runoff reversal (worked set)](../../../../02_Examples/runoff_overturns_leader/README.md)
 - [Glossary](../../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../../07_Concepts/YAML_test_case_index/README.md)
 
-More cases in this set: [bv2206_7mckyg_fbc_honest_tepid_consensus](bv2206_7mckyg_fbc_honest_tepid_consensus.md)
+More cases in this set: [bv2206_7mckyg_fbc_honest_tepid_consensus](bv2206_7mckyg_fbc_honest_tepid_consensus.md) · [bv2339_6q238g_aster_five](bv2339_6q238g_aster_five.md) · [bv2339_6q238g_aster_three](bv2339_6q238g_aster_three.md)

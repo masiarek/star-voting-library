@@ -1,0 +1,35 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  STAR — Aster 5 and Bluebell 5
+ Tabulating 57 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: Aster, Bluebell, Clover
+     5 ×   Bluebell > Aster      (4, 5, 0)
+     4 ×   Aster > Bluebell      (5, 5, 0)
+     6 ×   Aster      (5, 0, 0)
+    24 ×   Bluebell      (0, 1, 0)
+    18 ×   Clover      (0, 0, 4)
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Bluebell          29  Elected
+Clover            18  Rejected
+Aster             10  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Bluebell
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Bluebell
+   Outside (2):        Aster, Clover
+   One member ⇒ Bluebell is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Bluebell is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

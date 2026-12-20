@@ -1,0 +1,21 @@
+election_title: "RCV-IRV — the same voter puts Bess ahead of Cato"
+bv_test_id: BV2338
+bv_election_id: vch6mr
+bv_results_url: https://bettervoting.com/vch6mr/results
+scenario_description: |-
+  Start from BV2196. One Cato supporter puts Bess first. Cato has two first choices and leaves. Both transfer to Bess, who wins 5–4.
+  https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html
+  Live results for race 3 of BV2338 at https://bettervoting.com/vch6mr/results
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  Amir>Bess
+  Amir>Bess
+  Amir>Bess
+  Amir>Bess
+  Bess>Amir
+  Bess>Amir
+  Cato>Bess
+  Cato>Bess
+  Bess>Cato
+expected_winners: [Bess]

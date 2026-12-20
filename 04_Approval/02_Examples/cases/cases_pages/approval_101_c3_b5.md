@@ -100,3 +100,5 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 04_Approval/02_E
 - [Ties & tie-breaking (topic hub)](../../../../07_Concepts/topics/ties/README.md)
 - [The Black Curtain (worked set)](../../../../method_comparisons/black_curtain/README.md)
 - [Glossary](../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../07_Concepts/YAML_test_case_index/README.md)
+
+More cases in this set: [bv2342_h78yqh_approval](bv2342_h78yqh_approval.md) · [bv2342_h78yqh_choose_one](bv2342_h78yqh_choose_one.md)

@@ -7124,6 +7124,123 @@ _ICS_SPEC = {
 
 ELECTIONS: list = []
 # Previously: _ICS_SPEC   # BV2337 -> 7223mh, ice cream center squeeze (2026-12-20).
+
+# Hypothetical completions of the four-color election and a five-color follow-up.
+def _postit_race(title, names, groups, limit):
+    """Post-it stacks run from first to last. BetterVoting wants ranks in column order."""
+    return {
+        "title": title, "method": "IRV", "candidates": list(names.values()),
+        "num_winners": 1, "max_rankings": limit,
+        "ballots": _expand([(n, [order.index(c) + 1 if c in order else 0 for c in names])
+                             for n, order in groups]),
+    }
+
+
+_POSTIT_COLORS = dict(P="Purple", G="Green", B="Blue", K="Pink")
+_FIVE_COLORS = dict(**_POSTIT_COLORS, Y="Gold")
+_FIXED_17 = [(6, "PGB"), (5, "GBP"), (3, "BPG"), (2, "KGP"), (1, "YGP")]
+_FILLED_17 = [(7, "PGB"), (5, "GBK"), (2, "BGP"), (1, "BPG"), (1, "KGP"), (1, "KPG")]
+_POSTIT_REPLAYS = [
+    {
+        "test_id": "BV2340",
+        "title": "Blue, Pink, Gold — would a fourth space count?",
+        "description": ("Independent follow-up to the Equal Vote Coalition’s Post-it video. "
+                        "18 synthetic voters and five colors. All 18 voters fill three spaces. "
+                        "Then offer everyone a fourth space. Only one voter uses it, adding "
+                        "Purple after Blue, Pink and Gold. Watch the fourth round."
+                        " [Full lesson & tabulation](https://masiarek.github.io/rcv-irv-library/"
+                        "post-it-follow-up.html#change-one-ballot)"),
+        "enable_write_in": False,
+        "races": [
+            _postit_race("RCV-IRV — Blue, Pink, Gold", _FIVE_COLORS, _FIXED_17 + [(1, "BKY")], 3),
+            _postit_race("RCV-IRV — add Purple fourth", _FIVE_COLORS, _FIXED_17 + [(1, "BKYP")], 4),
+        ],
+        "expected": "Purple wins 9–8 with one exhausted ballot, then 10–8 with all 18 active.",
+    },
+    {
+        "test_id": "BV2341",
+        "title": "Four colors — what if all 20 voters filled three spaces?",
+        "description": ("Two hypothetical completions of the Equal Vote Coalition’s Post-it "
+                        "example. Keep first choices and earlier transfers fixed. Give the "
+                        "Pink-only voter and both Blue-then-Pink voters Purple next in race 1 "
+                        "and Green next in race 2. Unseen rankings are invented for teaching."
+                        " [Full lesson & tabulation](https://masiarek.github.io/rcv-irv-library/"
+                        "post-its.html#fill-every-space)"),
+        "enable_write_in": False,
+        "races": [
+            _postit_race("RCV-IRV — three more rank Purple next", _POSTIT_COLORS,
+                         _FILLED_17 + [(1, "KPG"), (2, "BKP")], 3),
+            _postit_race("RCV-IRV — three more rank Green next", _POSTIT_COLORS,
+                         _FILLED_17 + [(1, "KGP"), (2, "BKG")], 3),
+        ],
+        "expected": "Purple wins 12–8, then Green wins 11–9. No exhausted ballots.",
+    },
+]
+
+# Hold the names and order fixed to compare the two ballot controls in issue #1755.
+_FLAVORS_1755 = ["Chocolate", "Vanilla", "Strawberry"]
+_APPROVAL_SHAPES = {
+    "test_id": "BV2342",
+    "state": "draft",
+    "title": "Three ice cream flavors — Approval and Choose-One",
+    "description": ("Try Chocolate and then Vanilla on each page. Approval keeps both selections. "
+                    "Choose-One keeps only Vanilla. Stop before submitting to preserve the three "
+                    "sample ballots. [Full lesson & tabulation](https://masiarek.github.io/"
+                    "star-voting-library/04_Approval/02_Examples/index.html)"),
+    "enable_write_in": False,
+    "races": [
+        {"title": "Approval — which flavors would you enjoy?", "method": "Approval",
+         "num_winners": 1, "candidates": _FLAVORS_1755,
+         "ballots": [[1, 1, 0], [1, 1, 0], [0, 1, 1]]},
+        {"title": "Choose-One — which flavor is your favorite?", "method": "Plurality",
+         "num_winners": 1, "candidates": _FLAVORS_1755,
+         "ballots": [[1, 0, 0], [1, 0, 0], [0, 1, 0]]},
+    ],
+    "expected": "Three sample ballots. Approval elects Vanilla with 3. Choose-One elects Chocolate with 2.",
+}
+
+# Individual changes to the exercise 10 and flower ballots. Keep ELECTIONS empty.
+_TWO_TESTS_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                   "07_Concepts/topics/favorite_betrayal_and_later_no_harm.html)")
+_FLOWER_OTHERS = _expand([(5, [4, 5, 0]), (3, [5, 5, 0]), (6, [5, 0, 0]),
+                          (24, [0, 1, 0]), (18, [0, 0, 4])])
+_TWO_TESTS = [
+    {
+        "test_id": "BV2338",
+        "title": "Favorite Betrayal and Later-No-Harm — one voter at a time",
+        "description": ("Nine synthetic voters. Compare race 1 to BV2195. One Amir supporter "
+                        "adds three stars for Bess. Compare races 2 and 3 to BV2196. One Cato "
+                        "supporter either omits Bess or puts Bess first. These are separate "
+                        "ballot changes, each with eight other voters held fixed." + _TWO_TESTS_LINK),
+        "enable_write_in": False,
+        "races": [
+            {"title": "STAR — one Amir voter gives Bess 3 stars", "method": "STAR",
+             "num_winners": 1, "candidates": _E10_CANDS, "ballots": [[5, 3, 0]] + _E10_STAR_R[1:]},
+            {"title": "RCV-IRV — one voter lists only Cato", "method": "IRV",
+             "num_winners": 1, "max_rankings": 3, "candidates": _E10_CANDS,
+             "ballots": _E10_RANK_G[:-1] + [[0, 0, 1]]},
+            {"title": "RCV-IRV — the same voter puts Bess ahead of Cato", "method": "IRV",
+             "num_winners": 1, "max_rankings": 3, "candidates": _E10_CANDS,
+             "ballots": _E10_RANK_G[:-1] + [[0, 1, 2]]},
+        ],
+        "expected": "STAR elects Bess 5–4. RCV-IRV elects Amir 6–3, then Bess 5–4.",
+    },
+    {
+        "test_id": "BV2339",
+        "title": "Favorite Betrayal in STAR — can Aster keep five stars?",
+        "description": ("A one-voter test based on BV2206 and BV2207. With 56 synthetic ballots "
+                        "fixed, try Aster 5, Bluebell 5 and Clover 0. Then lower only Aster "
+                        "to 3. Which challenger gets to face Clover?" + _TWO_TESTS_LINK),
+        "enable_write_in": False,
+        "races": [
+            {"title": "STAR — Aster 5 and Bluebell 5", "method": "STAR",
+             "num_winners": 1, "candidates": _FBC_CANDS, "ballots": _FLOWER_OTHERS + [[5, 5, 0]]},
+            {"title": "STAR — Aster 3 and Bluebell 5", "method": "STAR",
+             "num_winners": 1, "candidates": _FBC_CANDS, "ballots": _FLOWER_OTHERS + [[3, 5, 0]]},
+        ],
+        "expected": "Clover wins 18–15 with 24 Equal Support. Bluebell wins 33–18 with 6 Equal Support.",
+    },
+]
 #   BV now refuses anonymous POST /API/Elections (401 "Create an account to finalize
 #   this election"), so it was made in Adam's signed-in session by duplicating BV2299,
 #   editing the draft to this spec, publishing, casting the nine ballots through the

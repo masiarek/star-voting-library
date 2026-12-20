@@ -1,0 +1,30 @@
+election_title: "RCV-IRV — Blue, Pink, Gold"
+bv_test_id: BV2340
+bv_election_id: 373gyv
+bv_results_url: https://bettervoting.com/373gyv/results
+scenario_description: |-
+  All 18 voters fill all three available ranks. Blue, Pink and Gold have all left before the final. One ballot runs out of choices and Purple wins 9–8.
+  https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html#change-one-ballot
+  Live results for race 1 of BV2340 at https://bettervoting.com/373gyv/results
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Green>Blue>Purple
+  Green>Blue>Purple
+  Green>Blue>Purple
+  Green>Blue>Purple
+  Green>Blue>Purple
+  Blue>Purple>Green
+  Blue>Purple>Green
+  Blue>Purple>Green
+  Pink>Green>Purple
+  Pink>Green>Purple
+  Gold>Green>Purple
+  Blue>Pink>Gold
+expected_winners: [Purple]

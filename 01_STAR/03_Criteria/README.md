@@ -1,5 +1,7 @@
 # 01_STAR/03_Criteria — what STAR guarantees, and where it doesn't
 
+**Start with one voter.** [Favorite Betrayal and Later-No-Harm](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md) lets you change a backup, then change a favorite. Follow both counts by hand.
+
 The formal side of STAR, always as **runnable elections rather than assertions**: each set below isolates one criterion or one tie behavior, small enough to check by hand. The prose companions live in [`01_Learn/properties_and_limits/`](../01_Learn/properties_and_limits/README.md) — this folder is where those claims get numbers.
 
 Levels follow the [curriculum](../../07_Concepts/CURRICULUM.md): 🟢 101 · 🟡 201 · 🔴 301.

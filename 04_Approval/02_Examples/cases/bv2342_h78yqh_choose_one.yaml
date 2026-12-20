@@ -1,0 +1,17 @@
+election_title: "Choose-One — which flavor is your favorite?"
+bv_test_id: BV2342
+bv_election_id: h78yqh
+bv_results_url: https://bettervoting.com/h78yqh/results
+scenario_description: |-
+  Two voters pick Chocolate. One picks Vanilla. Each voter picks just one flavor.
+  This is the original three-ballot snapshot of a reusable practice election.
+  Live draft for race 2 of BV2342 at https://bettervoting.com/h78yqh/vote
+  Results may change at https://bettervoting.com/h78yqh/results
+voting_method: Plurality
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Strawberry
+  1,0,0
+  1,0,0
+  0,1,0
+expected_winners: [Chocolate]

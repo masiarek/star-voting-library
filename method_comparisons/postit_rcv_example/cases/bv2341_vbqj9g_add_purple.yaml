@@ -1,0 +1,32 @@
+election_title: "RCV-IRV — three more rank Purple next"
+bv_test_id: BV2341
+bv_election_id: vbqj9g
+bv_results_url: https://bettervoting.com/vbqj9g/results
+scenario_description: |-
+  A hypothetical replay with 20 ballots. Every voter fills all three spaces. Both Blue then Pink voters and the Pink-only voter add Purple next. All 20 ballots stay active.
+  https://masiarek.github.io/rcv-irv-library/post-its.html#fill-every-space
+  Live results for race 1 of BV2341 at https://bettervoting.com/vbqj9g/results
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Purple>Green>Blue
+  Green>Blue>Pink
+  Green>Blue>Pink
+  Green>Blue>Pink
+  Green>Blue>Pink
+  Green>Blue>Pink
+  Blue>Green>Purple
+  Blue>Green>Purple
+  Blue>Purple>Green
+  Pink>Green>Purple
+  Pink>Purple>Green
+  Pink>Purple>Green
+  Blue>Pink>Purple
+  Blue>Pink>Purple
+expected_winners: [Purple]

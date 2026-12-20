@@ -10,6 +10,29 @@
 
 The Lab uses recorded draw orders for the six published examples. Meeting uses column order for practice. Blank rows count toward the number of ballots and add zero approvals. Open **Advanced · Full tabulation** to see which choices people approved together.
 
+## One flavor or several?
+
+[Open the BV2342 practice ballot](https://bettervoting.com/h78yqh/vote). On each page, confirm the instructions, then select **Chocolate** followed by **Vanilla**. Use **Next** to reach Choose-One. Stop before submitting so the three sample ballots stay intact.
+
+| Approval as captured | Approval with proposed squares | Choose-One as captured |
+| --- | --- | --- |
+| ![Two filled ovals for Chocolate and Vanilla. Strawberry is empty.](cases/img/h78yqh_checkbox.png) | ![The same two choices with square boxes.](cases/img/h78yqh_preview.png) | ![Only the Vanilla oval is filled.](cases/img/h78yqh_radio.png) |
+
+**Approval** keeps both marks. Clear Chocolate and Vanilla should stay selected. **Choose-One** replaces Chocolate with Vanilla. The middle image previews [BetterVoting issue #1755](https://github.com/Equal-Vote/bettervoting/issues/1755) using a local style change. All three images show what happens after the same two clicks.
+
+### Count the three starting ballots
+
+Two friends approve of Chocolate and Vanilla. The third approves of Vanilla and Strawberry. Vanilla has **3 of 3 voters**, even though there are six marks. When asked for just one favorite, two friends pick Chocolate and one picks Vanilla.
+
+| Race | Chocolate | Vanilla | Strawberry | Winner | Recount |
+| --- | ---: | ---: | ---: | --- | --- |
+| [Approval](cases/cases_pages/bv2342_h78yqh_approval.md) | 2 | 3 | 1 | Vanilla | [YAML](cases/bv2342_h78yqh_approval.yaml) |
+| [Choose-One](cases/cases_pages/bv2342_h78yqh_choose_one.md) | 2 | 1 | 0 | Chocolate | [YAML](cases/bv2342_h78yqh_choose_one.yaml) |
+
+[BetterVoting · BV2342](https://bettervoting.com/h78yqh/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2342_h78yqh_tabulated.txt)
+
+The full report preserves the original count. The draft accepts practice votes, so its live totals can change.
+
 ## Approval 101
 
 | Case | Page | YAML |

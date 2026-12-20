@@ -1,0 +1,21 @@
+election_title: "RCV-IRV — one voter lists only Cato"
+bv_test_id: BV2338
+bv_election_id: vch6mr
+bv_results_url: https://bettervoting.com/vch6mr/results
+scenario_description: |-
+  Start from BV2196. One voter ranks only Cato. Adding Bess second on that ballot leaves the result unchanged because Bess leaves first.
+  https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html
+  Live results for race 2 of BV2338 at https://bettervoting.com/vch6mr/results
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  Amir>Bess
+  Amir>Bess
+  Amir>Bess
+  Amir>Bess
+  Bess>Amir
+  Bess>Amir
+  Cato>Bess
+  Cato>Bess
+  Cato
+expected_winners: [Amir]

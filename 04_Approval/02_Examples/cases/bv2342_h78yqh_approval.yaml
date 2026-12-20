@@ -1,0 +1,17 @@
+election_title: "Approval — which flavors would you enjoy?"
+bv_test_id: BV2342
+bv_election_id: h78yqh
+bv_results_url: https://bettervoting.com/h78yqh/results
+scenario_description: |-
+  Two voters check Chocolate and Vanilla. One checks Vanilla and Strawberry. All three approve of Vanilla.
+  This is the original three-ballot snapshot of a reusable practice election.
+  Live draft for race 1 of BV2342 at https://bettervoting.com/h78yqh/vote
+  Results may change at https://bettervoting.com/h78yqh/results
+voting_method: Approval
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Strawberry
+  1,1,0
+  1,1,0
+  0,1,1
+expected_winners: [Vanilla]

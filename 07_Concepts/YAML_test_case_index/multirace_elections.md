@@ -1134,6 +1134,52 @@ Every race row carries a **results ↗** link to the live tabulation. BetterVoti
 | BV2336 — RCV-IRV · left to right within ties | IRV | 9 | **A** | [results ↗](https://bettervoting.com/f9gtmw/results) |
 | BV2336 — RCV-IRV · seeded order within ties | IRV | 9 | **F** | [results ↗](https://bettervoting.com/f9gtmw/results) |
 
+## BV2338 — Favorite Betrayal and Later-No-Harm — one voter at a time
+
+**Election** [`vch6mr`](https://bettervoting.com/vch6mr/results) · **3 races** · **9 ballots** · [frozen export](../../01_STAR/05_Practice/cases/bv2338_vch6mr_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2338 — STAR — one Amir voter gives Bess 3 stars | STAR | 3 | **Bess** | [results ↗](https://bettervoting.com/vch6mr/results) |
+| BV2338 — RCV-IRV — one voter lists only Cato | IRV | 3 | **Amir** | [results ↗](https://bettervoting.com/vch6mr/results) |
+| BV2338 — RCV-IRV — the same voter puts Bess ahead of Cato | IRV | 3 | **Bess** | [results ↗](https://bettervoting.com/vch6mr/results) |
+
+## BV2339 — Favorite Betrayal in STAR — can Aster keep five stars?
+
+**Election** [`6q238g`](https://bettervoting.com/6q238g/results) · **2 races** · **57 ballots** · [frozen export](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2339_6q238g_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2339 — STAR — Aster 5 and Bluebell 5 | STAR | 3 | **Clover** | [results ↗](https://bettervoting.com/6q238g/results) |
+| BV2339 — STAR — Aster 3 and Bluebell 5 | STAR | 3 | **Bluebell** | [results ↗](https://bettervoting.com/6q238g/results) |
+
+## BV2340 — Blue, Pink, Gold — would a fourth space count?
+
+**Election** [`373gyv`](https://bettervoting.com/373gyv/results) · **2 races** · **18 ballots** · [frozen export](../../method_comparisons/postit_rcv_example/cases/bv2340_373gyv_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2340 — RCV-IRV — Blue, Pink, Gold | IRV | 5 | **Purple** | [results ↗](https://bettervoting.com/373gyv/results) |
+| BV2340 — RCV-IRV — add Purple fourth | IRV | 5 | **Purple** | [results ↗](https://bettervoting.com/373gyv/results) |
+
+## BV2341 — Four colors — what if all 20 voters filled three spaces?
+
+**Election** [`vbqj9g`](https://bettervoting.com/vbqj9g/results) · **2 races** · **20 ballots** · [frozen export](../../method_comparisons/postit_rcv_example/cases/bv2341_vbqj9g_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2341 — RCV-IRV — three more rank Purple next | IRV | 4 | **Purple** | [results ↗](https://bettervoting.com/vbqj9g/results) |
+| BV2341 — RCV-IRV — three more rank Green next | IRV | 4 | **Green** | [results ↗](https://bettervoting.com/vbqj9g/results) |
+
+## BV2342 — Three ice cream flavors — Approval and Choose-One
+
+**Election** [`h78yqh`](https://bettervoting.com/h78yqh/results) · **2 races** · **3 ballots** · [frozen export](../../04_Approval/02_Examples/cases/bv2342_h78yqh_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2342 — Approval — which flavors would you enjoy? | Approval | 3 | **Vanilla** | [results ↗](https://bettervoting.com/h78yqh/results) |
+| BV2342 — Choose-One — which flavor is your favorite? | Plurality | 3 | **Chocolate** | [results ↗](https://bettervoting.com/h78yqh/results) |
+
 ## BV655 - “equal opposition” vote - the “Same-Score Ballots” 
 
 **Election** [`jfrk9t`](https://bettervoting.com/jfrk9t/results) · **2 races** · **2 ballots** · [frozen export](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bv655_jfrk9t_equal_opposition_bv_export.json)

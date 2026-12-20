@@ -1,5 +1,13 @@
 # Exercises — predict, then peek
 
+**Change one ballot at a time.** [Try the nine-voter lesson](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md). A single Amir voter can change the STAR runoff. A single Cato voter can change who leaves first in [RCV-IRV](../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md).
+
+[BetterVoting · BV2338](https://bettervoting.com/vch6mr/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2338_vch6mr_tabulated.txt)
+
+- [One backup](cases/cases_pages/bv2338_vch6mr_one_backup.md) · [YAML](cases/bv2338_vch6mr_one_backup.yaml)
+- [Cato only](cases/cases_pages/bv2338_vch6mr_cato_only.md) · [YAML](cases/bv2338_vch6mr_cato_only.yaml)
+- [Bess first](cases/cases_pages/bv2338_vch6mr_bess_first.md) · [YAML](cases/bv2338_vch6mr_bess_first.yaml)
+
 Worked problems with solutions. Each exercise poses a small election, asks you to **commit to a prediction on paper**, and only then lets you open the solution — every part behind a click, with the engine's actual output embedded. The format is the classroom classic (practice problems *with* solutions), borrowed with attribution from Brendan W. Sullivan's *An Introduction to the Math of Voting Methods* (2022).
 
 Three layers of answer key, so you can trust it:

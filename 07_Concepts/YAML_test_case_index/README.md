@@ -8,14 +8,14 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**722 election files** (599 single-winner, 123 multi-winner) across 18 method(s).
+**733 election files** (610 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 320 |
-| RCV-IRV (Hare) | 56 |
+| STAR | 323 |
+| RCV-IRV (Hare) | 62 |
 | Ranked Robin (RCV-RR / Copeland) | 107 |
-| Approval | 32 |
+| Approval | 33 |
 | STV (proportional RCV) | 11 |
 | Bloc STAR | 2 |
 | STAR-PR (Sequential Selection) | 8 |
@@ -26,12 +26,12 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | BLOC STAR | 41 |
 | CAV | 1 |
 | IRV | 43 |
-| PLURALITY | 40 |
+| PLURALITY | 41 |
 | RANGE | 4 |
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (320)
+## STAR  (323)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -91,6 +91,8 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2220_q8q9m7_equal_opposite_plus_cancel`](../../01_STAR/03_Criteria/equal_and_opposite/cases/cases_pages/bv2220_q8q9m7_equal_opposite_plus_cancel.md) | `01_STAR/03_Criteria/equal_and_opposite/cases/` | 1 | Equal & opposite — add two mirror ballots, Comet still wins → _Comet_ | [`.yaml`](../../01_STAR/03_Criteria/equal_and_opposite/cases/bv2220_q8q9m7_equal_opposite_plus_cancel.yaml) |
 | [`bv2206_7mckyg_fbc_honest_tepid_consensus`](../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_pages/bv2206_7mckyg_fbc_honest_tepid_consensus.md) | `01_STAR/03_Criteria/favorite_betrayal/cases/` | 1 | Favorite betrayal in STAR (1 of 2) — honest ballots: the tepid consensus misses the runoff → _Clover_ | [`.yaml`](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2206_7mckyg_fbc_honest_tepid_consensus.yaml) |
 | [`bv2207_b6xrdr_fbc_betrayal_pays`](../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_pages/bv2207_b6xrdr_fbc_betrayal_pays.md) | `01_STAR/03_Criteria/favorite_betrayal/cases/` | 1 | Favorite betrayal in STAR (2 of 2) — nine voters demote their favorite and it pays → _Bluebell_ | [`.yaml`](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2207_b6xrdr_fbc_betrayal_pays.yaml) |
+| [`bv2339_6q238g_aster_five`](../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_pages/bv2339_6q238g_aster_five.md) | `01_STAR/03_Criteria/favorite_betrayal/cases/` | 1 | STAR — Aster 5 and Bluebell 5 → _Clover_ | [`.yaml`](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2339_6q238g_aster_five.yaml) |
+| [`bv2339_6q238g_aster_three`](../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_pages/bv2339_6q238g_aster_three.md) | `01_STAR/03_Criteria/favorite_betrayal/cases/` | 1 | STAR — Aster 3 and Bluebell 5 → _Bluebell_ | [`.yaml`](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2339_6q238g_aster_three.yaml) |
 | [`bv2212_g3f7r2_cycle_spoiler`](../../01_STAR/03_Criteria/iia_cycle_spoiler/cases/cases_pages/bv2212_g3f7r2_cycle_spoiler.md) | `01_STAR/03_Criteria/iia_cycle_spoiler/cases/` | 1 | STAR's runoff is spoiler-sensitive under a Condorcet cycle — a losing candidate (Ben) flips Alice vs Carla (BV2212, g3f7r2) → _Alice_ | [`.yaml`](../../01_STAR/03_Criteria/iia_cycle_spoiler/cases/bv2212_g3f7r2_cycle_spoiler.yaml) |
 | [`bv95a_9m6rxr_favorite_survives_one_rival`](../../01_STAR/03_Criteria/majority_criterion/cases/cases_pages/bv95a_9m6rxr_favorite_survives_one_rival.md) | `01_STAR/03_Criteria/majority_criterion/cases/` | 1 | BV95a — Majority Criterion: favorite survives when the majority backs ONE rival → _Ada_ | [`.yaml`](../../01_STAR/03_Criteria/majority_criterion/cases/bv95a_9m6rxr_favorite_survives_one_rival.yaml) |
 | [`bv95b_7pdq3r_favorite_loses_two_rivals`](../../01_STAR/03_Criteria/majority_criterion/cases/cases_pages/bv95b_7pdq3r_favorite_loses_two_rivals.md) | `01_STAR/03_Criteria/majority_criterion/cases/` | 1 | BV95b — Majority Criterion: favorite LOSES when the majority backs TWO rivals → _Bruno_ | [`.yaml`](../../01_STAR/03_Criteria/majority_criterion/cases/bv95b_7pdq3r_favorite_loses_two_rivals.yaml) |
@@ -141,6 +143,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`Runoff_06_confirms_at_scale_d664xw`](../../01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/cases_pages/Runoff_06_confirms_at_scale_d664xw.md) | `01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/` | 1 | Runoff 06 — the runoff confirms the leader at scale (control) → _Wren_ | [`.yaml`](../../01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/Runoff_06_confirms_at_scale_d664xw.yaml) |
 | [`Runoff_07_flat_ballot_bv_bug_tf73v9`](../../01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/cases_pages/Runoff_07_flat_ballot_bv_bug_tf73v9.md) | `01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/` | 1 | Runoff 07 (WIP) — flat ballot exposes the BV abstention bug → _Blair_ | [`.yaml`](../../01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/Runoff_07_flat_ballot_bv_bug_tf73v9.yaml) |
 | [`Runoff_08_ca_governor_reversal_gvdy42`](../../01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/cases_pages/Runoff_08_ca_governor_reversal_gvdy42.md) | `01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/` | 1 | Runoff 08 — CA Governor, a real STAR field of 61 (BV2181, gvdy42) → _Tom Steyer (D)_ | [`.yaml`](../../01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/Runoff_08_ca_governor_reversal_gvdy42.yaml) |
+| [`bv2338_vch6mr_one_backup`](../../01_STAR/05_Practice/cases/cases_pages/bv2338_vch6mr_one_backup.md) | `01_STAR/05_Practice/cases/` | 1 | STAR — one Amir voter gives Bess 3 stars → _Bess_ | [`.yaml`](../../01_STAR/05_Practice/cases/bv2338_vch6mr_one_backup.yaml) |
 | [`ex01_district_combined`](../../01_STAR/05_Practice/cases/cases_pages/ex01_district_combined.md) | `01_STAR/05_Practice/cases/` | 1 | Exercise 1 — Two districts, one mayor: the COMBINED city → _Carmen_ | [`.yaml`](../../01_STAR/05_Practice/cases/ex01_district_combined.yaml) |
 | [`ex01_district_east`](../../01_STAR/05_Practice/cases/cases_pages/ex01_district_east.md) | `01_STAR/05_Practice/cases/` | 1 | Exercise 1 — Two districts, one mayor: EAST district → _Avery_ | [`.yaml`](../../01_STAR/05_Practice/cases/ex01_district_east.yaml) |
 | [`ex01_district_west`](../../01_STAR/05_Practice/cases/cases_pages/ex01_district_west.md) | `01_STAR/05_Practice/cases/` | 1 | Exercise 1 — Two districts, one mayor: WEST district → _Avery_ | [`.yaml`](../../01_STAR/05_Practice/cases/ex01_district_west.yaml) |
@@ -356,10 +359,12 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2336_f9gtmw_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · STAR Voting · Nine candidates — A or F depending on the order within ties → _F_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_star.yaml) |
 | [`zero_support_star`](../../method_comparisons/zero_support_election/cases/cases_pages/zero_support_star.md) | `method_comparisons/zero_support_election/cases/` | 1 | Zero support — nobody scored anybody (STAR) → _Ada_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/zero_support_star.yaml) |
 
-## RCV-IRV (Hare)  (56)
+## RCV-IRV (Hare)  (62)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
+| [`bv2338_vch6mr_bess_first`](../../01_STAR/05_Practice/cases/cases_pages/bv2338_vch6mr_bess_first.md) | `01_STAR/05_Practice/cases/` | 1 | RCV-IRV — the same voter puts Bess ahead of Cato → _Bess_ | [`.yaml`](../../01_STAR/05_Practice/cases/bv2338_vch6mr_bess_first.yaml) |
+| [`bv2338_vch6mr_cato_only`](../../01_STAR/05_Practice/cases/cases_pages/bv2338_vch6mr_cato_only.md) | `01_STAR/05_Practice/cases/` | 1 | RCV-IRV — one voter lists only Cato → _Amir_ | [`.yaml`](../../01_STAR/05_Practice/cases/bv2338_vch6mr_cato_only.yaml) |
 | [`RCV_ballot_example`](../../06_Other/RCV_IRV/cases/cases_pages/RCV_ballot_example.md) | `06_Other/RCV_IRV/cases/` | 1 | RCV-IRV — a basic ranked-ballot example (3 candidates) → _A_ | [`.yaml`](../../06_Other/RCV_IRV/cases/RCV_ballot_example.yaml) |
 | [`batch_all_out_condorcet_c3_b3`](../../06_Other/RCV_IRV/cases/cases_pages/batch_all_out_condorcet_c3_b3.md) | `06_Other/RCV_IRV/cases/` | 1 | Batch elimination empties the field — with a Condorcet winner sitting there → _Amy_ | [`.yaml`](../../06_Other/RCV_IRV/cases/batch_all_out_condorcet_c3_b3.yaml) |
 | [`batch_all_out_cycle_c3_b3`](../../06_Other/RCV_IRV/cases/cases_pages/batch_all_out_cycle_c3_b3.md) | `06_Other/RCV_IRV/cases/` | 1 | Batch elimination empties the field — the perfect cycle → _Amy_ | [`.yaml`](../../06_Other/RCV_IRV/cases/batch_all_out_cycle_c3_b3.yaml) |
@@ -406,6 +411,10 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2286_p2wggg_b2_three_dogs_irv`](../../method_comparisons/pet_poll_breed_split/cases/cases_pages/bv2286_p2wggg_b2_three_dogs_irv.md) | `method_comparisons/pet_poll_breed_split/cases/` | 1 | BV2286 — Ballot B (three dogs on the paper): RCV-IRV elects the Golden Retriever → _Golden Retriever_ | [`.yaml`](../../method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_b2_three_dogs_irv.yaml) |
 | [`bv2132_ykjjhy_pet_irv`](../../method_comparisons/pet_poll_four_methods/cases/cases_pages/bv2132_ykjjhy_pet_irv.md) | `method_comparisons/pet_poll_four_methods/cases/` | 1 | BV2132 — Pet poll (RCV-IRV): center squeeze elects Fish → _Fish_ | [`.yaml`](../../method_comparisons/pet_poll_four_methods/cases/bv2132_ykjjhy_pet_irv.yaml) |
 | [`bv2133_dyxrbr_pet2_irv`](../../method_comparisons/pet_poll_four_winners/cases/cases_pages/bv2133_dyxrbr_pet2_irv.md) | `method_comparisons/pet_poll_four_winners/cases/` | 1 | BV2133 — Pet poll II (RCV-IRV): transfers elect Fish → _Fish_ | [`.yaml`](../../method_comparisons/pet_poll_four_winners/cases/bv2133_dyxrbr_pet2_irv.yaml) |
+| [`bv2340_373gyv_gold_third`](../../method_comparisons/postit_rcv_example/cases/cases_pages/bv2340_373gyv_gold_third.md) | `method_comparisons/postit_rcv_example/cases/` | 1 | RCV-IRV — Blue, Pink, Gold → _Purple_ | [`.yaml`](../../method_comparisons/postit_rcv_example/cases/bv2340_373gyv_gold_third.yaml) |
+| [`bv2340_373gyv_purple_fourth`](../../method_comparisons/postit_rcv_example/cases/cases_pages/bv2340_373gyv_purple_fourth.md) | `method_comparisons/postit_rcv_example/cases/` | 1 | RCV-IRV — add Purple fourth → _Purple_ | [`.yaml`](../../method_comparisons/postit_rcv_example/cases/bv2340_373gyv_purple_fourth.yaml) |
+| [`bv2341_vbqj9g_add_green`](../../method_comparisons/postit_rcv_example/cases/cases_pages/bv2341_vbqj9g_add_green.md) | `method_comparisons/postit_rcv_example/cases/` | 1 | RCV-IRV — three more rank Green next → _Green_ | [`.yaml`](../../method_comparisons/postit_rcv_example/cases/bv2341_vbqj9g_add_green.yaml) |
+| [`bv2341_vbqj9g_add_purple`](../../method_comparisons/postit_rcv_example/cases/cases_pages/bv2341_vbqj9g_add_purple.md) | `method_comparisons/postit_rcv_example/cases/` | 1 | RCV-IRV — three more rank Purple next → _Purple_ | [`.yaml`](../../method_comparisons/postit_rcv_example/cases/bv2341_vbqj9g_add_purple.yaml) |
 | [`bv2281_qycpbx_ossipoff_irv`](../../method_comparisons/rangevoting_irv_examples/cases/cases_pages/bv2281_qycpbx_ossipoff_irv.md) | `method_comparisons/rangevoting_irv_examples/cases/` | 1 | Ossipoff's 303 — the first-round LEADER is eliminated → _D_ | [`.yaml`](../../method_comparisons/rangevoting_irv_examples/cases/bv2281_qycpbx_ossipoff_irv.yaml) |
 | [`bv2282_hf3ckp_brams_irv`](../../method_comparisons/rangevoting_irv_examples/cases/cases_pages/bv2282_hf3ckp_brams_irv.md) | `method_comparisons/rangevoting_irv_examples/cases/` | 1 | Brams 1982 — twenty-one voters, and the Condorcet winner goes out second → _B_ | [`.yaml`](../../method_comparisons/rangevoting_irv_examples/cases/bv2282_hf3ckp_brams_irv.yaml) |
 | [`reversal_irv_original`](../../method_comparisons/reversal_symmetry/cases/cases_pages/reversal_irv_original.md) | `method_comparisons/reversal_symmetry/cases/` | 1 | Reversal symmetry — RCV-IRV, original: A wins (best) → _A_ | [`.yaml`](../../method_comparisons/reversal_symmetry/cases/reversal_irv_original.yaml) |
@@ -529,7 +538,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`zero_support_ranked_robin`](../../method_comparisons/zero_support_election/cases/cases_pages/zero_support_ranked_robin.md) | `method_comparisons/zero_support_election/cases/` | 1 | Zero support — nobody scored anybody (RankedRobin) → _Ada_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/zero_support_ranked_robin.yaml) |
 | [`bv2210_fvg8y8_bloc_rr_sweep`](../../method_comparisons/food_truck_row/cases/cases_pages/bv2210_fvg8y8_bloc_rr_sweep.md) | `method_comparisons/food_truck_row/cases/` | 2 | Food-Truck Row — Bloc Ranked Robin: ranked ballots sweep too → _Arepa, Bao_ | [`.yaml`](../../method_comparisons/food_truck_row/cases/bv2210_fvg8y8_bloc_rr_sweep.yaml) |
 
-## Approval  (32)
+## Approval  (33)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -538,6 +547,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`ex13_bullet`](../../01_STAR/05_Practice/cases/cases_pages/ex13_bullet.md) | `01_STAR/05_Practice/cases/` | 1 | Exercise 13 — Where do you draw the line? Favorites only → _Cora_ | [`.yaml`](../../01_STAR/05_Practice/cases/ex13_bullet.yaml) |
 | [`ex15_approval_yes_no`](../../01_STAR/05_Practice/cases/cases_pages/ex15_approval_yes_no.md) | `01_STAR/05_Practice/cases/` | 1 | Exercise 15a — a Yes/No profile (which method is this?) → _Blair_ | [`.yaml`](../../01_STAR/05_Practice/cases/ex15_approval_yes_no.yaml) |
 | [`approval_101_c3_b5`](../../04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.md) | `04_Approval/02_Examples/cases/` | 1 | Approval 101 — most approvals wins → _Bob_ | [`.yaml`](../../04_Approval/02_Examples/cases/approval_101_c3_b5.yaml) |
+| [`bv2342_h78yqh_approval`](../../04_Approval/02_Examples/cases/cases_pages/bv2342_h78yqh_approval.md) | `04_Approval/02_Examples/cases/` | 1 | Approval — which flavors would you enjoy? → _Vanilla_ | [`.yaml`](../../04_Approval/02_Examples/cases/bv2342_h78yqh_approval.yaml) |
 | [`abc_committee_monotonicity_1seat_c3_b10`](../../04_Approval/03_Criteria/cases/cases_pages/abc_committee_monotonicity_1seat_c3_b10.md) | `04_Approval/03_Criteria/cases/` | 1 | Committee monotonicity (1 of 2) — one seat, and the consensus candidate takes it → _C_ | [`.yaml`](../../04_Approval/03_Criteria/cases/abc_committee_monotonicity_1seat_c3_b10.yaml) |
 | [`sav_strategy_bullet_vote_c5_b2`](../../04_Approval/03_Criteria/cases/cases_pages/sav_strategy_bullet_vote_c5_b2.md) | `04_Approval/03_Criteria/cases/` | 1 | SAV rewards a bullet vote — the two-voter manipulation → _A_ | [`.yaml`](../../04_Approval/03_Criteria/cases/sav_strategy_bullet_vote_c5_b2.yaml) |
 | [`BV_Library_approval_single_winner`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_approval_single_winner.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — Approval: most approvals wins (single winner) → _Dave_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_approval_single_winner.yaml) |
@@ -775,13 +785,14 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2336_f9gtmw_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · RCV-IRV · left to right within ties · Nine candidates — A or F depending on the order within ties → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_irv.yaml) |
 | [`bv2336_f9gtmw_irv_seeded`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_irv_seeded.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · RCV-IRV · seeded order within ties · Nine candidates — A or F depending on the order within ties → _F_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_irv_seeded.yaml) |
 
-## PLURALITY  (40)
+## PLURALITY  (41)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
 | [`bv1570_6hv7jf_undecided_plurality`](../../01_STAR/04_Real_Elections/abstain_bugs/cases/cases_pages/bv1570_6hv7jf_undecided_plurality.md) | `01_STAR/04_Real_Elections/abstain_bugs/cases/` | 1 | BV1570 — undecided plurality election still declares a winner → _Approve_ | [`.yaml`](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bv1570_6hv7jf_undecided_plurality.yaml) |
 | [`bv15_4h89vj_plurality_abstain`](../../01_STAR/04_Real_Elections/pet_real_bv_election/cases/cases_pages/bv15_4h89vj_plurality_abstain.md) | `01_STAR/04_Real_Elections/pet_real_bv_election/cases/` | 1 | BV15 — Plurality + abstentions: the turnout undercount (Andre/Blake, 12 ballots) → _Andre_ | [`.yaml`](../../01_STAR/04_Real_Elections/pet_real_bv_election/cases/bv15_4h89vj_plurality_abstain.yaml) |
 | [`bv2130_bvhchj_party_plurality`](../../03_STAR_PR/02_Examples/cases/cases_pages/bv2130_bvhchj_party_plurality.md) | `03_STAR_PR/02_Examples/cases/` | 1 | BV2130 — Presidential Board: party alignment (Plurality) → _Democrat_ | [`.yaml`](../../03_STAR_PR/02_Examples/cases/bv2130_bvhchj_party_plurality.yaml) |
+| [`bv2342_h78yqh_choose_one`](../../04_Approval/02_Examples/cases/cases_pages/bv2342_h78yqh_choose_one.md) | `04_Approval/02_Examples/cases/` | 1 | Choose-One — which flavor is your favorite? → _Chocolate_ | [`.yaml`](../../04_Approval/02_Examples/cases/bv2342_h78yqh_choose_one.yaml) |
 | [`lunch_choose_one_dead_tie`](../../06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.md) | `06_Other/Plurality/cases/` | 1 | Team lunch on a choose-one ballot — a dead tie (BV2257, q2rkfm) → _Sushi_ | [`.yaml`](../../06_Other/Plurality/cases/lunch_choose_one_dead_tie.yaml) |
 | [`BV_Library_plurality_single_winner`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_plurality_single_winner.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — Plurality (choose-one): most first-marks wins → _Dave_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_plurality_single_winner.yaml) |
 | [`bv2144_mxfmhm_plurality`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2144_mxfmhm_plurality.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Felsenthal Ex.1 — Choose-One (Plurality): the absolute loser wins → _Ana_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/bv2144_mxfmhm_plurality.yaml) |

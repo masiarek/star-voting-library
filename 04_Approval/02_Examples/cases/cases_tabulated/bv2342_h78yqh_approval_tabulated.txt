@@ -1,0 +1,53 @@
+======================================================================
+SOURCE FILE:     bv2342_h78yqh_approval.yaml
+TABULATED FILE:  bv2342_h78yqh_approval_tabulated.txt
+======================================================================
+
+election_title: "Approval — which flavors would you enjoy?"
+bv_test_id: BV2342
+bv_election_id: h78yqh
+bv_results_url: https://bettervoting.com/h78yqh/results
+scenario_description: |-
+  Two voters check Chocolate and Vanilla. One checks Vanilla and Strawberry. All three approve of Vanilla.
+  This is the original three-ballot snapshot of a reusable practice election.
+  Live draft for race 1 of BV2342 at https://bettervoting.com/h78yqh/vote
+  Results may change at https://bettervoting.com/h78yqh/results
+voting_method: Approval
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Strawberry
+  1,1,0
+  1,1,0
+  0,1,1
+expected_winners: [Vanilla]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Approval Voting (single winner) ---
+ Tabulating 3 ballots (any non-zero score = approval).
+
+Ballots:
+   columns = Chocolate, Vanilla, Strawberry      (1 = approve; 0 = not approved)
+     2 × 1,1,0
+     1 × 0,1,1
+
+   Vanilla    -- 3 (100%) -- Elected
+   Chocolate  -- 2 (67%)
+   Strawberry -- 1 (33%)
+
+[Approval Distribution] (how many candidates each ballot approved)
+   6 approvals across 3 ballots — average 2.0 of 3 (range 2–2).
+     approved 2: 3 ballots
+
+[Co-Approval Matrix]
+ Of the voters who approved the ROW candidate, the % who ALSO approved the COLUMN candidate.
+               |  Vanilla   | Chocolate  | Strawberry |
+   ----------------------------------------------------
+   Vanilla     |     --     |    67%     |    33%     |
+   Chocolate   |    100%    |     --     |     0%     |
+   Strawberry  |    100%    |     0%     |     --     |
+
+Winner — Approval Voting (single winner)
+  Vanilla

@@ -1,0 +1,82 @@
+======================================================================
+SOURCE FILE:     bv2338_vch6mr_bess_first.yaml
+TABULATED FILE:  bv2338_vch6mr_bess_first_tabulated.txt
+======================================================================
+
+election_title: "RCV-IRV — the same voter puts Bess ahead of Cato"
+bv_test_id: BV2338
+bv_election_id: vch6mr
+bv_results_url: https://bettervoting.com/vch6mr/results
+scenario_description: |-
+  Start from BV2196. One Cato supporter puts Bess first. Cato has two first choices and leaves. Both transfer to Bess, who wins 5–4.
+  https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html
+  Live results for race 3 of BV2338 at https://bettervoting.com/vch6mr/results
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  Amir>Bess
+  Amir>Bess
+  Amir>Bess
+  Amir>Bess
+  Bess>Amir
+  Bess>Amir
+  Cato>Bess
+  Cato>Bess
+  Bess>Cato
+expected_winners: [Bess]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  RCV-IRV — the same voter puts Bess ahead of Cato
+ Tabulating 9 ballots (ranked ballots).
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+Amir               4  Hopeful
+Bess               3  Hopeful
+Cato               2  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Bess               5  Elected
+Amir               4  Rejected
+Cato               0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Bess
+
+--- Transfers and inactive ballots (what the round tables leave out) ---
+The tables above give each candidate's round total but not where a
+transferred vote came FROM, nor how many ballots stopped counting.
+Both are recomputed from the ballots, using the eliminations the
+count above actually made.
+
+ROUND 1 — 9 of 9 ballots still active; majority = 5
+   Cato eliminated with 2:
+      → Bess                      2
+
+FINAL ROUND — 9 of 9 ballots still active; majority = 5
+   Bess                      5  (55.6% of the still-active)  ← elected
+   Amir                      4  (44.4% of the still-active)
+   Never exhausted, never transferred:
+      4 ballots held by Amir carried a lower ranking that was never read
+      (the count stopped here, so those preferences did nothing).
+
+Inactive ballots at the final round: 0 of 9 (0.0%).
+   Bess's 5 is a majority of the 9 still active AND of all 9 cast (55.6%).
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Bess
+   Outside (2):        Amir, Cato
+   One member ⇒ Bess is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Bess is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

@@ -1,36 +1,46 @@
 # The foundational STAR paper — Wolk, Quinn & Ogren (2023), claim-checked
 
-*The peer-reviewed paper that introduced the two metrics this library leans on — **Voter Satisfaction Efficiency (VSE)** and **Pivotal Voter Strategic Incentive (PVSI)** — and made the academic case for STAR. Because the authors are STAR advocates, this page runs it through the same [claim-check recipe](../../../method_comparisons/fairvote_star_whitepaper/README.md) we apply to every camp: concede the kernel, test what's testable, flag the overreach, disclose the lean — and let the fairness cut against STAR too.*
+[Read the open-access article](https://link.springer.com/article/10.1007/s10602-022-09389-3) · [Try the two ballot questions](../../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md) · [Local PDF](wolk_quinn_ogren_2023_star_vse.pdf)
 
-**Level: 301 → 401 · deep dive** · Full text (open access): **[DOI 10.1007/s10602-022-09389-3](https://doi.org/10.1007/s10602-022-09389-3)** · local copy [`wolk_quinn_ogren_2023_star_vse.pdf`](wolk_quinn_ogren_2023_star_vse.pdf).
+Sara Wolk, Jameson Quinn and Marcus Ogren, *STAR Voting, equality of voice, and voter satisfaction: considerations for voting method reform*. **Constitutional Political Economy** 34, 310–334 (2023). Published March 20, 2023. [DOI 10.1007/s10602-022-09389-3](https://doi.org/10.1007/s10602-022-09389-3).
 
-> **Wolk, S., Quinn, J. & Ogren, M. (2023).** "STAR Voting, equality of voice, and voter satisfaction: considerations for voting method reform." *Constitutional Political Economy* **34(3): 310–334.** Accepted 24 Dec 2022, published 20 Mar 2023. Open access (CC BY). Correction notice: 10.1007/s10602-023-09426-9.
-
----
+**What did Springer correct?** The [December 2023 notice](https://link.springer.com/article/10.1007/s10602-023-09426-9) records the authors’ decision to make the paper open access under CC BY 4.0. Check individual credit lines for exceptions. The notice reports no changes to the simulations, tables or conclusions. Cite the article for the findings and the notice for the licensing history.
 
 ## Why this paper matters to the library
 
-Two numbers used throughout this repo trace back to here:
-
-- **VSE** — the utilitarian-accuracy score behind "STAR tops the accuracy charts" (100% = always elect the utility-maximizing winner, 0% = a random winner). It is the modern form of [Bayesian Regret](../../../07_Concepts/topics/what_makes_a_good_winner.md#measuring-it-empirically-vse-bayesian-regret).
-- **[PVSI](../../../07_Concepts/topics/pvsi_strategic_incentive.md)** — the *Pivotal Voter Strategic Incentive*: how much a pivotal voter gains on average by voting strategically rather than honestly. Near **0%** means strategy rarely pays; **negative** means it backfires more often than it works. This is the peer-reviewed source behind the repo's "**STAR ≈ 1:1, IRV ≈ 3:1, Plurality ≈ 17:1** backfire ratios."
-
-Until now the library used these figures while citing only a project website. This page anchors them to the peer-reviewed original.
+A reader can ask whether a voting rule **ever** gives someone a reason to hide a preference. They can also ask **how often** that might happen, and how much the voter would gain or lose. A worked election can settle the first question. The second depends on which voters, candidates and tactics we model.
 
 ## What the paper actually claims
 
-1. **STAR = a 0–5 score ballot + an automatic top-two runoff** — designed to capture *both* preference order and preference strength, to be **summable** (unlike IRV), and to run on existing machines by addition.
-2. **Reject pure pass/fail criteria; measure frequency × severity instead.** Following [Arrow (1950)](../../../07_Concepts/topics/what_makes_a_voting_method_good.md), every method fails *some* criterion, so binary checklists are "more divisive than constructive." Their alternative is statistical: build a generative electorate model, simulate, and measure how *often* and how *badly* each pathology bites.
-3. **Favorite Betrayal (FB) and Later-No-Harm (LNH) are incompatible**, so a method should maximize both statistically rather than pass one and fail the other badly. STAR keeps FB-resistance and gives up LNH; **IRV does the opposite — and, to pass LNH, it ignores down-ballot preferences, which (per Dempsey 2018) is precisely why it cannot eliminate vote-splitting or the [center-squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) spoiler.**
-4. **The Equality Criterion** (their framing of one-person-one-vote): for any ballot there exists an opposite ballot that exactly cancels it. **Approval, Score, Smith/Minimax and STAR pass; Plurality and IRV fail.** They tie this to *Wesberry v. Sanders* and show it implies the weak mutual-majority criterion.
-5. **Results.** On a clustered-spatial model (6 candidates, 101–5001 voters): **STAR and Smith/Minimax deliver the highest VSE** of all methods tested, Approval close behind — roughly **STAR ≈ Smith/Minimax > Approval Top Two > Approval > IRV > Plurality Top Two > Plurality**. On strategy (PVSI): STAR's only weak incentive (~2%) is to exaggerate scores *while keeping honest preference order*; **all dishonest STAR strategies — favorite betrayal, burial, bullet voting — are strongly disincentivized.** IRV's *most*-incentivized strategy is favorite betrayal; Plurality incentivizes it at ~14%; Approval's strongest is threshold-setting at ~10%.
+The authors advocate [STAR Voting](https://www.starvoting.org/). Voters score each candidate from zero to five stars. The two highest totals advance. Each ballot counts for the finalist it scores higher. Equal scores give neither finalist a vote in that runoff.
+
+The authors compare voting rules under simulated conditions. Two measures answer different questions.
+
+- [Voter Satisfaction Efficiency, section 5](https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec8) asks how much of the **average improvement over a random winner** the rule achieves, relative to selecting the highest total voter utility. Utility means how much a simulated voter values the outcome. For example, with random, actual and best averages of 40, 70 and 80, the fraction is (70 − 40) / (80 − 40) = 75%. That says nothing by itself about the fraction of elections where two methods agree.
+- [Pivotal Voter Strategic Incentive, section 6](https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec9) measures the average benefit of a particular tactic. The researchers change ballots within a group and look for the voter whose change first moves the result. The scale uses the improvement from an average candidate to that voter’s favorite. No change contributes zero. A negative average means the losses outweighed the gains. The number alone cannot tell us how many tries went badly. [More on PVSI](../../../07_Concepts/topics/pvsi_strategic_incentive.md).
+
+## Favorite Betrayal and Later-No-Harm
+
+[Section 3](https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec3) compares two promises. Suppose you love Cato, could live with Bess and want to avoid Amir. Start with a ballot that says just Cato.
+
+| Change you try | Question | What would count as evidence? |
+| --- | --- | --- |
+| Add Bess **below** Cato | [Later-No-Harm](https://link.springer.com/article/10.1007/s10602-022-09389-3#Fn6) | Cato was winning and now loses. In a longer ranking, check each earlier choice. |
+| Put Bess **above** Cato | [Favorite Betrayal](https://link.springer.com/article/10.1007/s10602-022-09389-3#Fn5) | You obtain a winner you prefer to every winner you could get while keeping Cato on top, including any permitted equal top. |
+
+[Change one ballot and follow the count](../../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md). In the ranked example, listing Bess second is safe. Bess leaves before that backup can help. Putting Bess first changes who leaves and prevents Amir from winning. In the score example, take the seat of an Amir voter. Amir keeps all 24 stars. Three new stars for Bess give Amir a different opponent, and he loses.
+
+The authors favor measuring both incentives. Their observation about the deterministic proposals known to them for three or more candidates is narrower than a proof covering every possible rule. STAR itself can fail **both** tests. The safeguards are logically different. Testing one does not settle the other.
+
+**What else is being claimed?**
+
+- In [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md), lower choices wait until higher ones are out. A ballot supporting the losing finalist still counts in the final round. [Exhaustion](../../../06_Other/RCV_IRV/concepts/exhausted_ballots_301.md) means the ballot has no usable remaining choice under the counting rules.
+- A spoiler test changes the **field of candidates**. Remove a losing candidate, keep the remaining preferences fixed and recount. A Later-No-Harm test changes a **ballot** in the same field. The paper’s discussion of Dempsey raises a separate question about those tests and their assumptions.
+- A [center squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) can eliminate a broadly preferred candidate short on first choices. A Yee diagram maps winners as a simulated electorate moves. Its shapes depend on candidate locations, voter distribution and ballot rules. Claims about polarization, voter trust or party competition also need evidence about real people and institutions.
 
 ## The kernel — what's solid (concede it)
 
-- **Genuinely peer-reviewed**, in an economics journal, and **open access** — a real citable anchor, not a campaign PDF.
-- **VSE and PVSI are rigorous, reusable and model-transparent.** Appendix B runs robustness checks across models and parameters, and the Python code is supplied. The VSE ordering (cardinal/Condorcet methods over IRV over Plurality) is **robust and independently corroborated** — see [expert consensus & IRV](../../../07_Concepts/topics/expert_consensus_and_irv.md).
-- **Unusually candid about its own bias risk.** The authors state they "have done our best to avoid creating a model biased in favor of STAR," and note that Quinn's VSE work *predated* his STAR activism — he had **expected the data to favour Bucklin-style Majority Judgment, not STAR**. They deliberately chose a **clustered spatial model** so that Condorcet cycles occur at a *realistic* rate: neither the flood produced by [impartial culture](../../../07_Concepts/topics/election_simulation_models.md) nor the near-zero of a plain [spatial model](../../../07_Concepts/topics/spatial_voting_model.md). That is exactly the methodology this repo argues for.
-- **The vote-splitting / center-squeeze critique of IRV is correct and load-bearing** — and it has actually happened: [Burlington 2009](../../../method_comparisons/burlington_2009/README.md), [Alaska 2022](../../../method_comparisons/alaska_2022/README.md).
+The article describes its model, tactics and sensitivity checks. It provides a useful starting point for a replication. To make the comparison concrete, first reproduce a reported result with those assumptions. Then vary one assumption at a time and record which conclusions change.
 
 ## Test it — the runnable companions here
 
@@ -45,18 +55,10 @@ Until now the library used these figures while citing only a project website. Th
 
 ## Read it critically — overreach, and the lean
 
-- **Disclose the lean.** Lead author **Sara Wolk directs the Equal Vote Coalition**, the STAR advocacy organisation; Quinn and Ogren are longtime cardinal-voting researchers. This is *advocates presenting their own method*. Their candour (above) softens that but does not erase it.
-- **The precision is oversold; the ordering is not.** Headline VSE percentages move with the voter model, candidate count and how strategic voters are (Appendix B). The **ranking** is robust; the **exact figures** are not constants — the same caution the [scorecard](../../../method_comparisons/single_winner_scorecard/README.md) already prints.
-- **STAR does not strictly dominate — and the paper's own data says so.** On their results a **Condorcet method (Smith/Minimax) ties STAR on VSE and beats it on strategy-resistance**: Smith/Minimax disincentivises strategic voting *across the board*, while STAR retains a small (~2%) exaggeration incentive. The honest reading is "STAR is **co-best**, alongside a good Condorcet method," not "STAR wins outright." That is precisely the [STAR-vs-Ranked-Robin](../../../05_Ranked_Robin/01_Learn/RCV_RR_honest_limits.md) tension this library teaches — and here it is a point *for* Ranked Robin.
-- **The "Equality Criterion" is an advocate-introduced yardstick.** Worth the [criterion-built-to-fit-the-method](../../../method_comparisons/ordered_majority_rule/README.md) check. In fairness it is **not** a mirror reverse-engineered to single out STAR — it is a reasonable vote-cancellation property, and several methods pass it including a Condorcet one. But it originates with the proponents, so cite it as *their* framing, not a settled field-standard criterion.
-- **The infographic ratios are not verbatim in the paper.** The familiar "1:1 / 2.6:1 / 2.7:1 / 17.8:1" is Equal Vote's *works : backfires* presentation built on the VSE simulator; the paper itself reports **PVSI percentages** (STAR ~2%, Approval ~10%, Plurality ~14%, IRV favourite-betrayal-incentivised). Same underlying simulation — but attribute the ratio form to the infographic and the percentages to the paper.
+The authors set out to make the case for STAR. Read the [claim-check guide](../../../method_comparisons/fairvote_star_whitepaper/README.md) alongside their results. Compare the outcomes for STAR and Smith/Minimax in the figures. A strong showing in voter satisfaction does not imply the same ordering on every strategy or guarantee.
+
+**Check the denominator.** A percentage of average gain, a ratio of beneficial to harmful switches, and the share of elections with a possible manipulation can be very different. Label each measure with its population and the ballot changes tested.
 
 ## The honest bottom line
 
-A strong, genuinely peer-reviewed contribution that hands the field two durable metrics and argues the accuracy-plus-strategy-resistance case for STAR with more candour about its own lean than most advocacy writing. Its firmest results — **cardinal and Condorcet methods beat IRV and Plurality on utilitarian accuracy, and STAR strongly disincentivises dishonest voting** — hold up and are corroborated elsewhere. Its softest spots are the usual ones: single-decimal VSE precision reads as more certain than a model-bound simulation can be, and the paper's own numbers show a good **Condorcet method matching or edging STAR** — so the fair takeaway is *STAR is co-best, not uniquely best*.
-
----
-
-*See also: [STAR's honest limits](../properties_and_limits/STAR_honest_limits.md) · [What makes a good winner?](../../../07_Concepts/topics/what_makes_a_good_winner.md) · [In memoriam, Jameson Quinn](../../../07_Concepts/topics/in_memoriam_jameson_quinn.md) · [STAR resources](STAR_resources.md).*
-
-> **The companion article.** The next ten pages of the same issue — *Constitutional Political Economy* **34(3): 335–345** — are the Approval camp's parallel case: **Hamlin & Hua, "The case for approval voting."** Same journal, same issue, the rival cardinal method, argued by its own advocacy organisation. It gets [the same treatment](../../../04_Approval/01_Learn/hamlin_hua_2023.md), and its §4.1 example is [runnable here](../../../method_comparisons/approval_majority_criterion/README.md).
+The paper supports a case for STAR under the conditions studied. It does not estimate how often STAR and RCV-IRV disagree in a particular city. [Explore a separate disagreement study](https://masiarek.github.io/election-search/candidate-count.html#chart) and check how many trials had a winner under both methods.
