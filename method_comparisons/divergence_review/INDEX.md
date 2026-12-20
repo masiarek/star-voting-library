@@ -6,14 +6,14 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **294** single-winner STAR elections (skipped 279 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **293** elections with at least one ranked choice, **174** (59%) have a different winner under at least one method. The remaining **119** agree.
+- Scanned **295** single-winner STAR elections (skipped 279 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **294** elections with at least one ranked choice, **175** (60%) have a different winner under at least one method. The remaining **119** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
 | Bucket | Count |
 |---|---:|
-| IRV_OUTLIER_RR_WITH_STAR | 35 |
+| IRV_OUTLIER_RR_WITH_STAR | 36 |
 | STAR_OUTLIER_RR_WITH_IRV | 13 |
 | IRV_DIFFERS_ARTIFACT | 25 |
 | CYCLE_OR_THREE_WAY | 43 |
@@ -28,11 +28,11 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (170 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (171 cases; identical library copies merged).
 
-**106 of these 170 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**107 of these 171 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
-### IRV_OUTLIER_RR_WITH_STAR — 34
+### IRV_OUTLIER_RR_WITH_STAR — 35
 
 _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: the center-squeeze story, two methods against one)_
 
@@ -52,6 +52,8 @@ _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: 
     STAR=**Bess** · IRV=Amir · RR=Bess · Approval=Bess · Score=Bess · Condorcet=Bess
 - **[bv2213_k3fmwv_alaska_2022](cases/IRV_OUTLIER_RR_WITH_STAR/bv2213_k3fmwv_alaska_2022.md)** — `method_comparisons/alaska_2022/cases/bv2213_k3fmwv_alaska_2022.yaml` (3c/200b)  ·  [BV ↗](https://bettervoting.com/k3fmwv/results)  
     STAR=**Begich** · IRV=Peltola · RR=Begich · Approval=Begich · Score=Begich · Condorcet=Begich
+- **[bv2337_7223mh_center_squeeze_ice_cream](cases/IRV_OUTLIER_RR_WITH_STAR/bv2337_7223mh_center_squeeze_ice_cream.md)** — `method_comparisons/center_squeeze/cases/bv2337_7223mh_center_squeeze_ice_cream.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/7223mh/results)  
+    STAR=**Vanilla** · IRV=Chocolate · RR=Vanilla · Approval=Vanilla · Score=Vanilla · Condorcet=Vanilla
 - **[center_squeeze_star](cases/IRV_OUTLIER_RR_WITH_STAR/center_squeeze_star.md)** — `method_comparisons/center_squeeze/cases/center_squeeze_star.yaml` (3c/27b)  
     STAR=**Center** · IRV=Left · RR=Center · Approval=Left · Score=Center · Condorcet=Center
 - **[center_squeeze_voteline_1d](cases/IRV_OUTLIER_RR_WITH_STAR/center_squeeze_voteline_1d.md)** — `method_comparisons/center_squeeze/cases/center_squeeze_voteline_1d.yaml` (3c/998b)  

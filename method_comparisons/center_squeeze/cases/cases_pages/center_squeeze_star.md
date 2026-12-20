@@ -128,4 +128,4 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py method_compariso
 - [Runoff reversal (worked set)](../../../../01_STAR/02_Examples/runoff_overturns_leader/README.md)
 - [Glossary](../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../07_Concepts/YAML_test_case_index/README.md)
 
-More cases in this set: [center_squeeze_irv](center_squeeze_irv.md) · [center_squeeze_voteline_1d](center_squeeze_voteline_1d.md)
+More cases in this set: [bv2337_7223mh_center_squeeze_ice_cream](bv2337_7223mh_center_squeeze_ice_cream.md) · [center_squeeze_irv](center_squeeze_irv.md) · [center_squeeze_voteline_1d](center_squeeze_voteline_1d.md)

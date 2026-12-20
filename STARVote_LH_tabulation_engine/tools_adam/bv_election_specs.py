@@ -7088,7 +7088,47 @@ _SCALE_SPEC = {
 }
 
 
-ELECTIONS: list = [_SCALE_SPEC]   # minting: the scale-decides-the-winner pair
+_ICS_CANDS = ['Chocolate', 'Vanilla', 'Mint']
+_ICS_BALLOTS = _expand([
+    (4, [5, 3, 0]),   # Anna, Ben, Carla, Dan - Chocolate > Vanilla > Mint
+    (3, [0, 3, 5]),   # Emma, Frank, Grace - Mint > Vanilla > Chocolate
+    (2, [3, 5, 1]),   # Hugo, Ivy - Vanilla > Chocolate > Mint
+])
+_ICS_SPEC = {
+    "test_id": "BV2337",
+    "title": "Center squeeze - nine friends pick an ice cream",
+    "description": (
+        "Nine friends pick one flavour on a 0-5 STAR ballot. Anna, Ben, Carla "
+        "and Dan love Chocolate (5) and give Vanilla 3. Emma, Frank and Grace "
+        "love Mint (5) and give Vanilla 3. Hugo and Ivy love Vanilla (5), give "
+        "Chocolate 3 and Mint 1. Vanilla is everyone's first or second choice "
+        "and beats both rivals head to head (5-4 against Chocolate, 6-3 against "
+        "Mint), but only two friends put it first. "
+        "STAR: Vanilla 31 stars, Chocolate 26, Mint 17; Vanilla wins the "
+        "automatic runoff 5-4. RCV-IRV on the same preferences counts first "
+        "choices only (Chocolate 4, Mint 3, Vanilla 2), eliminates Vanilla "
+        "first and elects Chocolate 6-3. That is the center squeeze. "
+        "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/method_comparisons/center_squeeze/index.html)"
+    ),
+    "races": [
+        {"title": "Nine friends pick an ice cream",
+         "method": "STAR", "num_winners": 1,
+         "candidates": _ICS_CANDS, "ballots": _ICS_BALLOTS},
+    ],
+    "expected": (
+        "Vanilla: stars Vanilla 31, Chocolate 26, Mint 17; runoff Vanilla 5 - "
+        "Chocolate 4, no equal-support ballots. LH-verified; tieBreakType 'none'."
+    ),
+}
+
+
+ELECTIONS: list = []
+# Previously: _ICS_SPEC   # BV2337 -> 7223mh, ice cream center squeeze (2026-12-20).
+#   BV now refuses anonymous POST /API/Elections (401 "Create an account to finalize
+#   this election"), so it was made in Adam's signed-in session by duplicating BV2299,
+#   editing the draft to this spec, publishing, casting the nine ballots through the
+#   public /vote route, then closing it.
+# Previously: _SCALE_SPEC   # BV2297, the scale-decides-the-winner pair
 # Previously: _SPOILER_PAIR_PLAIN   # (no BV numbers) -> 2vt282 (base), jbwtqy (clone added)
 #   Unbranded twins of BV2197 (ggg7hd) / BV2198 (93gjx6), minted 2026-08-22 for the
 #   Equal Vote Slack. Identical ballots, identical results: base Choose-One and STAR

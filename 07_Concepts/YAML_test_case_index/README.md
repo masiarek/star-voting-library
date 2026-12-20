@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**721 election files** (598 single-winner, 123 multi-winner) across 18 method(s).
+**722 election files** (599 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 319 |
+| STAR | 320 |
 | RCV-IRV (Hare) | 56 |
 | Ranked Robin (RCV-RR / Copeland) | 107 |
 | Approval | 32 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (319)
+## STAR  (320)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -227,6 +227,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`brams_ex3_two_candidates_c2_b5`](../../method_comparisons/brams_grading_paradox/cases/cases_pages/brams_ex3_two_candidates_c2_b5.md) | `method_comparisons/brams_grading_paradox/cases/` | 1 | Brams Example 3 — two candidates: two loud fans vs three mild preferences → _Beth_ | [`.yaml`](../../method_comparisons/brams_grading_paradox/cases/brams_ex3_two_candidates_c2_b5.yaml) |
 | [`brams_ex6_three_winners_c3_b9`](../../method_comparisons/brams_grading_paradox/cases/cases_pages/brams_ex6_three_winners_c3_b9.md) | `method_comparisons/brams_grading_paradox/cases/` | 1 | Brams Example 6 — three counts, three winners (STAR sides with head-to-head) → _Cole_ | [`.yaml`](../../method_comparisons/brams_grading_paradox/cases/brams_ex6_three_winners_c3_b9.yaml) |
 | [`brams_grading_paradox_c3_b3`](../../method_comparisons/brams_grading_paradox/cases/cases_pages/brams_grading_paradox_c3_b3.md) | `method_comparisons/brams_grading_paradox/cases/` | 1 | Brams' grading paradox — the grade leader loses the runoff → _Baker_ | [`.yaml`](../../method_comparisons/brams_grading_paradox/cases/brams_grading_paradox_c3_b3.yaml) |
+| [`bv2337_7223mh_center_squeeze_ice_cream`](../../method_comparisons/center_squeeze/cases/cases_pages/bv2337_7223mh_center_squeeze_ice_cream.md) | `method_comparisons/center_squeeze/cases/` | 1 | BV2337 — Center squeeze - nine friends pick an ice cream → _Vanilla_ | [`.yaml`](../../method_comparisons/center_squeeze/cases/bv2337_7223mh_center_squeeze_ice_cream.yaml) |
 | [`center_squeeze_star`](../../method_comparisons/center_squeeze/cases/cases_pages/center_squeeze_star.md) | `method_comparisons/center_squeeze/cases/` | 1 | Center squeeze — STAR elects the consensus (Center) → _Center_ | [`.yaml`](../../method_comparisons/center_squeeze/cases/center_squeeze_star.yaml) |
 | [`center_squeeze_voteline_1d`](../../method_comparisons/center_squeeze/cases/cases_pages/center_squeeze_voteline_1d.md) | `method_comparisons/center_squeeze/cases/` | 1 | Center squeeze — the voteline 1D spectrum (Red / Green / Yellow) → _Green_ | [`.yaml`](../../method_comparisons/center_squeeze/cases/center_squeeze_voteline_1d.yaml) |
 | [`bv2137_ywckmg_star`](../../method_comparisons/center_squeeze_bv2137/cases/cases_pages/bv2137_ywckmg_star.md) | `method_comparisons/center_squeeze_bv2137/cases/` | 1 | Center Squeeze — STAR (ranks→scores): agrees with Condorcet, not IRV → _Anderson_ | [`.yaml`](../../method_comparisons/center_squeeze_bv2137/cases/bv2137_ywckmg_star.yaml) |
