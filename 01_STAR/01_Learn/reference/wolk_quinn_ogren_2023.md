@@ -36,6 +36,7 @@ Until now the library used these figures while citing only a project website. Th
 
 | The paper's claim | Run it in this library |
 |---|---|
+| A clustered spatial electorate — cycles at a realistic rate, neither impartial culture's flood nor a line's zero | [Election Search · Voter models](https://masiarek.github.io/election-search/models.html) — a two-issue version of the paper's model, with measured cycle rates |
 | STAR reads strength *and* order — three "winners" can differ | [Three notions of winner](../properties_and_limits/STAR_three_winner_notions.md) |
 | IRV's center-squeeze spoiler, on real ballots | [Center squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) · [Alaska 2022](../../../method_comparisons/alaska_2022/README.md) · [Burlington 2009](../../../method_comparisons/burlington_2009/README.md) |
 | The FB/LNH tradeoff — and that STAR is *not* FB-proof | [Favorite betrayal](../properties_and_limits/favorite_betrayal_voting_301.md) · [FBC simulation](../../../06_Other/simulations/README.md) |
