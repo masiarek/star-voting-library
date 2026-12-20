@@ -14,6 +14,8 @@ Suppose you rank **A > B > C**. B goes out first. Your vote stays with A. When A
 
 [FairVote’s explanation of one person, one vote](https://fairvote.org/how_ranked_choice_voting_survives_the_one_person_one_vote_challenge/) emphasizes the final round. FairVote advocates for ranked voting. The precise point is that a ballot contributes at most one vote to the final tally. Earlier rounds decide who reaches it. Even a ballot that later exhausts can help keep a candidate in the race for another round.
 
+[Follow a ballot that skips an eliminated second choice](exhausted_ballots_301.md#2-what-exhausted-actually-conflates-the-taxonomy) or [compare four ballot histories](https://masiarek.github.io/rcv-irv-library/exhaustion.html#red). Check whether each ballot has a vote in the final tally before calling it exhausted.
+
 ## Where did the votes go?
 
 Follow the six tree species in this synthetic election. Read across a row to follow one candidate. Read down a column to check one round. A dash means the candidate is already out. The last row gives the smallest whole number of votes above half the active total.

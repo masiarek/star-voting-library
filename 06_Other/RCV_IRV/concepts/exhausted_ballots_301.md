@@ -1,190 +1,119 @@
-# "Exhausted Ballots" — What FairVote's Word Actually Hides
-### Voting 301 · advanced · an RCV-IRV misconceptions reference
+# Exhausted ballots and unused rankings { #exhausted-ballots-what-fairvotes-word-actually-hides }
 
-The deepest RCV-IRV terminology trap, so this file goes slow. If you remember one thing:
+<a id="voting-301-advanced-an-rcv-irv-misconceptions-reference"></a>
 
-> **"Exhausted ballot" is ONE word stretched over several very different things.** That vagueness is the whole problem: it lets proponents wave the issue away by pointing at the harmless cases, while the *method-caused* cases — where a voter ranked everyone correctly and still had rankings thrown out — hide under the same label.
+**Does an eliminated second choice end your vote?** Suppose you rank Cam, Dee, then Ava. Dee is out already. When Cam leaves, **your vote goes to Ava** if she is still running and that ranking is valid.
 
-This is a **clarity** document, not a hit piece. We state FairVote's own definition and steelman their defense, then show the distinctions they leave out. Throughout, the contrast is STAR: **STAR counts every ballot in both rounds, so nothing is ever "exhausted."**
+In [RCV-IRV](RCV-IRV-confusing-name.md), the instant runoff version of ranked choice voting, **a ballot is exhausted when the count continues and the ballot has no usable choice left**. A ballot can help a finalist all the way to the end while some rankings never receive a vote.
 
-Cues: **[DEMO]** run a file · **[SLIDE]** show a slide · **[REPO]** lesson file.
+[Follow four ballots through the rounds](https://masiarek.github.io/rcv-irv-library/exhaustion.html#red) · [Read a round report](RCV_IRV_reporting.md) · [Check the majority calculation](#4-the-manufactured-majority-majority-of-remaining-ballots)
 
-→ This is one entry in the broader [RCV-IRV Misconceptions & False Claims — an index](rcv_irv_false_claims.md) index (which routes every common "RCV" claim to its rebuttal).
+## 1. What counts in a round? { #1-precision-first-exhaustion-is-an-irv-thing-not-a-ranked-ballot-thing }
 
----
+Each active ballot gives one vote to its highest valid choice still in the race. In this example we remove one last-place candidate at a time. When that candidate leaves and another round is needed, look down each affected ballot. Skip any candidates already out. A choice farther down can still receive the vote.
 
-## 1. Precision first: exhaustion is an **IRV** thing, not a ranked-ballot thing
+**Could a complete ranking run out?** With a valid ranking of every candidate, each continuing candidate appears somewhere on the ballot. As long as one remains, there is a highest remaining name. Exhaustion from running out of names is impossible under this rule.
 
-The single most useful correction: ballot exhaustion is a property of **IRV's eliminate-and-transfer count**, *not* of ranked ballots in general. The *same* ranked ballot, counted by **Ranked Robin** or any Condorcet method, reads **every** ranking — nothing exhausts. Most voters actually assume that's how their ranked ballot is counted; almost everywhere it isn't (it's IRV).
+**What if I filled every space?** Five candidates and three spaces allow a voter to follow every instruction and still omit two candidates. If those two become the finalists, all three names on that ballot are out. The ballot counted earlier and contributes to neither finalist.
 
-So the precise sentence is *"**RCV-IRV** has exhausted ballots,"* never *"RCV has exhausted ballots."* (See [TIPS — Terminology](../../../07_Concepts/tips/TIPS_terminology.md).) <!-- terminology-ok: quotes the imprecise phrasing to correct it -->
+This is a property of how votes transfer. [Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md) uses rankings in separate one-on-one comparisons. In that method there is no sequence of transfers.
 
----
+## 2. Follow the ballot before assigning a cause { #2-what-exhausted-actually-conflates-the-taxonomy }
 
-## 2. What "exhausted" actually conflates — the taxonomy
+In the [four illustrated elections](https://masiarek.github.io/rcv-irv-library/exhaustion.html), Ava and Ben reach the final. Each example has 18 voters. Follow the highlighted ballot. The colors identify the examples. The first row changes one name on the red ballot.
 
-FairVote's own definition (their FAQ) gives three reasons a ballot goes "inactive / exhausted": (1) the voter didn't rank all candidates and all their ranked candidates got eliminated — *"voluntary abstention,"* their most common case; (2) an administrator **ranking limit** (e.g. cap of 3) eliminated all their ranked candidates — *"involuntary";* (3) ballot **error**, e.g. the same rank twice (rare). Accurate as far as it goes — but it blurs two very different buckets:
+[![Cam then Dee then Ava transfers to Ava. Ben then Cam then Ava counts for Ben. Cam then Dee then Eli and Eli then Dee then Cam both run out of names.](inactive_ballot_taxonomy.svg)](inactive_ballot_taxonomy.svg)
 
-**Bucket A — "this can happen under Choose-One too" (mostly voter-side):**
-- **Overvotes** — marking two candidates at one rank; spoils that rank.
-- **Undervotes / skipped ranks** — note the trap: in Choose-One an *undervote* is a blank, uncounted ballot; in RCV-IRV an "undervote" is a *single skipped ranking*, and the ballot may still count. Same word, different thing.
-- **Voluntary truncation / bullet voting** — the voter chose to rank only one or a few.
+[Open the diagram for slides](inactive_ballot_taxonomy.svg)
 
-These are roughly comparable to a Choose-One voter who skips the race or backs a sure loser. Concede them; they're not the interesting part.
+| Follow a ballot | What happened? | In the final tally |
+|---|---|---|
+| [Transfer](https://masiarek.github.io/rcv-irv-library/exhaustion.html#one-ballot-two-endings) · Cam → Dee → Ava | When Cam leaves, Dee is already out. Skip Dee and reach Ava. | **Active** for Ava |
+| [Blue](https://masiarek.github.io/rcv-irv-library/exhaustion.html#blue) · Ben → Cam → Ava | Ben stays through the final and loses. His supporters have no later round in which to transfer. | **Active** for Ben |
+| [Red](https://masiarek.github.io/rcv-irv-library/exhaustion.html#red) · Cam → Dee → Eli | Eli and Dee leave before Cam. Cam then leaves. | **Exhausted** |
+| [Yellow](https://masiarek.github.io/rcv-irv-library/exhaustion.html#yellow) · Eli → Dee → Cam | The vote transfers twice. All three spaces were used. The example assumes the voter wanted to add Ben. | **Exhausted** |
+| [Green](https://masiarek.github.io/rcv-irv-library/exhaustion.html#green) · Eli only | Eli leaves first. A voter who listed only Ben would have stayed active. | **Exhausted** |
 
-**Bucket B — "purely a product of the elimination count" (the ones glossed over):**
-- **Involuntary truncation (ranking limits).** You'd have ranked more, but the ballot only allowed 3–5; all of them got eliminated. You did nothing wrong.
-- **Exhausted-untransferable.** Your *lower* choices were eliminated *before* your favorite, so when your favorite finally loses, the vote has nowhere left to go.
-- **Nonexhausted-untransferred.** Your top *remaining* choice reaches the final round and **loses** — your lower preferences are simply never read, because counting stopped. (This one isn't even *labeled* "exhausted," yet the rankings still don't count — which is exactly why the famous promise is false.)
+The red and yellow descriptions can apply to the **same** ballot. One describes the order of elimination. The other describes a limit on what the voter could mark. Count an inactive ballot once. The marks alone cannot establish whom the voter would have added.
 
-Bucket B is the part that's *purely* an artifact of IRV's round-by-round elimination. A voter who ranked everyone, correctly and completely, can still have real preferences discarded. *(On the Exhausted Ballots deck these are the **yellow** box = ranking-limit truncation, **red** box = exhausted-untransferable, and **blue** box = nonexhausted-untransferred.)* The vetted taxonomy (note that nonexhausted-untransferred is *active-but-under-counted*, not literally "inactive"):
+**What about errors?** Marking two candidates at the same rank is an overvote. Leaving a rank empty is a skip. [Maine’s statute, `723-A(1)(D)](https://web.mainelegislature.org/statutes/21-A/title21-Asec723-A.html) specifies how an overvote at the highest continuing rank or two or more consecutive skipped ranks before it can exhaust a ballot. A single skip by itself does not do that under this rule. [Compare local rules](https://masiarek.github.io/rcv-irv-library/rules.html) before interpreting a report.
 
-```mermaid
-flowchart TD
-    R["'Exhausted' is too fuzzy —<br/>discarded / under-counted ballots & rankings"]
-    R --> A["Voter-side — LESS problematic<br/>(comparable to Choose-One; concede these)"]
-    R --> B["Count-artifact — PROBLEMATIC<br/>(ranked fully & correctly, yet discarded)"]
+## 3. What does “your next choice counts” promise? { #3-the-false-claim-that-the-vague-word-protects }
 
-    A --> A1["Overvote<br/>(two marks at one rank)"]
-    A --> A2["Undervote / skipped rank"]
-    A --> A3["Voluntary truncation<br/>(bullet voting, by choice)"]
+The shorthand can sound like a guarantee for rank two. Here is the rule for the examples on this page.
 
-    B --> B1["Inactive / 'exhausted'<br/>(the ballot stops counting)"]
-    B --> B2["Active but under-counted<br/>(ballot still counts; lower ranks never read)"]
+> If the candidate your ballot supports is eliminated and counting continues, your vote moves to your highest valid choice still in the race. If you have none left, the ballot becomes inactive for this contest.
 
-    B1 --> Y["Involuntary truncation —<br/>ranking limit (cap of 3–5)"]
-    B1 --> RR["Exhausted-untransferable —<br/>all ranked candidates eliminated"]
-    B2 --> BL["Non-exhausted-untransferred —<br/>favorite makes the final two & loses"]
+The [FairVote FAQ](https://fairvote.org/ranked-choice-voting-faq/?section=what-are-exhausted-ballots) describes exhaustion in terms of the final matchup. Its [glossary](https://fairvote.org/resources/glossary/) defines inactivity by round and discusses several causes. A vote for the losing finalist counts in the final matchup. Losing that matchup is different from elimination before a further round.
 
-    F["FALSE CLAIM: 'If your 1st choice is eliminated,<br/>your next choice will be counted.'<br/>Fails across this whole branch."]
-    Y -.-> F
-    RR -.-> F
-    BL -.-> F
+### What if nobody exhausts and the winner still changes? { #a-concrete-example-which-ranks-irv-threw-away }
 
-    %% stroke-only highlighting: hard-coded fills break dark mode (the site theme
-    %% controls label color, so light fills get light text); borders work in both.
-    classDef yellow stroke:#eab308,stroke-width:3px;
-    classDef red stroke:#ef4444,stroke-width:3px;
-    classDef blue stroke:#3b82f6,stroke-width:3px;
-    classDef claim stroke:#ef4444,stroke-width:3px,stroke-dasharray:6 3;
-    class Y yellow;
-    class RR red;
-    class BL blue;
-    class F claim;
-```
+Start with 27 voters. Every voter ranks everyone.
 
-*Static version for slides:* [`inactive_ballot_taxonomy.svg`](inactive_ballot_taxonomy.svg)
+| Voters | Ranking | First vote | Final vote |
+|---:|---|---|---|
+| 12 | Left → Center → Right | Left | Left |
+| 9 | Right → Center → Left | Right | Right |
+| 6 | Center → Left → Right | Center | Left |
 
-> [SLIDE] **Exhausted Ballots** (deck) — the red-box / blue-box flow chart (see [LINKS.md](../../../07_Concepts/LINKS.md)). [REPO] full source notes: **Exhausted Ballots (doc)**, in the same file.
+Center leaves with six first choices. All six transfer to Left. **Left wins 18–9. All 27 ballots are active.** Center was second on 21 ballots. Neither group needed to transfer to Center.
 
----
+Now compare Center directly with each rival. Against Left, Center gets the nine Right voters plus the six Center voters and wins **15–12**. Against Right, Center gets the twelve Left voters plus the six Center voters and wins **18–9**. A candidate who beats every rival this way is the **Condorcet winner**. Losing that candidate early is an example of [center squeeze](RCV_IRV_center_squeeze.md). It can happen with zero exhausted ballots.
 
-## 3. The false claim that the vague word protects
+[Count the 27 rankings](../../../method_comparisons/center_squeeze/cases/cases_pages/center_squeeze_irv.md) · [Compare one possible set of STAR scores](../../../method_comparisons/center_squeeze/cases/cases_pages/center_squeeze_star.md)
 
-The line you'll hear: **"If your first choice is eliminated, your next choice will be counted."** It is false, and the fuzziness of "exhausted" is what lets it pass:
+For a smaller example, [watch nine ballots](https://masiarek.github.io/election-search/spatial.html#a-small-example-of-center-squeeze) elect A by instant runoff and B by Ranked Robin. [BetterVoting · BV2317](https://bettervoting.com/322jt2/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2317_322jt2_tabulated.txt)
 
-- If your favorite makes the **final two and loses**, your other rankings are *never read* — that's the nonexhausted-untransferred case.
-- Your next choice may **already be eliminated** by the time your vote is free to move, so it transfers to nobody.
-- Even the softer phrasing — *"next choice"* instead of *"second choice"* — is only *less wrong*, not right. And note the smuggled conflation of **"first choice"** with **"first round."**
+## 4. Which ballots make up the majority? { #4-the-manufactured-majority-majority-of-remaining-ballots }
 
-The honest version is: *which* of your rankings get counted depends on the **order of elimination** — something you can't see or control.
+In the red example, Ava wins **9–8**. Her nine votes are **52.9% of the 17 active votes** and **50% of the 18 that started**. A majority means strictly more than half. Always name the denominator.
 
-### A concrete example — *which* ranks IRV threw away
+The [Alaska Division of Elections detailed report, page 2](https://www.elections.alaska.gov/results/22SSPG/RcvDetailedReport.pdf#page=2) for the 2022 special U.S. House election records the following change.
 
-27 voters, three candidates on a spectrum ([`center_squeeze_star.yaml`](../../../method_comparisons/center_squeeze/cases/center_squeeze_star.yaml)):
+| Count | Ballots |
+|---|---:|
+| Continuing in round one | 188,582 |
+| Newly exhausted | −11,243 |
+| Additional overvotes, reported separately | −47 |
+| Continuing in the final round | 177,292 |
 
-| Voters | Their ballot (full ranking) | What IRV did with it | Rank IRV **never read** |
-|---|---|---|---|
-| 12 | Left > Center > Right | Left led every round and **won** | **Center (2nd)**, Right (3rd) |
-| 9  | Right > Center > Left | Right reached the final two, then **lost** | **Center (2nd)**, Left (3rd) |
-| 6  | Center > Left > Right | Center eliminated in round 1; ballot transferred to Left | Right (3rd) |
+Peltola’s 91,266 votes were **51.48%** of final continuing votes and **48.40%** of first-round continuing votes. The report separately lists blanks and earlier overvotes. [Follow Alaska’s transfers](https://masiarek.github.io/rcv-irv-library/alaska.html).
 
-IRV's rounds: first choices are Left 12, Right 9, **Center 6** — so Center is eliminated first; its 6 ballots move to Left, and **Left wins 18–9.** Now look at the last column: **21 of 27 voters ranked Center *second*, and IRV read none of those rankings.** Left's and Right's voters never transferred (their first choice survived round 1), so their Center-2nd preference was simply never consulted.
+**How common is exhaustion?** [Burnett and Kogan, Table 3](https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/e/1083/files/2014/12/ElectoralStudies-2fupfhd.pdf#page=7) reported 11.6% in Oakland, 10.2% in Pierce County, Washington, 27.1% in San Francisco and 9.6% in San Leandro. Their Oakland study election was in 2010. These four results describe particular contests with ranking limits. They cannot establish a general rate.
 
-What those ignored ranks would have said: **Center beats Left head-to-head 15–12** and **beats Right 18–9** — Center is the **Condorcet (pairwise) winner**, the candidate a majority prefers over *each* opponent. IRV eliminated Center anyway, for having the fewest *first* choices, without ever making those head-to-head comparisons.
+## 5. Could the missing rankings have changed the winner? { #5-the-honest-steelman-and-the-precise-response }
 
-> **This is the misconception in one line.** The public pictures RCV as *pairwise* — "my second choice gets compared head-to-head." That's a **Condorcet** count (**Ranked Robin**), **not IRV.** IRV only ever looks at each ballot's *top surviving* mark, so a second choice is read **only if** your current candidate is eliminated. Here, that meant 21 voters' decisive Center ranking never counted at all. <!-- terminology-ok: describes the public misconception, then corrects it -->
+Keep the finalists and all existing votes fixed. In a 9–8 final, giving one extra vote to Ben would produce a tie. Giving it to Ava would make the result 10–8. With enough additional preferences a reversal can be possible. The number of exhausted ballots alone cannot tell us how voters would have used additional ranks. Changing the ballots earlier could also change who reached the final.
 
-STAR (and Ranked Robin) read every ballot: STAR elects **Center**, and the engine prints `[Condorcet Winner] = Center`. Run both to see it:
+## 6. What does STAR do with equal scores? { #6-the-star-contrast-the-payoff }
 
-```
-python3 06_Other/RCV_IRV/RCV_IRV_tabulation_engine/rcv_irv_tabulation.py    method_comparisons/center_squeeze/cases/center_squeeze_star.yaml   # Left wins; Center out in round 1
-python3 STARVote_LH_tabulation_engine/starvote_larry_hastings.py method_comparisons/center_squeeze/cases/center_squeeze_star.yaml   # Center wins; Condorcet = Center
-```
+[STAR Voting](../../../01_STAR/01_Learn/STAR_start_here.md) totals stars to choose two finalists. Each ballot then supports the finalist with the higher score on that ballot. [Equal scores](https://www.starvoting.org/equal_preference) add one to the equal-support count and zero votes to either finalist. There is no transfer to a third candidate.
 
----
+For example, **BV2335** has five voters. B wins the runoff over F by **3–1, with one equal**. B received 75% of the four ballots expressing a preference and 60% of all five ballots. Equal marks tell us how to count that ballot. They cannot prove what the voter privately preferred.
 
-## 4. The "manufactured majority" — majority of *remaining* ballots
+[Play the example](https://masiarek.github.io/election-search/star-irv.html?candidates=8&voters=5&model=seeded-stars&trial=1372#replay) · [BetterVoting · BV2335](https://bettervoting.com/chx6wp/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2335_chx6wp_tabulated.txt)
 
-Because exhausted ballots leave the count, IRV's "50% + 1" is a majority of the ballots **still active**, not of all ballots cast. **Alaska 2022 (US House special):** when Begich was eliminated, **11,243 ballots exhausted**; Peltola's 91,266 votes were **51.5% of the *remaining* ballots but only 48.4% of all Round-1 ballots** — a "majority winner" on a shrinking denominator.
+The [Election Search comparison](https://masiarek.github.io/election-search/star-irv.html) generates complete rankings. Even when the simulator must order equal stars, every ballot ranks everyone. It can show disagreement between methods and unused backups. To study exhaustion, use [examples with shorter rankings](https://masiarek.github.io/rcv-irv-library/exhaustion.html).
 
-It's systematic, not a one-off. A peer-reviewed study (Burnett & Kogan, *Electoral Studies*, 2015) of 600,000+ ballots across four California IRV elections found final-round exhaustion from **~9.6% to 27.1%** (Oakland's 2014 mayoral race ~24%) — and in **all four, the winner won with less than a majority of all ballots cast.**
+## 7. A discussion for two readers { #7-the-debate-an-rcv-advocate-vs-a-star-advocate }
 
----
+**Reader:** My ballot counted for Ben in the final. Why didn’t Cam get my second choice?
 
-## 5. The honest steelman — and the precise response
+**Counter:** Ben stayed in the race. Your vote helped Ben against Ava. Would you also like the report to show how Cam would have done against Ava?
 
-**FairVote's defense:** *"In Choose-One, every vote not for the winner is 'wasted' too — so what's new?"* Fair, for **Bucket A**: a first-round bullet vote or a spoiled ballot really is comparable to Choose-One. Concede that cleanly.
+**Reader:** Yes. Can we check that without inventing any more rankings?
 
-**The response:** the comparison breaks on **Bucket B**. Those losses happen in **later** rounds, to voters who ranked **fully and correctly** — information they *did* express is discarded purely because of the elimination order. Choose-One has no equivalent, because Choose-One never asked for more than one mark. *That* asymmetry — not the harmless first-round cases — is the real criticism, and it's the one the overloaded word "exhausted" is so good at hiding.
+**Counter:** We can compare the candidates wherever the ballots express a preference. Keep the head-to-head table separate from the transfer count. If neither finalist is ranked on a ballot, say what the rule does with that ballot.
 
----
+## 8. How to present the result { #8-how-to-deploy-it }
 
-## 6. The STAR contrast (the payoff)
-
-This is why STAR sidesteps the entire mess: **STAR counts every ballot in both rounds.** Nothing is eliminated, so nothing exhausts. And a STAR **Equal Support** ballot (equal scores on the two finalists — "no preference" between them) is the *opposite* of an exhausted one: it's **present data** — a voter who *declared a tie* — that **still counted in the scoring round** to help pick the finalists. It isn't missing information thrown away; it's information that says "I'm equally happy with either."
-
-That distinction — *declared tie* (STAR) vs *lost voice* (IRV exhaustion) — is the hinge, and it's developed in full in the companion episode.
-
-> [REPO] [`are_equal_score_votes_discounted.md`](../../../01_STAR/01_Learn/reference/are_equal_score_votes_discounted.md) — the STAR-side of this same contrast (Segment B: "declared tie vs lost voice"). [DEMO] [`equal_support_runoff_demo.yaml`](../../../01_STAR/02_Examples/cases/equal_support_runoff_demo.yaml) — Equal Support ballots that *picked the finalists*, then stayed neutral in the runoff.
-
----
-
-## 7. The debate — an RCV advocate vs a STAR advocate
-
-The claim you'll actually meet isn't a neutral question — it's a reassurance. Here's the same taxonomy as the confrontation: the **RCV advocate** offering the comforting line, the **STAR advocate** pulling apart what's true from what's oversold.
-
-**RCV Advocate:** Ranked Choice means your vote always counts. If your first choice can't win, it just transfers to your next choice. Nobody's vote is wasted.
-
-**STAR Advocate:** That's the most oversold sentence in the whole debate — because it's only true when your favorite is eliminated *early*. If your favorite instead makes the final two and *loses* there, none of your lower rankings are ever read; the count already stopped. And sometimes your second choice is already gone before your ballot can move to it. For a lot of voters, "your next choice will be counted" is simply false.
-
-**RCV Advocate:** Even so — only a small share of ballots ever "exhaust," and that's the voter running out of choices, not the system failing them. <!-- terminology-ok: "RCV Advocate" is the character's own self-label; the STAR side keeps IRV/RCV-IRV precise -->
-
-
-**STAR Advocate:** "Exhausted" is one word hiding five different situations — overvotes, skipped ranks, bullet votes, the ranking limit, and the elimination-order cases. Some are the voter's own doing and perfectly fair. But others happen to people who ranked everyone correctly, purely because of the order candidates dropped out. Folding all five under one fuzzy word lets you point at the harmless cases while the harmful ones ride along — including inside the "majority" you report, which is only a majority of the ballots still *left*.
-
-**RCV Advocate:** And you'll tell me STAR has no version of this.
-
-**STAR Advocate:** STAR never eliminates anyone, so nothing exhausts — every ballot is read in *both* rounds. The nearest thing is an **Equal Support** ballot: equal scores on the two finalists, a voter saying "I like these two the same." But that's the *opposite* of an exhausted ballot — it's present data that already counted in the scoring round to help *choose* those finalists. A declared tie, not a lost voice.
-
----
-
-## 8. How to deploy it
-
-- **Don't open with this.** It's 301, and it requires the audience already grasp IRV's round-by-round elimination. With a general audience, the one-liner ("declared tie, not lost voice") is enough.
-- **Lead by splitting the word.** Half the disagreement evaporates the moment you separate Bucket A (fair) from Bucket B (method-caused).
-- **Concede Bucket A immediately** — the candor is what earns the room for Bucket B.
-- **End on STAR, not on RCV's flaws:** "counts every ballot, in both rounds."
-
----
+1. Show the Cam → Dee → Ava ballot. Cross off Dee before Cam and ask where the vote goes.
+2. Change the last name to Eli, who is already out. Show the difference between 10–8 and 9–8.
+3. Show the Ben ballot and point to the eight votes that include it. No transfer is needed to count a vote in the final.
+4. Finish with the 27 complete rankings. Ask whether a method should also compare Center with each opponent.
 
 ## Where this fits in the overall teaching
 
-- **Level: 301 · deep dive** — pairs with [`favorite_betrayal_voting_301.md`](../../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md) (the *other* IRV-internals deep dive) and [`are_equal_score_votes_discounted.md`](../../../01_STAR/01_Learn/reference/are_equal_score_votes_discounted.md) (the STAR no-preference side of this exact contrast).
-- **Terminology:** strictly **RCV-IRV / IRV** here — exhaustion is IRV-specific; Ranked Robin and the Condorcet methods read every ranking.
-
-Cross-references:
-- [`GLOSSARY.md`](../../../07_Concepts/GLOSSARY.md) — "Exhausted ballot," "Equal Support / No Preference."
-- [`TIPS_terminology.md`](../../../07_Concepts/tips/TIPS_terminology.md) — exhaustion is IRV-specific, not all RCV.
-- [`CURRICULUM.md`](../../../07_Concepts/CURRICULUM.md) — 301.8.
-- [`LINKS.md`](../../../07_Concepts/LINKS.md) → **Exhausted Ballots (doc)**, **Exhausted Ballots (deck)**, **Full Deck 2025** ("Ranked Choice Deal Breakers" / exhausted-ballot slides), and the **RCV-IRV exhausted-ballot source notes** group (wasted-votes glossary, ranking-limit, definition, tabulation-transparency, commentary).
-
-<!-- Sourced facts (verified 2026-06): Alaska 2022 US House special — 11,243
-ballots exhausted on Begich's elimination; Peltola 91,266 = 51.5% of remaining /
-48.4% of Round-1 ballots (Alaska Div. of Elections RCV tabulation; arXiv 2303.00108).
-Final-round exhaustion 9.6%–27.1% across four California IRV elections, winner < a
-majority of all ballots cast in all four: Burnett & Kogan, Electoral Studies 2015
-(SSRN 2519723; 600,000+ ballots; Oakland 2014 mayoral ~24%). FairVote's 3-reason
-definition: fairvote.org RCV FAQ. -->
+[Short introduction](RCV_IRV_exhausted_ballots.md) · [Round-by-round reporting](RCV_IRV_reporting.md) · [Claims to check](rcv_irv_false_claims.md) · [Equal support in STAR](../../../01_STAR/01_Learn/reference/are_equal_score_votes_discounted.md) · [Source documents and slides](../../../07_Concepts/LINKS.md)
 
 # file: exhausted_ballots_301.md
