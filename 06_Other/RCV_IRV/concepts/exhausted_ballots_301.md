@@ -1,4 +1,6 @@
-# Exhausted ballots and unused rankings { #exhausted-ballots-what-fairvotes-word-actually-hides }
+<a id="exhausted-ballots-what-fairvotes-word-actually-hides"></a>
+
+# Exhausted ballots and unused rankings
 
 <a id="voting-301-advanced-an-rcv-irv-misconceptions-reference"></a>
 
@@ -8,7 +10,9 @@ In [RCV-IRV](RCV-IRV-confusing-name.md), the instant runoff version of ranked ch
 
 [Follow four ballots through the rounds](https://masiarek.github.io/rcv-irv-library/exhaustion.html#red) · [Read a round report](RCV_IRV_reporting.md) · [Check the majority calculation](#4-the-manufactured-majority-majority-of-remaining-ballots)
 
-## 1. What counts in a round? { #1-precision-first-exhaustion-is-an-irv-thing-not-a-ranked-ballot-thing }
+<a id="1-precision-first-exhaustion-is-an-irv-thing-not-a-ranked-ballot-thing"></a>
+
+## 1. What counts in a round?
 
 Each active ballot gives one vote to its highest valid choice still in the race. In this example we remove one last-place candidate at a time. When that candidate leaves and another round is needed, look down each affected ballot. Skip any candidates already out. A choice farther down can still receive the vote.
 
@@ -18,7 +22,9 @@ Each active ballot gives one vote to its highest valid choice still in the race.
 
 This is a property of how votes transfer. [Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md) uses rankings in separate one-on-one comparisons. In that method there is no sequence of transfers.
 
-## 2. Follow the ballot before assigning a cause { #2-what-exhausted-actually-conflates-the-taxonomy }
+<a id="2-what-exhausted-actually-conflates-the-taxonomy"></a>
+
+## 2. Follow the ballot before assigning a cause
 
 In the [four illustrated elections](https://masiarek.github.io/rcv-irv-library/exhaustion.html), Ava and Ben reach the final. Each example has 18 voters. Follow the highlighted ballot. The colors identify the examples. The first row changes one name on the red ballot.
 
@@ -36,9 +42,11 @@ In the [four illustrated elections](https://masiarek.github.io/rcv-irv-library/e
 
 The red and yellow descriptions can apply to the **same** ballot. One describes the order of elimination. The other describes a limit on what the voter could mark. Count an inactive ballot once. The marks alone cannot establish whom the voter would have added.
 
-**What about errors?** Marking two candidates at the same rank is an overvote. Leaving a rank empty is a skip. [Maine’s statute, `723-A(1)(D)](https://web.mainelegislature.org/statutes/21-A/title21-Asec723-A.html) specifies how an overvote at the highest continuing rank or two or more consecutive skipped ranks before it can exhaust a ballot. A single skip by itself does not do that under this rule. [Compare local rules](https://masiarek.github.io/rcv-irv-library/rules.html) before interpreting a report.
+**What about errors?** Marking two candidates at the same rank is an overvote. Leaving a rank empty is a skip. [Maine’s statute, section 723-A(1)(D)](https://web.mainelegislature.org/statutes/21-A/title21-Asec723-A.html) specifies how an overvote at the highest continuing rank or two or more consecutive skipped ranks before it can exhaust a ballot. A single skip by itself does not do that under this rule. [Compare local rules](https://masiarek.github.io/rcv-irv-library/rules.html) before interpreting a report.
 
-## 3. What does “your next choice counts” promise? { #3-the-false-claim-that-the-vague-word-protects }
+<a id="3-the-false-claim-that-the-vague-word-protects"></a>
+
+## 3. What does “your next choice counts” promise?
 
 The shorthand can sound like a guarantee for rank two. Here is the rule for the examples on this page.
 
@@ -46,7 +54,9 @@ The shorthand can sound like a guarantee for rank two. Here is the rule for the 
 
 The [FairVote FAQ](https://fairvote.org/ranked-choice-voting-faq/?section=what-are-exhausted-ballots) describes exhaustion in terms of the final matchup. Its [glossary](https://fairvote.org/resources/glossary/) defines inactivity by round and discusses several causes. A vote for the losing finalist counts in the final matchup. Losing that matchup is different from elimination before a further round.
 
-### What if nobody exhausts and the winner still changes? { #a-concrete-example-which-ranks-irv-threw-away }
+<a id="a-concrete-example-which-ranks-irv-threw-away"></a>
+
+### What if nobody exhausts and the winner still changes?
 
 Start with 27 voters. Every voter ranks everyone.
 
@@ -64,7 +74,9 @@ Now compare Center directly with each rival. Against Left, Center gets the nine 
 
 For a smaller example, [watch nine ballots](https://masiarek.github.io/election-search/spatial.html#a-small-example-of-center-squeeze) elect A by instant runoff and B by Ranked Robin. [BetterVoting · BV2317](https://bettervoting.com/322jt2/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2317_322jt2_tabulated.txt)
 
-## 4. Which ballots make up the majority? { #4-the-manufactured-majority-majority-of-remaining-ballots }
+<a id="4-the-manufactured-majority-majority-of-remaining-ballots"></a>
+
+## 4. Which ballots make up the majority?
 
 In the red example, Ava wins **9–8**. Her nine votes are **52.9% of the 17 active votes** and **50% of the 18 that started**. A majority means strictly more than half. Always name the denominator.
 
@@ -81,11 +93,15 @@ Peltola’s 91,266 votes were **51.48%** of final continuing votes and **48.40%*
 
 **How common is exhaustion?** [Burnett and Kogan, Table 3](https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/e/1083/files/2014/12/ElectoralStudies-2fupfhd.pdf#page=7) reported 11.6% in Oakland, 10.2% in Pierce County, Washington, 27.1% in San Francisco and 9.6% in San Leandro. Their Oakland study election was in 2010. These four results describe particular contests with ranking limits. They cannot establish a general rate.
 
-## 5. Could the missing rankings have changed the winner? { #5-the-honest-steelman-and-the-precise-response }
+<a id="5-the-honest-steelman-and-the-precise-response"></a>
+
+## 5. Could the missing rankings have changed the winner?
 
 Keep the finalists and all existing votes fixed. In a 9–8 final, giving one extra vote to Ben would produce a tie. Giving it to Ava would make the result 10–8. With enough additional preferences a reversal can be possible. The number of exhausted ballots alone cannot tell us how voters would have used additional ranks. Changing the ballots earlier could also change who reached the final.
 
-## 6. What does STAR do with equal scores? { #6-the-star-contrast-the-payoff }
+<a id="6-the-star-contrast-the-payoff"></a>
+
+## 6. What does STAR do with equal scores?
 
 [STAR Voting](../../../01_STAR/01_Learn/STAR_start_here.md) totals stars to choose two finalists. Each ballot then supports the finalist with the higher score on that ballot. [Equal scores](https://www.starvoting.org/equal_preference) add one to the equal-support count and zero votes to either finalist. There is no transfer to a third candidate.
 
@@ -95,7 +111,9 @@ For example, **BV2335** has five voters. B wins the runoff over F by **3–1, wi
 
 The [Election Search comparison](https://masiarek.github.io/election-search/star-irv.html) generates complete rankings. Even when the simulator must order equal stars, every ballot ranks everyone. It can show disagreement between methods and unused backups. To study exhaustion, use [examples with shorter rankings](https://masiarek.github.io/rcv-irv-library/exhaustion.html).
 
-## 7. A discussion for two readers { #7-the-debate-an-rcv-advocate-vs-a-star-advocate }
+<a id="7-the-debate-an-rcv-advocate-vs-a-star-advocate"></a>
+
+## 7. A discussion for two readers
 
 **Reader:** My ballot counted for Ben in the final. Why didn’t Cam get my second choice?
 
@@ -105,7 +123,9 @@ The [Election Search comparison](https://masiarek.github.io/election-search/star
 
 **Counter:** We can compare the candidates wherever the ballots express a preference. Keep the head-to-head table separate from the transfer count. If neither finalist is ranked on a ballot, say what the rule does with that ballot.
 
-## 8. How to present the result { #8-how-to-deploy-it }
+<a id="8-how-to-deploy-it"></a>
+
+## 8. How to present the result
 
 1. Show the Cam → Dee → Ava ballot. Cross off Dee before Cam and ask where the vote goes.
 2. Change the last name to Eli, who is already out. Show the difference between 10–8 and 9–8.
