@@ -1,0 +1,32 @@
+election_title: "BV2333 · RCV-IRV · distinct scores · Six candidates — B beats every rival and leaves first in RCV-IRV"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 17 synthetic voters · distinct scores · seed 42 · trial 1517. STAR elects B over F 9–8. RCV-IRV elects F.
+  RCV-IRV · distinct scores. Winner F.
+  Live results: https://bettervoting.com/9pbccx/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=6&voters=17&trial=1517#replay
+bv_test_id: BV2333
+bv_election_id: 9pbccx
+bv_results_url: https://bettervoting.com/9pbccx/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:A>E>B>D>C>F
+  1:F>D>B>C>A>E
+  1:C>F>A>B>D>E
+  1:E>B>D>A>F>C
+  1:B>C>F>E>A>D
+  1:F>B>D>C>E>A
+  1:D>A>B>F>E>C
+  1:D>C>B>F>E>A
+  1:F>D>E>C>B>A
+  1:F>D>E>C>A>B
+  1:E>F>B>A>D>C
+  1:A>C>B>D>F>E
+  1:A>F>B>C>D>E
+  1:C>B>D>E>A>F
+  1:F>C>D>A>B>E
+  1:A>E>B>D>F>C
+  1:E>B>C>A>F>D
+expected_winners: ["F"]
+
+# file: bv2333_9pbccx_irv.yaml

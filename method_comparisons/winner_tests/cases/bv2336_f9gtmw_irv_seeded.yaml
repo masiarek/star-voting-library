@@ -1,0 +1,20 @@
+election_title: "BV2336 · RCV-IRV · seeded order within ties · Nine candidates — A or F depending on the order within ties"
+scenario_description: |-
+  Race 3 of 3 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 1695. STAR elects F over A 2–1 with 2 equal. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores. With seeded ordering, RCV-IRV elects F.
+  RCV-IRV · seeded order within ties. RCV-IRV uses seeded order within ties. The rankings include all candidates, including those with zero stars. Winner F.
+  Live results: https://bettervoting.com/f9gtmw/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=9&voters=5&model=left-to-right&trial=1695#replay
+bv_test_id: BV2336
+bv_election_id: f9gtmw
+bv_results_url: https://bettervoting.com/f9gtmw/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:F>A>I>G>E>B>D>C>H
+  1:A>C>G>E>B>H>D>I>F
+  1:F>B>E>H>G>A>C>I>D
+  1:F>D>I>A>C>B>H>G>E
+  1:B>G>H>F>C>I>A>D>E
+expected_winners: ["F"]
+
+# file: bv2336_f9gtmw_irv_seeded.yaml

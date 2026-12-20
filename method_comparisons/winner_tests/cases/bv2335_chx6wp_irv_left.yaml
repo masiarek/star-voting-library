@@ -1,0 +1,20 @@
+election_title: "BV2335 · RCV-IRV · left to right within ties · Eight candidates — B or H depending on the order within ties"
+scenario_description: |-
+  Race 3 of 3 · Election Search · 5 synthetic voters · seeded order within ties · seed 42 · trial 1372. STAR elects B over F 3–1 with 1 equal. RCV-IRV elects H. Only the ranked ballot uses an assumed order for equal scores. With left-to-right ordering, RCV-IRV elects B.
+  RCV-IRV · left to right within ties. RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars. Winner B.
+  Live results: https://bettervoting.com/chx6wp/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=8&voters=5&model=seeded-stars&trial=1372#replay
+bv_test_id: BV2335
+bv_election_id: chx6wp
+bv_results_url: https://bettervoting.com/chx6wp/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:B>C>H>D>A>E>F>G
+  1:B>H>F>D>G>A>E>C
+  1:B>E>H>F>D>G>C>A
+  1:F>E>B>C>D>A>G>H
+  1:B>C>F>G>H>A>D>E
+expected_winners: ["B"]
+
+# file: bv2335_chx6wp_irv_left.yaml

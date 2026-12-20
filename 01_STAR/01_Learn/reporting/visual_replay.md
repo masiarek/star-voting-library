@@ -38,6 +38,6 @@ In this second election, C leads with 15 stars and beats each rival 3–2. Only 
 
 [Play Trial 8](https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=8#replay) · [Full tabulation](https://masiarek.github.io/election-search/comparisons/strict-stars-3-5-8_tabulated.txt)
 
-[See all 14 reference elections](../../../method_comparisons/winner_tests/README.md) · [Compare seven STAR reporting styles](report_styles.html)
+[See all 19 reference elections](../../../method_comparisons/winner_tests/README.md) · [Compare seven STAR reporting styles](report_styles.html)
 
 The diagrams use Election Search’s Rust counts. The saved reports include the original scores, Larry Hastings’s independent STAR tabulation and every RCV-IRV round. [See all seven illustrated examples](https://masiarek.github.io/election-search/star-irv.html#standard-examples).

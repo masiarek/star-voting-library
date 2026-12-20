@@ -1,0 +1,20 @@
+election_title: "BV2332 · RCV-IRV · distinct scores · Six candidates — D wins a majority but misses the STAR runoff"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 2202. STAR elects B over E 3–2. RCV-IRV elects D.
+  RCV-IRV · distinct scores. Winner D.
+  Live results: https://bettervoting.com/g6hjr9/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=6&voters=5&trial=2202#replay
+bv_test_id: BV2332
+bv_election_id: g6hjr9
+bv_results_url: https://bettervoting.com/g6hjr9/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:C>E>F>B>D>A
+  1:D>B>E>F>C>A
+  1:B>F>E>C>A>D
+  1:D>E>B>C>A>F
+  1:D>B>E>A>C>F
+expected_winners: ["D"]
+
+# file: bv2332_g6hjr9_irv.yaml

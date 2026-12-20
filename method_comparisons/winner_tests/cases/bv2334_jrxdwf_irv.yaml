@@ -1,0 +1,26 @@
+election_title: "BV2334 · RCV-IRV · distinct scores · Five candidates — D overturns a three-star lead"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 11 synthetic voters · distinct scores · seed 42 · trial 11. STAR elects D over C 6–5. RCV-IRV elects C.
+  RCV-IRV · distinct scores. Winner C.
+  Live results: https://bettervoting.com/jrxdwf/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=5&voters=11&trial=11#replay
+bv_test_id: BV2334
+bv_election_id: jrxdwf
+bv_results_url: https://bettervoting.com/jrxdwf/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:E>D>C>A>B
+  1:B>E>D>A>C
+  1:C>A>B>D>E
+  1:D>E>C>A>B
+  1:C>A>E>B>D
+  1:E>D>C>B>A
+  1:D>C>E>B>A
+  1:C>A>D>E>B
+  1:C>A>D>B>E
+  1:E>C>D>A>B
+  1:D>A>C>B>E
+expected_winners: ["C"]
+
+# file: bv2334_jrxdwf_irv.yaml
