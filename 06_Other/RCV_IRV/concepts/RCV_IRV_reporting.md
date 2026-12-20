@@ -66,6 +66,8 @@ Small counts can be done [by hand with piles of paper](https://education.aec.gov
 
 ## Visualize the transfers
 
+[Watch a ballot move from A to B](../../../01_STAR/01_Learn/reporting/visual_replay.md). In this five-voter example, B and C each start with two votes. The remaining ballot decides the election when A drops out. Choose **Next example** to redraw the diagram for another set of ballots.
+
 [FairVote’s display guide](https://fairvote.org/how-to-display-rcv-election-results/) uses [RCVis](../../../07_Concepts/tabulation_engines/rcvis.md), a separate project. Its **Sankey diagram** draws a band for each transfer. Wider bands mean more votes. [Explore a different Library election already on RCVis](https://www.rcvis.com/v/best-cycle-breaking-rule-a-society-votes-on-how-to-break-a-cycle-and-cycles).
 
 ![Fir sends four votes to Elm. Three more become inactive. Birch overtakes Ash after Dogwood is eliminated and finishes with 47 votes.](../cases/img/street_trees_five_rounds_c6_b100_sankey.png)
