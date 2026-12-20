@@ -1,0 +1,20 @@
+election_title: "BV2327 · RCV-IRV · left to right within ties · Seven candidates share six possible star scores"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 9. STAR elects F over E 3–2. RCV-IRV elects C. Only the ranked ballot uses an assumed order for equal scores.
+  RCV-IRV · left to right within ties. RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars. Winner C.
+  Live results: https://bettervoting.com/89ycdc/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=7&voters=5&model=left-to-right&trial=9#replay
+bv_test_id: BV2327
+bv_election_id: 89ycdc
+bv_results_url: https://bettervoting.com/89ycdc/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:E>F>A>C>D>G>B
+  1:C>E>D>A>B>F>G
+  1:C>F>A>B>E>G>D
+  1:C>D>F>B>E>A>G
+  1:B>F>G>A>E>C>D
+expected_winners: ["C"]
+
+# file: bv2327_89ycdc_irv.yaml

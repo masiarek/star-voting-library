@@ -1,0 +1,19 @@
+election_title: "BV2321 · RCV-IRV · distinct scores · Three 3–2 victories form a cycle"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 5. STAR elects B over A 3–2. RCV-IRV elects C.
+  RCV-IRV · distinct scores. Winner C.
+  Live results: https://bettervoting.com/8w38g2/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=5#replay
+bv_test_id: BV2321
+bv_election_id: 8w38g2
+bv_results_url: https://bettervoting.com/8w38g2/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  2:B>A>C
+  1:C>A>B
+  1:A>C>B
+  1:C>B>A
+expected_winners: ["C"]
+
+# file: bv2321_8w38g2_irv.yaml

@@ -1,0 +1,53 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2323 · STAR Voting · One tied ballot leaves the RCV-IRV winner unchanged
+ Tabulating 5 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: A, B, C
+     1 ×   B > C > A      (1, 4, 3)
+     1 ×   A > B > C      (5, 3, 3)
+     1 ×   B > C      (0, 4, 1)
+     1 ×   A > C > B      (5, 1, 3)
+     1 ×   C > A      (4, 0, 5)
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+A                  2  Hopeful
+B                  2  Hopeful
+C                  1  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  3  Elected
+B                  2  Rejected
+C                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (3 of 3): C, A, B
+   Outside (0):        —
+   More than one member ⇒ NO Condorcet winner: the top of the tournament is a
+   group held open by draws, so the strongest "candidate" is a set, not a
+   person. Some members DO beat others, but no member beats them all — a draw
+   blocks the sweep. No loop closes either, so there is no cycle for Minimax /
+   Ranked Pairs / Schulze to resolve: which member wins is left to the
+   tiebreak, not to a cycle rule. See
+   05_Ranked_Robin/01_Learn/rr_tiebreak_lh_vs_bv.md.
+   Note: the Copeland leaders (C) are only part of the set — the
+   win–loss table's top block understates how wide the contention is.
+   RCV-IRV winner A is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   Fine print: this set contains a pairwise DRAW, and a draw is enough to keep a
+   candidate in the Smith set but not in the tighter Schwartz set — so Schwartz
+   may be smaller here.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

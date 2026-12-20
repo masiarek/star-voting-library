@@ -1,0 +1,58 @@
+======================================================================
+SOURCE FILE:     bv2327_89ycdc_irv.yaml
+TABULATED FILE:  bv2327_89ycdc_irv_tabulated.txt
+======================================================================
+
+election_title: "BV2327 · RCV-IRV · left to right within ties · Seven candidates share six possible star scores"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 9. STAR elects F over E 3–2. RCV-IRV elects C. Only the ranked ballot uses an assumed order for equal scores.
+  RCV-IRV · left to right within ties. RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars. Winner C.
+  Live results: https://bettervoting.com/89ycdc/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=7&voters=5&model=left-to-right&trial=9#replay
+bv_test_id: BV2327
+bv_election_id: 89ycdc
+bv_results_url: https://bettervoting.com/89ycdc/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:E>F>A>C>D>G>B
+  1:C>E>D>A>B>F>G
+  1:C>F>A>B>E>G>D
+  1:C>D>F>B>E>A>G
+  1:B>F>G>A>E>C>D
+expected_winners: ["C"]
+
+# file: bv2327_89ycdc_irv.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2327 · RCV-IRV · left to right within ties · Seven candidates share six possible star scores
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+C                  3  Elected
+E                  1  Rejected
+B                  1  Rejected
+F                  0  Rejected
+D                  0  Rejected
+A                  0  Rejected
+G                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  C
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 7): C
+   Outside (6):        E, F, A, D, G, B
+   One member ⇒ C is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner C is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

@@ -1,0 +1,109 @@
+--- Ranked Robin (RCV-RR / Copeland) Method (single winner) ---
+ Tabulating 5 ballots (score ballots).
+
+Ballots:
+   the ranking Ranked Robin reads ("=" = tied); source scores follow in () per column: A, B, C, D, E, F, G, H, I, J
+     1 × A=B=D=G > E=H > F=I=J > C      (5, 5, 0, 5, 4, 3, 5, 4, 3, 3)
+     1 × A=C=H > E=G > D > B > F=I=J      (4, 1, 4, 2, 3, 0, 3, 4, 0, 0)
+     1 × A=G=J > B=I > H > D=E=F > C      (5, 4, 0, 2, 2, 2, 5, 3, 4, 5)
+     1 × F=I > H > C=E > G=J > A=B > D      (1, 1, 3, 0, 3, 5, 2, 4, 5, 2)
+     1 × I > H=J > G > C=D=E > A=B > F      (1, 1, 2, 2, 2, 0, 3, 4, 5, 4)
+
+Round-Robin — every pair, head-to-head (For – Against):
+   A  beats B   2 – 0
+   A  ties  C   2 – 2
+   A  beats D   3 – 1
+   A  beats E   3 – 2
+   A  beats F   4 – 1
+   G  beats A   2 – 1
+   A  ties  H   2 – 2
+   A  beats I   3 – 2
+   A  ties  J   2 – 2
+   C  beats B   3 – 2
+   B  ties  D   2 – 2
+   E  beats B   3 – 2
+   B  beats F   4 – 1
+   G  beats B   4 – 0
+   H  beats B   3 – 2
+   B  ties  I   2 – 2
+   J  beats B   3 – 2
+   C  ties  D   2 – 2
+   E  beats C   2 – 1
+   F  beats C   3 – 2
+   G  beats C   3 – 2
+   H  beats C   4 – 0
+   I  beats C   4 – 1
+   J  beats C   3 – 2
+   E  beats D   2 – 1
+   D  beats F   3 – 1
+   G  beats D   4 – 0
+   H  beats D   4 – 1
+   I  beats D   3 – 2
+   J  beats D   3 – 2
+   E  beats F   3 – 1
+   G  beats E   3 – 1
+   H  beats E   4 – 0
+   I  beats E   3 – 2
+   E  beats J   3 – 2
+   G  beats F   4 – 1
+   H  beats F   4 – 1
+   I  beats F   2 – 0
+   J  beats F   2 – 1
+   H  beats G   3 – 2
+   G  beats I   3 – 2
+   G  beats J   2 – 1
+   I  beats H   3 – 2
+   H  beats J   3 – 1
+   I  beats J   2 – 1
+
+--- Pairwise (Round-Robin) Matrix ---
+Head-to-head / pairwise comparison — the Ranked Robin tally
+Legend: For - Equal Support - Against   (row vs column)
+      |     A     |    B     |    C     |    D     |    E     |    F     |    G     |    H     |    I     |    J     |
+----------------------------------------------------------------------------------------------------------------------
+  A > |    ---    |2 - 3 - 0 |2 - 1 - 2 |3 - 1 - 1 |3 - 0 - 2 |4 - 0 - 1 |1 - 2 - 2 |2 - 1 - 2 |3 - 0 - 2 |2 - 1 - 2 |
+  B > | 0 - 3 - 2 |   ---    |2 - 0 - 3 |2 - 1 - 2 |2 - 0 - 3 |4 - 0 - 1 |0 - 1 - 4 |2 - 0 - 3 |2 - 1 - 2 |2 - 0 - 3 |
+  C > | 2 - 1 - 2 |3 - 0 - 2 |   ---    |2 - 1 - 2 |1 - 2 - 2 |2 - 0 - 3 |2 - 0 - 3 |0 - 1 - 4 |1 - 0 - 4 |2 - 0 - 3 |
+  D > | 1 - 1 - 3 |2 - 1 - 2 |2 - 1 - 2 |   ---    |1 - 2 - 2 |3 - 1 - 1 |0 - 1 - 4 |1 - 0 - 4 |2 - 0 - 3 |2 - 0 - 3 |
+  E > | 2 - 0 - 3 |3 - 0 - 2 |2 - 2 - 1 |2 - 2 - 1 |   ---    |3 - 1 - 1 |1 - 1 - 3 |0 - 1 - 4 |2 - 0 - 3 |3 - 0 - 2 |
+  F > | 1 - 0 - 4 |1 - 0 - 4 |3 - 0 - 2 |1 - 1 - 3 |1 - 1 - 3 |   ---    |1 - 0 - 4 |1 - 0 - 4 |0 - 3 - 2 |1 - 2 - 2 |
+  G > | 2 - 2 - 1 |4 - 1 - 0 |3 - 0 - 2 |4 - 1 - 0 |3 - 1 - 1 |4 - 0 - 1 |   ---    |2 - 0 - 3 |3 - 0 - 2 |2 - 2 - 1 |
+  H > | 2 - 1 - 2 |3 - 0 - 2 |4 - 1 - 0 |4 - 0 - 1 |4 - 1 - 0 |4 - 0 - 1 |3 - 0 - 2 |   ---    |2 - 0 - 3 |3 - 1 - 1 |
+  I > | 2 - 0 - 3 |2 - 1 - 2 |4 - 0 - 1 |3 - 0 - 2 |3 - 0 - 2 |2 - 3 - 0 |2 - 0 - 3 |3 - 0 - 2 |   ---    |2 - 2 - 1 |
+  J > | 2 - 1 - 2 |3 - 0 - 2 |3 - 0 - 2 |3 - 0 - 2 |2 - 0 - 3 |2 - 2 - 1 |1 - 2 - 2 |1 - 1 - 3 |1 - 2 - 2 |   ---    |
+
+Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by the Ranked Robin degrees, then lot order):
+    #  Candidate  W–L–T  Copeland  Margin  Beats
+    1  G          8–1–0         8     +16  A, I, E, J, C, D, B, F
+    2  H          7–1–1       7.5     +17  G, E, J, C, D, B, F
+    3  A          5–1–3       6.5      +8  I, E, D, B, F
+    4  I          6–2–1       6.5      +7  H, E, J, C, D, F
+    5  E          5–4–0         5      -2  J, C, D, B, F
+    6  J          4–4–1       4.5      -1  C, D, B, F
+    7  C          1–6–2         2     -10  B
+    8  D          1–6–2         2     -10  F
+    9  B          1–6–2         2      -7  F
+   10  F          1–8–0         1     -18  C
+
+Winner — Ranked Robin (RCV-RR): G
+   the most head-to-head wins (8).
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (10 of 10): G, H, A, I, E, J, B, C, D, F
+   Outside (0):        —
+   More than one member ⇒ NO Condorcet winner: the top of the tournament is a
+   cycle, so the strongest "candidate" is a set, not a person. Which member of
+   the set should win is exactly what Minimax / Ranked Pairs / Schulze disagree
+   about — see 05_Ranked_Robin/01_Learn/cycle_resolution.md.
+   Note: the Copeland leaders (G) are only part of the set — the
+   win–loss table's top block understates how wide the contention is.
+   Ranked Robin (RCV-RR) winner G is INSIDE the Smith set. ✓
+      Guaranteed: Ranked Robin (Copeland) is Smith-efficient — every member of
+      the set outscores every outsider, so the top of the win–loss table is
+      always inside the set, however the tie among them is then broken.
+   Fine print: this set contains a pairwise DRAW, and a draw is enough to keep a
+   candidate in the Smith set but not in the tighter Schwartz set — so Schwartz
+   may be smaller here.
+   More: 07_Concepts/topics/smith_set.md

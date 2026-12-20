@@ -1,0 +1,66 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2331 · STAR Voting · Reading a large field from A to Z
+ Tabulating 5 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z
+     1 ×   N > P > S > U > Y > K > O > T > V > A > D > F > H > X > I > L > R > W > B > C > J > M      (3, 1, 1, 3, 0, 3, 0, 3, 2, 1, 4, 2, 1, 5, 4, 5, 0, 2, 5, 4, 5, 4, 2, 3, 5, 0)
+     1 ×   A > B > K > N > X > I > J > S > Z > L > P > R > T > Y > C > D > E > H > V > F > M > Q      (5, 5, 2, 2, 2, 1, 0, 2, 4, 4, 5, 3, 1, 5, 0, 3, 1, 3, 4, 3, 0, 2, 0, 5, 3, 4)
+     1 ×   H > M > Y > D > I > J > K > Q > T > E > U > A > C > L > P > R > W > Z > F > S > V > X      (2, 0, 2, 4, 3, 1, 0, 5, 4, 4, 4, 2, 5, 0, 0, 2, 4, 2, 1, 4, 3, 1, 2, 1, 5, 2)
+     1 ×   A > E > J > P > Q > R > T > W > F > S > L > V > C > K > Y > H > I > Z      (5, 0, 2, 0, 5, 4, 0, 1, 1, 5, 2, 3, 0, 0, 0, 5, 5, 5, 4, 5, 0, 3, 5, 0, 2, 1)
+     1 ×   A > H > S > T > G > J > K > N > V > Z > O > R > U > F > L > W > E > M > P > Q > X      (5, 0, 0, 0, 1, 2, 4, 5, 0, 4, 4, 2, 1, 4, 3, 1, 1, 3, 5, 5, 3, 4, 2, 1, 0, 4)
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  3  Elected
+H                  1  Rejected
+N                  1  Rejected
+P                  0  Rejected
+E                  0  Rejected
+M                  0  Rejected
+B                  0  Rejected
+S                  0  Rejected
+Y                  0  Rejected
+J                  0  Rejected
+K                  0  Rejected
+T                  0  Rejected
+U                  0  Rejected
+D                  0  Rejected
+I                  0  Rejected
+Q                  0  Rejected
+X                  0  Rejected
+G                  0  Rejected
+R                  0  Rejected
+O                  0  Rejected
+W                  0  Rejected
+V                  0  Rejected
+Z                  0  Rejected
+F                  0  Rejected
+L                  0  Rejected
+C                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (26 of 26): T, A, S, K, J, H, P, Y, N, R, V, Z, L, I, U, E, F, Q, W, X, D, M, C, O, B, G
+   Outside (0):        —
+   More than one member ⇒ NO Condorcet winner: the top of the tournament is a
+   cycle, so the strongest "candidate" is a set, not a person. Which member of
+   the set should win is exactly what Minimax / Ranked Pairs / Schulze disagree
+   about — see 05_Ranked_Robin/01_Learn/cycle_resolution.md.
+   Note: the Copeland leaders (T) are only part of the set — the
+   win–loss table's top block understates how wide the contention is.
+   RCV-IRV winner A is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   Fine print: this set contains a pairwise DRAW, and a draw is enough to keep a
+   candidate in the Smith set but not in the tighter Schwartz set — so Schwartz
+   may be smaller here.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

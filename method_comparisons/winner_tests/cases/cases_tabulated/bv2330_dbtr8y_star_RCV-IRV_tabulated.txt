@@ -1,0 +1,51 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2330 · STAR Voting · A wins by strongest paths, B by STAR, C by RCV-IRV
+ Tabulating 11 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: A, B, C
+     1 ×   C > B > A      (1, 2, 4)
+     1 ×   B > A      (1, 5, 0)
+     1 ×   A > C      (4, 0, 1)
+     1 ×   C > A > B      (4, 3, 5)
+     1 ×   A > C > B      (4, 2, 3)
+     1 ×   B > A > C      (3, 4, 1)
+     1 ×   A > C > B      (5, 2, 3)
+     1 ×   C > B > A      (2, 3, 4)
+     1 ×   C > A      (2, 0, 4)
+     1 ×   B > A > C      (4, 5, 2)
+     1 ×   B > A      (1, 4, 0)
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+C                  4  Hopeful
+B                  4  Hopeful
+A                  3  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+C                  7  Elected
+B                  4  Rejected
+A                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  C
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (3 of 3): A, B, C
+   Outside (0):        —
+   More than one member ⇒ NO Condorcet winner: the top of the tournament is a
+   cycle, so the strongest "candidate" is a set, not a person. Which member of
+   the set should win is exactly what Minimax / Ranked Pairs / Schulze disagree
+   about — see 05_Ranked_Robin/01_Learn/cycle_resolution.md.
+   RCV-IRV winner C is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

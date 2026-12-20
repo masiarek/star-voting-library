@@ -18,8 +18,10 @@
 7f4f7q,BV2194 — Bullet Voting Backfires (2 of 2) — the strategic ballots elect the nightmare,3,contested (multi-race),9,"IRV, RankedRobin, STAR",BV
 82gg36,BV2226 — Preference vs Support — the center SUPPORTED (wings score Blair 4),3,contested (multi-race),36,"IRV, RankedRobin, STAR",BV
 89wwvr,"BV2199 — Two Seats, One Neighborhood — Bloc STAR sweeps, Allocated Score shares",2,contested (multi-race),10,"STAR, STAR_PR",BV
+89ycdc,BV2327 — Seven candidates share six possible star scores,2,contested (multi-race),5,"IRV, STAR",BV
 8cdkkc,BV2278 — Five-Way Race — the moderate who beats both poles and loses every elimination count,4,contested (multi-race),1000,"IRV, Plurality, RankedRobin, STAR",BV
 8kg698,"BV2178 — The Post-it election's round-2 switch, made real — two ballots flip and RCV-IRV elects Blue",4,contested (multi-race),20,"IRV, Plurality, RankedRobin, STAR",BV
+8w38g2,BV2321 — Three 3–2 victories form a cycle,2,contested (multi-race),5,"IRV, STAR",BV
 8xrpyp,"BV2295 — Fizzy or sweet? Two groupings the same size, only one of them a real clone set",2,contested (multi-race),7,STAR,BV
 923q3d,"BV2190 — Two Districts, One Mayor (III of III) — the combined city: Carmen wins where Avery swept both districts",2,contested (multi-race),18,"RankedRobin, STAR",BV
 93gjx6,"BV2198 — Recruit a Spoiler (2 of 2) — the clone enters, and only Choose-One falls for it",4,contested (multi-race),9,"IRV, Plurality, RankedRobin, STAR",BV
@@ -38,6 +40,7 @@ cphxpt,"BV2155 — Tennessee capital, four ways — one electorate; Memphis, Kno
 cxrf8v,"BV2138 — One Ranked Electorate, Many Tabulations — the winner depends on the method",4,contested (multi-race),921,"IRV, RankedRobin, STAR, STV",BV
 d3b9wc,"BV2188 — Two Districts, One Mayor (I of III) — West District: STAR elects Avery",2,contested (multi-race),9,"RankedRobin, STAR",BV
 d4v2dh,"BV2258 — Read the ballot, name the method: 35 voters say only Yes or No",2,contested (multi-race),35,"Approval, STAR",BV
+dbtr8y,"BV2330 — A wins by strongest paths, B by STAR, C by RCV-IRV",2,contested (multi-race),11,"IRV, STAR",BV
 dr6fmg,"BV2272 — Satisfaction Approval Voting, Proposition 5 — the most-approved candidate nobody needs to seat",3,contested (multi-race),17,"Approval, RankedRobin, STAR",BV
 dxg8pb,"BV2150 — Felsenthal's No-Show paradox (1 of 2) — everyone votes, and the runoff elects their worst choice",3,contested (multi-race),11,"IRV, RankedRobin, STAR",BV
 dyh93j,"BV2223 — STAR vs strategy — 5-1-0 min-max, real moderate: STAR keeps the CW, IRV doesn't",2,contested (multi-race),100,"IRV, STAR",BV
@@ -53,15 +56,19 @@ h34pp9,"BV2218 — Pineapple progression 3/3 — Choose-One elects Pineapple on 
 h87k6v,BV2148 — Felsenthal's Reinforcement paradox (II of III) — District II: Bruno wins outright,2,contested (multi-race),15,"IRV, STAR",BV
 h93tm4,"BV2171 — The Condorcet centrist, minimal form (8 voters) — squeezed out by first-choice methods, elected by the rest",7,contested (multi-race),8,"Approval, IRV, Plurality, RankedRobin, STAR, STAR_PR, STV",BV
 hf3ckp,"BV2282 — Brams's 21 — twenty-one ranked ballots, two counts, two winners",2,contested (multi-race),21,"IRV, RankedRobin",BV
+hmb9bj,BV2319 — C beats both rivals with one first choice,2,contested (multi-race),5,"IRV, STAR",BV
 ht2c3g,"BV2216 — Pineapple progression 1/3 — Choose-One elects Pineapple on 34%, but STAR, Approval & Ranked Robin elect Cheese",4,contested (multi-race),99,"Approval, Plurality, RankedRobin, STAR",BV
 j9wvv4,"BV2297 — Same voters, same preference order - the scale decides the winner",2,contested (multi-race),74,STAR,BV
 jfrk9t,BV655 - “equal opposition” vote - the “Same-Score Ballots” ,2,contested (multi-race),2,STAR,BV
+jkq3r2,"BV2318 — A leads in stars, B wins both matchups",2,contested (multi-race),5,"IRV, STAR",BV
 k3fmwv,"BV2213 — Alaska 2022 special, scaled model: STAR & Ranked Robin elect the Condorcet winner IRV cut",4,contested (multi-race),200,"IRV, Plurality, RankedRobin, STAR",BV
 kcf8vf,"BV2134 — Pets Governance: six positions, six methods",6,contested (multi-race),22,"Approval, Plurality, RankedRobin, STAR, STAR_PR, STV",BV
 kdjjkq,"BV2251 — Margins matter — one electorate, four different answers",4,contested (multi-race),12,"IRV, Plurality, RankedRobin, STAR",BV
 khcwm4,BV2250 — Condorcet's 1788 rebuttal to Borda — where the Condorcet criterion comes from,3,contested (multi-race),11,"IRV, RankedRobin, STAR",BV
 krk2px,BV2146 — Felsenthal's runoff paradoxes (2 of 2) — more support makes the winner lose (non-monotonicity),3,contested (multi-race),17,"IRV, RankedRobin, STAR",BV
+kw384x,BV2325 — A leads in stars and loses the runoff to C,2,contested (multi-race),5,"IRV, STAR",BV
 m3hb6y,"BV2214 — Alaska 2022 GENERAL (reduced model) — IRV got it right: all four counts elect the Condorcet winner, Peltola",4,contested (multi-race),200,"IRV, Plurality, RankedRobin, STAR",BV
+mfrmc9,BV2329 — Four candidates and three rounds of RCV-IRV,2,contested (multi-race),9,"IRV, STAR",BV
 mmcmpy,"BV2157 — Rock, Paper, Scissors — a Condorcet cycle: STAR and IRV pick Rock, Approval picks Paper",3,contested (multi-race),100,"Approval, IRV, STAR",BV
 mvxbxr,"BV2217 — Pineapple progression 2/3 — Choose-One elects Pineapple on 25%, but STAR, Approval & Ranked Robin elect Cheese",4,contested (multi-race),100,"Approval, Plurality, RankedRobin, STAR",BV
 mxfmhm,BV2144 — Felsenthal's plurality paradoxes — the absolute loser wins Choose-One; STAR elects the Condorcet winner,2,contested (multi-race),7,"Plurality, STAR",BV
@@ -70,8 +77,10 @@ p8dp28,BV2176 — The Post-it RCV example (20 voters) — RCV-IRV elects Purple;
 pcttmr,BV2153 — Felsenthal's Absolute Majority paradox — a majority's first choice loses the approval count,3,contested (multi-race),100,"Approval, IRV, RankedRobin",BV
 pp2q4q,"BV2170 — The centrist a majority prefers, squeezed out — a symmetric Condorcet electorate, four ways",4,contested (multi-race),100,"IRV, Plurality, RankedRobin, STAR",BV
 q3h4fk,BV2161 — Borda's SCC paradox electorate — the winner flips when a loser exits (STAR agrees on the pick),2,contested (multi-race),7,"Plurality, STAR",BV
+qb6m82,BV2331 — Reading a large field from A to Z,2,contested (multi-race),5,"IRV, STAR",BV
 qdtqf2,"BV2200 — Where Do You Draw the Line? — one electorate, three approval thresholds",4,contested (multi-race),9,"Approval, STAR",BV
 qfd68v,"BV2307 — Ice cream — five voters, three ways to count",3,contested (multi-race),5,"Approval, Plurality, STAR",BV
+qgbbk3,BV2322 — One tied ballot changes the RCV-IRV winner,3,contested (multi-race),5,"IRV, STAR",BV
 qycpbx,BV2281 — Ossipoff's 303 — the first-round leader who beats every rival head-to-head,2,contested (multi-race),303,"IRV, RankedRobin",BV
 qywq7d,"BV2279 — Three Brothers, One Fruit — the majoritarian winner is not the utilitarian one",3,contested (multi-race),3,"Approval, RankedRobin, STAR",BV
 r6ctvy,BV2152 — Felsenthal & Maoz's Approval paradox — the Condorcet winner loses the approval count,2,contested (multi-race),47,"Approval, RankedRobin",BV
@@ -79,10 +88,14 @@ r6qc8h,BV2160 — Fishburn's Borda truncation electorate — STAR and Choose-One
 rfyk46,BV2222 — STAR vs strategy — 5-1-0 min-max squeezes the center like IRV (thin moderate),2,contested (multi-race),100,"IRV, STAR",BV
 rhbfj7,"BV2189 — Two Districts, One Mayor (II of III) — East District: STAR elects Avery again",2,contested (multi-race),9,"RankedRobin, STAR",BV
 rq2c3g,"BV2292 — Bloc STAR vs STAR-PR - fourteen candidates, six seats",2,contested (multi-race),175,"STAR, STAR_PR",BV
+t3md6d,BV2328 — Ten candidates and a majority from column order,2,contested (multi-race),5,"IRV, STAR",BV
 t4by6x,"BV2254 — Reinforcement paradox: two towns pick Ada, together pick Cara",2,contested (multi-race),9,"RankedRobin, STAR",BV
 tqfdbg,BV2277 — The Mayor's Race — the third-place candidate who beats everyone head-to-head,4,contested (multi-race),100,"IRV, Plurality, RankedRobin, STAR",BV
+txd83f,BV2323 — One tied ballot leaves the RCV-IRV winner unchanged,3,contested (multi-race),5,"IRV, STAR",BV
 v8r66y,"BV2177 — The Post-it election, seven ways — all four candidates win, depending on the method",7,contested (multi-race),20,"Approval, IRV, Plurality, RankedRobin, STAR, STAR_PR, STV",BV
+vbdjwp,BV2324 — Two ties on two ballots give B a first-choice majority,3,contested (multi-race),5,"IRV, STAR",BV
 vq78wk,BV2293 — Seven apples and a banana — watch a spoiler appear one candidate at a time,7,contested (multi-race),9,"Approval, IRV, Plurality, RankedRobin, STAR",BV
+vtbtpv,BV2326 — Two voters prefer C and three score the finalists equally,2,contested (multi-race),5,"IRV, STAR",BV
 vthdwc,BV2291 — Bloc STAR vs STAR-PR - no faction has a majority,2,contested (multi-race),101,"STAR, STAR_PR",BV
 vxwjc4,BV2288 — Bloc STAR vs STAR-PR - the score leader shut out of every seat,2,contested (multi-race),5,"STAR, STAR_PR",BV
 wq6yv7,"BV2154 — Felsenthal's Approval paradox — the absolute loser wins; one electorate, three winners",3,contested (multi-race),15,"Approval, IRV, RankedRobin",BV
@@ -92,6 +105,7 @@ xbqq8t,BV2164 — Coombs deletes the Condorcet winner first — STAR and Ranked 
 xj8pxc,2026 Election Poll For Florida Voters,4,contested (multi-race),25,STAR,BV
 xpr4wk,BV2289 — Bloc STAR vs STAR-PR - a divided majority wins nothing,2,contested (multi-race),12,"STAR, STAR_PR",BV
 y2fbpc,"BV2261 — A three-way Ranked Robin tie: the random tiebreak is recorded, not lost",2,contested (multi-race),6,RankedRobin,BV
+y8mtpb,BV2320 — A has three first choices and misses the STAR runoff,2,contested (multi-race),5,"IRV, STAR",BV
 ykjjhy,"BV2132 — Pet poll: four methods, three winners",4,contested (multi-race),22,"Approval, IRV, Plurality, STAR",BV
 ywckmg,BV2137 — Center Squeeze — the centrist Condorcet winner that Instant-Runoff eliminates,4,contested (multi-race),100,"IRV, RankedRobin, STAR, STV",BV
 ywqhq4,"BV2191 — One Electorate, Five Verdicts — the snack vote counted five ways",5,contested (multi-race),9,"Approval, IRV, Plurality, RankedRobin, STAR",BV

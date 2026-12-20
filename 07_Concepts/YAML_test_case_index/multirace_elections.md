@@ -958,6 +958,135 @@ Every race row carries a **results ↗** link to the live tabulation. BetterVoti
 | BV2307 — Ice cream by Approval Voting | Approval | 3 | **Chocolate** | [results ↗](https://bettervoting.com/qfd68v/results) |
 | BV2307 — Ice cream by Plurality | Plurality | 3 | **Vanilla** | [results ↗](https://bettervoting.com/qfd68v/results) |
 
+## BV2318 — A leads in stars, B wins both matchups
+
+**Election** [`jkq3r2`](https://bettervoting.com/jkq3r2/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2318_jkq3r2_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2318 — STAR Voting | STAR | 3 | **A** | [results ↗](https://bettervoting.com/jkq3r2/results) |
+| BV2318 — RCV-IRV · distinct scores | IRV | 3 | **B** | [results ↗](https://bettervoting.com/jkq3r2/results) |
+
+## BV2319 — C beats both rivals with one first choice
+
+**Election** [`hmb9bj`](https://bettervoting.com/hmb9bj/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2319_hmb9bj_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2319 — STAR Voting | STAR | 3 | **C** | [results ↗](https://bettervoting.com/hmb9bj/results) |
+| BV2319 — RCV-IRV · distinct scores | IRV | 3 | **A** | [results ↗](https://bettervoting.com/hmb9bj/results) |
+
+## BV2320 — A has three first choices and misses the STAR runoff
+
+**Election** [`y8mtpb`](https://bettervoting.com/y8mtpb/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2320_y8mtpb_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2320 — STAR Voting | STAR | 3 | **B** | [results ↗](https://bettervoting.com/y8mtpb/results) |
+| BV2320 — RCV-IRV · distinct scores | IRV | 3 | **A** | [results ↗](https://bettervoting.com/y8mtpb/results) |
+
+## BV2321 — Three 3–2 victories form a cycle
+
+**Election** [`8w38g2`](https://bettervoting.com/8w38g2/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2321_8w38g2_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2321 — STAR Voting | STAR | 3 | **B** | [results ↗](https://bettervoting.com/8w38g2/results) |
+| BV2321 — RCV-IRV · distinct scores | IRV | 3 | **C** | [results ↗](https://bettervoting.com/8w38g2/results) |
+
+## BV2322 — One tied ballot changes the RCV-IRV winner
+
+**Election** [`qgbbk3`](https://bettervoting.com/qgbbk3/results) · **3 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2322_qgbbk3_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2322 — STAR Voting | STAR | 3 | **A** | [results ↗](https://bettervoting.com/qgbbk3/results) |
+| BV2322 — RCV-IRV · seeded order within ties | IRV | 3 | **C** | [results ↗](https://bettervoting.com/qgbbk3/results) |
+| BV2322 — RCV-IRV · left to right within ties | IRV | 3 | **A** | [results ↗](https://bettervoting.com/qgbbk3/results) |
+
+## BV2323 — One tied ballot leaves the RCV-IRV winner unchanged
+
+**Election** [`txd83f`](https://bettervoting.com/txd83f/results) · **3 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2323_txd83f_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2323 — STAR Voting | STAR | 3 | **C** | [results ↗](https://bettervoting.com/txd83f/results) |
+| BV2323 — RCV-IRV · seeded order within ties | IRV | 3 | **A** | [results ↗](https://bettervoting.com/txd83f/results) |
+| BV2323 — RCV-IRV · left to right within ties | IRV | 3 | **A** | [results ↗](https://bettervoting.com/txd83f/results) |
+
+## BV2324 — Two ties on two ballots give B a first-choice majority
+
+**Election** [`vbdjwp`](https://bettervoting.com/vbdjwp/results) · **3 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2324_vbdjwp_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2324 — STAR Voting | STAR | 3 | **A** | [results ↗](https://bettervoting.com/vbdjwp/results) |
+| BV2324 — RCV-IRV · seeded order within ties | IRV | 3 | **B** | [results ↗](https://bettervoting.com/vbdjwp/results) |
+| BV2324 — RCV-IRV · left to right within ties | IRV | 3 | **A** | [results ↗](https://bettervoting.com/vbdjwp/results) |
+
+## BV2325 — A leads in stars and loses the runoff to C
+
+**Election** [`kw384x`](https://bettervoting.com/kw384x/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2325_kw384x_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2325 — STAR Voting | STAR | 3 | **C** | [results ↗](https://bettervoting.com/kw384x/results) |
+| BV2325 — RCV-IRV · distinct scores | IRV | 3 | **A** | [results ↗](https://bettervoting.com/kw384x/results) |
+
+## BV2326 — Two voters prefer C and three score the finalists equally
+
+**Election** [`vtbtpv`](https://bettervoting.com/vtbtpv/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2326_vtbtpv_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2326 — STAR Voting | STAR | 3 | **C** | [results ↗](https://bettervoting.com/vtbtpv/results) |
+| BV2326 — RCV-IRV · left to right within ties | IRV | 3 | **A** | [results ↗](https://bettervoting.com/vtbtpv/results) |
+
+## BV2327 — Seven candidates share six possible star scores
+
+**Election** [`89ycdc`](https://bettervoting.com/89ycdc/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2327_89ycdc_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2327 — STAR Voting | STAR | 7 | **F** | [results ↗](https://bettervoting.com/89ycdc/results) |
+| BV2327 — RCV-IRV · left to right within ties | IRV | 7 | **C** | [results ↗](https://bettervoting.com/89ycdc/results) |
+
+## BV2328 — Ten candidates and a majority from column order
+
+**Election** [`t3md6d`](https://bettervoting.com/t3md6d/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2328_t3md6d_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2328 — STAR Voting | STAR | 10 | **H** | [results ↗](https://bettervoting.com/t3md6d/results) |
+| BV2328 — RCV-IRV · left to right within ties | IRV | 10 | **A** | [results ↗](https://bettervoting.com/t3md6d/results) |
+
+## BV2329 — Four candidates and three rounds of RCV-IRV
+
+**Election** [`mfrmc9`](https://bettervoting.com/mfrmc9/results) · **2 races** · **9 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2329_mfrmc9_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2329 — STAR Voting | STAR | 4 | **D** | [results ↗](https://bettervoting.com/mfrmc9/results) |
+| BV2329 — RCV-IRV · distinct scores | IRV | 4 | **A** | [results ↗](https://bettervoting.com/mfrmc9/results) |
+
+## BV2330 — A wins by strongest paths, B by STAR, C by RCV-IRV
+
+**Election** [`dbtr8y`](https://bettervoting.com/dbtr8y/results) · **2 races** · **11 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2330_dbtr8y_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2330 — STAR Voting | STAR | 3 | **B** | [results ↗](https://bettervoting.com/dbtr8y/results) |
+| BV2330 — RCV-IRV · distinct scores | IRV | 3 | **C** | [results ↗](https://bettervoting.com/dbtr8y/results) |
+
+## BV2331 — Reading a large field from A to Z
+
+**Election** [`qb6m82`](https://bettervoting.com/qb6m82/results) · **2 races** · **5 ballots** · [frozen export](../../method_comparisons/winner_tests/cases/bv2331_qb6m82_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2331 — STAR Voting | STAR | 26 | **T** | [results ↗](https://bettervoting.com/qb6m82/results) |
+| BV2331 — RCV-IRV · left to right within ties | IRV | 26 | **A** | [results ↗](https://bettervoting.com/qb6m82/results) |
+
 ## BV655 - “equal opposition” vote - the “Same-Score Ballots” 
 
 **Election** [`jfrk9t`](https://bettervoting.com/jfrk9t/results) · **2 races** · **2 ballots** · [frozen export](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bv655_jfrk9t_equal_opposition_bv_export.json)

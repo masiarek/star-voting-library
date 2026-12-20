@@ -10,6 +10,8 @@ This folder is a **hub**: short, reporting-focused pages that link out to the ca
 
 ---
 
+[Compare seven STAR report styles](report_styles.html) · [Explore 14 illustrated winner comparisons](../../../method_comparisons/winner_tests/README.md)
+
 ## What's in a STAR result
 
 A STAR result is a short funnel, and every report shows the same stages:
