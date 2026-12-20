@@ -12,13 +12,17 @@ Press **Play** to follow the count, or step through at your own pace. **Next exa
 
 ## Read the opening example
 
-**STAR counts stars, then people.** A earns 14 stars, C earns 13 and B earns 11. The two highest totals put A and C in the runoff. Three voters score A higher than C and two score C higher than A. The first voter contributes five stars to A’s total and one vote to A’s runoff tally. The other two stars for B stay in B’s score total.
+**STAR counts stars, then people.** A earns 14 stars, C earns 13 and B earns 11. The two highest totals put A and C in the runoff. Three voters score A higher than C and two score C higher than A. The first voter contributes five stars to A’s total and one vote to A’s runoff tally. Its two stars for B and one for C still count in their score totals.
 
 **RCV-IRV follows each ballot’s highest remaining choice.** A starts with one vote. B and C each have two. A leaves the race, so the first voter’s ballot moves to B. B wins 3–2. The width of a band tells you how many ballots follow that path. [Read a round report with transfers and exhausted ballots](../../../06_Other/RCV_IRV/concepts/RCV_IRV_reporting.md#visualize-the-transfers).
 
 ## Which winner looks better?
 
-**B wins every one-on-one comparison.** Three voters prefer B to A and three prefer B to C. That makes B the [Condorcet winner](../properties_and_limits/STAR_three_winner_notions.md). **A earns the most stars.** A leads B by three stars. A lead of 5 stars to 1 adds four stars to a candidate’s advantage in the totals. It counts as one preference in a head-to-head comparison, just like 5 to 4.
+It depends on the test. **Head-to-head** asks whether the winner beats every rival one-on-one. **Most stars** asks whether the winner has the highest star total. Here the two tests pick different candidates.
+
+**B wins every one-on-one comparison.** Three voters prefer B to A and three prefer B to C. That makes B the [Condorcet winner](../properties_and_limits/STAR_three_winner_notions.md). **A earns the most stars.** A leads B 14 to 11.
+
+**How can both be true?** The two voters who prefer A give A a three-star lead over B each (5 to 2 and 3 to 0). The three voters who prefer B give B a one-star lead each (4 to 3, 4 to 3 and 1 to 0). A gains six stars and B gains three, so A leads by three stars. But a three-star gap and a one-star gap each count as one preference in a head-to-head comparison, so B wins it 3–2.
 
 Try the [RCV-IRV winner](https://masiarek.github.io/election-search/star-irv.html?favor=irv&test=all#finder) or the [STAR winner](https://masiarek.github.io/election-search/star-irv.html?favor=star&test=all#finder) beating every rival. [What does “better” measure?](https://masiarek.github.io/election-search/star-irv.html#what-does-better-mean) Each search selects examples to illustrate a particular result. It cannot tell you how often that result occurs.
 
