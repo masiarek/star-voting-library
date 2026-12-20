@@ -1,0 +1,60 @@
+======================================================================
+SOURCE FILE:     bv2336_f9gtmw_irv.yaml
+TABULATED FILE:  bv2336_f9gtmw_irv_tabulated.txt
+======================================================================
+
+election_title: "BV2336 · RCV-IRV · left to right within ties · Nine candidates — A or F depending on the order within ties"
+scenario_description: |-
+  Race 2 of 3 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 1695. STAR elects F over A 2–1 with 2 equal. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores. With seeded ordering, RCV-IRV elects F.
+  RCV-IRV · left to right within ties. RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars. Winner A.
+  Live results: https://bettervoting.com/f9gtmw/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=9&voters=5&model=left-to-right&trial=1695#replay
+bv_test_id: BV2336
+bv_election_id: f9gtmw
+bv_results_url: https://bettervoting.com/f9gtmw/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:A>F>I>E>G>B>D>C>H
+  1:A>C>E>G>B>D>H>F>I
+  1:F>B>E>G>H>A>C>I>D
+  1:A>D>F>I>C>B>H>E>G
+  1:B>G>H>F>C>A>D>E>I
+expected_winners: ["A"]
+
+# file: bv2336_f9gtmw_irv.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2336 · RCV-IRV · left to right within ties · Nine candidates — A or F depending on the order within ties
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  3  Elected
+F                  1  Rejected
+B                  1  Rejected
+G                  0  Rejected
+C                  0  Rejected
+D                  0  Rejected
+E                  0  Rejected
+I                  0  Rejected
+H                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 9): A
+   Outside (8):        F, I, E, G, B, D, C, H
+   One member ⇒ A is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner A is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

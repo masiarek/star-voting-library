@@ -48,9 +48,22 @@ A leads on stars, yet **B** wins the STAR runoff against A, 6–5. When RCV-IRV 
 
 The software supplies those extra preferences. More than six candidates guarantee a repeated score on a whole-star ballot with scores from 0 through 5. Repeating a score is possible even with just two candidates. [How the simulator handles equal stars](https://masiarek.github.io/election-search/tied-scores.html).
 
+## Six candidates and six scores
+
+[Try the six-candidate comparison](https://masiarek.github.io/election-search/six-candidates.html). When each voter uses every score from 0 to 5 exactly once, a ranking determines all six scores. This is a condition of the experiment. STAR normally lets voters give two candidates equal scores.
+
+- **BV2332.** D has three of five first choices. The other two voters give D one and zero stars. D finishes third in stars and never reaches the runoff. RCV-IRV elects D.
+- **BV2333.** B has just one of 17 first choices but beats every rival. RCV-IRV eliminates B first. STAR elects B over F, 9–8.
+
+## Seven to ten candidates
+
+With seven candidates, someone must share a score. In [the illustrated comparisons above six](https://masiarek.github.io/election-search/above-six.html), open the eight- and nine-candidate counts side by side. In BV2335, giving the earlier ballot column priority gives B four first choices. When we shuffle only the equal scores for each voter, H gets three first choices. In BV2336, that same change moves the RCV-IRV win from A to F. STAR keeps the original scores throughout.
+
+Start with the [three-, four- and five-candidate examples](https://masiarek.github.io/election-search/field-examples.html) to see a runoff reversal without any tied scores.
+
 ## Reference elections
 
-Each row links the published results to one report with all the ballots, Larry Hastings’s STAR count and each RCV-IRV round. Open a method in the last column to see its individual count. For three-race cases, the first ranked ballot uses a reproducible shuffle inside equal scores and the second uses column order.
+Each row links the published results to one report with all the ballots, Larry Hastings’s STAR count and each RCV-IRV round. Open a method in the last column to see its individual count. For three-race cases, compare the two ranked counts. One uses a reproducible shuffle inside equal scores and one uses column order. Follow the race labels for the order used in each count.
 
 | What to look for | Results and recount | Individual counts |
 |---|---|---|
@@ -68,9 +81,14 @@ Each row links the published results to one report with all the ballots, Larry H
 | [Four candidates and three rounds of RCV-IRV](https://masiarek.github.io/election-search/star-irv.html?candidates=4&voters=9&trial=8#replay) | [BetterVoting · BV2329](https://bettervoting.com/mfrmc9/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2329_mfrmc9_tabulated.txt) | [STAR](cases/cases_pages/bv2329_mfrmc9_star.md) · [RCV-IRV](cases/cases_pages/bv2329_mfrmc9_irv.md) |
 | [A wins by strongest paths, B by STAR, C by RCV-IRV](https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=11&trial=1274#replay) | [BetterVoting · BV2330](https://bettervoting.com/dbtr8y/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2330_dbtr8y_tabulated.txt) | [STAR](cases/cases_pages/bv2330_dbtr8y_star.md) · [RCV-IRV](cases/cases_pages/bv2330_dbtr8y_irv.md) |
 | [Reading a large field from A to Z](https://masiarek.github.io/election-search/reporting.html#large-fields) | [BetterVoting · BV2331](https://bettervoting.com/qb6m82/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2331_qb6m82_tabulated.txt) | [STAR](cases/cases_pages/bv2331_qb6m82_star.md) · [RCV-IRV](cases/cases_pages/bv2331_qb6m82_irv.md) |
+| [Six candidates — D wins a majority but misses the STAR runoff](https://masiarek.github.io/election-search/star-irv.html?candidates=6&voters=5&trial=2202#replay) | [BetterVoting · BV2332](https://bettervoting.com/g6hjr9/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2332_g6hjr9_tabulated.txt) | [STAR](cases/cases_pages/bv2332_g6hjr9_star.md) · [RCV-IRV](cases/cases_pages/bv2332_g6hjr9_irv.md) |
+| [Six candidates — B beats every rival and leaves first in RCV-IRV](https://masiarek.github.io/election-search/star-irv.html?candidates=6&voters=17&trial=1517#replay) | [BetterVoting · BV2333](https://bettervoting.com/9pbccx/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2333_9pbccx_tabulated.txt) | [STAR](cases/cases_pages/bv2333_9pbccx_star.md) · [RCV-IRV](cases/cases_pages/bv2333_9pbccx_irv.md) |
+| [Five candidates — D overturns a three-star lead](https://masiarek.github.io/election-search/star-irv.html?candidates=5&voters=11&trial=11#replay) | [BetterVoting · BV2334](https://bettervoting.com/jrxdwf/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2334_jrxdwf_tabulated.txt) | [STAR](cases/cases_pages/bv2334_jrxdwf_star.md) · [RCV-IRV](cases/cases_pages/bv2334_jrxdwf_irv.md) |
+| [Eight candidates — B or H depending on the order within ties](https://masiarek.github.io/election-search/star-irv.html?candidates=8&voters=5&model=seeded-stars&trial=1372#replay) | [BetterVoting · BV2335](https://bettervoting.com/chx6wp/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2335_chx6wp_tabulated.txt) | [STAR](cases/cases_pages/bv2335_chx6wp_star.md) · [RCV-IRV](cases/cases_pages/bv2335_chx6wp_irv.md) · [Left to right](cases/cases_pages/bv2335_chx6wp_irv_left.md) |
+| [Nine candidates — A or F depending on the order within ties](https://masiarek.github.io/election-search/star-irv.html?candidates=9&voters=5&model=left-to-right&trial=1695#replay) | [BetterVoting · BV2336](https://bettervoting.com/f9gtmw/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2336_f9gtmw_tabulated.txt) | [STAR](cases/cases_pages/bv2336_f9gtmw_star.md) · [RCV-IRV](cases/cases_pages/bv2336_f9gtmw_irv.md) · [Seeded](cases/cases_pages/bv2336_f9gtmw_irv_seeded.md) |
 
 ## How often does each pattern occur?
 
 We chose these synthetic elections because they show a particular result. To estimate a frequency, count every eligible trial. [Compare the winner standards](https://masiarek.github.io/election-search/best.html), [vary the number of candidates](https://masiarek.github.io/election-search/candidate-count.html) or [use the recording guide](https://masiarek.github.io/election-search/walkthrough.html).
 
-[Compare seven ways to present STAR results](../../01_STAR/01_Learn/reporting/report_styles.html) · [Watch the two methods count the same ballots](../../01_STAR/01_Learn/reporting/visual_replay.md) · [View BV2318–BV2331 in the spreadsheet](https://docs.google.com/spreadsheets/d/1EXQsABY2qEu8kKQJGQdyQHn-C89hbCnNqZoGxKXZJNE/edit?gid=0#gid=0&range=A483:T496)
+[Compare seven ways to present STAR results](../../01_STAR/01_Learn/reporting/report_styles.html) · [Watch the two methods count the same ballots](../../01_STAR/01_Learn/reporting/visual_replay.md) · [View BV2318–BV2336 in the spreadsheet](https://docs.google.com/spreadsheets/d/1EXQsABY2qEu8kKQJGQdyQHn-C89hbCnNqZoGxKXZJNE/edit?gid=0#gid=0&range=A483:T501)

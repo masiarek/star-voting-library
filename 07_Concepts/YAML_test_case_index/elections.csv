@@ -29,6 +29,7 @@
 9cff2d,"BV2296 — The smallest spoiler — seven friends, three flavours, one minority winner",3,contested (multi-race),7,"Plurality, RankedRobin, STAR",BV
 9gdrqg,BV2147 — Felsenthal's Reinforcement paradox (I of III) — District I: the runoff elects Bruno,2,contested (multi-race),17,"IRV, STAR",BV
 9kffcv,"BV2273 — Same ranks, different utilities — two elections a ranked ballot cannot tell apart",3,contested (multi-race),3,"RankedRobin, STAR",BV
+9pbccx,BV2333 — Six candidates — B beats every rival and leaves first in RCV-IRV,2,contested (multi-race),17,"IRV, STAR",BV
 9vxcj7,"BV2165 — Coombs' No-Show electorate (1 of 2) — everyone votes: STAR picks Boone, Choose-One picks Cass",2,contested (multi-race),15,"Plurality, STAR",BV
 LH:example_tennessee,Tennessee capital — RCV-IRV engine demo,2,contested (multi-race),100,"IRV, STAR",LH-only
 b7b8dv,BV2166 — Coombs' No-Show electorate (2 of 2) — two voters stay home and their favorite wins (STAR flips too),2,contested (multi-race),13,"Plurality, STAR",BV
@@ -36,6 +37,7 @@ bkwfjr,"BV2172 — The Condorcet centrist, full form (100 voters) — squeezed o
 bvhchj,Presidential Board Election,2,contested (multi-race),102,"Plurality, STAR_PR",BV
 byk9v2,"BV2149 — Felsenthal's Reinforcement paradox (III of III) — Combined: Bruno won both districts, Alma wins the whole",2,contested (multi-race),32,"IRV, STAR",BV
 c73pfw,BV2249 — Weak Condorcet loser — when both STAR finalists beat nobody,3,contested (multi-race),5,"Approval, RankedRobin, STAR",BV
+chx6wp,BV2335 — Eight candidates — B or H depending on the order within ties,3,contested (multi-race),5,"IRV, STAR",BV
 cphxpt,"BV2155 — Tennessee capital, four ways — one electorate; Memphis, Knoxville or Nashville depending on the count",4,contested (multi-race),100,"IRV, Plurality, RankedRobin, STAR",BV
 cxrf8v,"BV2138 — One Ranked Electorate, Many Tabulations — the winner depends on the method",4,contested (multi-race),921,"IRV, RankedRobin, STAR, STV",BV
 d3b9wc,"BV2188 — Two Districts, One Mayor (I of III) — West District: STAR elects Avery",2,contested (multi-race),9,"RankedRobin, STAR",BV
@@ -47,7 +49,9 @@ dyh93j,"BV2223 — STAR vs strategy — 5-1-0 min-max, real moderate: STAR keeps
 dyxrbr,"BV2133 — Pet poll II: four methods, four winners",4,contested (multi-race),32,"Approval, IRV, Plurality, STAR",BV
 f3dxq9,BV2167 — Minimax elects the absolute loser — the candidate who loses every matchup has the smallest worst loss,2,contested (multi-race),11,"Plurality, STAR",BV
 f4cjpy,BV2159 — Brams' 21-voter sampler — IRV elects B while G beats everyone head-to-head,3,contested (multi-race),21,"IRV, RankedRobin, STAR",BV
+f9gtmw,BV2336 — Nine candidates — A or F depending on the order within ties,3,contested (multi-race),5,"IRV, STAR",BV
 fvg8y8,"BV2210 — Food-Truck Row — two spots, five counts: vote-splitting, sweeps, and shares",5,contested (multi-race),100,"Plurality, RankedRobin, STAR, STAR_PR, STV",BV
+g6hjr9,BV2332 — Six candidates — D wins a majority but misses the STAR runoff,2,contested (multi-race),5,"IRV, STAR",BV
 g6q42v,BV2195 — Later-No-Harm (1 of 2) — the reticent ballots protect Amir,2,contested (multi-race),9,"IRV, STAR",BV
 ggg7hd,BV2197 — Recruit a Spoiler (1 of 2) — the two-way base race,2,contested (multi-race),9,"Plurality, STAR",BV
 gr72hd,BV2158 — Ossipoff's buried centrist — the candidate who beats everyone is eliminated by instant runoff,4,contested (multi-race),303,"IRV, Plurality, RankedRobin, STAR",BV
@@ -61,6 +65,7 @@ ht2c3g,"BV2216 — Pineapple progression 1/3 — Choose-One elects Pineapple on 
 j9wvv4,"BV2297 — Same voters, same preference order - the scale decides the winner",2,contested (multi-race),74,STAR,BV
 jfrk9t,BV655 - “equal opposition” vote - the “Same-Score Ballots” ,2,contested (multi-race),2,STAR,BV
 jkq3r2,"BV2318 — A leads in stars, B wins both matchups",2,contested (multi-race),5,"IRV, STAR",BV
+jrxdwf,BV2334 — Five candidates — D overturns a three-star lead,2,contested (multi-race),11,"IRV, STAR",BV
 k3fmwv,"BV2213 — Alaska 2022 special, scaled model: STAR & Ranked Robin elect the Condorcet winner IRV cut",4,contested (multi-race),200,"IRV, Plurality, RankedRobin, STAR",BV
 kcf8vf,"BV2134 — Pets Governance: six positions, six methods",6,contested (multi-race),22,"Approval, Plurality, RankedRobin, STAR, STAR_PR, STV",BV
 kdjjkq,"BV2251 — Margins matter — one electorate, four different answers",4,contested (multi-race),12,"IRV, Plurality, RankedRobin, STAR",BV

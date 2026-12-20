@@ -1,0 +1,57 @@
+======================================================================
+SOURCE FILE:     bv2332_g6hjr9_irv.yaml
+TABULATED FILE:  bv2332_g6hjr9_irv_tabulated.txt
+======================================================================
+
+election_title: "BV2332 · RCV-IRV · distinct scores · Six candidates — D wins a majority but misses the STAR runoff"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 2202. STAR elects B over E 3–2. RCV-IRV elects D.
+  RCV-IRV · distinct scores. Winner D.
+  Live results: https://bettervoting.com/g6hjr9/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=6&voters=5&trial=2202#replay
+bv_test_id: BV2332
+bv_election_id: g6hjr9
+bv_results_url: https://bettervoting.com/g6hjr9/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:C>E>F>B>D>A
+  1:D>B>E>F>C>A
+  1:B>F>E>C>A>D
+  1:D>E>B>C>A>F
+  1:D>B>E>A>C>F
+expected_winners: ["D"]
+
+# file: bv2332_g6hjr9_irv.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2332 · RCV-IRV · distinct scores · Six candidates — D wins a majority but misses the STAR runoff
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+D                  3  Elected
+B                  1  Rejected
+C                  1  Rejected
+E                  0  Rejected
+F                  0  Rejected
+A                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  D
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 6): D
+   Outside (5):        C, E, F, B, A
+   One member ⇒ D is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner D is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

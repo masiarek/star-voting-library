@@ -6,16 +6,16 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **289** single-winner STAR elections (skipped 272 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **288** elections with at least one ranked choice, **170** (59%) have a different winner under at least one method. The remaining **118** agree.
+- Scanned **294** single-winner STAR elections (skipped 279 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **293** elections with at least one ranked choice, **174** (59%) have a different winner under at least one method. The remaining **119** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
 | Bucket | Count |
 |---|---:|
-| IRV_OUTLIER_RR_WITH_STAR | 33 |
-| STAR_OUTLIER_RR_WITH_IRV | 12 |
-| IRV_DIFFERS_ARTIFACT | 24 |
+| IRV_OUTLIER_RR_WITH_STAR | 35 |
+| STAR_OUTLIER_RR_WITH_IRV | 13 |
+| IRV_DIFFERS_ARTIFACT | 25 |
 | CYCLE_OR_THREE_WAY | 43 |
 | APPROVAL_OR_MINOR | 58 |
 
@@ -28,11 +28,11 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (166 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (170 cases; identical library copies merged).
 
-**102 of these 166 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**106 of these 170 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
-### IRV_OUTLIER_RR_WITH_STAR — 32
+### IRV_OUTLIER_RR_WITH_STAR — 34
 
 _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: the center-squeeze story, two methods against one)_
 
@@ -101,8 +101,12 @@ _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: 
     _also at: `method_comparisons/symmetric_centrist_bv2170/cases/bv2170_pp2q4q_star.yaml`_
 - **[bv2319_hmb9bj_star](cases/IRV_OUTLIER_RR_WITH_STAR/bv2319_hmb9bj_star.md)** — `method_comparisons/winner_tests/cases/bv2319_hmb9bj_star.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/hmb9bj/results)  
     STAR=**C** · IRV=A · RR=C · Approval=B · Score=C · Condorcet=C
+- **[bv2333_9pbccx_star](cases/IRV_OUTLIER_RR_WITH_STAR/bv2333_9pbccx_star.md)** — `method_comparisons/winner_tests/cases/bv2333_9pbccx_star.yaml` (6c/17b)  ·  [BV ↗](https://bettervoting.com/9pbccx/results)  
+    STAR=**B** · IRV=F · RR=B · Approval=B · Score=B · Condorcet=B
+- **[bv2334_jrxdwf_star](cases/IRV_OUTLIER_RR_WITH_STAR/bv2334_jrxdwf_star.md)** — `method_comparisons/winner_tests/cases/bv2334_jrxdwf_star.yaml` (5c/11b)  ·  [BV ↗](https://bettervoting.com/jrxdwf/results)  
+    STAR=**D** · IRV=C · RR=D · Approval=C · Score=C · Condorcet=D
 
-### STAR_OUTLIER_RR_WITH_IRV — 12
+### STAR_OUTLIER_RR_WITH_IRV — 13
 
 _STAR is the outlier — Ranked Robin sides with RCV-IRV (show it anyway, for evenhandedness: STAR isn't always the Condorcet pick)_
 
@@ -136,8 +140,10 @@ _STAR is the outlier — Ranked Robin sides with RCV-IRV (show it anyway, for ev
     STAR=**A** · IRV=B · RR=B · Approval=A · Score=A · Condorcet=B
 - **[bv2320_y8mtpb_star](cases/STAR_OUTLIER_RR_WITH_IRV/bv2320_y8mtpb_star.md)** — `method_comparisons/winner_tests/cases/bv2320_y8mtpb_star.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/y8mtpb/results)  
     STAR=**B** · IRV=A · RR=A · Approval=A · Score=B · Condorcet=A
+- **[bv2332_g6hjr9_star](cases/STAR_OUTLIER_RR_WITH_IRV/bv2332_g6hjr9_star.md)** — `method_comparisons/winner_tests/cases/bv2332_g6hjr9_star.yaml` (6c/5b)  ·  [BV ↗](https://bettervoting.com/g6hjr9/results)  
+    STAR=**B** · IRV=D · RR=D · Approval=E · Score=B · Condorcet=D
 
-### IRV_DIFFERS_ARTIFACT — 24
+### IRV_DIFFERS_ARTIFACT — 25
 
 _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or flips under reversed priority) — log, do NOT bark on IRV_
 
@@ -213,6 +219,9 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
 - **[bv2331_qb6m82_star](cases/IRV_DIFFERS_ARTIFACT/bv2331_qb6m82_star.md)** — `method_comparisons/winner_tests/cases/bv2331_qb6m82_star.yaml` (26c/5b)  ·  [BV ↗](https://bettervoting.com/qb6m82/results)  
     STAR=**T** · IRV=A · RR=T · Approval=T · Score=T · Condorcet=none  
     _flags: 5 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=T, strict=A)_
+- **[bv2336_f9gtmw_star](cases/IRV_DIFFERS_ARTIFACT/bv2336_f9gtmw_star.md)** — `method_comparisons/winner_tests/cases/bv2336_f9gtmw_star.yaml` (9c/5b)  ·  [BV ↗](https://bettervoting.com/f9gtmw/results)  
+    STAR=**F** · IRV=A · RR=F · Approval=B · Score=A · Condorcet=F  
+    _flags: 5 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=F, strict=A)_
 
 ### CYCLE_OR_THREE_WAY — 41
 

@@ -117,6 +117,7 @@ AGREE,method_comparisons/summability_demo/cases/star_combined.yaml,3,6,Oak,Oak,O
 AGREE,method_comparisons/summability_demo/cases/star_district_A.yaml,3,3,Maple,Maple,Maple,Maple,Maple,Maple,Maple,Maple,Maple,0,False,False,False
 AGREE,method_comparisons/winner_tests/cases/bv2322_qgbbk3_star.yaml,3,5,A,A,C,A,A,A,A,A,A,1,True,False,False
 AGREE,method_comparisons/winner_tests/cases/bv2324_vbdjwp_star.yaml,3,5,A,A,B,A,A,A,B,A,A,2,True,False,False
+AGREE,method_comparisons/winner_tests/cases/bv2335_chx6wp_star.yaml,8,5,B,B,H,B,B,B,B,B,B,5,True,False,False
 APPROVAL_OR_MINOR,01_STAR/01_Learn/reporting/cases/bv2284_8q3xcg_weak_mandate.yaml,4,100,Beth,Beth,Beth,Beth,Beth,Colin,Beth,Beth,Beth,17,False,False,False
 APPROVAL_OR_MINOR,01_STAR/01_Learn/reporting/cases/same_total_different_shape_c3_b7.yaml,3,7,Avocado,Avocado,Avocado,Avocado,Avocado,Bacon,Avocado,Avocado,Avocado,1,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/03b_c3_b3_1_style-protest-vote.yaml,3,3,Almond,Almond,Almond,Almond,Almond,Choco,Almond,Almond,Almond,0,False,False,False
@@ -242,6 +243,7 @@ IRV_DIFFERS_ARTIFACT,method_comparisons/winner_tests/cases/bv2323_txd83f_star.ya
 IRV_DIFFERS_ARTIFACT,method_comparisons/winner_tests/cases/bv2326_vtbtpv_star.yaml,3,5,C,A,C,C,A,C,C,C,A,3,True,True,False
 IRV_DIFFERS_ARTIFACT,method_comparisons/winner_tests/cases/bv2327_89ycdc_star.yaml,7,5,F,C,F,F,C,F,E,,C,5,True,True,True
 IRV_DIFFERS_ARTIFACT,method_comparisons/winner_tests/cases/bv2331_qb6m82_star.yaml,26,5,T,A,Y,T,A,T,T,,A,5,True,True,True
+IRV_DIFFERS_ARTIFACT,method_comparisons/winner_tests/cases/bv2336_f9gtmw_star.yaml,9,5,F,A,F,F,A,B,A,F,A,5,True,True,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/02_Examples/cases/09_c4_b100_tennessee-capital.yaml,4,100,Nashville,Knoxville,Knoxville,Nashville,Nashville,Nashville,Nashville,Nashville,Nashville,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/02_Examples/cases/bv2184_fyy886_lunch_vote.yaml,3,5,Pizza,Sushi,Sushi,Pizza,Pizza,Pizza,Pizza,Pizza,Pizza,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,01_STAR/02_Examples/voting_lab/cases/bv2305_rrt23b_lab_sorbet.yaml,4,5,Berry,Lime,Lime,Berry,Berry,Berry,Berry,Berry,Berry,0,False,False,False
@@ -275,6 +277,8 @@ IRV_OUTLIER_RR_WITH_STAR,method_comparisons/symmetric_centrist_all_methods/cases
 IRV_OUTLIER_RR_WITH_STAR,method_comparisons/symmetric_centrist_all_methods/cases/bv2172_bkwfjr_star.yaml,3,100,Casey,Avery,Avery,Casey,Casey,Casey,Casey,Casey,Casey,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,method_comparisons/symmetric_centrist_bv2170/cases/bv2170_pp2q4q_star.yaml,3,100,Casey,Avery,Avery,Casey,Casey,Casey,Casey,Casey,Casey,0,False,False,False
 IRV_OUTLIER_RR_WITH_STAR,method_comparisons/winner_tests/cases/bv2319_hmb9bj_star.yaml,3,5,C,A,A,C,C,B,C,C,C,0,False,False,False
+IRV_OUTLIER_RR_WITH_STAR,method_comparisons/winner_tests/cases/bv2333_9pbccx_star.yaml,6,17,B,F,F,B,B,B,B,B,B,0,False,False,False
+IRV_OUTLIER_RR_WITH_STAR,method_comparisons/winner_tests/cases/bv2334_jrxdwf_star.yaml,5,11,D,C,C,D,D,C,C,D,D,0,False,False,False
 NO_RANKINGS,method_comparisons/zero_support_election/cases/zero_support_star.yaml,5,3,Ada,,,Ada,Ada,Ada,Ada,,,0,False,False,False
 STAR_OUTLIER_RR_WITH_IRV,01_STAR/02_Examples/cases/three_winners_cw_score_runoff.yaml,3,5,Bob,Ann,Ann,Ann,Ann,Bob,Carl,Ann,Ann,0,False,False,False
 STAR_OUTLIER_RR_WITH_IRV,01_STAR/03_Criteria/favorite_betrayal/cases/bv2206_7mckyg_fbc_honest_tepid_consensus.yaml,3,57,Clover,Bluebell,Bluebell,Bluebell,Bluebell,Clover,Aster,Bluebell,Bluebell,9,False,False,False
@@ -288,3 +292,4 @@ STAR_OUTLIER_RR_WITH_IRV,method_comparisons/monotonicity/cases/mono_raise_delete
 STAR_OUTLIER_RR_WITH_IRV,method_comparisons/weak_condorcet_loser/cases/wcl_c3_b5_star.yaml,3,5,Ben,Ada,Ada,Ada,Ada,Ben,Ben,Ada,Ada,1,False,False,False
 STAR_OUTLIER_RR_WITH_IRV,method_comparisons/winner_tests/cases/bv2318_jkq3r2_star.yaml,3,5,A,B,B,B,B,A,A,B,B,0,False,False,False
 STAR_OUTLIER_RR_WITH_IRV,method_comparisons/winner_tests/cases/bv2320_y8mtpb_star.yaml,3,5,B,A,A,A,A,A,B,A,A,0,False,False,False
+STAR_OUTLIER_RR_WITH_IRV,method_comparisons/winner_tests/cases/bv2332_g6hjr9_star.yaml,6,5,B,D,D,D,D,E,B,D,D,0,False,False,False
