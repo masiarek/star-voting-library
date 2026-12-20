@@ -4,7 +4,7 @@
 
 > **Applies to:** the **count** of every sequential-elimination variant ([Hare](RCV-IRV-Hare.md) and the rest run multi-round elimination); the *ballot* is simple, the *tabulation* isn't. See [Which RCV-IRV?](variants/RCV_IRV_variants.md).
 
-→ Builds on [What Is a Voting Method? — Ballot vs Count, Plurality vs Majority](../../../07_Concepts/topics/what_is_a_voting_method.md) (a method = ballot **+** count) · related: [IRV Is Not Summable — Every Ballot Must Be Counted Centrally](RCV_IRV_lack_of_summability.md), [IRV Non-Monotonicity — When *More* Support Makes You Lose](RCV_IRV_non_monotonicity.md) · step-by-step trace of both counts: [How the Count Works — STAR vs RCV-IRV, Step by Step](../../../07_Concepts/topics/tabulation_star_vs_irv.md) · Level **201**.
+→ Builds on [What Is a Voting Method? — Ballot vs Count, Plurality vs Majority](../../../07_Concepts/topics/what_is_a_voting_method.md) (a method = ballot **+** count) · related: [RCV-IRV and summability across precincts](RCV_IRV_lack_of_summability.md), [IRV Non-Monotonicity — When *More* Support Makes You Lose](RCV_IRV_non_monotonicity.md) · step-by-step trace of both counts: [How the Count Works — STAR vs RCV-IRV, Step by Step](../../../07_Concepts/topics/tabulation_star_vs_irv.md) · Level **201**.
 
 ---
 
@@ -21,21 +21,23 @@ A method is a ballot **and** a count (see the 101 page). "Look how simple the ba
 
 → **This page argues the point for IRV; the cross-method version is a table.** Every method placed on *both* axes at once — where Choose-One, Approval, RCV-IRV, 3-2-1, STAR and Ranked Robin each land — is in [What makes a voting method good? §2](../../../07_Concepts/topics/what_makes_a_voting_method_good.md).
 
+[Read a five-round report](RCV_IRV_reporting.md) to see how a transfer changes the lead and how exhaustion changes the percentage.
+
 ## Why IRV's count is the hard half
 
 To find an IRV winner you can't just add a column. You:
 
 1. tally everyone's **top remaining** choice;
-2. if no one has a majority, **eliminate** the lowest and **transfer** each of those ballots to its next choice;
+2. if no one has a majority, **eliminate** the lowest and **transfer** each ballot to its highest remaining usable choice, setting it aside if none remains,
 3. **recheck**, and **repeat** — round after round — until someone clears half.
 
 To follow it you have to track every transfer across every round. Three consequences, all working against "simple":
 
-- **Not summable.** A precinct's IRV result doesn't compose with another's — you can't add subtotals, because who's eliminated depends on the *whole* electorate. So every ballot has to travel to **one central count.** (See [IRV Is Not Summable — Every Ballot Must Be Counted Centrally](RCV_IRV_lack_of_summability.md).)
-- **Software-dependent and hard to hand-audit.** Rounds of transfers are not something poll workers reconcile on a precinct table; a recount means re-running the algorithm on all ballots at once. (What that costs operationally and for public trust — courier runs, single point of failure, the real incidents: [Central tabulation — when every ballot must travel](../../../07_Concepts/topics/central_tabulation.md).)
+- **Precinct totals.** Elimination depends on the combined vote. [Local first-choice totals](RCV_IRV_lack_of_summability.md) tell you who goes out first. To learn where those ballots go next, ask precincts for transfers or collect the ranking patterns.
+- **Checking each round.** A [paper count](https://education.aec.gov.au/getvoting/files/instructions-counting-pref.pdf) works. Large elections often use software and [central tabulation](../../../07_Concepts/topics/central_tabulation.md). A reader still needs the evidence behind the transfers.
 - **Counterintuitive even when correct.** More support can *hurt* a candidate ([monotonicity](RCV_IRV_non_monotonicity.md)) — so the count can behave in ways that are hard to explain to the voter whose ballot "did the opposite."
 
-So the honest picture: *the ballot is simple; the count needs a computer and a central tally.* That's the half "look how simple it is" leaves out.
+In a small count you can move paper ballots between piles. Across many precincts you need a common elimination order and a way to check the transfers.
 
 ## STAR is simple on *both* halves
 
@@ -68,7 +70,7 @@ python3 06_Other/RCV_IRV/RCV_IRV_tabulation_engine/rcv_irv_tabulation.py    meth
 
 Don't call it a "bait and switch" — you don't need to, and it sounds like motive-hunting. Make it a precision point:
 
-> *"Ranking is simple to mark — agreed, fully. But 'simple' belongs to the **ballot**, not the **count**. IRV's tabulation takes rounds of elimination, can't be added up from precinct totals, and needs software and a central count. STAR keeps the easy ballot **and** an addable count — and its ballot says how *much* you support each candidate, not just the order."*
+> “Ranking candidates can be simple. Checking an instant runoff takes more work. Who went out? Where did their ballots go? How many voters still had a choice in the final round? In STAR, precincts can add up the star totals and the head-to-head counts before anyone knows the finalists.”
 
 Give credit on the ballot; hold the line on the count. That's the version no one can call unfair.
 
@@ -76,6 +78,6 @@ Give credit on the ballot; hold the line on the count. That's the version no one
 
 ## Cross-references
 - [What Is a Voting Method? — Ballot vs Count, Plurality vs Majority](../../../07_Concepts/topics/what_is_a_voting_method.md) — the 101 ballot-vs-count distinction this stands on.
-- [IRV Is Not Summable — Every Ballot Must Be Counted Centrally](RCV_IRV_lack_of_summability.md) — why the IRV count can't be done locally.
+- [RCV-IRV and summability across precincts](RCV_IRV_lack_of_summability.md) — why the IRV count can't be done locally.
 - [IRV Non-Monotonicity — When *More* Support Makes You Lose](RCV_IRV_non_monotonicity.md) — why the IRV count can also be counterintuitive.
 - Roadmap: pairs with **Episode 6** (Benefits — *Simple*) and **Episode 8** (Counting & trust). Glossary: "Summability," "Tabulation," "Equal Support."

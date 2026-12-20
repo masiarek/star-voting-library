@@ -8,6 +8,8 @@
 
 ---
 
+[Read a five-round RCV-IRV report and download its RCVis file](../../06_Other/RCV_IRV/concepts/RCV_IRV_reporting.md). Follow all 100 street-tree ballots through the count.
+
 ## What it is
 
 RCVis is a free, open-source web service that takes a **finished** [RCV-IRV](../../06_Other/RCV_IRV/README.md) or STV result and turns it into something an audience can read: an interactive bar chart across rounds, a **Sankey diagram** of where each eliminated candidate's votes went, a round-by-round table, and a single summary table that exports as Wikipedia markup. Output can be embedded in a page over the oEmbed protocol, and print-friendly variants exist for newsrooms.
@@ -95,7 +97,7 @@ Every number RCVis reports matches this repo's count:
 
 Three things that were open questions until the upload, and are now answered:
 
-- **The Sankey draws real ribbons.** Our engine's text report has no per-candidate transfer data at all, so it had to be recomputed from the ballots — Minimax's 262 splitting 168 to Ranked Pairs and 73 to Schulze is the widest band in the picture, and it is the whole reason a Sankey is worth making.
+- **The Sankey draws real ribbons.** The exporter reconstructed the transfers from the ballots — Minimax's 262 splitting 168 to Ranked Pairs and 73 to Schulze is the widest band in the picture, and it is the whole reason a Sankey is worth making.
 - **Batch elimination survives.** Round 1 drops two candidates at once, and RCVis renders both with an ✗ in the same column rather than forcing them into separate rounds. Worth knowing, because its generic explanation prose still says *"the candidate with the fewest votes is eliminated"*, singular — the picture is right where the boilerplate is not.
 - **Exhausted ballots get their own line**, labelled "Inactive Ballots … with no choices left". They are encoded as an `exhausted` key inside the `transfers` map, which the schema accepts.
 
@@ -105,7 +107,7 @@ RCVis computes its percentages on the **surviving** ballots — 492 of 886, not 
 
 ## The library draws its own now
 
-Everything above is worth knowing and none of it is a dependency. The hard part of a Sankey was never the drawing — it was the transfer data, which our text report does not carry and [`ut_json_export.py`](../../STARVote_LH_tabulation_engine/tools_adam/rctab_tabulation_engine/README.md) recomputes from the ballots. Once that existed, the picture was the easy half, and [`build_sankey.py`](../../STARVote_LH_tabulation_engine/tools_adam/scripts/build_sankey.py) makes it here:
+Everything above is worth knowing and none of it is a dependency. The hard part of a Sankey was never the drawing — it was the transfer data, which [`ut_json_export.py`](../../STARVote_LH_tabulation_engine/tools_adam/rctab_tabulation_engine/README.md) recomputes from the ballots. The current Library report also lists transfers by destination. Once that existed, the picture was the easy half, and [`build_sankey.py`](../../STARVote_LH_tabulation_engine/tools_adam/scripts/build_sankey.py) makes it here:
 
 ```bash
 python3 STARVote_LH_tabulation_engine/tools_adam/scripts/build_sankey.py 06_Other/RCV_IRV/cases/street_trees_five_rounds_c6_b100.yaml

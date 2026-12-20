@@ -1,0 +1,94 @@
+{
+  "config": {
+    "contest": "Street trees \u2014 five rounds, and the bar keeps dropping"
+  },
+  "results": [
+    {
+      "round": 1,
+      "tally": {
+        "Ash": "30",
+        "Birch": "24",
+        "Cedar": "18",
+        "Dogwood": "12",
+        "Elm": "9",
+        "Fir": "7"
+      },
+      "tallyResults": [
+        {
+          "eliminated": "Fir",
+          "transfers": {
+            "Elm": "4",
+            "exhausted": "3"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "tally": {
+        "Ash": "30",
+        "Birch": "24",
+        "Cedar": "18",
+        "Dogwood": "12",
+        "Elm": "13"
+      },
+      "tallyResults": [
+        {
+          "eliminated": "Dogwood",
+          "transfers": {
+            "Birch": "8",
+            "exhausted": "4"
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "tally": {
+        "Ash": "30",
+        "Birch": "32",
+        "Cedar": "18",
+        "Elm": "13"
+      },
+      "tallyResults": [
+        {
+          "eliminated": "Elm",
+          "transfers": {
+            "Birch": "5",
+            "exhausted": "8"
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "tally": {
+        "Ash": "30",
+        "Birch": "37",
+        "Cedar": "18"
+      },
+      "tallyResults": [
+        {
+          "eliminated": "Cedar",
+          "transfers": {
+            "Birch": "10",
+            "exhausted": "8"
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "tally": {
+        "Ash": "30",
+        "Birch": "47"
+      },
+      "tallyResults": [
+        {
+          "elected": "Birch",
+          "transfers": {}
+        }
+      ]
+    }
+  ]
+}
