@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR report styles — one election, seven ways to report it</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#16252b;--muted:#56666b;--line:#dfe5e3;--soft:#eef2f0;--accent:#0b6e65;--warn:#a5481c;--eq:#9aa3a6}
+@media (prefers-color-scheme:dark){:root{--bg:#141a1c;--card:#1c2427;--ink:#e8eeec;--muted:#a3b1b4;--line:#33403f;--soft:#232d30;--accent:#5fc7b8;--warn:#f0a070;--eq:#6f7a7d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:26px;font-weight:600;margin:0 0 6px}
+h2{font-size:19px;font-weight:600;margin:0 0 10px}
+h3{font-size:16px;font-weight:600;margin:16px 0 6px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.lede{color:var(--muted);max-width:820px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
+select,button{font:inherit;font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14px}
+.bestfor{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--muted);margin:0 0 12px}
+.fav[aria-pressed=true]{background:#f6c452;border-color:#d9a730;color:#3d2a00}
+.rules{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+table{border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto;margin:0 0 10px}
+.grid td,.grid th{text-align:center}
+.grid td.here{outline:3px solid var(--accent);outline-offset:-3px}
+.grid button{font-size:13px;padding:2px 8px;margin:2px}
+.headline{font-size:28px;line-height:1.3;font-weight:600;margin:6px 0 8px}
+.big{font-size:34px;font-weight:700}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.split div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;min-width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.steps .step{display:none}.steps .step.on{display:block}
+.steps nav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.ok{color:var(--accent);font-weight:600}.bad{color:var(--warn);font-weight:600}
+pre{background:var(--soft);border-radius:10px;padding:14px 16px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:0 0 10px}
+.story p{max-width:720px;font-size:17px;line-height:1.7}
+.story .kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ul.notes{margin:6px 0 0;padding-left:20px}
+.favs{font-size:15px}
+svg text{fill:var(--ink)}svg .m{fill:var(--muted)}
+.all .card{margin-bottom:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>STAR report styles</h1>
+<p class="lede">One election, seven ways to report it. Pick an election and flip through the styles with <b>Next report</b>. Mark the ones you like with ☆ for the situations they suit. Every number comes from the STAR Voting Library engine's <code>--json</code> result. The ballots are recounted on this page as a check. A design proposal for <a href="https://github.com/masiarek/star-voting-library/issues/18">issue #18</a>.</p>
+
+<div class="bar">
+  <label for="case">Election</label> <select id="case"></select>
+  <button id="prev">← Previous report</button>
+  <button id="next">Next report →</button>
+  <label><input type="checkbox" id="all"> Show all styles</label>
+</div>
+<div class="tabs" id="tabs" role="toolbar" aria-label="Report style"></div>
+<div id="out"></div>
+
+<div class="card">
+  <h2>Sizes: what changes with the number of candidates and voters</h2>
+  <p class="meta">Proposed cutoffs, still to be agreed. Each cell lists the Library elections in it. Pick one to load it.</p>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+  <div class="scroll"><table id="ruletable"></table></div>
+  <div class="scroll"><table id="vruletable"></table></div>
+</div>
+
+<div class="card favs">
+  <h2>Your favourites</h2>
+  <div id="favlist" class="meta">None yet. Press ☆ on a style you like.</div>
+  <p style="margin-top:10px"><button id="copyfav">Copy my picks</button> <span id="copied" class="meta"></span></p>
+</div>
+<p class="meta">Data: <a href="report_styles_data.js">report_styles_data.js</a>, written by <code>build_report_gallery.py</code> from each case's YAML and the engine's <code>--json</code> result. The score breakdown (how many 5s, 4s … each candidate got) is not in the result contract yet. This page derives it from the ballots.</p>
+</main>
+<script src="report_styles_data.js"></script>
+<script>
+"use strict";
+const DATA = window.STAR_GALLERY.cases;
+const COVE = ["#257de0","#f47230","#00a888","#d28e05","#e24d8b","#008a17","#6a4ce2","#ec4647"];
+const OTHER = "#8a9396";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Number(n).toLocaleString("en-US");
+const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
+const plural = (n, one, many) => n === 1 ? one : (many || one + "s");
+
+const STYLES = [
+  {id:"headline", name:"Headline", best:"Social posts, news tickers, notifications"},
+  {id:"card", name:"Summary card", best:"Results page, phone screens, a slide corner"},
+  {id:"picture", name:"Two-panel picture", best:"Case pages, slides, printed handouts"},
+  {id:"teach", name:"Teaching steps", best:"Classrooms, first-time voters, explainers"},
+  {id:"audit", name:"Audit report", best:"Election officials, auditors, debaters"},
+  {id:"story", name:"Story", best:"Newsletters, blog posts, meeting minutes"},
+  {id:"text", name:"Text record", best:"Email, chat, GitHub issues, plain-text archives"},
+];
+
+const CAND_BANDS = ["2", "3–6", "7–12", "13+"];
+const VOTER_BANDS = ["up to 12", "13–100", "over 100"];
+const candBand = n => n <= 2 ? 0 : n <= 6 ? 1 : n <= 12 ? 2 : 3;
+const voterBand = v => v <= 12 ? 0 : v <= 100 ? 1 : 2;
+const LEADERS = [Infinity, Infinity, 6, 5];
+const RULES = [
+  ["Star-total bars", ["Both, or skip: both advance", "All candidates", "Top 6 + an “others” line", "Top 5 + an “others” line"]],
+  ["Head-to-head matrix", ["Not needed", "Full table", "Heatmap", "Finalists’ rows only"]],
+  ["Colours", ["One per candidate", "One per candidate", "One per candidate up to 8; else finalists only", "Finalists only, others grey"]],
+];
+const VRULES = [
+  ["Ballots shown", ["Every ballot", "Grouped, with counts (3 × 5,2,0)", "Top 10 ballot patterns"]],
+  ["Runoff shown as", ["One tile per ballot", "Split bar with counts", "Split bar with percentages of voters with a preference"]],
+  ["Numbers", ["Counts", "Counts, percentages from 25 up", "Percentages first, counts beside"]],
+];
+
+function analyse(c) {
+  const r = c.result, ro = r.rounds, names = c.names;
+  const totals = Object.fromEntries(ro.scoring.map(x => [x.candidate, x.value]));
+  const order = ro.scoring.map(x => x.candidate);
+  const winner = r.result.winners[0];
+  const fins = ro.finalists.slice();
+  const loser = fins.find(f => f !== winner);
+  const pref = Object.fromEntries(ro.runoff.finalists.map(f => [f.candidate, f.preferred_by]));
+  const run = ro.runoff;
+  const cast = r.election.ballots_cast;
+  const dist = {}; names.forEach(n => dist[n] = {5:0,4:0,3:0,2:0,1:0,0:0,blank:0});
+  let blankBallots = 0, noStars = 0; const recount = Object.fromEntries(names.map(n => [n, 0]));
+  let rw = 0, rl = 0, re = 0;
+  const idx = Object.fromEntries(names.map((n, i) => [n, i]));
+  const num = v => /^\d+$/.test(v) ? +v : 0;
+  for (const [count, cells] of c.groups) {
+    if (cells.every(v => !/^\d+$/.test(v))) blankBallots += count;
+    if (cells.every(v => !/^[1-9]\d*$/.test(v))) noStars += count;
+    cells.forEach((v, i) => {
+      const n = names[i];
+      if (/^\d+$/.test(v)) { dist[n][+v] += count; recount[n] += count * (+v); } else dist[n].blank += count;
+    });
+    const a = num(cells[idx[winner]]), b = num(cells[idx[loser]]);
+    if (a > b) rw += count; else if (b > a) rl += count; else re += count;
+  }
+  const totalsOk = names.every(n => recount[n] === totals[n]);
+  const runoffOk = rw === pref[winner] && rl === pref[loser] && re === run.equal_support;
+  const pw = r.pairwise.prefer;
+  const beats = (a, b) => pw[a][b].for > pw[a][b].against;
+  const condorcet = names.find(a => names.every(b => a === b || beats(a, b))) || null;
+  const nC = names.length, nV = cast;
+  const colorOf = {};
+  if (nC <= 8) names.forEach((n, i) => colorOf[n] = COVE[i]);
+  else { names.forEach(n => colorOf[n] = OTHER); fins.slice().sort((a, b) => names.indexOf(a) - names.indexOf(b)).forEach((f, i) => colorOf[f] = COVE[i]); }
+  return {c, r, names, totals, order, winner, loser, fins, pref, run, cast, dist, blankBallots, noStars,
+          totalsOk, runoffOk, pw, condorcet, nC, nV, cb: candBand(nC), vb: voterBand(nV), colorOf,
+          leaderLost: order[0] !== winner, title: c.short};
+}
+
+function story(A) {
+  const lead = A.order[0];
+  if (A.nC === 2) return `${A.winner} beats ${A.loser} head-to-head`;
+  if (A.leaderLost) return `${lead} leads on stars, ${A.winner} wins the runoff`;
+  return `${A.winner} leads on stars and wins the runoff`;
+}
+function runoffPhrase(A) {
+  const w = A.pref[A.winner], l = A.pref[A.loser], d = A.run.decided_voters;
+  if (A.vb === 2) return `${pct(w, d)}% to ${pct(l, d)}% of voters with a preference (${fmt(w)} to ${fmt(l)})`;
+  return `${w}–${l}`;
+}
+function leaders(A) {
+  let k = LEADERS[A.cb];
+  if (A.order.length - k < 2) k = A.order.length;
+  const shown = A.order.slice(0, Math.min(k, A.order.length));
+  for (const f of A.fins) if (!shown.includes(f)) shown.push(f);
+  const rest = A.order.filter(n => !shown.includes(n));
+  return {shown, rest};
+}
+const sw = (A, n) => `<span class="sw" style="background:${A.colorOf[n]}"></span>`;
+
+function splitBar(A) {
+  const w = A.pref[A.winner], l = A.pref[A.loser], e = A.run.equal_support, t = w + l + e;
+  const seg = (v, col, lab) => v ? `<div style="flex:${v};background:${col}" title="${esc(lab)}">${t && v / t > .08 ? esc(lab) : ""}</div>` : "";
+  const lab = v => A.vb === 2 ? `${pct(v, t)}%` : fmt(v);
+  return `<div class="split" role="img" aria-label="${esc(`${A.winner} ${w}, ${A.loser} ${l}, Equal Support ${e}`)}">${seg(w, A.colorOf[A.winner], lab(w))}${seg(l, A.colorOf[A.loser], lab(l))}${seg(e, "var(--eq)", lab(e))}</div>
+  <div class="legend"><span>${sw(A, A.winner)}${esc(A.winner)} ${fmt(w)} ✓</span><span>${sw(A, A.loser)}${esc(A.loser)} ${fmt(l)}</span><span><span class="sw" style="background:var(--eq)"></span>Equal Support ${fmt(e)}</span></div>`;
+}
+
+function insights(A) {
+  const out = [], lead = A.order[0];
+  if (A.leaderLost) out.push(`${lead} has the most stars (${fmt(A.totals[lead])}) but loses the runoff. More voters scored ${A.winner} higher than ${A.loser}.`);
+  else if (A.nC > 2) out.push(`${A.winner} leads in both rounds: the most stars and a majority of the voters with a preference.`);
+  if (A.run.equal_support) out.push(`${fmt(A.run.equal_support)} ${plural(A.run.equal_support, "ballot")} scored the two finalists equally${A.blankBallots ? `, including ${fmt(A.blankBallots)} left blank in this race` : ""}. Their stars count in the scoring round, but they add to neither side of the runoff.`);
+  if (A.condorcet === A.winner) out.push(`${A.winner} also beats every rival one-on-one (the Condorcet winner).`);
+  else if (A.condorcet) out.push(`${A.condorcet} beats every rival one-on-one but ${A.order.indexOf(A.condorcet) > 1 ? "missed the runoff" : "lost"}. That is the Condorcet winner, a different test from STAR's.`);
+  else out.push("No candidate beats every rival one-on-one. The head-to-head results form a cycle.");
+  const w = A.pref[A.winner], l = A.pref[A.loser];
+  if (w - l <= 1 || (A.run.decided_voters && (w - l) / A.run.decided_voters < .05)) out.push(`The runoff is close: ${fmt(w)} to ${fmt(l)}.`);
+  return out;
+}
+
+function ballotTable(A, withRunoff) {
+  const names = A.names, idx = Object.fromEntries(names.map((n, i) => [n, i]));
+  const head = `<thead><tr><th>${A.vb === 0 ? "Voter" : "Ballots"}</th>${names.map(n => `<th>${sw(A, n)}${esc(n)}</th>`).join("")}${withRunoff ? `<th>Runoff vote</th>` : ""}</tr></thead>`;
+  let rows = [], voter = 0;
+  const groups = A.vb === 2 ? A.c.groups.slice(0, 10) : A.c.groups;
+  const vote = cells => { const v = x => /^\d+$/.test(x) ? +x : 0; const a = v(cells[idx[A.winner]]), b = v(cells[idx[A.loser]]); return a > b ? A.winner : b > a ? A.loser : "Equal Support"; };
+  for (const [count, cells] of groups) {
+    const reps = A.vb === 0 ? count : 1;
+    for (let k = 0; k < reps; k++) {
+      voter++;
+      const lab = A.vb === 0 ? `Voter ${voter}` : `${fmt(count)} ×`;
+      rows.push(`<tr><td>${lab}</td>${cells.map(v => `<td>${esc(v)}</td>`).join("")}${withRunoff ? `<td>${esc(vote(cells))}</td>` : ""}</tr>`);
+    }
+  }
+  let note = "";
+  if (A.vb === 2) { const shown = groups.reduce((s, g) => s + g[0], 0); note = `<p class="meta">The 10 most common ballots, covering ${fmt(shown)} of ${fmt(A.cast)}. ${fmt(A.c.groups.length - 10)} more distinct ballots are not shown.</p>`; }
+  if (A.c.groups.some(g => g[1].some(v => !/^\d+$/.test(v)))) note += `<p class="meta">A mark such as <code>-</code> or <code>&amp;</code> means the voter left the score blank. It counts as 0 stars.</p>`;
+  return `<div class="scroll"><table>${head}<tbody>${rows.join("")}</tbody></table></div>${note}`;
+}
+
+function picture(A) {
+  const {shown, rest} = leaders(A);
+  const W = 780, leftW = 430, rowH = 36, top = 70;
+  const max = Math.max(...shown.map(n => A.totals[n]), 1), barX = 150, barMax = leftW - barX - 60;
+  const op = {5:1,4:.78,3:.58,2:.42,1:.28};
+  let s = "", y = top;
+  s += `<text x="20" y="${top - 18}" class="m" font-size="13">1 · Scoring round: total stars</text>`;
+  for (const n of shown) {
+    let x = barX;
+    for (const k of [5,4,3,2,1]) {
+      const w = A.dist[n][k] * k * barMax / max;
+      if (w > 0) { s += `<rect x="${x}" y="${y}" width="${Math.max(w - 2, 1)}" height="22" rx="3" fill="${A.colorOf[n]}" opacity="${op[k]}"><title>${esc(n)}: ${A.dist[n][k]} × ${k} stars</title></rect>`; x += w; }
+    }
+    const fin = A.fins.includes(n);
+    s += `<text x="20" y="${y + 16}" font-size="14" ${fin ? 'font-weight="600"' : 'class="m"'}>${esc(n.length > 17 ? n.slice(0, 16) + "…" : n)}</text>`;
+    s += `<text x="${x + 6}" y="${y + 16}" font-size="14" font-weight="600">${fmt(A.totals[n])}${n === A.winner ? " ✓" : ""}</text>`;
+    y += rowH;
+  }
+  if (rest.length) { s += `<text x="20" y="${y + 14}" class="m" font-size="13">+ ${rest.length} more ${plural(rest.length, "candidate")}, ${fmt(A.totals[rest[0]])} stars or fewer each</text>`; y += rowH - 8; }
+  const leftH = y;
+  const rx = leftW + 30, rW = W - rx - 20;
+  let r = `<text x="${rx}" y="${top - 18}" class="m" font-size="13">2 · Automatic runoff: one vote per ballot</text>`, ry = top;
+  if (A.vb === 0) {
+    const idx = Object.fromEntries(A.names.map((n, i) => [n, i])), v = x => /^\d+$/.test(x) ? +x : 0;
+    const tiles = [];
+    for (const [count, cells] of A.c.groups) for (let k = 0; k < count; k++) tiles.push([v(cells[idx[A.winner]]), v(cells[idx[A.loser]])]);
+    tiles.sort((p, q) => Math.sign(q[0] - q[1]) - Math.sign(p[0] - p[1]));
+    const size = 44, gap = 6, per = Math.floor((rW + gap) / (size + gap));
+    tiles.forEach(([a, b], i) => {
+      const tx = rx + (i % per) * (size + gap), ty = ry + Math.floor(i / per) * (size + gap);
+      const col = a > b ? A.colorOf[A.winner] : b > a ? A.colorOf[A.loser] : "var(--eq)";
+      r += `<rect x="${tx}" y="${ty}" width="${size}" height="${size}" rx="6" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="1.6"/><text x="${tx + size / 2}" y="${ty + 27}" font-size="13" text-anchor="middle">${a === b ? "=" : a + "–" + b}</text>`;
+    });
+    ry += Math.ceil(tiles.length / per) * (size + gap) + 18;
+    r += `<text x="${rx}" y="${ry}" class="m" font-size="12">Each tile is one ballot’s stars for</text><text x="${rx}" y="${ry + 16}" class="m" font-size="12">${esc(A.winner)}–${esc(A.loser)} (“=” means equal)</text>`;
+    r += `<text x="${rx}" y="${ry + 44}" font-size="15" font-weight="600">${esc(A.winner)} ${A.pref[A.winner]} ✓  ·  ${esc(A.loser)} ${A.pref[A.loser]}${A.run.equal_support ? `  ·  equal ${A.run.equal_support}` : ""}</text>`;
+    ry += 62;
+  } else {
+    const w = A.pref[A.winner], l = A.pref[A.loser], e = A.run.equal_support, t = w + l + e, d = w + l;
+    const sx = v => v * rW / t;
+    r += `<rect x="${rx}" y="${ry}" width="${Math.max(sx(w) - 2, 1)}" height="40" rx="5" fill="${A.colorOf[A.winner]}"/>`;
+    r += `<rect x="${rx + sx(w)}" y="${ry}" width="${Math.max(sx(l) - 2, 1)}" height="40" rx="5" fill="${A.colorOf[A.loser]}"/>`;
+    if (e) r += `<rect x="${rx + sx(w + l)}" y="${ry}" width="${Math.max(sx(e), 1)}" height="40" rx="5" fill="var(--eq)"/>`;
+    const hx = rx + sx(d / 2);
+    r += `<line x1="${hx}" y1="${ry - 8}" x2="${hx}" y2="${ry + 48}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"/><text x="${hx}" y="${ry + 64}" class="m" font-size="12" text-anchor="middle">half of ${fmt(d)} with a preference</text>`;
+    ry += 92;
+    const lab = v => A.vb === 2 ? `${pct(v, d)}% (${fmt(v)})` : fmt(v);
+    r += `<text x="${rx}" y="${ry}" font-size="15" font-weight="600">${esc(A.winner)} ${lab(w)} ✓</text>`;
+    r += `<text x="${rx}" y="${ry + 22}" font-size="15">${esc(A.loser)} ${lab(l)}</text>`;
+    r += `<text x="${rx}" y="${ry + 44}" class="m" font-size="13">Equal Support ${fmt(e)}${A.blankBallots ? ` (incl. ${fmt(A.blankBallots)} blank)` : ""}</text>`;
+    ry += 60;
+  }
+  const H = Math.max(leftH, ry) + 44;
+  const head = `<text x="20" y="30" font-size="19" font-weight="600">${esc(story(A))}</text>`;
+  const foot = `<text x="20" y="${H - 16}" class="m" font-size="12">${esc(A.title)} · ${fmt(A.cast)} ${plural(A.cast, "ballot")} · darker = 5-star pieces, lighter = fewer stars</text>`;
+  const alt = `${story(A)}. Stars: ${A.order.slice(0, 6).map(n => n + " " + A.totals[n]).join(", ")}. Runoff: ${A.winner} ${A.pref[A.winner]}, ${A.loser} ${A.pref[A.loser]}, equal ${A.run.equal_support}.`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(alt)}" style="max-width:${W}px;display:block"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="none" stroke="var(--line)"/>${head}${A.nC === 2 ? `<text x="20" y="${top + 10}" class="m" font-size="14">Two candidates: both advance.</text><text x="20" y="${top + 32}" class="m" font-size="14">Stars: ${esc(A.order.map(n => n + " " + A.totals[n]).join(", "))}</text>` : s}${A.nC === 2 ? r.replace(/x="(\d+(\.\d+)?)"/g, (m, v) => `x="${v - leftW + 270}"`) : r}${foot}</svg>`;
+}
+
+function matrix(A) {
+  const pw = A.pw, names = A.cb >= 2 ? A.order : A.names;
+  if (A.cb === 0) return `<p class="meta">With two candidates the runoff is the only head-to-head comparison.</p>`;
+  if (A.cb === 3) {
+    const rows = A.fins.map(a => `<tr><th>${sw(A, a)}${esc(a)}</th>${names.filter(b => b !== a).map(b => { const x = pw[a][b]; return `<td title="${esc(a)} vs ${esc(b)}">${x.for}–${x.against}</td>`; }).join("")}</tr>`).join("");
+    return `<p class="meta">Finalists' rows only: each cell is ballots preferring the finalist – ballots preferring the column candidate.</p><div class="scroll"><table><thead><tr><th></th>${names.filter(b => true).map(b => `<th>${esc(b)}</th>`).join("")}</tr></thead><tbody>${A.fins.map(a => `<tr><th>${sw(A, a)}${esc(a)}</th>${names.map(b => { if (a === b) return "<td>—</td>"; const x = pw[a][b]; return `<td>${x.for}–${x.against}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  const heat = A.cb === 2;
+  const cell = (a, b) => {
+    if (a === b) return `<td>—</td>`;
+    const x = pw[a][b], m = x.for - x.against, d = x.for + x.against || 1;
+    const bg = heat ? (m > 0 ? `rgba(0,168,136,${.15 + .6 * m / d})` : m < 0 ? `rgba(236,70,71,${.15 + .6 * -m / d})` : "transparent") : "transparent";
+    return `<td style="background:${bg}" title="${esc(a)} over ${esc(b)}: ${x.for} for, ${x.equal_support} equal, ${x.against} against">${heat ? (m > 0 ? "+" : "") + m : `${x.for}–${x.against}`}</td>`;
+  };
+  return `<p class="meta">${heat ? "Heatmap: each cell is the row candidate's margin over the column candidate (green = wins)." : "Each cell: voters preferring the row candidate – voters preferring the column candidate."}</p><div class="scroll"><table><thead><tr><th></th>${names.map(b => `<th>${esc(b)}</th>`).join("")}</tr></thead><tbody>${names.map(a => `<tr><th>${sw(A, a)}${esc(a)}</th>${names.map(b => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+const RENDER = {
+  headline(A) {
+    const lead = A.order[0];
+    const s = A.nC === 2 ? `${A.winner} beats ${A.loser}, ${runoffPhrase(A)}.`
+      : `${A.winner} wins, beating ${A.loser} ${runoffPhrase(A)} in the runoff${A.leaderLost ? `, though ${lead} had the most stars` : ""}.`;
+    return `<p class="headline">${esc(s)}</p><p class="meta">${esc(A.title)} · ${fmt(A.cast)} ${plural(A.cast, "ballot")} · ${A.nC} candidates · STAR Voting</p>`;
+  },
+  card(A) {
+    const {shown, rest} = leaders(A);
+    const list = A.order.filter(n => shown.includes(n)).slice(0, A.cb <= 1 ? 6 : 4).map(n => `<tr><td>${sw(A, n)}${esc(n)}${A.fins.includes(n) ? " · finalist" : ""}</td><td>${fmt(A.totals[n])} stars</td>${A.vb === 2 ? `<td>avg ${(A.totals[n] / A.cast).toFixed(2)}</td>` : ""}</tr>`).join("");
+    const more = A.nC - Math.min(A.nC, A.cb <= 1 ? 6 : 4);
+    return `<div style="max-width:440px"><div class="meta">Winner</div><div class="big">${sw(A, A.winner)}${esc(A.winner)} ✓</div><p class="meta" style="margin-top:6px">Automatic runoff</p>${splitBar(A)}<p class="meta" style="margin:14px 0 4px">Scoring round</p><table style="width:100%">${list}</table>${more > 0 ? `<p class="meta">+ ${more} more ${plural(more, "candidate")}</p>` : ""}<p class="meta" style="margin-top:10px">${fmt(A.cast)} ${plural(A.cast, "ballot")} · ${esc(A.title)}</p></div>`;
+  },
+  picture(A) { return picture(A); },
+  teach(A) {
+    const {shown, rest} = leaders(A);
+    const sums = shown.map(n => {
+      let expl = "";
+      if (A.vb === 0) { const i = A.names.indexOf(n); const parts = []; for (const [cnt, cells] of A.c.groups) for (let k = 0; k < cnt; k++) parts.push(/^\d+$/.test(cells[i]) ? cells[i] : "0"); expl = parts.join(" + ") + " = "; }
+      else expl = `${[5,4,3,2,1].filter(k => A.dist[n][k]).map(k => `${fmt(A.dist[n][k])} × ${k}`).join(" + ")} = `;
+      return `<tr><td>${sw(A, n)}${esc(n)}</td><td style="text-align:left">${esc(expl)}<b>${fmt(A.totals[n])}</b></td></tr>`;
+    }).join("");
+    const steps = [
+      ["The ballots", `<p>Each voter gives every candidate 0 to 5 stars.${A.vb ? " Identical ballots are grouped." : ""}</p>${ballotTable(A, false)}`],
+      ["Add up the stars", `<p>Add each candidate's stars across all ballots.</p><div class="scroll"><table>${sums}</table></div>${rest.length ? `<p class="meta">+ ${rest.length} more ${plural(rest.length, "candidate")} with fewer stars.</p>` : ""}`],
+      ["The top two advance", A.nC === 2 ? `<p>With two candidates, both advance.</p>` : `<p><b>${esc(A.fins[0])}</b> (${fmt(A.totals[A.fins[0]])}) and <b>${esc(A.fins[1])}</b> (${fmt(A.totals[A.fins[1]])}) have the most stars, so they meet in the automatic runoff.${A.order.length > 2 ? ` ${esc(A.order[2])} comes third with ${fmt(A.totals[A.order[2]])}.` : ""}</p>`],
+      ["Each ballot backs the finalist it scored higher", `<p>Now each ballot counts once. It goes to whichever finalist it gave more stars. Equal scores count as <b>Equal Support</b> for neither.</p>${A.vb === 2 ? "" : ballotTable(A, true)}${splitBar(A)}`],
+      ["The result", `<p class="headline" style="font-size:22px">${esc(A.winner)} wins ${runoffPhrase(A)}.</p><h3>What to notice</h3><ul class="notes">${insights(A).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`],
+    ];
+    return `<div class="steps">${steps.map((s, i) => `<section class="step${i ? "" : " on"}" data-i="${i}"><h3>Step ${i + 1} of ${steps.length} · ${esc(s[0])}</h3>${s[1]}</section>`).join("")}<nav><button data-step="-1">← Back</button><button data-step="1">Next step →</button><span class="meta" data-label>Step 1 of ${steps.length}</span></nav></div>`;
+  },
+  audit(A) {
+    const r = A.r, run = A.run;
+    const distRows = A.order.map(n => { const d = A.dist[n]; return `<tr><td>${sw(A, n)}${esc(n)}</td>${[5,4,3,2,1,0].map(k => `<td>${fmt(d[k])}</td>`).join("")}<td>${fmt(d.blank)}</td><td><b>${fmt(A.totals[n])}</b></td><td>${(A.totals[n] / A.cast).toFixed(2)}</td></tr>`; }).join("");
+    const lead = A.order[0];
+    return `<h3>Inputs</h3><table><tr><td>Ballots cast</td><td>${fmt(A.cast)}</td></tr><tr><td>Left blank in this race</td><td>${fmt(A.blankBallots)}</td></tr><tr><td>Gave no stars to anyone (blank or all 0)</td><td>${fmt(A.noStars)}</td></tr><tr><td>Candidates</td><td>${A.nC}</td></tr><tr><td>Source</td><td>${A.c.derived ? "derived from BV2299 (not stored)" : `<a href="https://github.com/masiarek/star-voting-library/blob/master/${esc(A.c.source)}">${esc(A.c.source.split("/").pop())}</a>`}</td></tr><tr><td>Engine</td><td>${esc(r.engine.name)} · starvote ${esc(r.engine.starvote_version)}</td></tr>${r.source.sha256 ? `<tr><td>File SHA-256</td><td><code>${esc(r.source.sha256.slice(0, 16))}…</code></td></tr>` : ""}</table>
+    <h3>Scoring round: score distribution</h3><div class="scroll"><table><thead><tr><th>Candidate</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th><th>Blank</th><th>Stars</th><th>Average</th></tr></thead><tbody>${distRows}</tbody></table></div>
+    <p>Finalists: <b>${esc(A.fins.join(" and "))}</b>.</p>
+    <h3>Automatic runoff</h3><table><tr><td>Ballots cast</td><td>${fmt(run.ballots_cast)}</td></tr><tr><td>− Equal Support (no preference between finalists${A.noStars ? `, incl. ${fmt(A.noStars)} with no stars at all` : ""})</td><td>${fmt(run.equal_support)}</td></tr><tr><td>= Voters with a preference</td><td>${fmt(run.decided_voters)}</td></tr><tr><td>Majority of those</td><td>${fmt(run.majority)}</td></tr><tr><td>${sw(A, A.winner)}${esc(A.winner)}</td><td><b>${fmt(A.pref[A.winner])}</b> (${pct(A.pref[A.winner], run.decided_voters)}%)</td></tr><tr><td>${sw(A, A.loser)}${esc(A.loser)}</td><td>${fmt(A.pref[A.loser])} (${pct(A.pref[A.loser], run.decided_voters)}%)</td></tr></table>${run.tied ? `<p class="bad">The runoff is tied; see the tiebreak in the engine report.</p>` : ""}
+    <h3>Head-to-head</h3>${matrix(A)}
+    <h3>Three tests</h3><table><tr><td>STAR winner</td><td>${esc(A.winner)}</td></tr><tr><td>Most stars</td><td>${esc(lead)}</td></tr><tr><td>Beats every rival one-on-one</td><td>${A.condorcet ? esc(A.condorcet) : "nobody (a cycle)"}</td></tr></table>
+    <h3>Checks</h3><p>${A.totalsOk ? '<span class="ok">✓</span> Star totals recounted from the ballots match the engine.' : '<span class="bad">✗ Star totals recounted from the ballots differ from the engine.</span>'}<br>${A.runoffOk ? '<span class="ok">✓</span> Runoff counts recounted from the ballots match the engine.' : '<span class="bad">✗ Runoff counts recounted from the ballots differ from the engine.</span>'}</p>`;
+  },
+  story(A) {
+    const lead = A.order[0], second = A.order[1], third = A.order[2];
+    const w = A.pref[A.winner], l = A.pref[A.loser], e = A.run.equal_support;
+    const p = [];
+    p.push(`${fmt(A.cast)} ${plural(A.cast, "voter")} scored ${A.nC} candidates from zero to five stars.`);
+    if (A.nC > 2) p.push(`${lead} collected the most stars, ${fmt(A.totals[lead])}, ahead of ${second} with ${fmt(A.totals[second])}${third ? ` and ${third} with ${fmt(A.totals[third])}` : ""}${A.nC > 3 ? `. The other ${A.nC - 3} trailed` : ""}. The top two, ${A.fins[0]} and ${A.fins[1]}, went on to the automatic runoff.`);
+    else p.push(`With only two candidates, both went straight to the runoff. ${lead} had more stars, ${fmt(A.totals[lead])} to ${fmt(A.totals[second])}.`);
+    p.push(`In the runoff every ballot counted once, for whichever finalist it scored higher. ${fmt(w)} ${plural(w, "voter")} preferred ${A.winner} and ${fmt(l)} preferred ${A.loser}${e ? `. Another ${fmt(e)} gave the two the same score and so backed neither` : ""}. ${A.winner} won${A.vb ? `, with ${pct(w, A.run.decided_voters)}% of those who had a preference` : ""}.`);
+    if (A.leaderLost) p.push(`That reversal is the point of the runoff. ${lead}'s supporters gave strong scores, but more voters liked ${A.winner} better when the choice came down to these two.`);
+    if (A.condorcet && A.condorcet !== A.winner) p.push(`One more test tells a different story. ${A.condorcet} would have beaten every other candidate one-on-one, yet ${A.order.indexOf(A.condorcet) > 1 ? "never reached the runoff" : "lost the runoff"}. STAR weighs how much voters like each candidate, not only who they prefer.`);
+    else if (A.condorcet === A.winner && A.nC > 2) p.push(`${A.winner} would also have beaten every rival in a one-on-one contest.`);
+    return `<div class="story"><div class="kicker">${esc(A.title)}</div><h2>${esc(story(A))}</h2>${p.map(x => `<p>${esc(x)}</p>`).join("")}</div>`;
+  },
+  text(A) {
+    const {shown, rest} = leaders(A);
+    const run = A.run, d = run.decided_voters;
+    const lines = [
+      `STAR RESULT — ${A.title}`,
+      `Winner: ${A.winner}`,
+      `Ballots cast: ${fmt(A.cast)}${A.blankBallots ? ` (${fmt(A.blankBallots)} blank in this race)` : ""}`,
+      `Scoring round (total stars): ${shown.map(n => `${n} ${fmt(A.totals[n])}`).join(" · ")}${rest.length ? ` · ${rest.length} others` : ""}`,
+      `Finalists: ${A.fins.join(", ")}`,
+      `Automatic runoff: ${A.winner} ${fmt(A.pref[A.winner])} · ${A.loser} ${fmt(A.pref[A.loser])} · Equal Support ${fmt(run.equal_support)}`,
+      `  ${fmt(d)} voters had a preference; majority ${fmt(run.majority)}. ${A.winner} ${pct(A.pref[A.winner], d)}%.`,
+      `Source: ${A.c.derived ? "derived from BV2299 without Mint" : A.c.source} · ${A.r.engine.name} (starvote ${A.r.engine.starvote_version})`,
+    ];
+    return `<pre id="textrec">${esc(lines.join("\n"))}</pre><button data-copy="textrec">Copy text</button>`;
+  },
+};
+
+const state = {caseId: DATA[0].id, style: "headline", all: false};
+const favs = JSON.parse(localStorage.getItem("star-report-favs") || "{}");
+
+function renderStyle(A, st) {
+  const fav = !!favs[st.id];
+  return `<section class="card" aria-label="${esc(st.name)}"><div class="bestfor"><h2 style="margin:0">${esc(st.name)}</h2><span>Best for: ${esc(st.best)}</span><button class="fav" data-fav="${st.id}" aria-pressed="${fav}">${fav ? "★ Favourite" : "☆ Mark as favourite"}</button></div>${RENDER[st.id](A)}<div class="rules">${esc(sizeLine(A))}</div></section>`;
+}
+function sizeLine(A) {
+  return `Size: ${CAND_BANDS[A.cb]} candidates (${A.nC}) · ${VOTER_BANDS[A.vb]} voters (${fmt(A.nV)}). ` +
+    RULES.map(([k, v]) => `${k}: ${v[A.cb]}`).concat(VRULES.map(([k, v]) => `${k}: ${v[A.vb]}`)).join(" · ") + ".";
+}
+
+function draw() {
+  const c = DATA.find(x => x.id === state.caseId), A = analyse(c);
+  document.getElementById("case").value = c.id;
+  document.getElementById("tabs").innerHTML = STYLES.map(s => `<button data-style="${s.id}" aria-pressed="${!state.all && s.id === state.style}">${favs[s.id] ? "★ " : ""}${esc(s.name)}</button>`).join("");
+  const out = document.getElementById("out");
+  out.className = state.all ? "all" : "";
+  out.innerHTML = `<p class="meta">${esc(c.title)}: ${esc(c.why)}${c.page ? ` <a href="${esc(c.page)}">Case page</a>.` : ""}</p>` +
+    (state.all ? STYLES.map(s => renderStyle(A, s)).join("") : renderStyle(A, STYLES.find(s => s.id === state.style)));
+  drawGrid(A); drawFavs();
+  history.replaceState(null, "", `#case=${c.id}&style=${state.all ? "all" : state.style}`);
+}
+function drawGrid(A) {
+  const cells = {};
+  for (const c of DATA) { const r = c.result.election; const k = candBand(c.names.length) + "," + voterBand(r.ballots_cast); (cells[k] = cells[k] || []).push(c); }
+  document.getElementById("grid").innerHTML = `<thead><tr><th>Candidates ↓ · Voters →</th>${VOTER_BANDS.map(v => `<th>${v}</th>`).join("")}</tr></thead><tbody>` +
+    CAND_BANDS.map((cb, i) => `<tr><th>${cb}</th>${VOTER_BANDS.map((_, j) => { const list = cells[i + "," + j] || []; return `<td class="${i === A.cb && j === A.vb ? "here" : ""}">${list.length ? list.map(c => `<button data-case="${c.id}">${esc(c.short)}</button>`).join("") : '<span class="meta">no example yet</span>'}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
+  const rt = (label, bands, rules, cur) => `<thead><tr><th>${label}</th>${bands.map((b, i) => `<th${i === cur ? ' style="outline:3px solid var(--accent);outline-offset:-3px"' : ""}>${b}</th>`).join("")}</tr></thead><tbody>${rules.map(([k, v]) => `<tr><td>${k}</td>${v.map(x => `<td style="text-align:left;white-space:normal;min-width:150px">${x}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  document.getElementById("ruletable").innerHTML = rt("By number of candidates", CAND_BANDS, RULES, A.cb);
+  document.getElementById("vruletable").innerHTML = rt("By number of voters", VOTER_BANDS, VRULES, A.vb);
+}
+function drawFavs() {
+  const picked = STYLES.filter(s => favs[s.id]);
+  document.getElementById("favlist").innerHTML = picked.length ? `<ul class="notes">${picked.map(s => `<li><b>${esc(s.name)}</b>, for ${esc(s.best.toLowerCase())}</li>`).join("")}</ul>` : "None yet. Press ☆ on a style you like.";
+}
+function favText() {
+  const picked = STYLES.filter(s => favs[s.id]);
+  return picked.length ? "My favourite STAR report styles:\n" + picked.map(s => `- ${s.name} (${s.best})`).join("\n") : "No favourites picked yet.";
+}
+
+document.getElementById("case").innerHTML = DATA.map(c => `<option value="${c.id}">${esc(c.short)} · ${c.names.length} candidates · ${fmt(c.result.election.ballots_cast)} ballots</option>`).join("");
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.style) { state.style = t.dataset.style; state.all = false; document.getElementById("all").checked = false; draw(); }
+  else if (t.dataset.case) { state.caseId = t.dataset.case; draw(); }
+  else if (t.dataset.fav) { favs[t.dataset.fav] = !favs[t.dataset.fav]; if (!favs[t.dataset.fav]) delete favs[t.dataset.fav]; localStorage.setItem("star-report-favs", JSON.stringify(favs)); draw(); }
+  else if (t.dataset.step) {
+    const box = t.closest(".steps"), steps = [...box.querySelectorAll(".step")];
+    let i = steps.findIndex(s => s.classList.contains("on")) + +t.dataset.step; i = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, k) => s.classList.toggle("on", k === i)); box.querySelector("[data-label]").textContent = `Step ${i + 1} of ${steps.length}`;
+  }
+  else if (t.dataset.copy) navigator.clipboard?.writeText(document.getElementById(t.dataset.copy).textContent);
+});
+const move = d => { const i = STYLES.findIndex(s => s.id === state.style); state.style = STYLES[(i + d + STYLES.length) % STYLES.length].id; state.all = false; document.getElementById("all").checked = false; draw(); };
+document.getElementById("next").onclick = () => move(1);
+document.getElementById("prev").onclick = () => move(-1);
+document.getElementById("case").onchange = e => { state.caseId = e.target.value; draw(); };
+document.getElementById("all").onchange = e => { state.all = e.target.checked; draw(); };
+document.getElementById("copyfav").onclick = () => { navigator.clipboard?.writeText(favText()); document.getElementById("copied").textContent = "Copied. Paste it into issue #18 or a message."; };
+const h = new URLSearchParams(location.hash.slice(1));
+if (DATA.some(c => c.id === h.get("case"))) state.caseId = h.get("case");
+if (h.get("style") === "all") state.all = true; else if (STYLES.some(s => s.id === h.get("style"))) state.style = h.get("style");
+document.getElementById("all").checked = state.all;
+draw();
+</script>
+</body>
+</html>
