@@ -19,8 +19,8 @@ Pass that **Test of Balance** and you satisfy the **Equal Vote Criterion** (a.k.
 Two voters who disagree on *every* candidate, on a 0–5 ballot. Here are their two actual ballots — the filled bubble is the score given. Voter 2's ballot is the mirror of Voter 1's: wherever one marks *s*, the other marks `5 − s`.
 
 <p>
-<img src="img/balance_voter1.png" width="330" alt="Voter 1's 0–5 ballot: Abby 2, Ben 1, Carmen 0, DeAndre 1, Eric 5, Freya 4.">
-<img src="img/balance_voter2.png" width="330" alt="Voter 2's ballot, the exact opposite: Abby 3, Ben 4, Carmen 5, DeAndre 4, Eric 0, Freya 1.">
+<img src="img/balance_voter1.png" width="330" alt="Voter 1's 0–5 ballot: Abby 2, Ben 1, Carmen 0, David 1, Eric 5, Freya 4.">
+<img src="img/balance_voter2.png" width="330" alt="Voter 2's ballot, the exact opposite: Abby 3, Ben 4, Carmen 5, David 4, Eric 0, Freya 1.">
 </p>
 
 Line them up and every row sums to 5 (an opposite score is `5 − s`):
@@ -30,11 +30,11 @@ Line them up and every row sums to 5 (an opposite score is `5 − s`):
 | Abby | 2 | 3 | 5 |
 | Ben | 1 | 4 | 5 |
 | Carmen | 0 | 5 | 5 |
-| DeAndre | 1 | 4 | 5 |
+| David | 1 | 4 | 5 |
 | Eric | 5 | 0 | 5 |
 | Freya | 4 | 1 | 5 |
 
-**Follow two pairs.** Every candidate gains five stars, so the gaps between totals stay the same. Eric and Freya get one runoff vote each from the two ballots. Ben and DeAndre get none because both voters score them equally. Either way the gap in votes stays the same.
+**Follow two pairs.** Every candidate gains five stars, so the gaps between totals stay the same. Eric and Freya get one runoff vote each from the two ballots. Ben and David get none because both voters score them equally. Either way the gap in votes stays the same.
 
 [Try a five-ballot example in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise&report=steps#balance) or [check all six candidates](../../03_Criteria/equal_and_opposite/README.md). A clear lead survives. An exact tie can still reach a separate five-star check.
 

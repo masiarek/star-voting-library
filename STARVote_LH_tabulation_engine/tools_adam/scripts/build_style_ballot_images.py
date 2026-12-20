@@ -48,7 +48,7 @@ LIMITS_IMG_DIR = REPO_ROOT / "01_STAR" / "01_Learn" / "properties_and_limits" / 
 CANDIDATES = ["Andre", "Blake", "Carmen", "David", "Ella"]
 
 # The six-candidate cast of the Test of Balance figure.
-BALANCE_CAST = ["Abby", "Ben", "Carmen", "DeAndre", "Eric", "Freya"]
+BALANCE_CAST = ["Abby", "Ben", "Carmen", "David", "Eric", "Freya"]
 
 
 class Ballot(NamedTuple):
@@ -225,7 +225,7 @@ BALLOTS.update({
 # and we name it up front instead.
 PR_IMG_DIR = REPO_ROOT / "03_STAR_PR" / "01_Learn" / "img"
 
-PR_CAST = ["Abby", "Ben", "Carmen", "DeAndre", "Eric"]
+PR_CAST = ["Abby", "Ben", "Carmen", "David", "Eric"]
 
 BALLOTS.update({
     "ballot_proportional_star": Ballot(
