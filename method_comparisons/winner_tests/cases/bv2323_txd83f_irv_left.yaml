@@ -1,0 +1,19 @@
+election_title: "BV2323 · RCV-IRV · left to right within ties · One tied ballot leaves the RCV-IRV winner unchanged"
+scenario_description: |-
+  Race 3 of 3 · Election Search · 5 synthetic voters · seeded order within ties · seed 42 · trial 99. STAR elects C over A 3–2. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores. With left-to-right ordering, RCV-IRV elects A.
+  RCV-IRV · left to right within ties. RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars. Winner A.
+  Live results: https://bettervoting.com/txd83f/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&model=seeded-stars&trial=99#replay
+bv_test_id: BV2323
+bv_election_id: txd83f
+bv_results_url: https://bettervoting.com/txd83f/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  2:B>C>A
+  1:A>B>C
+  1:A>C>B
+  1:C>A>B
+expected_winners: ["A"]
+
+# file: bv2323_txd83f_irv_left.yaml

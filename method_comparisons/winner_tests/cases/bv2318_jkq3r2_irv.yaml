@@ -1,0 +1,19 @@
+election_title: "BV2318 · RCV-IRV · distinct scores · A leads in stars, B wins both matchups"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 3. STAR elects A over C 3–2. RCV-IRV elects B.
+  RCV-IRV · distinct scores. Winner B.
+  Live results: https://bettervoting.com/jkq3r2/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=3#replay
+bv_test_id: BV2318
+bv_election_id: jkq3r2
+bv_results_url: https://bettervoting.com/jkq3r2/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:A>B>C
+  2:B>A>C
+  1:C>A>B
+  1:C>B>A
+expected_winners: ["B"]
+
+# file: bv2318_jkq3r2_irv.yaml

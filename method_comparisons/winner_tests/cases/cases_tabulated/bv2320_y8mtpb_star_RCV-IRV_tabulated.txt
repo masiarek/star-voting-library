@@ -1,0 +1,34 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2320 · STAR Voting · A has three first choices and misses the STAR runoff
+ Tabulating 5 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: A, B, C
+     2 ×   A > C      (3, 0, 2)
+     1 ×   B > C      (0, 4, 3)
+     1 ×   A > B > C      (3, 2, 1)
+     1 ×   B > C      (0, 5, 2)
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  3  Elected
+B                  2  Rejected
+C                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): A
+   Outside (2):        B, C
+   One member ⇒ A is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner A is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

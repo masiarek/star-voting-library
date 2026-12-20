@@ -8,6 +8,8 @@ Press **Play** to follow the count, or step through at your own pace. **Next exa
 
 <iframe title="Play the STAR scoring round, runoff and RCV-IRV transfers" src="https://masiarek.github.io/election-search/watch.html" loading="lazy" width="100%" height="740" style="border:0;display:block;border-radius:12px"></iframe>
 
+[BetterVoting · BV2318](https://bettervoting.com/jkq3r2/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2318_jkq3r2_tabulated.txt)
+
 [Open Trial 3 in Election Search](https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=3#replay) · [Full tabulation](https://masiarek.github.io/election-search/comparisons/strict-stars-3-5-3_tabulated.txt)
 
 ## Read the opening example
@@ -32,6 +34,10 @@ In this second election, C leads with 15 stars and beats each rival 3–2. Only 
 
 ![Five voters in Trial 8. STAR elects C over A, 3–2. C’s single first choice transfers to A, who wins RCV-IRV over B, 3–2.](https://masiarek.github.io/election-search/comparisons/strict-stars-3-5-8.svg)
 
+[BetterVoting · BV2319](https://bettervoting.com/hmb9bj/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2319_hmb9bj_tabulated.txt)
+
 [Play Trial 8](https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=8#replay) · [Full tabulation](https://masiarek.github.io/election-search/comparisons/strict-stars-3-5-8_tabulated.txt)
+
+[See all 14 reference elections](../../../method_comparisons/winner_tests/README.md) · [Compare seven STAR reporting styles](report_styles.html)
 
 The diagrams use Election Search’s Rust counts. The saved reports include the original scores, Larry Hastings’s independent STAR tabulation and every RCV-IRV round. [See all seven illustrated examples](https://masiarek.github.io/election-search/star-irv.html#standard-examples).

@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**678 election files** (555 single-winner, 123 multi-winner) across 18 method(s).
+**709 election files** (586 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 300 |
+| STAR | 314 |
 | RCV-IRV (Hare) | 56 |
 | Ranked Robin (RCV-RR / Copeland) | 107 |
 | Approval | 32 |
@@ -25,13 +25,13 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | APPROVAL_MULTI_WINNER | 13 |
 | BLOC STAR | 41 |
 | CAV | 1 |
-| IRV | 19 |
+| IRV | 36 |
 | PLURALITY | 40 |
 | RANGE | 4 |
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (300)
+## STAR  (314)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -334,6 +334,20 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`star_elects_a_covered_candidate_c4_b5`](../../method_comparisons/tournament_solutions/cases/cases_pages/star_elects_a_covered_candidate_c4_b5.md) | `method_comparisons/tournament_solutions/cases/` | 1 | STAR elects a covered candidate — five ballots, four cities → _Denver_ | [`.yaml`](../../method_comparisons/tournament_solutions/cases/star_elects_a_covered_candidate_c4_b5.yaml) |
 | [`vcl_c4_b9_score_vs_runoff`](../../method_comparisons/valuable_condorcet_loser/cases/cases_pages/vcl_c4_b9_score_vs_runoff.md) | `method_comparisons/valuable_condorcet_loser/cases/` | 1 | The valuable Condorcet loser — Score elects her, the runoff rejects her → _Ben_ | [`.yaml`](../../method_comparisons/valuable_condorcet_loser/cases/vcl_c4_b9_score_vs_runoff.yaml) |
 | [`wcl_c3_b5_star`](../../method_comparisons/weak_condorcet_loser/cases/cases_pages/wcl_c3_b5_star.md) | `method_comparisons/weak_condorcet_loser/cases/` | 1 | Weak Condorcet loser — STAR elects a candidate who beats nobody → _Ben_ | [`.yaml`](../../method_comparisons/weak_condorcet_loser/cases/wcl_c3_b5_star.yaml) |
+| [`bv2318_jkq3r2_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2318_jkq3r2_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2318 · STAR Voting · A leads in stars, B wins both matchups → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2318_jkq3r2_star.yaml) |
+| [`bv2319_hmb9bj_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2319_hmb9bj_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2319 · STAR Voting · C beats both rivals with one first choice → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2319_hmb9bj_star.yaml) |
+| [`bv2320_y8mtpb_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2320_y8mtpb_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2320 · STAR Voting · A has three first choices and misses the STAR runoff → _B_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2320_y8mtpb_star.yaml) |
+| [`bv2321_8w38g2_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2321_8w38g2_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2321 · STAR Voting · Three 3–2 victories form a cycle → _B_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2321_8w38g2_star.yaml) |
+| [`bv2322_qgbbk3_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2322_qgbbk3_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2322 · STAR Voting · One tied ballot changes the RCV-IRV winner → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2322_qgbbk3_star.yaml) |
+| [`bv2323_txd83f_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2323_txd83f_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2323 · STAR Voting · One tied ballot leaves the RCV-IRV winner unchanged → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2323_txd83f_star.yaml) |
+| [`bv2324_vbdjwp_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2324_vbdjwp_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2324 · STAR Voting · Two ties on two ballots give B a first-choice majority → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2324_vbdjwp_star.yaml) |
+| [`bv2325_kw384x_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2325_kw384x_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2325 · STAR Voting · A leads in stars and loses the runoff to C → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2325_kw384x_star.yaml) |
+| [`bv2326_vtbtpv_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2326_vtbtpv_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2326 · STAR Voting · Two voters prefer C and three score the finalists equally → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2326_vtbtpv_star.yaml) |
+| [`bv2327_89ycdc_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2327_89ycdc_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2327 · STAR Voting · Seven candidates share six possible star scores → _F_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2327_89ycdc_star.yaml) |
+| [`bv2328_t3md6d_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2328_t3md6d_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2328 · STAR Voting · Ten candidates and a majority from column order → _H_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2328_t3md6d_star.yaml) |
+| [`bv2329_mfrmc9_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2329_mfrmc9_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2329 · STAR Voting · Four candidates and three rounds of RCV-IRV → _D_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2329_mfrmc9_star.yaml) |
+| [`bv2330_dbtr8y_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2330_dbtr8y_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2330 · STAR Voting · A wins by strongest paths, B by STAR, C by RCV-IRV → _B_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2330_dbtr8y_star.yaml) |
+| [`bv2331_qb6m82_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2331_qb6m82_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2331 · STAR Voting · Reading a large field from A to Z → _T_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2331_qb6m82_star.yaml) |
 | [`zero_support_star`](../../method_comparisons/zero_support_election/cases/cases_pages/zero_support_star.md) | `method_comparisons/zero_support_election/cases/` | 1 | Zero support — nobody scored anybody (STAR) → _Ada_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/zero_support_star.yaml) |
 
 ## RCV-IRV (Hare)  (56)
@@ -707,7 +721,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 |------|--------|:------:|------------------|:--:|
 | [`cav_library_board_c3_b12`](../../06_Other/Combined_Approval/cases/cases_pages/cav_library_board_c3_b12.md) | `06_Other/Combined_Approval/cases/` | 1 | Library board by Combined Approval Voting — the newcomer nobody dislikes → _Cleo_ | [`.yaml`](../../06_Other/Combined_Approval/cases/cav_library_board_c3_b12.yaml) |
 
-## IRV  (19)
+## IRV  (36)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -730,6 +744,23 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2176_p8dp28_irv`](../../method_comparisons/postit_rcv_example/cases/cases_pages/bv2176_p8dp28_irv.md) | `method_comparisons/postit_rcv_example/cases/` | 1 | The Post-it RCV example (20 voters) — RCV-IRV: Purple wins the video's whiteboard count → _Purple_ | [`.yaml`](../../method_comparisons/postit_rcv_example/cases/bv2176_p8dp28_irv.yaml) |
 | [`bv2178_8kg698_irv`](../../method_comparisons/postit_rcv_example/cases/cases_pages/bv2178_8kg698_irv.md) | `method_comparisons/postit_rcv_example/cases/` | 1 | The Post-it switch, made real — RCV-IRV: Green eliminated, Blue 10, Purple 9 → _Blue_ | [`.yaml`](../../method_comparisons/postit_rcv_example/cases/bv2178_8kg698_irv.yaml) |
 | [`bv2170_pp2q4q_irv`](../../method_comparisons/symmetric_centrist_bv2170/cases/cases_pages/bv2170_pp2q4q_irv.md) | `method_comparisons/symmetric_centrist_bv2170/cases/` | 1 | Symmetric centrist (47/47/3/3) — RCV-IRV: the centrist is squeezed, the poles deadlock → _Avery_ | [`.yaml`](../../method_comparisons/symmetric_centrist_bv2170/cases/bv2170_pp2q4q_irv.yaml) |
+| [`bv2318_jkq3r2_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2318_jkq3r2_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2318 · RCV-IRV · distinct scores · A leads in stars, B wins both matchups → _B_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2318_jkq3r2_irv.yaml) |
+| [`bv2319_hmb9bj_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2319_hmb9bj_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2319 · RCV-IRV · distinct scores · C beats both rivals with one first choice → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2319_hmb9bj_irv.yaml) |
+| [`bv2320_y8mtpb_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2320_y8mtpb_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2320 · RCV-IRV · distinct scores · A has three first choices and misses the STAR runoff → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2320_y8mtpb_irv.yaml) |
+| [`bv2321_8w38g2_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2321_8w38g2_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2321 · RCV-IRV · distinct scores · Three 3–2 victories form a cycle → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2321_8w38g2_irv.yaml) |
+| [`bv2322_qgbbk3_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2322_qgbbk3_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2322 · RCV-IRV · seeded order within ties · One tied ballot changes the RCV-IRV winner → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2322_qgbbk3_irv.yaml) |
+| [`bv2322_qgbbk3_irv_left`](../../method_comparisons/winner_tests/cases/cases_pages/bv2322_qgbbk3_irv_left.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2322 · RCV-IRV · left to right within ties · One tied ballot changes the RCV-IRV winner → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2322_qgbbk3_irv_left.yaml) |
+| [`bv2323_txd83f_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2323_txd83f_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2323 · RCV-IRV · seeded order within ties · One tied ballot leaves the RCV-IRV winner unchanged → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2323_txd83f_irv.yaml) |
+| [`bv2323_txd83f_irv_left`](../../method_comparisons/winner_tests/cases/cases_pages/bv2323_txd83f_irv_left.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2323 · RCV-IRV · left to right within ties · One tied ballot leaves the RCV-IRV winner unchanged → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2323_txd83f_irv_left.yaml) |
+| [`bv2324_vbdjwp_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2324_vbdjwp_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2324 · RCV-IRV · seeded order within ties · Two ties on two ballots give B a first-choice majority → _B_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2324_vbdjwp_irv.yaml) |
+| [`bv2324_vbdjwp_irv_left`](../../method_comparisons/winner_tests/cases/cases_pages/bv2324_vbdjwp_irv_left.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2324 · RCV-IRV · left to right within ties · Two ties on two ballots give B a first-choice majority → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2324_vbdjwp_irv_left.yaml) |
+| [`bv2325_kw384x_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2325_kw384x_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2325 · RCV-IRV · distinct scores · A leads in stars and loses the runoff to C → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2325_kw384x_irv.yaml) |
+| [`bv2326_vtbtpv_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2326_vtbtpv_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2326 · RCV-IRV · left to right within ties · Two voters prefer C and three score the finalists equally → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2326_vtbtpv_irv.yaml) |
+| [`bv2327_89ycdc_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2327_89ycdc_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2327 · RCV-IRV · left to right within ties · Seven candidates share six possible star scores → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2327_89ycdc_irv.yaml) |
+| [`bv2328_t3md6d_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2328_t3md6d_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2328 · RCV-IRV · left to right within ties · Ten candidates and a majority from column order → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2328_t3md6d_irv.yaml) |
+| [`bv2329_mfrmc9_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2329_mfrmc9_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2329 · RCV-IRV · distinct scores · Four candidates and three rounds of RCV-IRV → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2329_mfrmc9_irv.yaml) |
+| [`bv2330_dbtr8y_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2330_dbtr8y_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2330 · RCV-IRV · distinct scores · A wins by strongest paths, B by STAR, C by RCV-IRV → _C_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2330_dbtr8y_irv.yaml) |
+| [`bv2331_qb6m82_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2331_qb6m82_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2331 · RCV-IRV · left to right within ties · Reading a large field from A to Z → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2331_qb6m82_irv.yaml) |
 
 ## PLURALITY  (40)
 

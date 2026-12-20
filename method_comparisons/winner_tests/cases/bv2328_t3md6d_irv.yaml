@@ -1,0 +1,20 @@
+election_title: "BV2328 · RCV-IRV · left to right within ties · Ten candidates and a majority from column order"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 37. STAR elects H over G 3–2. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores.
+  RCV-IRV · left to right within ties. RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars. Winner A.
+  Live results: https://bettervoting.com/t3md6d/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=10&voters=5&model=left-to-right&trial=37#replay
+bv_test_id: BV2328
+bv_election_id: t3md6d
+bv_results_url: https://bettervoting.com/t3md6d/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:A>B>D>G>E>H>F>I>J>C
+  1:A>C>H>E>G>D>B>F>I>J
+  1:A>G>J>B>I>H>D>E>F>C
+  1:F>I>H>C>E>G>J>A>B>D
+  1:I>H>J>G>C>D>E>A>B>F
+expected_winners: ["A"]
+
+# file: bv2328_t3md6d_irv.yaml

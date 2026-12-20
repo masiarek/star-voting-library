@@ -1,0 +1,18 @@
+election_title: "BV2326 · RCV-IRV · left to right within ties · Two voters prefer C and three score the finalists equally"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 6. STAR elects C over A 2–0 with 3 equal. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores.
+  RCV-IRV · left to right within ties. RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars. Winner A.
+  Live results: https://bettervoting.com/vtbtpv/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&model=left-to-right&trial=6#replay
+bv_test_id: BV2326
+bv_election_id: vtbtpv
+bv_results_url: https://bettervoting.com/vtbtpv/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:C>B>A
+  3:A>C>B
+  1:C>A>B
+expected_winners: ["A"]
+
+# file: bv2326_vtbtpv_irv.yaml

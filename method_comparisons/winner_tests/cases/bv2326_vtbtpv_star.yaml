@@ -1,0 +1,21 @@
+election_title: "BV2326 · STAR Voting · Two voters prefer C and three score the finalists equally"
+scenario_description: |-
+  Race 1 of 2 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 6. STAR elects C over A 2–0 with 3 equal. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores.
+  STAR Voting. Winner C.
+  Live results: https://bettervoting.com/vtbtpv/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&model=left-to-right&trial=6#replay
+bv_test_id: BV2326
+bv_election_id: vtbtpv
+bv_results_url: https://bettervoting.com/vtbtpv/results
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  0,3,4
+  2,1,2
+  3,0,4
+  4,2,4
+  5,3,5
+expected_winners: ["C"]
+
+# file: bv2326_vtbtpv_star.yaml

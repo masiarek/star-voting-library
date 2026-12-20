@@ -1,0 +1,23 @@
+election_title: "BV2329 · RCV-IRV · distinct scores · Four candidates and three rounds of RCV-IRV"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 9 synthetic voters · distinct scores · seed 42 · trial 8. STAR elects D over B 5–4. RCV-IRV elects A.
+  RCV-IRV · distinct scores. Winner A.
+  Live results: https://bettervoting.com/mfrmc9/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=4&voters=9&trial=8#replay
+bv_test_id: BV2329
+bv_election_id: mfrmc9
+bv_results_url: https://bettervoting.com/mfrmc9/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  2:D>B>C>A
+  1:D>C>A>B
+  1:A>C>B>D
+  1:B>A>C>D
+  1:C>A>B>D
+  1:C>B>A>D
+  1:A>D>B>C
+  1:D>B>A>C
+expected_winners: ["A"]
+
+# file: bv2329_mfrmc9_irv.yaml

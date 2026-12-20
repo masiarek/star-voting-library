@@ -1,0 +1,80 @@
+======================================================================
+SOURCE FILE:     bv2318_jkq3r2_irv.yaml
+TABULATED FILE:  bv2318_jkq3r2_irv_tabulated.txt
+======================================================================
+
+election_title: "BV2318 · RCV-IRV · distinct scores · A leads in stars, B wins both matchups"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 3. STAR elects A over C 3–2. RCV-IRV elects B.
+  RCV-IRV · distinct scores. Winner B.
+  Live results: https://bettervoting.com/jkq3r2/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=3#replay
+bv_test_id: BV2318
+bv_election_id: jkq3r2
+bv_results_url: https://bettervoting.com/jkq3r2/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:A>B>C
+  2:B>A>C
+  1:C>A>B
+  1:C>B>A
+expected_winners: ["B"]
+
+# file: bv2318_jkq3r2_irv.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2318 · RCV-IRV · distinct scores · A leads in stars, B wins both matchups
+ Tabulating 5 ballots (ranked ballots).
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+B                  2  Hopeful
+C                  2  Hopeful
+A                  1  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+B                  3  Elected
+C                  2  Rejected
+A                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  B
+
+--- Transfers and inactive ballots (what the round tables leave out) ---
+The tables above give each candidate's round total but not where a
+transferred vote came FROM, nor how many ballots stopped counting.
+Both are recomputed from the ballots, using the eliminations the
+count above actually made.
+
+ROUND 1 — 5 of 5 ballots still active; majority = 3
+   A eliminated with 1:
+      → B                         1
+
+FINAL ROUND — 5 of 5 ballots still active; majority = 3
+   B                         3  (60.0% of the still-active)  ← elected
+   C                         2  (40.0% of the still-active)
+   Never exhausted, never transferred:
+      2 ballots held by C carried a lower ranking that was never read
+      (the count stopped here, so those preferences did nothing).
+
+Inactive ballots at the final round: 0 of 5 (0.0%).
+   B's 3 is a majority of the 5 still active AND of all 5 cast (60.0%).
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): B
+   Outside (2):        A, C
+   One member ⇒ B is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner B is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

@@ -1,0 +1,21 @@
+election_title: "BV2319 · STAR Voting · C beats both rivals with one first choice"
+scenario_description: |-
+  Race 1 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 8. STAR elects C over A 3–2. RCV-IRV elects A.
+  STAR Voting. Winner C.
+  Live results: https://bettervoting.com/hmb9bj/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=8#replay
+bv_test_id: BV2319
+bv_election_id: hmb9bj
+bv_results_url: https://bettervoting.com/hmb9bj/results
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  0,3,1
+  2,0,5
+  1,4,2
+  5,2,3
+  5,3,4
+expected_winners: ["C"]
+
+# file: bv2319_hmb9bj_star.yaml

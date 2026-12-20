@@ -42,15 +42,12 @@ only what is BV-specific, so non-BV sessions don't pay for it.
   tabulatable `…_<bvid>.yaml`, and the frozen `…_<bvid>_bv_export.json`. Filenames carry
   the order/meaning; the BV id lives on the images, in the filename suffix, and in the
   YAML (`election_description` + the results URL).
-- **Case-file naming.** Two accepted forms; the **bvid is the load-bearing id**
-  (unique, stable, traceable by construction — no assignment step needed):
+- **Case-file naming.** Preserve historical filenames. New curated examples use a BV number and the BetterVoting election ID:
   - **If the election already has a sheet Test ID** (e.g. the older QA rows —
     `bv95a`, `bv130`, `bv1525`), lead with it: `bv<testid>_<bvid>_<descriptor>`
     (e.g. `bv95a_9m6rxr_favorite_survives.yaml`). It sorts with the (retained) QA
     sheet and is findable by ID.
-  - **Otherwise (a fresh case with no pre-assigned Test ID)** — DON'T stop to
-    assign one; lead with the bvid: `b<bvid>_<descriptor>` (e.g.
-    `b26khr3_nota_wins`). The auto-generated repo registry indexes it either way.
+  - **For new reference elections**, first check the sheet, existing ballots and local creation records. Reuse an exact match. For a new election, take the next free BV number from the creation tool, check the sheet for conflicts and use `bv<testid>_<bvid>_<descriptor>` throughout. Ordinary transient simulation trials need no public election.
   - **LH-only** reference (no BV election) → omit the bvid segment, descriptive name.
   - **One election backing SEVERAL cases (a multirace set) → STILL prefix every
     file** (settled 2026-08-05, after it was briefly gotten wrong). The tempting
@@ -138,12 +135,7 @@ only what is BV-specific, so non-BV sessions don't pay for it.
   page / yaml). **The repo registry is canonical for tabulation cases** — the
   `.yaml` (source of truth) + `.md` (writeup) + the auto-generated
   `BV_registry.md` / `bv_cases.csv`. Regenerate it when adding a BV case.
-  **No Google-Sheet sync is required for tabulation cases** (decided 2026-07 —
-  the auto-registry already does the sheet's job at zero manual cost, and the bvid
-  is the case id so there's no Test-ID to assign). The Google Sheet is retained
-  **only** for the *extraordinary* non-tabulation QA that has no YAML home — UI,
-  roles, archive, casting, "delete a race," video walkthroughs, pass/fail — which
-  Adam maintains by hand when he wants to.
+  **For curated elections also update Adam’s [BetterVoting sheet](https://docs.google.com/spreadsheets/d/1EXQsABY2qEu8kKQJGQdyQHn-C89hbCnNqZoGxKXZJNE/edit?gid=0#gid=0).** Keep one row per election, including all races. Preserve existing notes and check for duplicate numbers and results URLs before writing. Record the results, lesson, input and full report links and verify the saved row. If access fails, report the pending row.
 - **Creating BetterVoting elections — DON'T do it by hand.** No need to click
   through the BV builder UI (it's slow and fiddly). Use
   `STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.py` — a
@@ -311,9 +303,7 @@ The loop that's working well (**Adam** = human, **AI** = assistant):
    repo named `YAML` — that would sever the redirects.)
 9. **Registry regenerates itself** (AI). `build_bv_registry.py` writes
    `BV_registry.md` + `bv_cases.csv` from the case's `bv_*` fields — that's the
-   canonical tracker. **No Google-Sheet update is required for tabulation cases**
-   (decided 2026-07). Only ding Adam to touch the sheet for an *extraordinary*
-   non-tabulation QA case (UI / roles / archive / casting / video) that has no YAML.
+   Library index. For curated references, verify the matching spreadsheet row as described above. Regenerating the registry does not write to the sheet.
 
 **LH-only cases** (no BetterVoting election — e.g. a reproduction of a Larry
 `starvote` test file) skip steps 3–4 and the `<bvid>` filename segment; everything

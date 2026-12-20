@@ -1,0 +1,53 @@
+======================================================================
+SOURCE FILE:     bv2324_vbdjwp_irv.yaml
+TABULATED FILE:  bv2324_vbdjwp_irv_tabulated.txt
+======================================================================
+
+election_title: "BV2324 · RCV-IRV · seeded order within ties · Two ties on two ballots give B a first-choice majority"
+scenario_description: |-
+  Race 2 of 3 · Election Search · 5 synthetic voters · seeded order within ties · seed 42 · trial 16. STAR elects A over B 2–1 with 2 equal. RCV-IRV elects B. Only the ranked ballot uses an assumed order for equal scores. With left-to-right ordering, RCV-IRV elects A.
+  RCV-IRV · seeded order within ties. RCV-IRV uses seeded order within ties. The rankings include all candidates, including those with zero stars. Winner B.
+  Live results: https://bettervoting.com/vbdjwp/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&model=seeded-stars&trial=16#replay
+bv_test_id: BV2324
+bv_election_id: vbdjwp
+bv_results_url: https://bettervoting.com/vbdjwp/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  1:B>C>A
+  2:B>A>C
+  1:C>A>B
+  1:A>B>C
+expected_winners: ["B"]
+
+# file: bv2324_vbdjwp_irv.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2324 · RCV-IRV · seeded order within ties · Two ties on two ballots give B a first-choice majority
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+B                  3  Elected
+A                  1  Rejected
+C                  1  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  B
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): B
+   Outside (2):        C, A
+   One member ⇒ B is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner B is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

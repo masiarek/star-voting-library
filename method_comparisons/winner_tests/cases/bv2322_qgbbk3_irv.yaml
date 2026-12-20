@@ -1,0 +1,18 @@
+election_title: "BV2322 · RCV-IRV · seeded order within ties · One tied ballot changes the RCV-IRV winner"
+scenario_description: |-
+  Race 2 of 3 · Election Search · 5 synthetic voters · seeded order within ties · seed 42 · trial 116. STAR elects A over B 3–2. RCV-IRV elects C. Only the ranked ballot uses an assumed order for equal scores. With left-to-right ordering, RCV-IRV elects A.
+  RCV-IRV · seeded order within ties. RCV-IRV uses seeded order within ties. The rankings include all candidates, including those with zero stars. Winner C.
+  Live results: https://bettervoting.com/qgbbk3/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&model=seeded-stars&trial=116#replay
+bv_test_id: BV2322
+bv_election_id: qgbbk3
+bv_results_url: https://bettervoting.com/qgbbk3/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  2:B>A>C
+  2:C>A>B
+  1:A>C>B
+expected_winners: ["C"]
+
+# file: bv2322_qgbbk3_irv.yaml

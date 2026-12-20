@@ -1,0 +1,27 @@
+election_title: "BV2330 · STAR Voting · A wins by strongest paths, B by STAR, C by RCV-IRV"
+scenario_description: |-
+  Race 1 of 2 · Election Search · 11 synthetic voters · distinct scores · seed 42 · trial 1274. STAR elects B over A 6–5. RCV-IRV elects C.
+  STAR Voting. Winner B.
+  Live results: https://bettervoting.com/dbtr8y/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=11&trial=1274#replay
+bv_test_id: BV2330
+bv_election_id: dbtr8y
+bv_results_url: https://bettervoting.com/dbtr8y/results
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  1,2,4
+  1,5,0
+  4,0,1
+  4,3,5
+  4,2,3
+  3,4,1
+  5,2,3
+  2,3,4
+  2,0,4
+  4,5,2
+  1,4,0
+expected_winners: ["B"]
+
+# file: bv2330_dbtr8y_star.yaml

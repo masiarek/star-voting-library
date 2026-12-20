@@ -1,0 +1,105 @@
+======================================================================
+SOURCE FILE:     bv2326_vtbtpv_star.yaml
+TABULATED FILE:  bv2326_vtbtpv_star_tabulated.txt
+======================================================================
+
+election_title: "BV2326 · STAR Voting · Two voters prefer C and three score the finalists equally"
+scenario_description: |-
+  Race 1 of 2 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 6. STAR elects C over A 2–0 with 3 equal. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores.
+  STAR Voting. Winner C.
+  Live results: https://bettervoting.com/vtbtpv/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&model=left-to-right&trial=6#replay
+bv_test_id: BV2326
+bv_election_id: vtbtpv
+bv_results_url: https://bettervoting.com/vtbtpv/results
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  0,3,4
+  2,1,2
+  3,0,4
+  4,2,4
+  5,3,5
+expected_winners: ["C"]
+
+# file: bv2326_vtbtpv_star.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2326 · STAR Voting · Two voters prefer C and three score the finalists equally ===
+  Race 1 of 2 · Election Search · 5 synthetic voters · left to right within ties · seed 42 · trial 6. STAR elects C over A 2–0 with 3 equal. RCV-IRV elects A. Only the ranked ballot uses an assumed order for equal scores.
+  STAR Voting. Winner C.
+  Live results: https://bettervoting.com/vtbtpv/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&model=left-to-right&trial=6#replay
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |    * A     |     B     |   * C     |
+-----------------------------------------------------
+         * A > |    ---     |4 - 0 - 1  |0 - 3 - 2  |
+           B > | 1 - 0 - 4  |   ---     |0 - 0 - 5  |
+         * C > | 2 - 3 - 0  |5 - 0 - 0  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: C — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: B — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = C
+  Choose-One (Plurality) = A   (differs from STAR)
+  RCV-IRV                = A   (differs from STAR)
+  Note: 3 of 5 ballots (60%) had equal non-zero scores, so their ranks were
+        decided by candidate priority order. The RCV-IRV result may be an
+        artifact of score-to-rank tie-breaking rather than a deep
+        difference.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+  Full round-by-round reports (generated for review):
+  RCV-IRV rounds: cases_tabulated/bv2326_vtbtpv_star_RCV-IRV_tabulated.txt
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+A,B,C
+0,3,4
+2,1,2
+3,0,4
+4,2,4
+5,3,5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          1  1  1  1  0  1  |    14   2.8
+B          0  0  2  1  1  1  |     9   1.8
+C          1  3  0  1  0  0  |    19   3.8
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   C             -- 19 -- First place
+   A             -- 14 -- Second place
+   B             --  9
+ C and A advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   C             -- 2 -- First place
+   A             -- 0
+   Equal Support -- 3
+ C wins.
+   Runoff math:
+     5  ballots cast
+   − 3  Equal Support (no preference between the two finalists)
+     ─
+     2  voters with a preference  (majority = 2)
+           C 2 (100%)  ·  A 0 (0%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ C

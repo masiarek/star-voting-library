@@ -1,0 +1,21 @@
+election_title: "BV2320 · STAR Voting · A has three first choices and misses the STAR runoff"
+scenario_description: |-
+  Race 1 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 182. STAR elects B over C 3–2. RCV-IRV elects A.
+  STAR Voting. Winner B.
+  Live results: https://bettervoting.com/y8mtpb/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=182#replay
+bv_test_id: BV2320
+bv_election_id: y8mtpb
+bv_results_url: https://bettervoting.com/y8mtpb/results
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  3,0,2
+  0,4,3
+  3,2,1
+  0,5,2
+  3,0,2
+expected_winners: ["B"]
+
+# file: bv2320_y8mtpb_star.yaml

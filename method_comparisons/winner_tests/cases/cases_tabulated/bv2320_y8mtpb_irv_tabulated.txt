@@ -1,0 +1,52 @@
+======================================================================
+SOURCE FILE:     bv2320_y8mtpb_irv.yaml
+TABULATED FILE:  bv2320_y8mtpb_irv_tabulated.txt
+======================================================================
+
+election_title: "BV2320 · RCV-IRV · distinct scores · A has three first choices and misses the STAR runoff"
+scenario_description: |-
+  Race 2 of 2 · Election Search · 5 synthetic voters · distinct scores · seed 42 · trial 182. STAR elects B over C 3–2. RCV-IRV elects A.
+  RCV-IRV · distinct scores. Winner A.
+  Live results: https://bettervoting.com/y8mtpb/results
+  Replay: https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=182#replay
+bv_test_id: BV2320
+bv_election_id: y8mtpb
+bv_results_url: https://bettervoting.com/y8mtpb/results
+voting_method: IRV
+num_winners: 1
+ballots: |-
+  2:A>C>B
+  2:B>C>A
+  1:A>B>C
+expected_winners: ["A"]
+
+# file: bv2320_y8mtpb_irv.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2320 · RCV-IRV · distinct scores · A has three first choices and misses the STAR runoff
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  3  Elected
+B                  2  Rejected
+C                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): A
+   Outside (2):        C, B
+   One member ⇒ A is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner A is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md
