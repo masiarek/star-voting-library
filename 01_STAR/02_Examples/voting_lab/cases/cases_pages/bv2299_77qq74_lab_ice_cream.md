@@ -32,6 +32,10 @@ Vanilla,Chocolate,Mint
 
 ## What the engine says
 
+<img src="../img/bv2299_77qq74_lab_ice_cream_star.svg" width="380" alt="STAR. Total stars Vanilla 15, Chocolate 18, Mint 6. Chocolate and Vanilla advance. Runoff Chocolate 2, Vanilla 3, equal support 0. Vanilla wins.">
+
+*The STAR card. Total stars for each candidate, split into one piece per ballot; then one tile per ballot in the automatic runoff, with each finalist's count and share of the voters who had a preference.*
+
 The count, step by step — the rounds and how the winner is reached:
 
 <!-- --8<-- [start:report] -->

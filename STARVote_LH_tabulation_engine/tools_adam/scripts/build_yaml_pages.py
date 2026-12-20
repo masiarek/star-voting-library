@@ -200,6 +200,32 @@ _ART_RE = re.compile(r"_ballot_(\d+)\.png$")
 # The report says how many votes each candidate had in each round; only the
 # picture says where a transferred vote came FROM, which is the whole argument
 # on every page about center squeeze or exhausted ballots.
+# The STAR card: the one STAR picture, shared with Election Search (issue #18).
+# If `<yaml dir>/img/<stem>_star.svg` exists it heads the results section. Draw it
+# from an election-search checkout with
+#
+#     node tools/star_card.mjs <case.yaml> <yaml dir>/img/<stem>_star.svg
+#
+# Every number is printed on the card (nothing on hover), and its <title> lists
+# them all, so it doubles as the alt text.
+def _star_card(yaml_path, page_dir):
+    """`[lines]` embedding a case's STAR card, or None if it has no card."""
+    stem = os.path.splitext(os.path.basename(yaml_path))[0]
+    svg = os.path.join(os.path.dirname(yaml_path), "img", stem + "_star.svg")
+    if not os.path.exists(svg):
+        return None
+    rel = os.path.relpath(svg, page_dir).replace(os.sep, "/")
+    with open(svg, encoding="utf-8") as f:
+        title = re.search(r"<title>(.*?)</title>", f.read(), re.S)
+    alt = title.group(1).strip() if title else "STAR result card"
+    return [f'<img src="{_esc_attr(rel)}" width="380" alt="{_esc_attr(alt)}">',
+            "",
+            "*The STAR card. Total stars for each candidate, split into one piece per "
+            "ballot; then one tile per ballot in the automatic runoff, with each "
+            "finalist's count and share of the voters who had a preference.*",
+            ""]
+
+
 def _sankey_art(yaml_path, page_dir):
     """`[lines]` embedding a case's Sankey, or None if it has no art."""
     stem = os.path.splitext(os.path.basename(yaml_path))[0]
@@ -733,6 +759,9 @@ def render(yaml_path, siblings):
     report = _mirror_report(yaml_path)
     L.append("## What the engine says")
     L.append("")
+    card = _star_card(yaml_path, page_dir)
+    if card:
+        L += card
     sankey = _sankey_art(yaml_path, page_dir)
     if sankey:
         L += sankey

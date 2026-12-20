@@ -65,8 +65,8 @@ ROUND 1                     ROUND 2                     FINAL RESULT
 Carmen   14  Hopeful        Carmen   19  Hopeful        Carmen   26  Elected
 Andre    10  Hopeful        Andre    10  Hopeful        Andre    10  Rejected
 Blake     9  Hopeful        Blake     9  Hopeful        Blake     9  Rejected
-Dana      7  Hopeful        Dana      7  Rejected        Dana      0  Rejected
-Evan      5  Rejected        Evan      0  Rejected        Evan      0  Rejected
+Dana      7  Hopeful        Dana      7  Rejected       Dana      0  Rejected
+Evan      5  Rejected       Evan      0  Rejected       Evan      0  Rejected
 ```
 
 - **Round 1:** nobody has a majority (needs 23 of 45). Evan is lowest → eliminated. His 5 ballots' next choice is Carmen → **Carmen 14 → 19.**
