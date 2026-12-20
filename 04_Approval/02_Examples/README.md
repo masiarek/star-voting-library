@@ -20,6 +20,23 @@ The Lab uses recorded draw orders for the six published examples. Meeting uses c
 
 **Approval** keeps both marks. Clear Chocolate and Vanilla should stay selected. **Choose-One** replaces Chocolate with Vanilla. The middle image previews [BetterVoting issue #1755](https://github.com/Equal-Vote/bettervoting/issues/1755) using a local style change. All three images show what happens after the same two clicks.
 
+### As-Is
+
+The whole Approval ballot as BetterVoting shows it today, with Vanilla and Strawberry selected. The first bullet asks for one favorite. The second allows as many as you like.
+
+<img src="cases/img/h78yqh_as_is.png" width="480" alt="BV2342 Approval ballot today. Instructions: Fill in the bubble next to your favorite. You can select as many candidates as you like. Chocolate has an empty oval; Vanilla and Strawberry have filled ovals. Footer: The candidate with the most votes wins.">
+
+### To-Be
+
+The same ballot and the same two choices, with the changes proposed for [BetterVoting #1755](https://github.com/Equal-Vote/bettervoting/issues/1755). Yellow marks the new wording.
+
+<img src="cases/img/h78yqh_to_be.png" width="480" alt="BV2342 Approval ballot as proposed. Instructions: Select the box next to each candidate you approve of. You can select as many candidates as you like. Chocolate has an empty square; Vanilla and Strawberry have filled squares. Footer: The candidate with the most approvals wins.">
+
+- **Squares, not ovals.** Each mark already works as a checkbox, and screen readers announce it as one (`role="checkbox"`). The square shows it, like the paper Approval ballot in the issue. A selected box fills in black, as the other BetterVoting ballots do.
+- **No "favorite".** "Fill in the bubble next to your favorite" is the Choose-One instruction. It becomes "Select the box next to each candidate you approve of", which agrees with the second bullet. The Spanish, Polish and Portuguese text has the same "favorite" line.
+- **"Most approvals", not "most votes".** The footer names what is counted. The multi-winner footer gets the same change and a grammar fix: "The 3 candidates with the most approvals win" (today: "most votes wins").
+- **Nothing else moves.** The title, the "I have read the instructions" box, the row shading and the "Learn more" link stay as they are.
+
 ### Count the three starting ballots
 
 Two friends approve of Chocolate and Vanilla. The third approves of Vanilla and Strawberry. Vanilla has **3 of 3 voters**, even though there are six marks. When asked for just one favorite, two friends pick Chocolate and one picks Vanilla.
