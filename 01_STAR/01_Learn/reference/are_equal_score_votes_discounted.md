@@ -19,13 +19,11 @@ Two details make this concrete:
 - **One label, two honest opposites inside it.** Some Equal Support voters scored *both* finalists high ("I'd be glad with either"); some scored *both* low ("I wanted neither of these two"). Either way it is no preference *between these two* — and either way the ballot was counted in full in the Scoring Round that chose them. On a results pie, Equal Support is the thin slice that makes the finalists' shares add to a bit under 100% — present voters, not missing ones.
 - **The ballot instruction says exactly this.** *"Equal scores indicate no preference"* is a statement about the **runoff**. In the Scoring Round, those scores counted at full weight.
 
-## The key contrast: a declared tie is not a lost voice
+## What information does the ballot give us? { #the-key-contrast-a-declared-tie-is-not-a-lost-voice }
 
-The sharpest way to see why "discounted" fails is to compare the thing critics never call discounted. In RCV-IRV, if your ballot doesn't rank the two finalists — you ran out of rankings, or the ballot only allowed three — it is **exhausted**: set aside because the system *doesn't know* what you think about A versus B. A STAR equal-score ballot is the opposite: the system knows *exactly* what you think about A versus B, because you told it — they're equal.
+If a voter gives both finalists the same score, the ballot expresses no preference between them on that scale. Both scores contributed to the totals. In the automatic runoff the ballot adds one to equal support and zero votes to either finalist. We cannot infer the voter’s private feelings from that mark.
 
-> **In RCV-IRV, an exhausted ballot is a voter who lost their voice. In STAR, an equal-score ballot is a voter who declared a tie.**
-
-One is missing data; the other is present data that happens to be neutral. Treating "I am equally happy with either winner" as a *failure to be counted* is the part of the criticism that doesn't survive contact. The full taxonomy of what "exhausted" hides is its own page: [exhausted ballots, untangled](../../../06_Other/RCV_IRV/concepts/exhausted_ballots_301.md).
+In [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md), a ballot can exhaust if it contains no usable choice still in contention. A ballot that counts for the losing finalist remains active. [Compare the two cases](../../../06_Other/RCV_IRV/concepts/exhausted_ballots_301.md).
 
 ## Proof they're counted: an election where equal-score ballots pick the finalists
 
@@ -79,21 +77,13 @@ There is one version of this criticism that is legitimate, and pretending otherw
 
 That is a fair, objective criticism of *cardinal ballots with few levels* — a self-inflicted discount the scale makes easy. The practical answer is voter education, and it's one sentence: **show the gap you feel between the front-runners — if you like A more, give A the 5 and B a 4.** Your 4 still supports B strongly in the Scoring Round, and your preference now counts in the runoff. (STAR's design rewards exactly this honesty; see [the ways to fill out a STAR ballot](../voting_styles/README.md).)
 
-## The asymmetry: compare it to how ranked-IRV ballots get wasted
+## What happens to backup rankings? { #the-asymmetry-compare-it-to-how-ranked-irv-ballots-get-wasted }
 
-Does the concession mean STAR "wastes" votes just like the thing it criticizes? No — the two failure modes are not symmetric. A STAR equal-score ballot is *voluntary neutrality*; the worst case is a voter who maxed out two candidates they both love. RCV-IRV's wasted votes are *involuntary*, and they hit voters who had explicit preferences:
-
-- **Voided ballots** — equal or skipped rankings can spoil the whole ballot, and that error rate falls hardest on the voters with the least support navigating the format.
-- **Favorite in the final, and loses** — if your favorite reaches the last round and loses, your backup rankings are never read at all.
-- **Your next choice is already gone** — by the time your vote is ready to transfer, the candidate it would have gone to may already be eliminated.
-
-In every one of those cases the voter *supplied* a preference and the count never used it. So the debate move is: concede the equal-score mechanic, then ask the critic to account for those. See [exhausted ballots, untangled](../../../06_Other/RCV_IRV/concepts/exhausted_ballots_301.md) and [Why STAR Voting](../../../07_Concepts/topics/Why_STAR_Voting.md) (usability / exhausted ballots).
+If the second choice is already out, RCV-IRV can transfer the ballot to a surviving third choice. A complete valid ranking stays active. If a voter fills every space on a limited ballot and all listed names leave, the ballot can run out. The [four ballot histories](https://masiarek.github.io/rcv-irv-library/exhaustion.html) separate these outcomes.
 
 ## The takeaway
 
-An equal-score ballot isn't a discounted vote — it's a voter who said, in their own hand, that they're equally happy with either finalist. It was counted in full in the round that picked the finalists, and it stayed neutral in the one contest it had no stake in. And if you *do* have a preference, STAR rewards you for showing it — so show it.
-
----
+Report both finalists’ counts, the number of equal scores, and the denominator behind each percentage. This tells readers how many ballots contributed stars and how many expressed a preference between the finalists.
 
 ## Where this fits in the teaching
 
