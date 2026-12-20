@@ -6,6 +6,12 @@
 
 This folder is a **hub**: short, reporting-focused pages that link out to the canonical deep-dives rather than restate them.
 
+## One result, every number printed
+
+[![STAR. Total stars Vanilla 15, Chocolate 18, Mint 6. Chocolate and Vanilla advance. Runoff Chocolate 2, Vanilla 3, equal support 0. Vanilla wins.](../../02_Examples/voting_lab/cases/img/bv2299_77qq74_lab_ice_cream_star.svg)](../../02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md)
+
+**Chocolate leads on stars, Vanilla wins the runoff.** The bars add up each candidate's stars, one piece per ballot: Chocolate 18, Vanilla 15, Mint 6. The top two go to the automatic runoff, where each ballot is one tile for the finalist it scored higher. Three ballots prefer Vanilla, so Vanilla wins 3–2, with 60% of the voters who had a preference. This STAR card is the one picture the Library and [Election Search](https://masiarek.github.io/election-search/) share. Every count is printed on it, so nothing waits behind a hover or a different view. [Open the ice cream case](../../02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md).
+
 [Watch five ballots elect two winners](visual_replay.md). Play the scoring round and runoff, then follow the same voters through [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md). See why the candidate with the most stars can lose a head-to-head comparison.
 
 ---

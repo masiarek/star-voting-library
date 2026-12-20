@@ -56,25 +56,25 @@ Three cells of the harness are controls rather than results, and they are printe
 model       C     V   CW ex | method        sincere    held    paid  backfired   bloc
 -------------------------------------------------------------------------------------
 spatial1d   5   101   98.4% | RankedRobin    100.0%   39.0%   61.0%       0.0%   39%
-                           | STAR            83.9%   15.5%   68.7%       0.0%   39%
-                           | Score           72.6%    6.0%   66.6%       0.0%   35%
-                           | Approval        66.2%   16.1%   50.1%       0.0%   40%
-                           | RCV-IRV         65.5%   47.1%   18.7%       0.0%   40%
-                           | Plurality       44.0%   44.0%    0.0%       0.0%     —  (control)
+                            | STAR            83.9%   15.5%   68.7%       0.0%   39%
+                            | Score           72.6%    6.0%   66.6%       0.0%   35%
+                            | Approval        66.2%   16.1%   50.1%       0.0%   40%
+                            | RCV-IRV         65.5%   47.1%   18.7%       0.0%   40%
+                            | Plurality       44.0%   44.0%    0.0%       0.0%     —  (control)
 
 spatial2d   5   101   99.1% | RankedRobin    100.0%   37.4%   62.6%       0.0%   38%
-                           | STAR            92.7%   27.5%   65.2%       0.0%   39%
-                           | Score           85.5%   11.9%   73.6%       0.0%   36%
-                           | Approval        80.9%   31.6%   49.3%       0.0%   39%
-                           | RCV-IRV         84.3%   49.0%   35.4%       0.0%   35%
-                           | Plurality       62.0%   62.0%    0.0%       0.0%     —  (control)
+                            | STAR            92.7%   27.5%   65.2%       0.0%   39%
+                            | Score           85.5%   11.9%   73.6%       0.0%   36%
+                            | Approval        80.9%   31.6%   49.3%       0.0%   39%
+                            | RCV-IRV         84.3%   49.0%   35.4%       0.0%   35%
+                            | Plurality       62.0%   62.0%    0.0%       0.0%     —  (control)
 
 faction2d   5   101   96.9% | RankedRobin    100.0%   65.7%   34.3%       0.0%   37%
-                           | STAR            94.5%   47.3%   47.2%       0.0%   39%
-                           | Score           83.5%   26.1%   57.5%       0.0%   34%
-                           | Approval        79.9%   44.8%   35.2%       0.0%   37%
-                           | RCV-IRV         85.6%   71.4%   14.2%       0.0%   35%
-                           | Plurality       73.5%   73.5%    0.0%       0.0%     —  (control)
+                            | STAR            94.5%   47.3%   47.2%       0.0%   39%
+                            | Score           83.5%   26.1%   57.5%       0.0%   34%
+                            | Approval        79.9%   44.8%   35.2%       0.0%   37%
+                            | RCV-IRV         85.6%   71.4%   14.2%       0.0%   35%
+                            | Plurality       73.5%   73.5%    0.0%       0.0%     —  (control)
 ```
 
 Reproduce with:
@@ -179,11 +179,11 @@ Running the other strategy — a bloc consolidating behind a challenger rather t
 model       C     V   CW ex | method        sincere    held    paid  backfired   bloc
 -------------------------------------------------------------------------------------
 noise       5   101   76.1% | RankedRobin    100.0%  100.0%    0.0%       0.0%     —
-                           | STAR            83.8%   38.1%   59.9%       0.0%   48%
-                           | Score            75.8%    3.4%   96.5%       0.0%   46%
-                           | Approval        64.6%    2.0%   98.0%       0.0%   45%
-                           | RCV-IRV         90.9%   91.0%    0.1%       0.0%   46%
-                           | Plurality       60.9%    0.0%  100.0%       0.0%   44%
+                            | STAR            83.8%   38.1%   59.9%       0.0%   48%
+                            | Score           75.8%    3.4%   96.5%       0.0%   46%
+                            | Approval        64.6%    2.0%   98.0%       0.0%   45%
+                            | RCV-IRV         90.9%   91.0%    0.1%       0.0%   46%
+                            | Plurality       60.9%    0.0%  100.0%       0.0%   44%
 ```
 
 **Ranked Robin holds 100.0% because it must.** The bloc already preferred the challenger to the CW, so raising the challenger to the top of their ballots changes no pairwise comparison between those two — the CW still beats the challenger, and still beats everyone else, so the Condorcet winner is unchanged and Copeland still elects them. **RCV-IRV holds ~91% for a related reason:** IRV's final round is itself a pairwise comparison, and a Condorcet winner who reaches it wins it. Consolidating behind a challenger delivers the challenger *to* that final round, where they lose.

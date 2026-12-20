@@ -273,7 +273,7 @@ def sweep(rng, trials, cutoff, models, cands, voters, strategy, objective):
                 for i, m in enumerate(METHODS):
                     r = res[m]
                     lead = (f"{model:<10}{C:>3}{V:>6} {cw_rate*100:6.1f}%" if i == 0
-                            else " " * 26)
+                            else " " * 27)   # the first row's lead is 27 wide
                     flag = "  (control: burial cannot reach it)" \
                         if strategy == "burial" and m in BURIAL_INERT else ""
                     bloc = "     —" if np.isnan(r["bloc"]) else f"{r['bloc']*100:5.0f}%"
