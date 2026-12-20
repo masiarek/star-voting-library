@@ -1,10 +1,12 @@
-# IRV Is Not Summable — Every Ballot Must Be Counted Centrally
+<a id="irv-is-not-summable-every-ballot-must-be-counted-centrally"></a>
 
-**One line:** **RCV-IRV cannot be tallied by adding up precinct totals.** Because the winner depends on the *elimination order*, and the elimination order depends on every ballot, you need the **full ballot set in one place** to run the count.
+# RCV-IRV and summability across precincts
+
+**First-choice totals add across precincts. They tell us who is last in round one.** Later transfers require the rankings or more information from the precincts.
 
 > **Applies to:** **all** sequential-elimination variants — [Hare](RCV-IRV-Hare.md), [BTR](variants/RCV-IRV-BTR.md), [Coombs](variants/RCV-IRV-Coombs.md), [Baldwin/Nanson](variants/RCV-IRV-Baldwin-Nanson.md), and STV — since every one of them depends on elimination order. The **summable** alternatives are the pairwise [Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md) (precinct matrices just add up) and positional methods. See [Which RCV-IRV?](variants/RCV_IRV_variants.md).
 
-> Why this page matters: summability sounds like a dry administrative detail, but it drives real things voters care about — how elections are audited, whether a precinct can verify its own result, and whether early/partial counts mean anything. IRV quietly gives all of that up.
+> The practical question is what each precinct can report once, before anyone knows the order of elimination.
 
 → Cross-method **topic hub**: [Summability](../../../07_Concepts/topics/summability/README.md) (STAR / Ranked Robin / IRV side by side). STAR keeps this property — [`STAR is summable`](../../../01_STAR/01_Learn/properties_and_limits/STAR_summability.md). Glossary: [`summability`](../../../07_Concepts/GLOSSARY.md).
 
@@ -12,9 +14,9 @@
 
 ## Why IRV isn't summable
 
-IRV is a **sequence of eliminations**. Which candidate is eliminated in round 2 depends on the *combined* round-1 result of every precinct — you cannot add up precinct winners, because a candidate who leads several precincts can still be eliminated statewide. To know who transfers to whom, you need each individual ballot's full ranking, centrally.
+IRV is a **sequence of eliminations**. After officials combine the first-choice totals and announce the first elimination, each precinct can report where those ballots go. Repeat until the count ends. The ballots can stay local, but precincts need to coordinate after each decision.
 
-There's no small fixed-size table a precinct can publish that sums to the whole. The only "summable" object is the entire pile of ballots.
+Another option is to add counts of identical rankings. Even with complete rankings alone, three candidates have 6 possible orders, six have 720 and ten have 3,628,800. This table can grow much faster than a pairwise matrix. See the [round-by-round reporting guide](RCV_IRV_reporting.md).
 
 ## Worked example — two districts both won by B, merged, B *loses*
 
@@ -30,12 +32,12 @@ IRV: C out → B 7, A 6   IRV: A out → B 7, C 6   first-choices: A 9, C 9, B 8
   → B wins                → B wins              → B (fewest) ELIMINATED → A/C tie
 ```
 
-**B wins each district outright, yet is *eliminated* when the districts are combined.** That's the whole problem in one example: the district winners (B, B) tell you nothing about the combined winner, and there is no precinct subtotal you could have published that would add up to it. To get the real answer you must pool every ballot and recount from scratch. (Contrast STAR below, where the precinct subtotals *do* add up.)
+**B wins both districts, yet B is eliminated when they count together.** Each district can now report that all four B-only ballots exhaust. A and C remain tied at nine votes each. The separate winners concealed that tie.
 
 ## What that costs
 
-- **[Central tabulation](../../../07_Concepts/topics/central_tabulation.md)** — ballots (or full cast-vote records) must be gathered in one place, a single point of failure and a heavier, slower audit. (Expanded on its own page: Maine's courier operation, the NYC 2021 and Alameda 2022 central-count errors, and why IRV audits need heavier machinery.)
-- **No meaningful precinct subtotals** — a precinct can't certify its own contribution to the outcome the way it can under summable methods.
+- **[Central tabulation](../../../07_Concepts/topics/central_tabulation.md)** lets one team process all rounds, with the challenges of collecting and checking the records.
+- **Coordinating local counts** requires fresh transfer reports after each common elimination, unless precincts have already supplied enough ranking information.
 - **Partial counts can mislead** — the candidate "ahead" in first-choices partway through can lose once transfers run, so early IRV numbers are easy to misread.
 
 (This is one row on the method scorecard: *Summable / local tally? — STAR: yes, RCV-IRV: no.* See the flagship Segment 6 in [What's So Good About STAR Voting?](../../../01_STAR/01_Learn/reference/whats_so_good_about_STAR_Voting.md).)

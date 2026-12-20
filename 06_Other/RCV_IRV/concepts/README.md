@@ -16,6 +16,7 @@ Everything explaining **RCV-IRV** — ranked ballots counted by **instant runoff
 
 ## How it counts
 
+- [RCV-IRV reporting, round by round](RCV_IRV_reporting.md) — check transfers, active totals and percentages in a five-round count
 - [Is RCV "simple"? — which half?](RCV_IRV_is_simple.md) — the ballot is simple; the count is not
 - [Is RCV-IRV "just plurality in sequence"?](RCV_IRV_and_plurality.md)
 - [Exhausted (inactive) ballots](RCV_IRV_exhausted_ballots.md) — ballots that drop out of the count mid-tally
