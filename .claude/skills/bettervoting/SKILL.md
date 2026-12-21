@@ -145,13 +145,14 @@ only what is BV-specific, so non-BV sessions don't pay for it.
   `bv_election_specs.py`** (the specs live there, separate from the ~520-line engine),
   point its `ELECTIONS` list at what you want to create (empty = create nothing), and
   run `uv run …/create_bv_test_election.py`; it prints the new
-  `bettervoting.com/<id>` URLs. **No auth at all** — `POST /API/Elections` has no
-  auth middleware and reads `owner_id` from the body. Do NOT set the election's
-  `auth_key`: it makes BV swap your Keycloak identity for a custom-token one on
-  every election-scoped route, so your own login gets no roles and the admin
-  sidebar disappears — irreversibly, since `editElection` only accepts drafts.
-  Omitted by default since 2026-08-15 (`BV_AUTH_KEY=1` restores it). It
-  saves the election object to `06_Other/_demo_dropbox/` AND auto-freezes the full
+  `bettervoting.com/<id>` URLs. **Use browser management for Library elections.**
+  Check `BV_USER_ID` against the intended owner and leave `BV_AUTH_KEY` unset.
+  A 403 on the optional ballot-count request is expected without a login.
+  Check the export instead of repeating creation. Integration mode replaces
+  browser management and requires both `BV_AUTH_KEY=1` and a retained
+  `BV_PRIVATE_KEY_FILE` outside the checkout. See the
+  [setup and rotation instructions](../../../STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.md#integration-setup).
+  The script saves the election object to `06_Other/_demo_dropbox/` AND auto-freezes the full
   export beside it. **The UI "Download JSON" click is obsolete (2026-07-23):**
   sibling `fetch_bv_export.py` assembles the exact same
   `{Election, Ballots, Results}` JSON from three ANONYMOUS GETs —
@@ -162,8 +163,7 @@ only what is BV-specific, so non-BV sessions don't pay for it.
   <case>/cases/<yaml stem>_bv_export.json` (refuses to overwrite without
   `--force`; `--without-results` freezes crash-case elections whose
   ElectionResult 500s). Proven end-to-end (BV95a `9m6rxr`,
-  BV95b `7pdq3r`). The old API doc's HS256 "secret == user id" trick is **stale** —
-  the backend now demands RS256.
+  BV95b `7pdq3r`).
   - **BV methods & multi-winner (correction — 2026-07).** BV's seven
     `voting_method` strings are `STAR | STAR_PR | Approval | RankedRobin | IRV |
     Plurality | STV`. There is **no separate "Bloc STAR" string**, but BV *does*
@@ -252,7 +252,7 @@ The loop that's working well (**Adam** = human, **AI** = assistant):
    shows the ballot itself before the election exists. Then run it for real:
    `uv run …/create_bv_test_election.py` creates the election **and casts the
    ballots** via the API and prints `bettervoting.com/<id>`. Never build it by
-   hand in the UI. (Auth is asymmetric RS256; no real credential is stored.)
+   hand in the UI. The default path needs no saved login.
 4. **Freeze the full JSON** (AI — automated since 2026-07-23). The create script
    now auto-freezes the full **Election + Ballots + Results** export into
    `06_Other/_demo_dropbox/`; for any election it can also be fetched on demand
