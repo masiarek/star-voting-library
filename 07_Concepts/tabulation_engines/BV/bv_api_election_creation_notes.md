@@ -1,14 +1,17 @@
 # Creating BetterVoting elections via the API — what works, what doesn't
 
-Notes on [`create_bv_test_election.py`](../../../STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.py), the script that creates BV test elections (and casts their ballots) through the REST API instead of the builder UI. Written up after a round of testing on 2026-07-05, so the limitation below isn't re-discovered later.
+[`create_bv_test_election.py`](../../../STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.py) creates BetterVoting teaching examples and casts synthetic ballots. [Start with a preview](../../../STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.md#how-to-run-it) to check the owner, management mode and ballot data before creating an election.
 
 ## How the script authenticates
 
-It doesn't — and **since 2026-08-15 it deliberately doesn't**, because authenticating was the thing that broke `/admin`.
+**If you want to manage the election in your browser, leave `BV_AUTH_KEY` unset.** Set `BV_USER_ID` to your BetterVoting account ID. The script defaults to Adam's account and uses that ID as the election's `owner_id`. It removes any `auth_key` inherited from the template.
 
-`POST /API/Elections` carries no auth middleware at all ([`elections.routes.ts`](https://github.com/Equal-Vote/bettervoting/blob/main/packages/backend/src/Routes/elections.routes.ts)) and takes `owner_id` verbatim from the request body, so creation needs no credential of any kind. The script used to *also* set the election's **`auth_key`** (a PEM RS256 public key) and sign a matching `custom_id_token`, on the belief that the backend required it. It does not: `auth_key` is optional in `electionValidation`, and setting it is what cost us UI admin access — see [the `/admin` gate](#the-admin-gate-and-how-it-was-closed) below. It is now **omitted by default**; `BV_AUTH_KEY=1` restores the old behaviour for a run that needs owner-scoped reads.
+| How you plan to manage the election | What to set before creation | How to check the ballot count |
+|---|---|---|
+| Sign in to BetterVoting | Leave `BV_AUTH_KEY` unset or use `0` | Open the election as its owner or check the saved export. The optional script check may return HTTP 403. |
+| Run a trusted service | Follow [integration setup](../../../STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.md#integration-setup) with `BV_AUTH_KEY=1` and `BV_PRIVATE_KEY_FILE` | The script signs the protected read with the saved private key. Your usual browser session alone cannot manage this election. |
 
-The election's `owner_id` is whatever the script's `BV_USER_ID` says. **Set it to your real BetterVoting account id** so the elections it creates show up in your `/manage` list — the default is now Adam's account (`ea09e7c7-b00d-427a-bef8-32ade437d49d`, "Admin1"). That id is not a secret; it is the `owner_id` in every frozen `_bv_export.json` in this repo.
+Both modes create the election without a management cookie. Integration mode sends the public key in `Election.auth_key` and issues a 60-second token only for `GET /API/Election/{id}/ballots`. Voting and the public export use separate requests. See [BetterVoting's integration rules](https://docs.bettervoting.com/contributions/developers/7_auth_key.html#operational-rules-for-integrations).
 
 ## What works
 
@@ -67,7 +70,7 @@ For example, [BV2307](https://bettervoting.com/qfd68v/results) closed with the [
 
 ## The /admin gate and how it was closed
 
-**Until 2026-08-15, you could not administer an API-created election from the UI**, even though you owned it. `/<id>/admin` answered *"Only the users with admin access on the election can view this page,"* and — the symptom that finally exposed the cause — the whole **admin sidebar vanished** from `/<id>` and `/<id>/results` as well.
+From July 4 through August 15, 2026, the Library script set an integration key on every election. The owner could find the election in `/manage`, but the admin sidebar was missing and `/<id>/admin` denied access. That history explains why the script now defaults to browser management.
 
 ### What is behind that gate — the admin URL map
 
@@ -87,62 +90,19 @@ Two things the table makes plain. **The two entries this repo actually uses are 
 
 Note that the sidebar is *not* gated per-page. `Sidebar.tsx` renders the whole panel only when `voterAuth?.roles?.length > 0`, so an election you hold no role on shows **no menu at all** — including on the two pages you are perfectly entitled to see. That is why the bug reads as "the menu on the left is sometimes missing" rather than as an access-denied message.
 
-### The cause: our own `auth_key`, not BV's authorization
+<a id="the-cause-our-own-auth_key-not-bvs-authorization"></a>
 
-The original write-up of this section concluded that BV's `/admin` "reads neither `owner_id` nor `admin_ids`" and must use a server-side role binding written only by the Keycloak create flow. **That was wrong**, and the experiment behind it had two independent flaws. The corrected account:
+### Why the election can appear without an admin sidebar
 
-Roles are computed in `electionPostAuthMiddleware` ([`elections.controllers.ts`](https://github.com/Equal-Vote/bettervoting/blob/main/packages/backend/src/Controllers/Election/elections.controllers.ts)) and they *do* read the election record:
+The dashboard checks which elections belong to your account. When you open an election, [BetterVoting checks your role for that election](https://github.com/Equal-Vote/bettervoting/blob/main/packages/backend/src/Controllers/Election/elections.controllers.ts). With an integration key registered, BetterVoting checks for a signed `custom_id_token`. A standard browser login lacks that token, even when the account matches `owner_id`.
 
-```ts
-if (req.user && req.election){
-  if((req.election.owner_id == req.user.sub && req.user.typ !== 'TEMP_ID') || tempUserAuth){
-    req.user_auth.roles.push(roles.owner)
-  }
-  if (req.election.admin_ids && req.election.admin_ids.includes(req.user.email)){
-    req.user_auth.roles.push(roles.admin)
-  }
-  …
-}
-```
-
-Everything hangs on `req.user`. Immediately upstream of it sits `electionSpecificAuth`, which runs on every **election-scoped** route:
-
-```ts
-const electionKey = req.election.auth_key;
-if (electionKey == null || electionKey == "") return next();   // ← the normal path
-var user = accountService.extractUserFromRequest(req, electionKey);
-req.user = user;                                                // ← REPLACES your identity
-```
-
-With an `auth_key` set, `req.user` is no longer your Keycloak identity. It becomes whatever verifies against *that election's* key — read from the `custom_id_token` cookie, which your browser has never had. `req.user` comes back `null`, so **neither** the `owner_id` test nor the `admin_ids` test is even reached, `voterAuth.roles` is `[]`, and the sidebar renders nothing.
-
-And `create_bv_test_election.py` set `auth_key` on every election it minted, from its first commit (2026-07-04) until this fix.
-
-**The two flaws in the original experiment**, worth naming because both are easy to repeat:
-
-1. **The confounder was never controlled.** The UI-created election and the API-created one differed in `auth_key`, not only in `admin_ids`. The conclusion "`admin_ids` is ignored" was drawn from the one variable that wasn't the cause.
-2. **`admin_ids` was populated with the wrong field.** The test set `admin_ids: [my account **id**]`, but the check is `admin_ids.includes(req.user.email)`. Even with no `auth_key`, that election would have been denied the *admin* role — though it would have had the *owner* role anyway, and so a sidebar.
-
-**Live confirmation** (2026-08-15, anonymous, no login needed): send a syntactically valid but unsigned `custom_id_token` cookie and see which elections try to verify it.
-
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" --cookie "custom_id_token=$BOGUS" https://bettervoting.com/API/Election/pet
-curl -s -o /dev/null -w "%{http_code}\n" --cookie "custom_id_token=$BOGUS" https://bettervoting.com/API/Election/8q3xcg
-```
-
-`pet` (UI-created, no `auth_key`) returns **200** — the middleware short-circuits and ignores the cookie. `8q3xcg` (BV2284, script-minted) returns **5xx** — it reaches `jwt.verify`, throws `Unauthorized`, and never gets to the role checks. Both return 200 with no cookie at all.
+An earlier experiment also put an account ID in `admin_ids`. That field expects email addresses. Adding an address cannot replace authentication with the registered key.
 
 ### The fix, and what it cannot repair
 
-`auth_key` is **optional**: `POST /API/Elections` has no auth middleware, and `electionValidation` only checks the key's *shape* when one is present. So the script now omits it, and an API-created election is administrable from the account named in `owner_id`, sidebar and all. `BV_AUTH_KEY=1` restores the old behaviour for a run that needs owner-scoped reads — the only one left is the non-fatal `/ballots` count check, which otherwise degrades to *"HTTP 403 — skipped"*.
+For new browser-managed elections, sign in to the account matching `owner_id`. For an older election, first confirm the account and ask the creator which mode they used. A missing sidebar by itself cannot tell you how an election was created.
 
-**Elections minted before 2026-08-15 cannot be repaired.** Clearing `auth_key` means `PATCH /API/Election/{id}`, which requires the `canEditElection` permission — which requires a role — which requires the `custom_id_token` we can no longer produce, since the keypair was minted per run and discarded. Even holding the key would not be enough: `editElection` refuses outright when `state !== 'draft'`, and these elections are open. They stay listable, votable, exportable, and permanently menu-less until someone with DB access clears the column.
-
-**Consequences for the test-case workflow:**
-
-- Nothing about the mint → export → freeze pipeline changes; it never used an admin page.
-- New elections gain **Duplicate**, **Archive**, description edits, and **Publish & Share** — none of which the ~120 elections minted between 2026-07-04 and 2026-08-15 will ever have.
-- If you do set `admin_ids`, populate it with an **email address**, not an account id.
+The old script discarded its private key at the end of each run. Changing the environment or generating a new key cannot restore access to those elections. Keep the original IDs for any support request. Repeating the creation step would make a duplicate.
 
 **Orphans awaiting BV-admin DB cleanup** (created via the API, undeletable by us):
 
@@ -157,19 +117,11 @@ curl -s -o /dev/null -w "%{http_code}\n" --cookie "custom_id_token=$BOGUS" https
 
 **Lesson (why the title guard exists):** because API elections are **public and permanent**, the title must be right on the *first* create — there is no rename or delete. `create_bv_test_election.py` now (a) prepends only the `BV<n>` Test ID (no "trash/delete/test" junk), and (b) runs a pre-check that **blocks junk/placeholder titles** and reminds you the title is permanent + public. Set `BV_ALLOW_JUNK_TITLE=1` only to override deliberately.
 
-## The residual upstream defect — draft, not filed
+<a id="the-residual-upstream-defect-draft-not-filed"></a>
 
-Our own misuse explains our own elections, but a real BV defect sits underneath it, and it is a different one from the issue this page used to draft. Not filed yet; check [upstream bug reports](../../about_this_repo/upstream_bug_reports.md) before assuming otherwise.
+## Help for an existing integration
 
-**Title:** An election with a custom `auth_key` is permanently un-administrable by its owner
-
-`electionSpecificAuth` overwrites `req.user` with the custom-token identity on every election-scoped route. When the request has no `custom_id_token` — an ordinary Keycloak-logged-in owner opening the page in a browser — `req.user` becomes `null` rather than falling back to the account identity, so `electionPostAuthMiddleware` grants no roles and `Sidebar.tsx` renders nothing. The owner sees the election in `/manage` (that route is not election-scoped) with no way to administer it.
-
-It cannot be undone from either side: clearing `auth_key` needs `canEditElection`, which needs a role, and `editElection` additionally refuses any election whose state is not `draft`. An integration that sets `auth_key` at create time therefore locks its own owner out for the life of the election.
-
-**Suggested fix:** keep the custom-token identity for *voter* authorization, but compute admin roles against the account identity — e.g. resolve the Keycloak user separately in `electionPostAuthMiddleware` instead of reading the possibly-overwritten `req.user`. A blanket fallback in `electionSpecificAuth` would be simpler but changes voter-identity semantics for custom-auth elections, so it is the worse of the two.
-
-**Repro:** `POST /API/Elections` with `owner_id` = your account id and `auth_key` = any PEM RS256 public key; log in as that account and open `/<id>` — no sidebar, and `/<id>/admin` denies you.
+If the integration still has its private key, use that integration for management. Browser access would change who can administer the election. If you need to replace a key or have lost it, follow the [key replacement guidance](../../../STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.md#changing-or-replacing-a-key). The script cannot switch an existing election to a new key or to browser management.
 
 ## Related
 

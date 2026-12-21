@@ -1,73 +1,31 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pyjwt", "requests", "cryptography"]
+# dependencies = ["pyjwt[crypto]>=2", "requests>=2"]
 # ///
-"""
-create_bv_test_election.py — create BetterVoting test elections via the REST API
-================================================================================
+"""Create BetterVoting teaching elections and cast their synthetic ballots.
 
-Creates the BV95a / BV95b "Majority Criterion" demo elections on bettervoting.com
-and casts their ballots, using the API recipe from the Discord-bot integration
-doc (POST /API/Elections, POST /API/Election/{id}/vote, GET /API/Election/{id}).
-Then it saves each finished election object as JSON into ../../06_Other/_demo_dropbox/ so
-it can be promoted into the BV95a/BV95b cases.
+Preview from the repository root (uv installs the dependencies above):
+    uv run STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.py --dry-run
 
-WHY A SCRIPT (and not the UI, or Claude): the BetterVoting builder UI is fiddly to
-automate, and Claude's sandbox can't make external HTTP calls or hold your
-credentials. You run this locally with your own identity; nothing secret is stored
-in this file.
+With an empty ELECTIONS list this shows the catalog. Append a spec name to
+preview it. A preview can check links in the description but creates nothing.
+A run without --dry-run sends every entry in bv_election_specs.py's ELECTIONS
+to bettervoting.com. An open election is permanent. Clear the list afterwards.
 
-WHERE THE ELECTIONS LIVE: this file is the ENGINE (auth, build_payload, create,
-cast, preflight). The election DEFINITIONS — every spec plus the helpers that expand
-voter blocs into ballots — live in the sibling data module `bv_election_specs.py`,
-which this file imports. To create something, set that module's `ELECTIONS` list to
-the spec(s) you want and run this script (empty ELECTIONS = create nothing).
+For browser management leave BV_AUTH_KEY unset. Set BV_USER_ID to the owner's
+actual BetterVoting account ID (defaults to Adam's). BV_TEMPLATE_ID selects
+the public election to copy (default "pet").
 
---------------------------------------------------------------------------------
-SETUP  (uv-native — dependencies are declared inline above, PEP 723)
---------------------------------------------------------------------------------
-    # Just run it with uv; it installs pyjwt/requests/cryptography automatically
-    # into an ephemeral env — no pip, no .venv pollution:
-    uv run STARVote_LH_tabulation_engine/tools_adam/create_bv_test_election.py
-
-    # (Optional) override the defaults below via environment variables.
-
-    # A throwaway identity. The doc's trick: sign the JWT with a secret that
-    # equals the user id ("for now we'll just have it match"). This creates a
-    # self-consistent custom_id_token the backend accepts — no real account
-    # password/secret is used or stored.
-    export BV_USER_ID="masiarek_mc_demo"          # any stable string you choose
-
-    # A TEMPLATE election to copy the object shape from (safest per the doc,
-    # which duplicates an existing election rather than hand-building the payload).
-    # Use ANY simple STAR / single-winner election id you can GET publicly.
-    # If copying breaks, try a different template id.
-    export BV_TEMPLATE_ID="pet"
-
-    python3 create_bv_test_election.py
-
---------------------------------------------------------------------------------
-NOTES / CAVEATS (read these)
---------------------------------------------------------------------------------
-* This was written from the API doc WITHOUT being able to test it — treat it as a
-  strong first draft. It prints every response so you can see exactly where any
-  step fails and adjust. The three endpoints and the vote payload come straight
-  from the doc.
-* Casting multiple ballots: each ballot uses a distinct `temp_id` cookie, so the
-  backend doesn't reject them as "already voted."
-* Results: STAR results are computed when the election is finalized/closed. These
-  two elections have NO ties, so the outcome is deterministic (Ada / Bruno). If
-  the saved JSON lacks a Results block, open the election in the UI once and close
-  it, then re-run just the final GET (or use the printed URL to export normally).
-* If POST /API/Elections rejects the copied payload, the most likely fix is the
-  `settings`/voter-access fields — pick a template election that is already an
-  unrestricted / unlimited-voting poll so those fields copy over correctly.
+For a trusted integration only, set BV_AUTH_KEY=1 and BV_PRIVATE_KEY_FILE to
+a retained RSA private key outside the checkout. This replaces browser login
+for management. See create_bv_test_election.md for setup and key rotation.
 """
 
 import json
 import os
 import re
+import stat
 import sys
 import textwrap
 import time
@@ -76,15 +34,20 @@ import urllib.request
 import uuid
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from functools import cache
+from pathlib import Path
 
 try:
     import jwt          # PyJWT
     import requests
+    from cryptography.exceptions import UnsupportedAlgorithm
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
 except ImportError:
     sys.exit("Missing deps. Run this script with:  uv run <this file>  "
              "(deps are declared inline via PEP 723).")
+
+from bv_election_specs import ELECTIONS
 
 API = "https://bettervoting.com/API"
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "06_Other/_demo_dropbox")
@@ -94,7 +57,7 @@ OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "06_Other/_demo_dr
 # your REAL BetterVoting account id so script-made elections show up in /manage
 # (the manage list is filtered by owner_id). Adam's account (Admin1) is the id
 # below; it's not a secret (it's the owner_id in the frozen _bv_export.json files).
-USER_ID = os.environ.get("BV_USER_ID", "ea09e7c7-b00d-427a-bef8-32ade437d49d")
+USER_ID = os.environ.get("BV_USER_ID", "ea09e7c7-b00d-427a-bef8-32ade437d49d").strip()
 TEMPLATE_ID = os.environ.get("BV_TEMPLATE_ID", "pet")
 
 # Ballots are cast CONCURRENTLY (each is an independent voter, so order doesn't
@@ -113,48 +76,51 @@ CONCURRENCY = max(1, int(os.environ.get("BV_CONCURRENCY", "8")))
 # "delete me" tag was never actionable — and it looked terrible in public.)
 TITLE_PREFIX = os.environ.get("BV_TITLE_PREFIX", "")
 
-# ELECTION-SCOPED AUTH KEY — OFF BY DEFAULT since 2026-08-15. This is the switch
-# that decides whether YOUR OWN login can administer the election afterwards.
-#
-# Setting the election's `auth_key` turns that election into a custom-token
-# election. BV's `electionSpecificAuth` middleware then REPLACES `req.user` with
-# whatever verifies against this key, for that election only — your Keycloak
-# session is ignored, `voterAuth.roles` comes back `[]`, and the frontend's
-# Sidebar (`roles?.length > 0`) renders nothing. That is exactly the "no menu on
-# the left" symptom: the election still appears in /manage (that route is not
-# election-scoped, so it still matches owner_id) but every /:id and /:id/admin
-# page is roleless. Because we mint the keypair per run and throw the private key
-# away, nobody — not even this script — can re-authenticate as owner later, and
-# `editElection` refuses any election that isn't in `draft`, so the flag CANNOT
-# be undone once the election opens. Get it right at create time.
-#
-# `auth_key` is OPTIONAL: POST /Elections has no auth middleware at all and takes
-# `owner_id` verbatim from the body, so omitting it costs nothing at create time.
-# What it costs afterwards is the owner-scoped GETs — only the non-fatal
-# /ballots count check here, which now degrades to "HTTP 403 — skipped".
-# Set BV_AUTH_KEY=1 to restore the old behaviour for a run that needs those.
-USE_AUTH_KEY = os.environ.get("BV_AUTH_KEY", "").strip().lower() not in ("", "0", "false", "no")
 
-# A fresh keypair per run (self-consistent: the create request carries the public
-# key AND a token the backend verifies against it). Only sent when USE_AUTH_KEY.
-_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-PRIVATE_PEM = _KEY.private_bytes(
-    serialization.Encoding.PEM,
-    serialization.PrivateFormat.PKCS8,
-    serialization.NoEncryption()).decode()
-PUBLIC_PEM = _KEY.public_key().public_bytes(
-    serialization.Encoding.PEM,
-    serialization.PublicFormat.SubjectPublicKeyInfo).decode()
+@cache
+def _integration_key() -> rsa.RSAPrivateKey | None:
+    """Validate once before any requests. Keep the same key for creation and reads."""
+    if not USER_ID:
+        sys.exit("Set BV_USER_ID to the owner's BetterVoting account ID.")
+    mode = os.environ.get("BV_AUTH_KEY", "").strip().lower()
+    if mode in ("", "0", "false", "no", "off"):
+        return None
+    if mode not in ("1", "true", "yes", "on"):
+        sys.exit("Set BV_AUTH_KEY to 0 for browser management or 1 for integration management.")
 
-ID_TOKEN = jwt.encode({"email": f"{USER_ID}@example.com", "sub": USER_ID},
-                      PRIVATE_PEM, algorithm="RS256")
-CREATE_COOKIES = {"custom_id_token": ID_TOKEN} if USE_AUTH_KEY else {}
+    filename = os.environ.get("BV_PRIVATE_KEY_FILE")
+    if not filename:
+        sys.exit("BV_AUTH_KEY=1 requires BV_PRIVATE_KEY_FILE. Unset BV_AUTH_KEY for browser management.")
+    try:
+        path = Path(filename).expanduser().resolve(strict=True)
+        if path.is_relative_to(Path(__file__).resolve().parents[2]):
+            sys.exit("Keep BV_PRIVATE_KEY_FILE outside the repository.")
+        info = path.stat()
+        if not stat.S_ISREG(info.st_mode):
+            sys.exit("BV_PRIVATE_KEY_FILE must point to a regular file.")
+        if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
+            sys.exit("Use a BV_PRIVATE_KEY_FILE you own with owner-only permissions (chmod 600).")
+        pem = path.read_bytes()
+    except (OSError, RuntimeError):
+        sys.exit("Cannot read BV_PRIVATE_KEY_FILE. Check the path and permissions.")
+    try:
+        key = serialization.load_pem_private_key(pem, password=None)
+    except (ValueError, TypeError, UnsupportedAlgorithm):
+        sys.exit("BV_PRIVATE_KEY_FILE must contain an unencrypted RSA private key in PEM format.")
+    if not isinstance(key, rsa.RSAPrivateKey) or key.key_size < 2048:
+        sys.exit("BV_PRIVATE_KEY_FILE must contain an RSA private key of at least 2048 bits.")
+    return key
 
 
-# Election DATA (the specs + the bloc->ballot helpers) lives in a sibling module,
-# so this file stays a compact engine. Edit ELECTIONS *there* to choose what to
-# create; each created election is recorded on BV + its export + BV_registry.md.
-from bv_election_specs import ELECTIONS
+def _management_cookies():
+    """Sign only at the point of use. This tool has no verified email claim."""
+    key = _integration_key()
+    if key is None:
+        return {}
+    now = int(time.time())
+    token = jwt.encode({"sub": USER_ID, "iat": now, "exp": now + 60}, key, algorithm="RS256")
+    return {"custom_id_token": token}
+
 
 def _race_specs(spec):
     """Normalize a spec to a LIST of race specs. Accepts either the multi-race
@@ -169,28 +135,20 @@ def _race_specs(spec):
     return [r]
 
 
-def _pp(resp):
-    """Print a response compactly."""
-    body = resp.text
-    if len(body) > 600:
-        body = body[:600] + " …(truncated)"
-    print(f"    -> HTTP {resp.status_code}  {body}")
-
-
 def _verify_ballot_count(eid, expected):
     """Post-cast sanity check: GET the election's ballots and compare the count the
     server actually holds against how many we tried to cast. Non-fatal — if the
     endpoint 404s or returns an unexpected shape, we say so and move on (you can
-    still confirm nTallyVotes from the UI export)."""
+    still confirm nTallyVotes from the saved export)."""
     url = f"{API}/Election/{eid}/ballots"
     try:
-        g = requests.get(url, cookies=CREATE_COOKIES, timeout=30)
+        g = requests.get(url, cookies=_management_cookies(), timeout=30, allow_redirects=False)
     except Exception as ex:
-        print(f"  ballot-count check: GET {url} failed ({ex!r}) — skipped.")
+        print(f"  ballot-count check: GET {url} failed ({type(ex).__name__}) — skipped.")
         return
     if g.status_code != 200:
         print(f"  ballot-count check: HTTP {g.status_code} from /ballots — skipped "
-              "(confirm via the UI export's nTallyVotes).")
+              "(confirm via the saved export's nTallyVotes).")
         return
     try:
         data = g.json()
@@ -240,15 +198,14 @@ def build_payload(template, spec):
     # election inherits the template's state and stays permanent.
     if spec.get("state"):
         elec["state"] = spec["state"]
-    # Omit auth_key unless BV_AUTH_KEY=1 — see the long note at the top. Setting it
-    # is what strips the admin sidebar from your own login, permanently.
-    if USE_AUTH_KEY:
-        elec["auth_key"] = PUBLIC_PEM              # PEM RS256 public key
+    # A template must never decide who can manage the new election.
+    key = _integration_key()
+    if key is None:
+        elec.pop("auth_key", None)
     else:
-        elec.pop("auth_key", None)                 # never inherit one from the template
-    # Title = "trash delete test — BV<nnn> — <title>". The BV<nnn> Test ID is put
-    # INTO the title so it's actually stored on BV (visible in /manage and the
-    # export), not just in our local `expected` note.
+        elec["auth_key"] = key.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo
+        ).decode("ascii")
     tid = spec.get("test_id")
     title = TITLE_PREFIX + (f"{tid} — " if tid else "") + spec["title"]
     elec["title"] = title
@@ -287,35 +244,25 @@ def build_payload(template, spec):
                            for n in rs["candidates"]]
         races_out.append(r)
     elec["races"] = races_out
-    # NOTE (corrected 2026-08-15 — the earlier note here was a mis-diagnosis).
-    # `owner_id` alone DOES grant UI admin access: BV's electionPostAuthMiddleware
-    # pushes roles.owner when `election.owner_id == req.user.sub` (and admin when
-    # `admin_ids` contains req.user.email). There is no separate server-side role
-    # binding. What defeated both checks on the elections minted before 2026-08-15
-    # was `auth_key`: with it set, `req.user` is no longer your Keycloak identity
-    # at all, so owner_id and admin_ids are compared against nobody. That is why
-    # admin_ids "was tested and IGNORED" on xb8r6v — it could never have worked
-    # while auth_key was set, and the manual election it was compared against
-    # differed in auth_key too, not just admin_ids. Omit auth_key (the default
-    # now) and an API-created election is administrable from your real login.
     return {"Election": elec}                      # API expects capital "Election"
 
 
 def create(spec):
+    _integration_key()  # Also validate when called outside the CLI.
     print(f"\n=== {spec['title']} ===")
     print(f"  GET template /Election/{TEMPLATE_ID}")
     t = requests.get(f"{API}/Election/{TEMPLATE_ID}")
-    _pp(t)
+    print(f"    -> HTTP {t.status_code}")
     template = json.loads(t.text)
 
     payload = build_payload(template, spec)
     print("  POST /Elections (create)")
-    c = requests.post(f"{API}/Elections", json=payload, cookies=CREATE_COOKIES)
-    _pp(c)
+    c = requests.post(f"{API}/Elections", json=payload)
+    print(f"    -> HTTP {c.status_code}")
     created = json.loads(c.text)
     elec = created.get("election") or created.get("Election") or created
     if not isinstance(elec, dict) or "election_id" not in elec:
-        raise RuntimeError(f"create failed (HTTP {c.status_code}): {c.text[:300]}")
+        raise RuntimeError(f"create failed (HTTP {c.status_code})")
     eid = elec["election_id"]
     print(f"  created election_id = {eid}   ({'https://bettervoting.com/' + eid})")
 
@@ -918,6 +865,11 @@ if __name__ == "__main__":
     DRY, DRY_NAMES = _parse_argv()   # exits on an unknown flag — never falls through
     print(f"BetterVoting API @ {API}")
     print(f"identity BV_USER_ID={USER_ID}  template={TEMPLATE_ID}")
+    if _integration_key() is None:
+        print("Management via the owner's BetterVoting login.")
+    else:
+        print("Integration management enabled. Keep the private key. "
+              "Your browser login alone will have no admin access.")
     if DRY:
         targets = _dry_run_targets(DRY_NAMES)   # named spec(s), else ELECTIONS
         print(f"DRY RUN — inspecting {len(targets)} election(s); nothing will be "

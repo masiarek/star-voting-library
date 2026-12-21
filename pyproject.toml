@@ -19,6 +19,9 @@ dev = [
     # what the engine's --json mode actually emits. A schema nothing checks is
     # documentation, not a contract.
     "jsonschema>=4.21",
+    # Exercise the standalone BetterVoting sender offline in the main test suite.
+    "pyjwt[crypto]>=2",
+    "requests>=2",
 ]
 # BV tooling extras, imported lazily by tools_adam scripts only: ballot-sheet
 # PDFs (playwright, segno) and candidate-name generation (faker).
