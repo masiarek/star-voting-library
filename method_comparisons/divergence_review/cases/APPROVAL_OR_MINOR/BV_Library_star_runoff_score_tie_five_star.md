@@ -1,4 +1,6 @@
-# BV parity — STAR: runoff & score tie, five-star tiebreaker
+# BV2348 — STAR — Five-star ratings break a double tie (BV code test case)
+
+**▶ Live on BetterVoting:** [vote](https://bettervoting.com/txq4kp) · **[results ↗](https://bettervoting.com/txq4kp/results)** (election `txq4kp` · test `BV2348`) — an independent tabulator to check the winners below against.
 
 **Bucket — APPROVAL_OR_MINOR:** Only Approval differs
 

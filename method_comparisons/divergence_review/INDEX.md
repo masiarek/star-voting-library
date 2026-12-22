@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **298** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **297** elections with at least one ranked choice, **178** (60%) have a different winner under at least one method. The remaining **119** agree.
+- Scanned **300** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **299** elections with at least one ranked choice, **179** (60%) have a different winner under at least one method. The remaining **120** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
@@ -17,7 +17,7 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 | STAR_OUTLIER_RR_WITH_IRV | 14 |
 | IRV_DIFFERS_ARTIFACT | 25 |
 | CYCLE_OR_THREE_WAY | 44 |
-| APPROVAL_OR_MINOR | 59 |
+| APPROVAL_OR_MINOR | 60 |
 
 ## Score→rank conversion (recorded both ways)
 
@@ -28,9 +28,9 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (174 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (175 cases; identical library copies merged).
 
-**110 of these 174 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**113 of these 175 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
 ### IRV_OUTLIER_RR_WITH_STAR — 35
 
@@ -267,7 +267,7 @@ _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
 - **[06_c4_b24_narrow-bands](cases/CYCLE_OR_THREE_WAY/06_c4_b24_narrow-bands.md)** — `06_Other/ballot_style_lab/cases/06_c4_b24_narrow-bands.yaml` (4c/24b)  ·  [BV ↗](https://bettervoting.com/gyv2qt/results)  
     STAR=**Beige** · IRV=Azure · RR=Coral · Approval=Azure · Score=Azure · Condorcet=none  
     _flags: 16 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Coral, strict=Azure)_
-- **[BV_Library_star_runoff_tie_score_resolves](cases/CYCLE_OR_THREE_WAY/BV_Library_star_runoff_tie_score_resolves.md)** — `method_comparisons/BV_Library/cases/BV_Library_star_runoff_tie_score_resolves.yaml` (2c/2b)  
+- **[BV_Library_star_runoff_tie_score_resolves](cases/CYCLE_OR_THREE_WAY/BV_Library_star_runoff_tie_score_resolves.md)** — `method_comparisons/BV_Library/cases/BV_Library_star_runoff_tie_score_resolves.yaml` (2c/2b)  ·  [BV ↗](https://bettervoting.com/b628x9/results)  
     STAR=**Bill** · IRV=Bill · RR=Allison · Approval=Allison · Score=Bill · Condorcet=none
 - **[margins_star](cases/CYCLE_OR_THREE_WAY/margins_star.md)** — `method_comparisons/copeland_vs_borda_margins/cases/margins_star.yaml` (3c/12b)  ·  [BV ↗](https://bettervoting.com/kdjjkq/results)  
     STAR=**Almond** · IRV=Cocoa · RR=Berry · Approval=Berry · Score=Berry · Condorcet=none
@@ -325,7 +325,7 @@ _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
 - **[bv2330_dbtr8y_star](cases/CYCLE_OR_THREE_WAY/bv2330_dbtr8y_star.md)** — `method_comparisons/winner_tests/cases/bv2330_dbtr8y_star.yaml` (3c/11b)  ·  [BV ↗](https://bettervoting.com/dbtr8y/results)  
     STAR=**B** · IRV=C · RR=A · Approval=A · Score=A · Condorcet=none
 
-### APPROVAL_OR_MINOR — 58
+### APPROVAL_OR_MINOR — 59
 
 _Only Approval (or a minor method) differs — usually a threshold story, not an IRV one_
 
@@ -404,8 +404,11 @@ _Only Approval (or a minor method) differs — usually a threshold story, not an
     STAR=**A** · IRV=A · RR=A · Approval=B · Score=B · Condorcet=A
 - **[ex08_minimal_reversal_3c](cases/APPROVAL_OR_MINOR/ex08_minimal_reversal_3c.md)** — `01_STAR/05_Practice/cases/ex08_minimal_reversal_3c.yaml` (3c/5b)  
     STAR=**A** · IRV=A · RR=A · Approval=B · Score=B · Condorcet=A
-- **[BV_Library_star_runoff_score_tie_five_star](cases/APPROVAL_OR_MINOR/BV_Library_star_runoff_score_tie_five_star.md)** — `method_comparisons/BV_Library/cases/BV_Library_star_runoff_score_tie_five_star.yaml` (2c/2b)  
+- **[BV_Library_star_runoff_score_tie_five_star](cases/APPROVAL_OR_MINOR/BV_Library_star_runoff_score_tie_five_star.md)** — `method_comparisons/BV_Library/cases/BV_Library_star_runoff_score_tie_five_star.yaml` (2c/2b)  ·  [BV ↗](https://bettervoting.com/txq4kp/results)  
     STAR=**Allison** · IRV=Allison · RR=Allison · Approval=Bill · Score=Allison · Condorcet=none
+- **[bv2344_jpt6hk_runner_up_order](cases/APPROVAL_OR_MINOR/bv2344_jpt6hk_runner_up_order.md)** — `method_comparisons/BV_Library/cases/bv2344_jpt6hk_runner_up_order.yaml` (3c/6b)  ·  [BV ↗](https://bettervoting.com/jpt6hk/results)  
+    STAR=**Robot** · IRV=Robot · RR=Robot · Approval=Angel · Score=Robot · Condorcet=none  
+    _flags: 2 tied-score ballot(s); IRV flips on reversed priority_
 - **[count_simplicity_star_vs_irv](cases/APPROVAL_OR_MINOR/count_simplicity_star_vs_irv.md)** — `method_comparisons/_main/cases/count_simplicity_star_vs_irv.yaml` (5c/40b)  
     STAR=**Carmen** · IRV=Carmen · RR=Carmen · Approval=Andre · Score=Carmen · Condorcet=Carmen
 - **[bv2214_m3hb6y_alaska_2022_general](cases/APPROVAL_OR_MINOR/bv2214_m3hb6y_alaska_2022_general.md)** — `method_comparisons/alaska_2022_general/cases/bv2214_m3hb6y_alaska_2022_general.yaml` (3c/200b)  ·  [BV ↗](https://bettervoting.com/m3hb6y/results)  

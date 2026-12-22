@@ -1,7 +1,12 @@
-election_title: "BV parity — STAR: runner-up tie, Allison wins"
+election_title: "BV2345 — STAR — Tie for second place (BV code test case)"
+
+bv_test_id: BV2345
+bv_election_id: xwj99h
+bv_results_url: https://bettervoting.com/xwj99h/results
+
 scenario_description: |-
-  Ported from BetterVoting's tabulator unit tests (Star.test.ts :: "Runnerup tie").
-  Allison wins; Bill is the runner-up after tie handling.
+  Bill and Carmen each score 32 stars. Bill advances 5–4 with one equal score. His runoff with Allison ties 5–5. Allison wins on total stars, 41–32.
+  [BetterVoting test in Star.test.ts](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/Star.test.ts#L42)
 
 num_winners: 1
 voting_method: STAR

@@ -153,6 +153,7 @@ yyhj9x,BV2196 — Later-No-Harm (2 of 2) — the generous ballots reveal Bess,2,
 8h3yrx,"BV1835 — Committee election, 100 voters, 4 seats: the highest-scoring candidate wins no seat",1,single-race,100,STAR,BV
 8h4bvh,"BV2270 — Ranked Robin: two candidates tie on pairwise wins, and the head-to-head settles it",1,single-race,9,RankedRobin,BV
 8q3xcg,BV2284 — The seat nobody wanted — a field with no enthusiasm,1,single-race,100,STAR,BV
+8xjwpf,BV2346 — STAR — Two-candidate runoff (BV code test case),1,single-race,2,STAR,BV
 8xwx43,"BV2205 — The sole-survivor STV finish — six voters, one seat, a tabulator edge case",1,single-race,6,STV,BV
 9dhv8y,No-show paradox (2 of 2) — the 8 April fans vote; RCV-IRV hands them their LAST choice,1,single-race,62,STAR,BV
 9dx494,"BV2244 — The Herb Garden Council — Bloc STAR, 3 seats (the majority can sweep)",1,single-race,36,STAR,BV
@@ -204,14 +205,9 @@ LH:BV_Library_approval_single_winner,BV parity — Approval: most approvals wins
 LH:BV_Library_plurality_single_winner,BV parity — Plurality (choose-one): most first-marks wins,1,single-race,14,Plurality,LH-only
 LH:BV_Library_ranked_robin_single_winner,BV parity — Ranked Robin: Condorcet winner (equal ranks allowed),1,single-race,11,RankedRobin,LH-only
 LH:BV_Library_ranked_robin_ties,BV parity — Ranked Robin: Copeland tie broken by tiebreak order,1,single-race,6,RankedRobin,LH-only
-LH:BV_Library_star_condorcet_winner,BV parity — STAR: highest-scoring Condorcet winner,1,single-race,10,STAR,LH-only
 LH:BV_Library_star_pr_basic_two_seats,BV parity — STAR_PR (Allocated Score): basic two-seat allocation,1,single-race,10,STAR_PR,LH-only
 LH:BV_Library_star_pr_fractional_surplus,BV parity — STAR_PR (Allocated Score): fractional surplus reweighting,1,single-race,12,STAR_PR,LH-only
 LH:BV_Library_star_pr_voters_fewer_than_seats,BV parity — STAR_PR (Allocated Score): fewer voters than seats,1,single-race,2,STAR_PR,LH-only
-LH:BV_Library_star_runnerup_tie,"BV parity — STAR: runner-up tie, Allison wins",1,single-race,10,STAR,LH-only
-LH:BV_Library_star_runoff,"BV parity — STAR: runoff, lower total wins the runoff",1,single-race,2,STAR,LH-only
-LH:BV_Library_star_runoff_score_tie_five_star,"BV parity — STAR: runoff & score tie, five-star tiebreaker",1,single-race,2,STAR,LH-only
-LH:BV_Library_star_runoff_tie_score_resolves,BV parity — STAR: runoff tie broken by score,1,single-race,2,STAR,LH-only
 LH:Black_Curtain_01_c3_b5_hidden-consensus,The Black Curtain,1,single-race,5,STAR,LH-only
 LH:Black_Curtain_01a_c3_b5_approval,The Black Curtain,1,single-race,5,Approval,LH-only
 LH:Black_Curtain_01b_c3_b5_dichotomous,The Black Curtain,1,single-race,5,STAR,LH-only
@@ -520,6 +516,7 @@ LH:zero_support_ranked_robin,Zero support — nobody scored anybody (RankedRobin
 LH:zero_support_star,Zero support — nobody scored anybody (STAR),1,single-race,3,STAR,LH-only
 LH:zero_support_star_pr,Zero support — nobody scored anybody (allocated),1,single-race,3,STAR_PR,LH-only
 b4yr3v,BV2231 — FairVote-vs-STAR check: Washington 2010 honest — STAR elects the moderate Berkey,1,single-race,100,STAR,BV
+b628x9,BV2347 — STAR — Total stars break a runoff tie (BV code test case),1,single-race,2,STAR,BV
 b6xrdr,"BV2207 — Favorite betrayal in STAR, 2 of 2 — nine voters demote their favorite and it pays",1,single-race,57,STAR,BV
 bfjqmg,Runoff_04 — the reversal holds at scale (67/33),1,single-race,9,STAR,BV
 bgcmxx,"BV2228 — Favorite Betrayal — the RCV-IRV betrayal (2 voters rank the compromise first, and it wins)",1,single-race,34,IRV,BV
@@ -549,6 +546,7 @@ hckrf7,Copy of BV210 - View / report - Distribution of Equal Preferences (3 cand
 hk27tk,BV_Library STAR_PR — fewer voters than seats,1,single-race,2,STAR_PR,BV
 j3hqvb,BV2264 — Two-seat board by Bloc STAR: the council six voters elect,1,single-race,6,STAR,BV
 jfk7pd,"The BV recipe (the ""crazy"" scenario)",1,single-race,2,STAR,BV
+jpt6hk,BV2344 — STAR — Runner-up order after a head-to-head tiebreak (#1776) (BV code test case),1,single-race,6,STAR,BV
 jt6r76,"BV27 - Lackner & Skowron steering committee (Approval, k=4)",1,single-race,12,Approval,BV
 k7pfqt,BV2266 — Two-seat board by Bloc STAR: the candidate who beats every rival is seated second,1,single-race,7,STAR,BV
 kbh3d9,Guido example - bloc STAR,1,single-race,3,STAR,BV
@@ -575,15 +573,19 @@ tfm64p,"BV2259 — Read the ballot, name the method: four voters score four cand
 tg4779,"BV2182 — Why STAR Has an Automatic Runoff — a Runoff Reversal, with an Equal-Support ballot",1,single-race,10,STAR,BV
 th3pbp,"BV2265 — Two-seat board by Bloc STAR: one more honest voter, and the council gets worse for them",1,single-race,7,STAR,BV
 tk776t,BV2201 — The Transfer Machine — a book club buys two novels by STV,1,single-race,9,STV,BV
+txq4kp,BV2348 — STAR — Five-star ratings break a double tie (BV code test case),1,single-race,2,STAR,BV
 v9rhhr,"BV2247 — Replant the Park — Bloc STAR with 7 trees, 4 seats, and wildcards",1,single-race,44,STAR,BV
 vb3xv2,BV830 — No Condorcet winner (top-two tie) — STAR breaks it by score,1,single-race,3,STAR,BV
+vc7yfy,BV2343 — STAR — Condorcet winner (BV code test case),1,single-race,10,STAR,BV
 vqyqkr,Tennessee capital — Ranked Robin (RR/Condorcet = Nashville),1,single-race,100,RankedRobin,BV
+vtwhd8,BV2349 — STAR — Record a random tiebreak (BV code test case),1,single-race,2,STAR,BV
 vx89hj,"BV2285 — Three candidates, three possible winners — a STAR tie no rung can break",1,single-race,3,STAR,BV
 w3vvff,BV2105-r2 — Favorite ice cream (Bloc STAR): the partial ballot re-check,1,single-race,4,STAR,BV
 w4jf67,BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B,1,single-race,3,STAR,BV
 w9f4vd,BV2236 — Bullet Storm — a bullet-voting electorate and the few who spread,1,single-race,33,STAR,BV
 xgkw3w,Runoff_05 - Reversal with Equal Support,1,single-race,5,STAR,BV
 xw23m9,BV2263 — Over 50% — every point on every ballot,1,single-race,3,STAR,BV
+xwj99h,BV2345 — STAR — Tie for second place (BV code test case),1,single-race,10,STAR,BV
 xwr4m3,BV2298 — STAR Voting Lab 1 of 9 — Snacks · Everyone agrees,1,single-race,4,STAR,BV
 y3tvxm,BV2136 — Village Council by SNTV — a concentrated minority wins a seat,1,single-race,9,Plurality,BV
 yhxy7q,"BV130 - original steering committee (Bloc STAR, k=3; star-server#731)",1,single-race,9,STAR,BV

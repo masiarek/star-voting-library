@@ -1,0 +1,25 @@
+election_title: "BV2344 — STAR — Runner-up order after a head-to-head tiebreak (#1776) (BV code test case)"
+
+bv_test_id: BV2344
+bv_election_id: jpt6hk
+bv_results_url: https://bettervoting.com/jpt6hk/results
+
+scenario_description: |-
+  Angel and Blacksmith each score 13 stars. Angel leads their head-to-head count 3–2, with one equal score. Robot defeats Angel 3–2, with one equal score. Angel should appear second.
+  [BetterVoting test in Star.test.ts](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/Star.test.ts#L24)
+
+num_winners: 1
+voting_method: STAR
+ballots: |-
+  Robot,Blacksmith,Angel
+  0,1,0
+  1,5,0
+  5,0,3
+  1,3,4
+  5,2,2
+  2,2,4
+
+expected_winners:
+  - Robot
+
+# file: bv2344_jpt6hk_runner_up_order.yaml
