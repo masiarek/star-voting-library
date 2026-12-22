@@ -53,7 +53,7 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Automatic runoff:** Carla 13 vs Astrid 13  (7 equal/no-preference)
 
-**STAR winner: Astrid**
+**STAR winner: Carla**
 
 Full LH STAR engine report:
 

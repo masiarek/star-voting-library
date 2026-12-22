@@ -56,11 +56,11 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Scoring round (sum of scores):** Azure 61, Beige 61, Coral 61, Dune 57
 
-**Finalists (top two):** Azure and Beige
+**Finalists (top two):** Beige and Coral
 
-**Automatic runoff:** Azure 10 vs Beige 9  (5 equal/no-preference)
+**Automatic runoff:** Beige 9 vs Coral 8  (7 equal/no-preference)
 
-**STAR winner: Azure**
+**STAR winner: Beige**
 
 Full LH STAR engine report:
 

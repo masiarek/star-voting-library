@@ -39,11 +39,11 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Scoring round (sum of scores):** Amos 11, Bree 10, Cole 10
 
-**Finalists (top two):** Amos and Bree
+**Finalists (top two):** Amos and Cole
 
-**Automatic runoff:** Amos 4 vs Bree 3  (2 equal/no-preference)
+**Automatic runoff:** Amos 2 vs Cole 3  (4 equal/no-preference)
 
-**STAR winner: Amos**
+**STAR winner: Cole**
 
 Full LH STAR engine report:
 

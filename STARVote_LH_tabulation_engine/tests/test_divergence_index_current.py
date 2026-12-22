@@ -124,3 +124,33 @@ def test_zero_scores_are_draws_and_supply_no_rankings():
     supported = generator.analyze(REPO_ROOT / "01_STAR/02_Examples/cases/bv2187_qrw6wb_ann-bob-cal.yaml")
     assert not supported["no_rankings"]
     assert supported["IRV"] is not None
+
+
+@pytest.mark.parametrize(
+    "stem, finalists, runoff, winner",
+    [
+        ("bv2344_jpt6hk_runner_up_order", "Robot and Angel", "Robot 3 vs Angel 2  (1 equal/no-preference)", "Robot"),
+        ("BV_Library_star_runoff_tie_score_resolves", "Bill and Allison", "Bill 1 vs Allison 1", "Bill"),
+        ("BV_Library_star_runoff_score_tie_five_star", "Allison and Bill", "Allison 1 vs Bill 1", "Allison"),
+    ],
+)
+def test_star_summary_uses_the_counted_finalists_and_runoff(stem, finalists, runoff, winner):
+    mod = _load_generator()
+    path = REPO_ROOT / "method_comparisons" / "BV_Library" / "cases" / f"{stem}.yaml"
+    candidates, ballots, _, order, _ = mod._load_case(path)
+    # In the five-star case, ensure the published order favors the losing candidate.
+    if stem.endswith("five_star"):
+        order = ["Bill", "Allison"]
+    summary = mod._star_summary(candidates, ballots, order)
+    assert f"**Finalists (top two):** {finalists}" in summary
+    assert f"**Automatic runoff:** {runoff}" in summary
+    assert f"**STAR winner: {winner}**" in summary
+    assert mod.star_winner(path) == winner
+
+
+def test_star_summary_uses_the_published_order_only_after_a_complete_tie():
+    mod = _load_generator()
+    ballots = [{"Allison": 0, "Bill": 5}, {"Allison": 5, "Bill": 0}]
+    for order in (["Allison", "Bill"], ["Bill", "Allison"]):
+        summary = mod._star_summary(["Allison", "Bill"], ballots, order)
+        assert f"**STAR winner: {order[0]}**" in summary

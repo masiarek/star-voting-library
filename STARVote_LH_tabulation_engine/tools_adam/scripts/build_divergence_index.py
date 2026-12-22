@@ -412,12 +412,12 @@ def _star_summary(candidates, ballots, order):
     runoff between them — recomputed from the ballots (matches the engine)."""
     rank = {c: i for i, c in enumerate(order)}
     totals = {c: sum(b.get(c, 0) for b in ballots) for c in candidates}
-    finalists = sorted(candidates, key=lambda c: (-totals[c], rank[c]))[:2]
+    # Use the same tiebreaks as the detailed count before displaying a matchup.
+    finalists = w.get_top_two_finalists(ballots, rank)
     a, b2 = finalists
-    pa = sum(1 for bl in ballots if bl.get(a, 0) > bl.get(b2, 0))
-    pb = sum(1 for bl in ballots if bl.get(b2, 0) > bl.get(a, 0))
-    eq = len(ballots) - pa - pb
-    win = a if (pa, -rank[a]) >= (pb, -rank[b2]) else b2
+    preferences, eq = starvote._preference_round(ballots, finalists)
+    pa, pb = preferences[a], preferences[b2]
+    win, _ = w.resolve_runoff(ballots, finalists, rank)
     tot_line = ", ".join(f"{c} {totals[c]}"
                          for c in sorted(candidates, key=lambda c: -totals[c]))
     lines = [

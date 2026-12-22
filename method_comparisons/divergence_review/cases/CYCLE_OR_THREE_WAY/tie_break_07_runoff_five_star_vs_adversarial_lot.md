@@ -38,11 +38,11 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Scoring round (sum of scores):** Ann 5, Ben 5
 
-**Finalists (top two):** Ben and Ann
+**Finalists (top two):** Ann and Ben
 
-**Automatic runoff:** Ben 1 vs Ann 1
+**Automatic runoff:** Ann 1 vs Ben 1
 
-**STAR winner: Ben**
+**STAR winner: Ann**
 
 Full LH STAR engine report:
 

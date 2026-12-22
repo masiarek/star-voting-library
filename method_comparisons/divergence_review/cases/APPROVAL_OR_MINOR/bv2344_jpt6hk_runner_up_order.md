@@ -44,11 +44,11 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Scoring round (sum of scores):** Robot 14, Blacksmith 13, Angel 13
 
-**Finalists (top two):** Robot and Blacksmith
+**Finalists (top two):** Robot and Angel
 
-**Automatic runoff:** Robot 2 vs Blacksmith 3  (1 equal/no-preference)
+**Automatic runoff:** Robot 3 vs Angel 2  (1 equal/no-preference)
 
-**STAR winner: Blacksmith**
+**STAR winner: Robot**
 
 Full LH STAR engine report:
 
