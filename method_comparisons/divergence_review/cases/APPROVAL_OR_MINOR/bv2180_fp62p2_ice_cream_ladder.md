@@ -40,11 +40,11 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Scoring round (sum of scores):** Strawberry 7, Chocolate 5, Chocolate Chip 5, Vanilla 5, Fudge Brownie 4, Mango 4
 
-**Finalists (top two):** Strawberry and Chocolate
+**Finalists (top two):** Strawberry and Chocolate Chip
 
-**Automatic runoff:** Strawberry 1 vs Chocolate 1
+**Automatic runoff:** Strawberry 1 vs Chocolate Chip 1
 
-**STAR winner: Chocolate**
+**STAR winner: Strawberry**
 
 Full LH STAR engine report:
 

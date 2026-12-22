@@ -42,9 +42,9 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Scoring round (sum of scores):** Ada 4, Ben 4
 
-**Finalists (top two):** Ben and Ada
+**Finalists (top two):** Ada and Ben
 
-**Automatic runoff:** Ben 1 vs Ada 1
+**Automatic runoff:** Ada 1 vs Ben 1
 
 **STAR winner: Ben**
 

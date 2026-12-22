@@ -1,7 +1,12 @@
-election_title: "BV parity — STAR: runoff, lower total wins the runoff"
+election_title: "BV2346 — STAR — Two-candidate runoff (BV code test case)"
+
+bv_test_id: BV2346
+bv_election_id: 8xjwpf
+bv_results_url: https://bettervoting.com/8xjwpf/results
+
 scenario_description: |-
-  Ported from BetterVoting's tabulator unit tests (Star.test.ts :: "Runoff").
-  Bill wins the automatic runoff despite a simple two-ballot field.
+  Both voters prefer Bill. He wins the runoff 2–0 with nine stars to Allison’s two.
+  [BetterVoting test in Star.test.ts](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/Star.test.ts#L66)
 
 num_winners: 1
 voting_method: STAR

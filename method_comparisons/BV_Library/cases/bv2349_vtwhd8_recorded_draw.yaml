@@ -1,0 +1,23 @@
+election_title: "BV2349 — STAR — Record a random tiebreak (BV code test case)"
+
+bv_test_id: BV2349
+bv_election_id: vtwhd8
+bv_results_url: https://bettervoting.com/vtwhd8/results
+
+scenario_description: |-
+  The runoff ties 1–1. Each candidate has five stars and one five-star rating. Check that the recorded tiebreak selects exactly one winner. Either name is valid. The recorded order below replays this particular draw.
+  [BetterVoting test in Star.test.ts](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/Star.test.ts#L105)
+
+num_winners: 1
+voting_method: STAR
+ballots: |-
+  Allison,Bill
+  0,5
+  5,0
+
+lot_numbers: [Allison, Bill]
+
+expected_winners:
+  - Allison
+
+# file: bv2349_vtwhd8_recorded_draw.yaml

@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**733 election files** (610 single-winner, 123 multi-winner) across 18 method(s).
+**735 election files** (612 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 323 |
+| STAR | 325 |
 | RCV-IRV (Hare) | 62 |
 | Ranked Robin (RCV-RR / Copeland) | 107 |
 | Approval | 33 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (323)
+## STAR  (325)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -210,11 +210,13 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`06_c4_b24_narrow-bands`](../../06_Other/ballot_style_lab/cases/cases_pages/06_c4_b24_narrow-bands.md) | `06_Other/ballot_style_lab/cases/` | 1 | Narrow Bands — a paint-swatch election scored in slivers of the scale → _Beige_ | [`.yaml`](../../06_Other/ballot_style_lab/cases/06_c4_b24_narrow-bands.yaml) |
 | [`lot_tiebreak_bv_order.yaml`](../../YAML_library/1_positive/lot_tiebreak_bv_order.yaml) | `YAML_library/1_positive/` | 1 | Lot tiebreak — following BetterVoting's drawn order → _Ben_ | — |
 | [`lot_tiebreak_published_order.yaml`](../../YAML_library/1_positive/lot_tiebreak_published_order.yaml) | `YAML_library/1_positive/` | 1 | Lot tiebreak — following the new published-lot approach → _Ada_ | — |
-| [`BV_Library_star_condorcet_winner`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_condorcet_winner.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — STAR: highest-scoring Condorcet winner → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_condorcet_winner.yaml) |
-| [`BV_Library_star_runnerup_tie`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runnerup_tie.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — STAR: runner-up tie, Allison wins → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runnerup_tie.yaml) |
-| [`BV_Library_star_runoff`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runoff.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — STAR: runoff, lower total wins the runoff → _Bill_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runoff.yaml) |
-| [`BV_Library_star_runoff_score_tie_five_star`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runoff_score_tie_five_star.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — STAR: runoff & score tie, five-star tiebreaker → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runoff_score_tie_five_star.yaml) |
-| [`BV_Library_star_runoff_tie_score_resolves`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runoff_tie_score_resolves.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — STAR: runoff tie broken by score → _Bill_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runoff_tie_score_resolves.yaml) |
+| [`BV_Library_star_condorcet_winner`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_condorcet_winner.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2343 — STAR — Condorcet winner (BV code test case) → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_condorcet_winner.yaml) |
+| [`BV_Library_star_runnerup_tie`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runnerup_tie.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2345 — STAR — Tie for second place (BV code test case) → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runnerup_tie.yaml) |
+| [`BV_Library_star_runoff`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runoff.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2346 — STAR — Two-candidate runoff (BV code test case) → _Bill_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runoff.yaml) |
+| [`BV_Library_star_runoff_score_tie_five_star`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runoff_score_tie_five_star.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2348 — STAR — Five-star ratings break a double tie (BV code test case) → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runoff_score_tie_five_star.yaml) |
+| [`BV_Library_star_runoff_tie_score_resolves`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_runoff_tie_score_resolves.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2347 — STAR — Total stars break a runoff tie (BV code test case) → _Bill_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_runoff_tie_score_resolves.yaml) |
+| [`bv2344_jpt6hk_runner_up_order`](../../method_comparisons/BV_Library/cases/cases_pages/bv2344_jpt6hk_runner_up_order.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2344 — STAR — Runner-up order after a head-to-head tiebreak (#1776) (BV code test case) → _Robot_ | [`.yaml`](../../method_comparisons/BV_Library/cases/bv2344_jpt6hk_runner_up_order.yaml) |
+| [`bv2349_vtwhd8_recorded_draw`](../../method_comparisons/BV_Library/cases/cases_pages/bv2349_vtwhd8_recorded_draw.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2349 — STAR — Record a random tiebreak (BV code test case) → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/bv2349_vtwhd8_recorded_draw.yaml) |
 | [`count_simplicity_star_vs_irv`](../../method_comparisons/_main/cases/cases_pages/count_simplicity_star_vs_irv.md) | `method_comparisons/_main/cases/` | 1 | Same winner, very different counts — STAR adds, IRV eliminates → _Carmen_ | [`.yaml`](../../method_comparisons/_main/cases/count_simplicity_star_vs_irv.yaml) |
 | [`bv2213_k3fmwv_alaska_2022`](../../method_comparisons/alaska_2022/cases/cases_pages/bv2213_k3fmwv_alaska_2022.md) | `method_comparisons/alaska_2022/cases/` | 1 | Alaska 2022 US House special (reduced model) — STAR & Ranked Robin elect Begich, the Condorcet winner RCV-IRV cut → _Begich_ | [`.yaml`](../../method_comparisons/alaska_2022/cases/bv2213_k3fmwv_alaska_2022.yaml) |
 | [`bv2214_m3hb6y_alaska_2022_general`](../../method_comparisons/alaska_2022_general/cases/cases_pages/bv2214_m3hb6y_alaska_2022_general.md) | `method_comparisons/alaska_2022_general/cases/` | 1 | Alaska 2022 US House general (reduced model) — IRV got it right: all four counts elect the Condorcet winner, Peltola → _Peltola_ | [`.yaml`](../../method_comparisons/alaska_2022_general/cases/bv2214_m3hb6y_alaska_2022_general.yaml) |

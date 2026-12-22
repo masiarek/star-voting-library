@@ -1,8 +1,12 @@
-election_title: "BV parity — STAR: runoff & score tie, five-star tiebreaker"
+election_title: "BV2348 — STAR — Five-star ratings break a double tie (BV code test case)"
+
+bv_test_id: BV2348
+bv_election_id: txq4kp
+bv_results_url: https://bettervoting.com/txq4kp/results
+
 scenario_description: |-
-  Ported from BetterVoting's tabulator unit tests
-  (Star.test.ts :: "Runoff & Score Tie, use five-star tiebreaker to resolve").
-  Score totals and runoff both tie; the five-star count breaks it for Allison.
+  The runoff ties 1–1 and each finalist has seven stars. Allison has the only five-star rating and wins.
+  [BetterVoting test in Star.test.ts](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/Star.test.ts#L91)
 
 num_winners: 1
 voting_method: STAR

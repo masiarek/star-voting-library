@@ -1,8 +1,12 @@
-election_title: "BV parity — STAR: highest-scoring Condorcet winner"
+election_title: "BV2343 — STAR — Condorcet winner (BV code test case)"
+
+bv_test_id: BV2343
+bv_election_id: vc7yfy
+bv_results_url: https://bettervoting.com/vc7yfy/results
+
 scenario_description: |-
-  Ported from BetterVoting's tabulator unit tests (Star.test.ts :: "Condorcet Winner").
-  Allison is both the highest-scoring candidate and the Condorcet winner; Carmen is
-  the runner-up in BetterVoting's result.
+  Allison scores 45 stars and beats every other candidate head to head. She wins the runoff against Carmen 7–3.
+  [BetterVoting test in Star.test.ts](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/Star.test.ts#L6)
 
 num_winners: 1
 voting_method: STAR

@@ -1,4 +1,6 @@
-# BV parity — STAR: runoff tie broken by score
+# BV2347 — STAR — Total stars break a runoff tie (BV code test case)
+
+**▶ Live on BetterVoting:** [vote](https://bettervoting.com/b628x9) · **[results ↗](https://bettervoting.com/b628x9/results)** (election `b628x9` · test `BV2347`) — an independent tabulator to check the winners below against.
 
 **Bucket — CYCLE_OR_THREE_WAY:** Cycle / three-way split
 
@@ -42,7 +44,7 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Automatic runoff:** Bill 1 vs Allison 1
 
-**STAR winner: Allison**
+**STAR winner: Bill**
 
 Full LH STAR engine report:
 

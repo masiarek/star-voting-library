@@ -41,9 +41,9 @@ Each row is a group of identical score ballots (0 = no support, 5 = max).
 
 **Scoring round (sum of scores):** Anderson 340, Reagan 280, Carter 280
 
-**Finalists (top two):** Anderson and Reagan
+**Finalists (top two):** Anderson and Carter
 
-**Automatic runoff:** Anderson 55 vs Reagan 45
+**Automatic runoff:** Anderson 65 vs Carter 35
 
 **STAR winner: Anderson**
 

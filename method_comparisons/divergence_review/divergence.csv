@@ -77,6 +77,7 @@ AGREE,YAML_library/1_positive/lot_tiebreak_published_order.yaml,2,2,Ada,Ada,Ada,
 AGREE,method_comparisons/BV_Library/cases/BV_Library_star_condorcet_winner.yaml,4,10,Allison,Allison,Allison,Allison,Allison,Allison,Allison,Allison,Allison,1,False,False,False
 AGREE,method_comparisons/BV_Library/cases/BV_Library_star_runnerup_tie.yaml,4,10,Allison,Allison,Allison,Allison,Allison,Allison,Allison,,,3,False,False,True
 AGREE,method_comparisons/BV_Library/cases/BV_Library_star_runoff.yaml,2,2,Bill,Bill,Bill,Bill,Bill,Bill,Bill,Bill,Bill,0,False,False,False
+AGREE,method_comparisons/BV_Library/cases/bv2349_vtwhd8_recorded_draw.yaml,2,2,Allison,Allison,Allison,Allison,Allison,Allison,Allison,,,0,False,False,True
 AGREE,method_comparisons/black_curtain/cases/Black_Curtain_01b_c3_b5_dichotomous.yaml,3,5,Bob,Bob,Cal,Bob,Bob,Bob,Bob,Bob,Bob,5,True,False,False
 AGREE,method_comparisons/black_curtain/cases/Black_Curtain_04_c4_b5_four-candidates.yaml,4,5,Cal,Cal,Cal,Cal,Cal,Cal,Cal,Cal,Cal,0,False,False,False
 AGREE,method_comparisons/chicken_dilemma/cases/chicken_star.yaml,3,100,A,A,A,A,A,A,A,A,A,0,False,False,False
@@ -151,6 +152,7 @@ APPROVAL_OR_MINOR,01_STAR/05_Practice/cases/ex06_bullet_backfire.yaml,3,9,Cash,C
 APPROVAL_OR_MINOR,01_STAR/05_Practice/cases/ex08_minimal_reversal_2c.yaml,2,3,A,A,A,A,A,B,B,A,A,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/05_Practice/cases/ex08_minimal_reversal_3c.yaml,3,5,A,A,A,A,A,B,B,A,A,0,False,False,False
 APPROVAL_OR_MINOR,method_comparisons/BV_Library/cases/BV_Library_star_runoff_score_tie_five_star.yaml,2,2,Allison,Allison,Allison,Allison,Allison,Bill,Allison,,,0,False,False,True
+APPROVAL_OR_MINOR,method_comparisons/BV_Library/cases/bv2344_jpt6hk_runner_up_order.yaml,3,6,Robot,Robot,Angel,Robot,Robot,Angel,Robot,,,2,True,False,True
 APPROVAL_OR_MINOR,method_comparisons/_main/cases/count_simplicity_star_vs_irv.yaml,5,40,Carmen,Carmen,Carmen,Carmen,Carmen,Andre,Carmen,Carmen,Carmen,0,False,False,False
 APPROVAL_OR_MINOR,method_comparisons/alaska_2022_general/cases/bv2214_m3hb6y_alaska_2022_general.yaml,3,200,Peltola,Peltola,Peltola,Peltola,Peltola,Begich,Begich,Peltola,Peltola,0,False,False,False
 APPROVAL_OR_MINOR,method_comparisons/approval_majority_criterion/cases/hh41_04_stipulated_utilities_star.yaml,3,100,A,A,A,A,A,B,A,A,A,0,False,False,False
