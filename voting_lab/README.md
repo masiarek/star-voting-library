@@ -48,3 +48,5 @@ Each lab opens with its own invented ballots. Changing methods can change what v
 To start with your own fictional scores, [check a file in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html#practice-file) or [preview a batch in the Room](https://star-voting-room.mobileoleander3.chatgpt.site/#practice-file). See the [file guide](../YAML_library/README.md#practice-files) for examples.
 
 For an offline exercise, [print and count paper ballots](../01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md).
+
+For more ways to practice, including setting up an election with fictional voters, [browse the STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/?category=practice).

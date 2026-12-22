@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5m-4.3-3.1 2.3-2.3a5.2 5.2 0 0 1 7.4 7.4l-2.3 2.3m-3.8 3.8-2.3 2.3a5.2 5.2 0 0 1-7.4-7.4l2.3-2.3"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M15.5 5.5 18 3q1-1 2 0l1 1q1 1 0 2l-2.5 2.5-12 12L2 22l1.5-4.5zm0 0 3 3M13 21h8"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8m-7 0v7L3.7 18.5Q2 21 5.5 21h13q3.5 0 1.8-2.5L15 10V3M7 14h10"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="lab" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#d8f1e9"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 11h14m-11 0v13L15 41q-3 6 4 6h22q7 0 4-6L34 24V11" fill="#fff"/><path d="M21 31c5-4 13 3 18 0l6 10q3 6-4 6H19q-7 0-4-6Z" fill="#50c3a4"/><circle cx="30" cy="37" r="1"/><path d="M22 40h.3M43 18v6m-3-3h6M15 23h.3"/></g>
+  </symbol>
+  <symbol id="book" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#fff0c8"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17q11-5 20 2 9-7 20-2v27q-11-4-20 2-9-6-20-2Z" fill="#ffc94d"/><path d="M14 13q9-2 16 5 7-7 16-5v26q-9-1-16 5-7-6-16-5Z" fill="#fffdf4"/><path d="M30 19v24m-11-22 6 2m-6 5 6 2m11-9 5-2m-5 9 5-2"/><path d="M36 15v12l3-3 3 1V13Z" fill="#ffbd33"/></g>
+  </symbol>
+  <symbol id="people" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#e4eaff"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="24" r="5" fill="#fff"/><circle cx="43" cy="24" r="5" fill="#fff"/><path d="M7 41a10 10 0 0 1 20 0zm26 0a10 10 0 0 1 20 0Z" fill="#fff"/><circle cx="30" cy="19" r="7" fill="#92aaf7"/><path d="M16 45a14 14 0 0 1 28 0Z" fill="#92aaf7"/></g>
+  </symbol>
+  <symbol id="pencil" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#fff0d9"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="11" width="28" height="37" rx="3" fill="#fff"/><path d="M18 20h15m-15 7h9m-9 7h5"/><path d="m27 42 2-9 16-16q2-2 4 0l2 2q2 2 0 4L35 39Z" fill="#ffc44c"/><path d="m29 33 6 6m7-19 6 6"/></g>
+  </symbol>
+  <symbol id="clipboard" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#ffe3d7"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="13" width="30" height="36" rx="4" fill="#fffdfa"/><rect x="22" y="10" width="16" height="8" rx="3" fill="#ff9777"/><path d="m21 27 2 2 4-5m-6 13 2 2 4-5m5-7h7m-7 10h7"/></g>
+  </symbol>
+  <symbol id="sliders" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#d8f1e9"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17h38M11 30h38M11 43h38"/><g fill="#fff"><circle cx="21" cy="17" r="5"/><circle cx="39" cy="30" r="5" fill="#50c3a4"/><circle cx="24" cy="43" r="5"/></g></g>
+  </symbol>
+  <symbol id="columns" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#e4eaff"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="25" width="9" height="21" rx="1" fill="#ffcf5e"/><rect x="26" y="13" width="9" height="33" rx="1" fill="#8ba3ea"/><rect x="40" y="32" width="9" height="14" rx="1" fill="#fff"/><path d="M9 46h43"/></g>
+  </symbol>
+  <symbol id="find" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#e2f0e7"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="25" r="14" fill="#fff"/><path d="m18 30 6-7 4 5 4-8m3 15 4 4"/><path d="m36 40 4-4 10 10-4 4Z" fill="#4ac5aa"/></g>
+  </symbol>
+  <symbol id="dots" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#ffedd0"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12v35h38"/><g fill="#ffb144"><circle cx="20" cy="36" r="3"/><circle cx="28" cy="21" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="44" cy="14" r="3"/></g><g fill="#fff"><circle cx="19" cy="26" r="3"/><circle cx="32" cy="38" r="3"/><circle cx="45" cy="33" r="3"/></g></g>
+  </symbol>
+  <symbol id="rank" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#e4eaff"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 17h21M26 30h16M26 44h10" stroke-width="4"/><path d="m12 15 4-3v9m-4 8c1-5 8-4 6 0l-6 5h7M12 41c6-5 9 2 4 3 5 0 2 6-4 3"/></g>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#ffe3d7"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 27v-7a10 10 0 0 1 20 0v7" stroke-width="4"/><rect x="14" y="24" width="32" height="24" rx="5" fill="#ff9e77"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M30 37v4"/></g>
+  </symbol>
+  <symbol id="key" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#ffefc9"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 26a13 13 0 1 1 8 8l-5 5h-6v6h-6v4h-8v-7Z" fill="#ffce66"/><circle cx="40" cy="20" r="4" fill="#fff"/></g>
+  </symbol>
+  <symbol id="steps" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#d8f1e9"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 45V35h11V24h12V13h14v32Z" fill="#fff"/><path d="m13 23 5 4L29 13" stroke="#00715e" stroke-width="3.5"/><path d="M32 13h14v32H32Z" fill="#5fc5b2"/></g>
+  </symbol>
+  <symbol id="shield" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#e4eaff"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 10q8 6 17 6 0 23-17 34Q13 39 13 16q9 0 17-6Z" fill="#a8bdf9"/><path d="m22 29 6 6 10-12" stroke-width="3"/></g>
+  </symbol>
+  <symbol id="code" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#ffe3d7"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="13" width="42" height="34" rx="5" fill="white"/><path d="M9 22v-4q0-5 5-5h32q5 0 5 5v4Z" fill="#ffa286"/><path d="M15 18h.3m5 0h.3M23 29l-6 5 6 5m14-10 6 5-6 5m-5-12-4 14"/></g>
+  </symbol>
+  <symbol id="checks" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#d8f1e9"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="36" height="36" rx="6" fill="#fff"/><path d="M18 22l4 4 6-8m-10 19 4 4 6-8" stroke="#008068" stroke-width="3"/><path d="M33 23h8m-8 15h8"/></g>
+  </symbol>
+  <symbol id="branch" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#ffefc9"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 18v24m0-4c1-12 22-2 22-20"/><g fill="#ffca4d"><circle cx="19" cy="15" r="5"/><circle cx="19" cy="45" r="5"/><circle cx="41" cy="15" r="5" fill="#fff"/></g></g>
+  </symbol>
+</svg>
