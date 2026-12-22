@@ -25,6 +25,8 @@ Explore STAR Voting with practice ballots and counts you can check by hand.
 <!-- --8<-- [start:below-hero] -->
 ## What's in the library?
 
+Visit the **[STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)** to find practice tools, compare voting methods or explore the code behind the count.
+
 <div class="library-routes" markdown="1">
 
 - **[Start here](07_Concepts/00_START_HERE.md)**<br>

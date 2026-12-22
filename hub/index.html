@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STAR Voting Hub · STAR Voting Library</title>
+  <meta name="description" content="Try a STAR ballot, run a practice vote with friends, compare voting methods and explore the code behind the count.">
+  <link rel="canonical" href="https://masiarek.github.io/star-voting-library/hub/">
+  <link rel="icon" href="star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="directory.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../"><img src="star.svg" width="36" height="36" alt="">STAR Voting Library</a>
+      <a class="nav-projects" href="#projects">Projects</a>
+      <a class="guide" href="../01_STAR/01_Learn/STAR_start_here.html">How STAR works</a>
+      <button class="copy-hub" type="button" title="Copy hub link" hidden>
+        <svg aria-hidden="true"><use href="icons.svg#link"/></svg><span>Copy hub link</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">Score Then Automatic Runoff</p>
+          <h1>STAR Voting <span>Hub<svg viewBox="0 0 150 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q56 -2 146 6Q152 8 145 10Q72 7 6 16Z"/></svg></span></h1>
+          <p class="summary">Give each choice 0 to 5 stars. The two with the most stars reach the runoff. Your vote goes to the finalist you scored higher. Equal scores give neither finalist a runoff vote.</p>
+          <div class="actions">
+            <a class="primary" href="https://masiarek.github.io/star-secure-spec/practice.html"><svg aria-hidden="true"><use href="icons.svg#edit"/></svg><span>Try a <span class="optional">practice </span>ballot</span></a>
+            <a class="secondary" href="https://masiarek.github.io/star-secure-spec/phase1/play.html"><svg aria-hidden="true"><use href="icons.svg#flask"/></svg><span><span class="optional">Open </span>Voting Lab</span></a>
+          </div>
+        </div>
+        <img class="illustration" src="ballot-box.svg" alt="" width="540" height="354" fetchpriority="high">
+      </div>
+    </div>
+    <section id="projects" class="wrap" aria-label="Project directory">
+      <div class="tools" hidden>
+        <div role="group" aria-label="Filter projects">
+          <button type="button" data-category="all" aria-pressed="true">All projects <span id="total"></span></button>
+          <button type="button" data-category="practice" aria-pressed="false">Practice</button>
+          <button type="button" data-category="learn" aria-pressed="false">Learn</button>
+          <button type="button" data-category="compare" aria-pressed="false">Compare</button>
+          <button type="button" data-category="build" aria-pressed="false">Build &amp; test</button>
+        </div>
+        <label class="search">
+          <svg aria-hidden="true"><use href="icons.svg#search"/></svg>
+          <input type="search" placeholder="Search projects" aria-label="Search projects" autocomplete="off" maxlength="100">
+        </label>
+      </div>
+      <p role="status" class="visually-hidden" id="status"></p>
+      <div class="grid">
+        <article data-category="practice" data-keywords="tiebreaks reports single winner">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#lab"/></svg>
+          <h2><a href="https://masiarek.github.io/star-secure-spec/phase1/play.html">STAR Voting Lab</a></h2>
+          <p>Change a score and follow the count in the charts or text report.</p>
+        </article>
+        <article data-category="learn" data-keywords="education teaching guide glossary yaml test cases">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#book"/></svg>
+          <h2><a href="https://masiarek.github.io/star-voting-library/">STAR Voting Library</a></h2>
+          <p>Start with a lunch vote and explore examples you can count by hand.</p>
+        </article>
+        <article data-category="practice" data-keywords="group classroom teacher join">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#people"/></svg>
+          <h2><a href="https://star-voting-room.mobileoleander3.chatgpt.site/">STAR Voting Room</a></h2>
+          <p>Share a room code and run a practice poll together on separate devices.</p>
+        </article>
+        <article data-category="practice" data-keywords="beginner basics equal support">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#pencil"/></svg>
+          <h2><a href="https://masiarek.github.io/star-secure-spec/practice.html">STAR Practice Ballot</a></h2>
+          <p>Score three choices and see where your vote goes in each possible runoff.</p>
+        </article>
+        <article data-category="practice" data-keywords="manager invitations email admin demo">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#clipboard"/></svg>
+          <h2><a href="https://star-voting-organizer.mobileoleander3.chatgpt.site/">STAR Voting Organizer</a></h2>
+          <p>Rehearse an election with fictional voters and a practice inbox. Sign in with ChatGPT.</p>
+        </article>
+        <article data-category="practice" data-keywords="bv demo edit results">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#sliders"/></svg>
+          <h2><a href="https://bettervoting.com/sandbox">BetterVoting Sandbox</a></h2>
+          <p>Enter your own practice ballots and compare the scores and runoff charts.</p>
+        </article>
+        <article data-category="compare" data-keywords="ranked robin approval plurality score">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#columns"/></svg>
+          <h2><a href="https://masiarek.github.io/star-voting-library/method_comparisons/">Voting Method Comparisons</a></h2>
+          <p>See when the same voters can elect different winners under different rules.</p>
+        </article>
+        <article data-category="compare" data-keywords="examples research disagreements">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#find"/></svg>
+          <h2><a href="https://masiarek.github.io/election-search/">Election Search</a></h2>
+          <p>Find small elections that reveal differences between five voting methods.</p>
+        </article>
+        <article data-category="compare" data-keywords="simulation statistics model">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#dots"/></svg>
+          <h2><a href="https://masiarek.github.io/election-search/simulate.html">Election Simulator</a></h2>
+          <p>Choose how many voters and candidates to simulate, then run elections in your browser.</p>
+        </article>
+        <article data-category="compare" data-keywords="ranked choice voting rcv irv">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#rank"/></svg>
+          <h2><a href="https://masiarek.github.io/rcv-irv-library/">RCV-IRV Library</a></h2>
+          <p>Follow ranked ballots through each round of <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">instant runoff voting</a>.</p>
+        </article>
+        <article data-category="learn" data-keywords="homomorphic encryption cryptography math">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#lock"/></svg>
+          <h2><a href="https://masiarek.github.io/star-toy/">STAR Toy</a></h2>
+          <p>Try adding two encrypted scores without seeing either number.</p>
+        </article>
+        <article data-category="learn" data-keywords="crypto security">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#key"/></svg>
+          <h2><a href="https://masiarek.github.io/cryptography-learning-library/">Cryptography Learning Library</a></h2>
+          <p>Explore the math behind encryption through lessons and worked examples.</p>
+        </article>
+        <article data-category="learn" data-keywords="engineering specification traceability workbook">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#steps"/></svg>
+          <h2><a href="https://masiarek.github.io/requirements-guide/">Requirements Lab</a></h2>
+          <p>Follow a requirement from the first user request to the test that checks it.</p>
+        </article>
+        <article data-category="build" data-keywords="privacy evidence requirements prototype">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#shield"/></svg>
+          <h2><a href="https://masiarek.github.io/star-secure-spec/">STAR Secure</a></h2>
+          <p>Read a draft election specification and the security questions still open for research.</p>
+        </article>
+        <article data-category="build" data-keywords="github engine source">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#code"/></svg>
+          <h2><a href="https://github.com/masiarek/star-tabulation">STAR Tabulation</a></h2>
+          <p>Inspect the Rust code for counting single-winner STAR elections and run its tests.</p>
+        </article>
+        <article data-category="build" data-keywords="bv quality assurance bugs testing">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#checks"/></svg>
+          <h2><a href="https://masiarek.github.io/bettervoting-qa/">BetterVoting QA</a></h2>
+          <p>Browse test cases, issue reports and proposed fixes for BetterVoting.</p>
+        </article>
+        <article data-category="build" data-keywords="bv github star server software">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#branch"/></svg>
+          <h2><a href="https://github.com/masiarek/star-server">BetterVoting Development Fork</a></h2>
+          <p>Browse a working copy of BetterVoting’s code and review proposed changes.</p>
+        </article>
+      </div>
+      <div class="empty" hidden>
+        <h2>No matching projects</h2>
+        <p>Try a different word or clear the filters.</p>
+        <button type="button" class="primary">Show all projects</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><img src="star.svg" width="28" height="28" alt="">STAR Voting Library</a>
+    <a href="https://github.com/masiarek/star-voting-library/tree/master/hub">Hub source on GitHub</a>
+  </footer>
+  <div class="toast" role="status"></div>
+  <dialog aria-labelledby="copy-heading">
+    <h2 id="copy-heading">Copy this link</h2>
+    <input aria-label="Link" readonly>
+    <form method="dialog"><button class="primary">Done</button></form>
+  </dialog>
+</body>
+</html>
