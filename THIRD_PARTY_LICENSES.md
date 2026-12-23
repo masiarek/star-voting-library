@@ -18,6 +18,8 @@ The rest of the repository is under the [MIT license](LICENSE). The code below k
 
 | Package | Used for | License |
 |---------|----------|---------|
+| [`star-tabulation`](https://github.com/masiarek/star-tabulation/tree/40ef9c387138b923dd7a38f0b6a46416f75f9077) (simulation) | STAR winner comparison | MIT |
+| `rand` and `rand_chacha` (simulation) | repeatable draws of voters and candidates | MIT or Apache-2.0 |
 | `pyyaml` (runtime) | reading the election YAML files | MIT (full text below) |
 | `pref-voting` (runtime) | independent cross-check of ranked/Condorcet tabulations | MIT |
 | `pytest` (dev) | the test suite | MIT |
@@ -28,9 +30,7 @@ The rest of the repository is under the [MIT license](LICENSE). The code below k
 | `segno` (tools) | QR codes on printable ballots | BSD-3-Clause |
 | `mkdocs` / `mkdocs-material` / `mkdocs-same-dir` / `mkdocs-redirects` (docs) | the website build | BSD-2-Clause / MIT / MIT / MIT |
 
-All of these are downloaded from PyPI at install time (none are redistributed
-here), so shipping their license texts is not required; the vendored copies
-above do ship their notices in-tree.
+The Python packages come from PyPI. Cargo fetches the Rust dependencies for the optional [winner comparison](06_Other/simulations/winner_agreement/README.md). The study download includes the dependency manifest and lockfile. It does not bundle dependency code.
 
 ## PyYAML
 
