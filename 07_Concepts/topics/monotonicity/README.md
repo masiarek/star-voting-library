@@ -1,20 +1,22 @@
 # Topic: Monotonicity (more support shouldn't hurt you)
 
-**Topic hub — a cross-method view.** A method is **monotonic** if ranking or scoring the eventual winner *higher* can never cause them to **lose** (and moving a loser *down* can never make them win). It's the property that makes "vote your honest favorite first" safe.
+**Suppose A wins. Move A higher on some ballots, keeping everyone else in the same relative order. Can A lose because of that extra support?** A method passes this monotonicity test if A always keeps the win. With stars, raise only A’s score and leave every other score alone.
 
-> **The one idea to take away:** *non-monotonicity comes from sequential **elimination**, not from ranked ballots.* RCV-IRV (Hare) — and the other eliminate-and-transfer variants — can punish a candidate for gaining support, because added first-choices change *who is eliminated when*. Methods that read the whole ballot at once (Ranked Robin, STAR) don't have this hole.
+In [the three-method comparison](../../../method_comparisons/robin_star/compare.html#monotonicity), raising A cannot cost A a head-to-head win. In a STAR election with a clear finalist cutoff, it keeps A in the runoff against the same rival and cannot cost A a runoff vote.
+
+[RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) can eliminate a different candidate first when A gains support. That changes where ballots transfer. This question is distinct from [whether a voter benefits by putting someone else above their favorite](../favorite_betrayal_and_later_no_harm.md).
 
 ## Which methods are monotonic — and where each is treated
 
 | Method | Monotonic? | Why | Full page |
 |--------|:---:|-----|-----------|
-| **STAR** | ✅ | scores are added, not eliminated — raising a candidate only helps them | [STAR monotonicity](../../../01_STAR/01_Learn/properties_and_limits/STAR_monotonicity.md) |
-| **Ranked Robin / Condorcet** | ✅ | pairwise wins only improve when you rank someone higher | [Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md) |
+| **STAR** | ✅ | a higher score keeps the winner in the runoff | [STAR monotonicity](../../../01_STAR/01_Learn/properties_and_limits/STAR_monotonicity.md) |
+| **Ranked Robin / Copeland** | ✅ | pairwise wins only improve when you rank someone higher | [Ranked Robin](../../../05_Ranked_Robin/01_Learn/ranked_robin.md) |
 | **Approval / Score** | ✅ | more approval/points can't hurt | [scoring methods](../scoring-methods-vs-ranked-voting.md) |
 | **RCV-IRV (Hare)** | ❌ | added first-choices can change the elimination order and flip the winner | [IRV non-monotonicity](../../../06_Other/RCV_IRV/concepts/RCV_IRV_non_monotonicity.md) |
 | **Other IRV variants** (BTR, Coombs, Baldwin, Nanson) | ❌ | same cause — they still eliminate round by round | [Which RCV-IRV?](../../../06_Other/RCV_IRV/concepts/variants/RCV_IRV_variants.md) |
 
-So unlike [center squeeze](../center_squeeze/README.md) (which is *Hare-specific*), non-monotonicity is shared by **all** the sequential-elimination methods — only the non-eliminating methods (STAR, Ranked Robin) escape it.
+[Center squeeze](../center_squeeze/README.md) asks who gets eliminated on a particular set of ballots. Demonstrating a monotonicity failure takes two counts, before and after changing the support for one candidate.
 
 ## The theorems behind that table
 

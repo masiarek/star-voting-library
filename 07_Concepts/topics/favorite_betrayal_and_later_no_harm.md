@@ -11,6 +11,8 @@ You like **Cato best**, **Bess second** and **Amir least**. You are holding a ba
 
 The word **later** means *farther down your ballot*. It has nothing to do with when you voted. **Betrayal** describes a difference between your private preference and your ballot. It says nothing about your character.
 
+In the [Later-no-harm row of the comparison](../../method_comparisons/robin_star/compare.html#later-no-harm), one voter keeps C at 5 stars and raises B from 0 to 3. B overtakes A for the second runoff place and beats C 5–4. The voter kept C first throughout.
+
 ## One voter, three ballots
 
 Nine people are choosing among Amir, Bess and Cato. In [RCV-IRV](../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md), or instant runoff voting, each ballot counts for the highest choice still in the race. The candidate with the fewest votes leaves. Count again until someone has a majority of active votes.

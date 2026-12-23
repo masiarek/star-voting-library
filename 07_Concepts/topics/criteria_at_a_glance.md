@@ -18,7 +18,7 @@ So use this table to *navigate to the worked cases*, not to crown a winner.
 
 ## The table
 
-[**Compare Ranked Robin, Copeland and STAR on 15 criteria**](../../method_comparisons/robin_star/compare.html). Filter to differences and open a row for the reasons and example ballots.
+[**Compare Ranked Robin, Copeland and STAR on 15 criteria**](../../method_comparisons/robin_star/compare.html). Follow each criterion name to its guide, or expand the question to check the reasoning and ballots.
 
 Each **criterion name** links to an explanation of that criterion; where a cell's **✗ is itself a link** (blue), it opens a *runnable* election demonstrating that failure. (More below in [Watch the failures happen](#watch-the-failures-happen-runnable).)
 
@@ -30,11 +30,11 @@ Each **criterion name** links to an explanation of that criterion; where a cell'
 | [**Condorcet loser**](../voting_paradoxes/condorcet_loser_paradox.md) (never elects a loses-to-all candidate) | ✗ | ✓ | ✓ | ✓ |
 | [**Weak Condorcet loser**](../../method_comparisons/weak_condorcet_loser/README.md) (never elects a beats-*nobody* candidate) | [✗](../../method_comparisons/weak_condorcet_loser/cases/cases_pages/wcl_c3_b5_approval.md) | [✗](../../method_comparisons/weak_condorcet_loser/cases/cases_pages/wcl_c3_b5_star.md) | ✓ ‡ | ✓ |
 | [**Majority favorite**](majority_criterion/README.md) (a majority's 1st choice wins) | ✗ † | [✗](../../01_STAR/03_Criteria/majority_criterion/README.md) | ✓ | ✓ |
-| [**Mutual majority**](../GLOSSARY.md) | ✗ | ✗ | ✓ | ✓ |
+| [**Mutual majority**](majority_criterion/README.md#mutual-majority) | ✗ | ✗ | ✓ | ✓ |
 | [**Participation**](participation/README.md) (showing up can't backfire) | ✓ | [✗](../../method_comparisons/participation_no_show/README.md) | ✗ | [✗](../../method_comparisons/participation_no_show/README.md) |
 | [**Consistency**](../voting_paradoxes/multiple_districts.md) (two districts agreeing agree combined) | ✓ | ✗ | ✗ | ✗ |
 | [**Independence of clones**](../../05_Ranked_Robin/03_Criteria/clone_independence/README.md) | ✓ | ✗ | [✗](../../05_Ranked_Robin/03_Criteria/clone_independence/README.md) | ✓ |
-| [**Later-no-harm**](../../01_STAR/01_Learn/the_count/STAR_second_round_FAQ.md) (a backup can't sink your favorite) | ✗ | [✗](../../01_STAR/01_Learn/the_count/STAR_second_round_FAQ.md) | ✗ | ✓ |
+| [**Later-no-harm**](favorite_betrayal_and_later_no_harm.md) (a backup can't sink your favorite) | ✗ | [✗](../../01_STAR/01_Learn/the_count/STAR_second_round_FAQ.md) | ✗ | ✓ |
 | [**Favorite betrayal**](../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md) (never rewards burying your favorite) | ✓ | [✗](../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md) | ✗ | ✗ |
 | [**Summable**](summability/README.md) (precinct subtotals; easy audit) | ✓ | ✓ | ✓ | [✗](../../01_STAR/01_Learn/properties_and_limits/STAR_summability.md) |
 

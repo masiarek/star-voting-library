@@ -228,6 +228,29 @@ def test_copeland_and_schulze(lessons):
     """)
 
 
+def test_each_criterion_links_to_a_specific_library_guide():
+    # MkDocs cannot check links created by JavaScript in the standalone table.
+    titles, guides = javascript("""
+      import {criteria, guides} from '../../../method_comparisons/robin_star/criteria.mjs';
+      console.log(JSON.stringify([criteria.map(row => row[0]), guides]));
+    """)
+    assert set(guides) == set(titles)
+    assert len(set(guides.values())) == len(titles)
+    markdown = pytest.importorskip("markdown", reason="Guide anchors need the docs dependency group")
+    for title, href in guides.items():
+        page, _, fragment = href.partition('#')
+        target = (ROOT / 'method_comparisons/robin_star' / page).resolve()
+        assert target.is_relative_to(ROOT) and target.suffix == '.html', title
+        source = target.with_name('README.md') if target.name == 'index.html' else target.with_suffix('.md')
+        assert source.is_file(), (title, href)
+        text = source.read_text(encoding='utf-8')
+        row_id = title.lower().replace(' ', '-')
+        assert f'compare.html#{row_id})' in text, (title, 'missing link back to row')
+        if fragment:
+            html = markdown.markdown(text, extensions=['toc', 'attr_list'])
+            assert f'id="{fragment}"' in html, (title, href)
+
+
 def test_criteria_examples_have_unambiguous_results():
     criteria = javascript("""
       import {criteria} from '../../../method_comparisons/robin_star/criteria.mjs';

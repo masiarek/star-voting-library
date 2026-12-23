@@ -24,9 +24,10 @@ button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;font-w
 button[aria-pressed=true]{background:var(--accent);color:var(--on)}
 button:hover,a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid #e39424;outline-offset:3px}
-#amount,.key,.scope,.question small{font-size:.92rem;color:var(--quiet)}
+#amount,.key,.scope,.question{font-size:.92rem;color:var(--quiet)}
 .key{gap:5px;margin:14px 0 5px}
 .key b:not(:first-child){margin-left:12px}
+.help{margin:12px 0 0}
 .scope{margin:5px 0 14px}
 table{width:100%;border-spacing:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);table-layout:fixed}
 thead th{position:sticky;top:0;z-index:1;padding:17px 8px;line-height:1.25;background:#153643;color:#fff}
@@ -36,10 +37,12 @@ thead th:nth-child(3){background:#0f5651}
 td,tbody th{border-top:1px solid var(--line);text-align:center;padding:0}
 td:nth-child(3){background:var(--wash)}
 tr:last-of-type td:nth-child(3){border-radius:0 0 8px 8px}
-.question{display:block;width:100%;text-align:left;padding:17px 12px 17px 24px;font-weight:710;line-height:1.38}
-.question:before{content:'+';display:inline-block;color:var(--accent);width:1.4em}
+tbody tr{scroll-margin-top:76px}
+.criterion{text-align:left;padding:14px 12px 10px 24px;overflow-wrap:anywhere}
+.criterion a{font-weight:710}
+.question{display:flex;gap:.5em;align-items:baseline;width:100%;padding:6px 0;line-height:1.4;text-align:left;font-weight:400}
+.question:before{content:'+';color:var(--accent);font-size:1.15em;line-height:1;font-weight:750}
 .question[aria-expanded=true]:before{content:'−'}
-.question small{display:block;font-weight:400;margin:5px 0 0 1.52em}
 .y,.n,.x{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;font:700 1.27rem/1 system-ui,sans-serif}
 .y{background:var(--ybg);color:var(--yes)}
 .n{background:var(--nbg);color:var(--no)}
@@ -61,9 +64,8 @@ nav a:first-child{flex-basis:100%}
 .filters button{padding:8px;font-size:.86rem}
 thead th{font-size:.8rem;padding:14px 2px;overflow-wrap:anywhere}
 thead th:first-child{width:43%;padding-left:10px}
-.question{font-size:.94rem;padding:13px 6px 13px 9px;overflow-wrap:anywhere}
-.question:before{width:1em}
-.question small{margin:4px 0 0;font-size:.82rem}
+.criterion{padding:12px 6px 6px 9px}
+.question{gap:.3em;font-size:.86rem}
 .key b:not(:first-child){margin-left:4px}
 .key{font-size:.79rem}
 .note,.reason td,.trial{padding:12px}

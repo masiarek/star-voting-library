@@ -1,8 +1,10 @@
 # Topic: Condorcet Efficiency (electing the head-to-head winner)
 
-**Topic hub — a cross-method view.** A **Condorcet winner** is a candidate who beats every other candidate one-on-one (by majority). A method is **Condorcet-efficient** if it elects that candidate whenever one exists. (Sometimes nobody qualifies — the pairwise results form a **cycle** — which is a separate, rarer problem.)
+**Imagine holding a separate election between each pair of candidates.** A **Condorcet winner** wins every one of their matchups. Each voter backs the candidate they rank or score higher. A voter who gives both the same rank or score helps neither side. A win requires more votes than the opponent receives.
 
-> **The one idea to take away:** *the Condorcet winner is the "majority's head-to-head choice."* Some methods guarantee it, some get it almost always, and RCV-IRV (Hare) can miss it precisely because of [center squeeze](../center_squeeze/README.md).
+A method meets the **Condorcet winner criterion** if it always elects that candidate whenever one exists. In the [five-ballot comparison](../../../method_comparisons/robin_star/compare.html#condorcet-winner), A beats B and C 3–2 each. A wins under Copeland and Ranked Robin, yet finishes third in stars and misses the STAR runoff.
+
+A [strict majority favorite](../majority_criterion/README.md#the-plain-english-version) always wins every matchup. A Condorcet winner can also draw on different voters against different opponents. Sometimes nobody wins them all. See [the Smith set](../smith_set.md) for what happens then, and [center squeeze](../center_squeeze/README.md) for how [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) can eliminate a head-to-head winner.
 
 ## Which methods elect the Condorcet winner — and where each is treated
 
