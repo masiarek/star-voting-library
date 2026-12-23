@@ -30,7 +30,7 @@ export function updateAddress() {
     const url = new URL(location.href);
     url.searchParams.set('scenario',scenario.value);
     if (el('seats')) url.searchParams.set('seats',el('seats').value);
-    url.searchParams.set('report',el('report').open ? 'advanced' : charts ? 'steps' : 'text');
+    url.searchParams.set('report',charts ? 'steps' : 'text');
     if (url.href !== location.href) history.replaceState(null,'',url);
   },125);
 }
@@ -52,7 +52,7 @@ function neighbor(delta) {
 // Other lessons still have their saved Library reports.
 const closedExamples = new Set(['9cff2d', 'xbk9bq', 'vxwjc4', 'xpr4wk']);
 
-export function startLab(lessons, method, load, fullReport) {
+export function startLab(lessons, method, load) {
   for (const [key,example] of Object.entries(lessons)) {
     scenario.add(new Option(example.title,key));
     const li = add(el('sequence'),'li','');
@@ -89,8 +89,6 @@ export function startLab(lessons, method, load, fullReport) {
 
   el('help').onclick = () => dialog('instructions');
   el('guide').onclick = () => dialog('lessons');
-  el('advanced').onclick = fullReport;
-  el('report').onclose = updateAddress;
   el('method').onchange = () => {
     const option = el('method').selectedOptions[0];
     const url = new URL(option.dataset.url ?? el('lab-'+option.value).href);
@@ -107,5 +105,4 @@ export function startLab(lessons, method, load, fullReport) {
   el('show-charts').onclick = () => { charts = true; showView(); };
   openLesson(params.get('seats'));
   el('lab').hidden = false;
-  if (params.get('report') === 'advanced') fullReport();
 }

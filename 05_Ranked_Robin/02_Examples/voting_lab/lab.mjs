@@ -1,13 +1,12 @@
-import {add,el,params} from '../../../voting_lab/practice.mjs?v=4';
-import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=2';
+import {add,el,params} from '../../../voting_lab/practice.mjs?v=5';
+import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=3';
 import {lessons} from './scenarios.mjs?v=3';
-import {count,transcript,preference,instantRunoff,comparison} from './count.mjs?v=2';
+import {count,transcript,preference,instantRunoff,comparison} from './count.mjs?v=3';
 
 const pair = el('pair');
 const irv = el('irv');
 let compare = params.has('compare') ? params.get('compare')==='irv' : null;
 let expanded;
-let lines = [];
 
 function setup(item) {
   el('pet-source').hidden = item!==lessons.pets;
@@ -75,7 +74,7 @@ function update({names},rows,r) {
   });
   const panel = el('rounds');
   panel.replaceChildren();
-  lines = comparison(names,r,instantRunoff(names,rows));
+  const lines = comparison(names,r,instantRunoff(names,rows));
   add(panel,'h3','Ranked Robin');
   add(panel,'p',r.result+'. '+r.note);
   add(panel,'h3','Instant runoff');
@@ -113,7 +112,4 @@ function random({names}) {
   return row;
 }
 
-function extra() {
-  return irv.open ? '\n\n[Same rankings · Instant runoff]\n'+lines.join('\n') : '';
-}
-startNumbers('robin',lessons,{count,transcript,setup,update,charts,extra,random});
+startNumbers('robin',lessons,{count,transcript,setup,update,charts,random});

@@ -20,7 +20,7 @@ export function count({names, max}, rows) {
   return {totals,ranked,leaders,winner,tie,note,result};
 }
 
-export function transcript(title, {names,max}, rows, r, full=false) {
+export function transcript(title, {names,max}, rows, r) {
   const out = ['[Range Voting · Single winner]',title+' · Practice','Scores from 0 to '+max+' · '+rows.length+' '+(rows.length===1?'ballot':'ballots')];
   if (!rows.length) return [...out,'',r.note].join('\n');
   const width = Math.max(6,...names.map(s=>s.length));
@@ -30,11 +30,6 @@ export function transcript(title, {names,max}, rows, r, full=false) {
     'Choice'.padEnd(width)+'  Total  Average');
   for (const i of r.ranked) {
     out.push(names[i].padEnd(width)+String(r.totals[i]).padStart(7)+(r.totals[i]/rows.length).toFixed(2).padStart(9));
-  }
-  if (full) {
-    out.push('','[Arithmetic]','Each choice can receive up to '+(rows.length*max)+'. Averages include zeros.');
-    names.forEach((name,i)=>out.push(name+' · '+rows.map(row=>row[i]).join(' + ')+' = '+r.totals[i],
-      '  '+r.totals[i]+' ÷ '+rows.length+' ≈ '+(r.totals[i]/rows.length).toFixed(2)));
   }
   if (r.tie.length) out.push('','[Tiebreak]',...r.tie);
   return [...out,'',r.note,'','[Result]',r.result+'.'].join('\n');

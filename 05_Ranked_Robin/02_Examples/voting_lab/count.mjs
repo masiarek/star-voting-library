@@ -143,18 +143,11 @@ export function comparison(names, report, irv) {
   return lines;
 }
 
-export function transcript(title, {names}, rows, r, full=false) {
+export function transcript(title, {names}, rows, r) {
   const out = ['[Ranked Robin · Single winner]',title+' · Practice',rows.length+' '+(rows.length===1?'ballot':'ballots')];
   if (!rows.length) return [...out,'',r.note].join('\n');
   const width = Math.max(6,...names.map(x=>x.length));
   const label = i=>names[i].padEnd(width);
-  if (full) {
-    out.push('','[Rankings]','1 is first. A dash means unranked.','     '+names.map((_,i)=>label(i)).join('  '));
-    rows.forEach((row,j)=>out.push(String(j+1).padStart(3)+'  '+row.map(v=>String(v||'–').padEnd(width)).join('  ').trimEnd()));
-    out.push('','[Head-to-head matrix]','Each cell counts ballots preferring its row over its column.',
-      ' '.repeat(width+2)+names.map(s=>s.padStart(width)).join(' '));
-    r.matrix.forEach((row,i)=>out.push(label(i)+'  '+row.map((v,j)=>String(i===j?'–':v).padStart(width)).join(' ')));
-  }
   out.push('','[Head-to-head matchups]','Each ballot counts for the higher-ranked choice.','Equal ranks or two blanks give neither a vote.','');
   for (const {a,b,left,right,equal} of r.pairs) {
     out.push(label(a)+' '+String(left).padStart(3)+' – '+String(right).padEnd(3)+' '+label(b)+'  Equal '+equal);
@@ -171,26 +164,8 @@ export function transcript(title, {names}, rows, r, full=false) {
   if (r.cycle) out.push(r.cycle);
   if (r.tie.length) {
     out.push('','[Tiebreak]','Margin = votes for minus votes against.','Add margins against tied leaders first. Use all rivals only if needed.',...r.tie);
-    if (full) {
-      const margins = (i,opponents,amount)=>{
-        const terms = opponents.filter(j=>j!==i).map(j=>'('+r.matrix[i][j]+' − '+r.matrix[j][i]+')');
-        out.push(names[i]+' · '+terms.join(' + ')+' = '+signed(amount));
-      };
-      out.push('','Margins against tied leaders');
-      for (const i of r.leaders) margins(i,r.leaders,r.among[i]);
-      const stillTied = best(r.leaders,r.among);
-      if (stillTied.length>1) {
-        out.push('','Margins against all choices');
-        for (const i of stillTied) margins(i,names.map((_,j)=>j),r.total[i]);
-      }
-    }
   }
   out.push('','[Schulze · winning votes]',r.schulze.summary);
   if (r.schulze.detail) out.push(r.schulze.detail);
-  if (full) {
-    out.push('Each path counts as much as its weakest win. A zero means no winning path.',
-      ' '.repeat(width+2)+names.map(s=>s.padStart(width)).join(' '));
-    r.schulze.paths.forEach((row,i)=>out.push(label(i)+'  '+row.map((v,j)=>String(i===j?'–':v).padStart(width)).join(' ')));
-  }
   return [...out,'','[Result]',r.result+'.'].join('\n');
 }

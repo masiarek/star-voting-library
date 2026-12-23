@@ -8,7 +8,7 @@
 4. Compare [broad approval](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=broad), [stricter approval](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=strict) and [favorites only](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=favorites). The nine voters have the same [underlying preferences](../../01_STAR/05_Practice/cases/cases_pages/ex13_opinions.md). What changes when they draw the approval line in different places?
 5. [Meeting](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=empty) starts with an empty table. Build a three-way tie and see how the Lab handles it.
 
-The Lab uses recorded draw orders for the six published examples. Meeting uses column order for practice. Blank rows count toward the number of ballots and add zero approvals. Open **Advanced · Full tabulation** to see which choices people approved together.
+The Lab uses recorded draw orders for the six published examples. Meeting uses column order for practice. Blank rows count toward the number of ballots and add zero approvals.
 
 ## One flavor or several?
 

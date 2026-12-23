@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Approval Voting Lab · STAR Voting Library</title>
-<link rel="stylesheet" href="../../../voting_lab/lab.css?v=5">
+<link rel="stylesheet" href="../../../voting_lab/lab.css?v=6">
 <link rel="stylesheet" href="../../../voting_lab/marks.css?v=2">
-<script type="module" src="lab.mjs?v=5"></script>
+<script type="module" src="lab.mjs?v=6"></script>
 </head>
 <body>
 <header>
@@ -86,7 +86,6 @@
         <p id="lesson"></p>
         <button id="try"></button>
       </aside>
-      <button id="advanced" aria-controls="report" aria-haspopup="dialog">Advanced · Full tabulation</button>
       <details id="references" hidden>
         <summary>Original example</summary>
         <nav aria-label="Starting example">
@@ -109,7 +108,7 @@
   <p>Each row is one ballot. <strong>Add ballot</strong> starts with every box unchecked. <strong>Add random ballot</strong> marks each box independently. Click a box or press Space to change it. Use <strong>Undo</strong> to reverse your last edit.</p>
   <p>Each approval rate divides a choice’s checks by the number of ballots, including rows with no checks. One ballot can count for several choices, so rates can add up to more than 100%.</p>
   <p>If the highest totals tie, the first tied choice in the example’s recorded draw wins. Meeting has no recorded draw, so it uses the order of the columns for practice. If every box is blank, this rule alone picks a winner. With no ballots, the Lab waits.</p>
-  <p><strong>Text report</strong> and <strong>Charts</strong> follow your edits. <strong>Advanced · Full tabulation</strong> shows which choices voters checked together. Links to the original results return when you restore the starting ballots.</p>
+  <p><strong>Text report</strong> and <strong>Charts</strong> follow your edits. Links to the original results return when you restore the starting ballots.</p>
   <p><strong>Reset</strong> restores this example. The method menu and scenario controls start a new exercise. Use the links at the top to compare labs in separate tabs. Your marks stay here. Download the text to save a copy.</p>
   <p><a href="../../01_Learn/approval_voting.html" target="_blank" rel="noopener">Learn more about Approval Voting ↗</a></p>
 </dialog>
@@ -122,11 +121,6 @@
 <dialog id="tie-help" aria-labelledby="tie-title">
   <form method="dialog" class="line"><h2 id="tie-title">What broke the tie?</h2><button>Close</button></form>
   <div id="tie-steps"></div>
-</dialog>
-<dialog id="report" aria-labelledby="report-title">
-  <form method="dialog" class="line"><h2 id="report-title">Full tabulation</h2><button>Close</button></form>
-  <a id="save-full">Download .txt</a>
-  <pre id="details" tabindex="0"></pre>
 </dialog>
 </body>
 </html>
