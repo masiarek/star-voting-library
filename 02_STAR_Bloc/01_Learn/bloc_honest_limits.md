@@ -48,6 +48,7 @@ One practical limit that is genuinely new: **ballot length**. An at-large race w
 Parity cuts both ways, so the concessions above should be read against what survives the move to multi-winner intact:
 
 - **No vote splitting.** Running a third candidate cannot cost your side a seat. On [Food-Truck Row](../../method_comparisons/food_truck_row/README.md) that is the difference between a 57-voter majority holding both seats and holding none.
+- **More stars never hurt a winner.** Raise a seated candidate on any ballots and they keep a seat, for any number of seats, when no tiebreak is needed. [The proof, and the N + 1 shortlist behind it](../03_Criteria/monotonicity/README.md).
 - **It is still summable.** Every quantity the count needs — per-candidate score totals, the full For / Equal Support / Against matrix, the five-star counts — is a fixed-size precinct table that **adds**. Removing a seated candidate doesn't change anyone else's totals, so seat 2 is read off the same summed tables as seat 1. Bloc STAR is precinct-auditable in a way [STV is not](../../06_Other/STV/README.md); compare [STAR's summability](../../01_STAR/01_Learn/properties_and_limits/STAR_summability.md).
 - **One ballot for every race.** The same 0–5 ballot serves single-winner, bloc and [proportional](../../03_STAR_PR/01_Learn/README.md) races, so a jurisdiction can change what a body is *for* without retraining its voters.
 
