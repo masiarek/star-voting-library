@@ -54,6 +54,51 @@ These [Condorcet.Vote teaching rankings](https://condorcet.vote/en/condorcet-ran
 
 [STAR Voting](../../01_STAR/01_Learn/the_count/STAR_Automatic_Runoff.md) asks for scores. Rankings alone leave out the distance between choices. In the cycle, suppose each voter gives 5, 3 and 1 stars in order. Adèle gets 320 stars, Camille 310 and Sophie 270. The top two advance. Camille wins 65–35 because 65 people score Camille higher than Adèle. That agreement with Schulze depends on the example.
 
+## Local independence
+
+**If the last-place candidate withdraws, should everyone else keep the same finishing order?** The [comparison table](compare.html#local-independence) tests this version of local independence when just one candidate finishes last. Keep the other candidates in the same order on every ballot and count again.
+
+In the eight-ballot example, B finishes last. C beats B 6–2 and B beats D 5–3. The table shows one point for a win, zero for a draw and minus one for a loss.
+
+| Candidate | Wins minus losses with B | After B leaves | What changes |
+|---|---:|---:|---|
+| A | 0 | −1 | Loses a win |
+| B | −1 | — | Withdraws |
+| C | +1 | 0 | Loses a win |
+| D | 0 | +1 | No longer loses to B |
+
+C and D tie 4–4 against each other in both counts. Yet **the winner changes from C to D** under both Copeland and Ranked Robin. The matchups against B made the difference. The version of STAR here names a winner without assigning the whole field a finishing order, so the comparison leaves this test unrated for STAR.
+
+[Independence of clones](../../05_Ranked_Robin/03_Criteria/clone_independence/README.md) asks a different question about adding or removing a near-copy of a candidate.
+
+## Resolvability
+
+**As the number of voters grows, does the chance of a tie for first approach zero?** The answer depends on how the ballots are generated and where counting stops. Here we stop before a draw to pick a winner.
+
+In the [Resolvability row](compare.html#resolvability), each voter independently chooses one of the six ways to rank three candidates, all equally likely. For STAR, the same voter gives 5 stars to their first choice, 3 to their second and 1 to their third.
+
+- **Copeland can tie without a single tied matchup.** In a [three-way cycle](#a-cycle-where-three-rules-give-three-answers), each candidate beats one rival and loses to the other. Everyone finishes on zero. Even with many voters, cycles retain a positive chance under this model.
+- **Ranked Robin compares margins.** A margin is the difference in votes between two candidates. In the 100-ballot example the three net margins are +20, +10 and −30. Those margins put Adèle first. Two leading net margins would have to match exactly.
+- **STAR compares stars, then runoff votes.** An unresolved result needs an exact tie at the finalist cutoff or in the runoff. As the electorate grows in this model, these exact ties, like tied matchups and tied net margins, become increasingly unlikely.
+
+For evidence and limits, see [how often Copeland ties in simulations](../../07_Concepts/topics/ties/how_often_condorcet_methods_tie.md#why-copeland-and-not-the-others) and [how voter models differ](../../07_Concepts/topics/election_simulation_models.md).
+
+## Fast computation
+
+**How much more counting is needed if we double the number of candidates?** The [Fast computation row](compare.html#fast-computation) tests for **polynomial time**. That means a fixed power of the input size puts a bound on how fast the work grows. Here, doubling the voters doubles the ballot work. Doubling the candidates roughly quadruples the number of pairs or doubles the number of scores.
+
+| Candidates | Pairs for Copeland or Ranked Robin | Scores to add for STAR |
+|---:|---:|---:|
+| 3 | 3 | 3 |
+| 10 | 45 | 10 |
+| 20 | 190 | 20 |
+
+With **n candidates**, each faces **n − 1** opponents. Divide by two to count A against B just once. Both ranked methods can tally **n × (n − 1) / 2** pairs per ballot, then use the totals for wins and margins. STAR can add **n** scores per ballot, select two finalists and make one more comparison per ballot.
+
+All three counts meet this test. Actual running time also depends on the software. [Summability](../../07_Concepts/topics/summability/README.md) asks a separate practical question about which totals can be combined across precincts.
+
+[Return to all 15 criteria](compare.html)
+
 ## What counts as a mark?
 
 [Condorcet PHP](https://github.com/julien-boudry/Condorcet) has separate optional checks for [a complete ranking](https://github.com/julien-boudry/Condorcet/blob/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Constraints/CompleteRanking.php) and [at least one rank](https://github.com/julien-boudry/Condorcet/blob/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Constraints/NoBlankVote.php). Check the original marks before giving [omitted candidates a shared last place](../../05_Ranked_Robin/01_Learn/rr_blank_means_last.md).

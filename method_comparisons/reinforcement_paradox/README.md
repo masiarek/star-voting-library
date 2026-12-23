@@ -1,6 +1,8 @@
 # Reinforcement paradox — when both halves pick Ada, but the whole picks Cara
 
-*Two districts. Ada wins both. Merge them, and **Cara** wins — the one thing a voting rule's "reinforcement" (a.k.a. **consistency**) promise says can't happen. This is a live, countable demonstration of a theorem from [Brandt, Dong & Peters, "Condorcet-Consistent Choice Among Three Candidates"](../../07_Concepts/topics/condorcet/three_candidate_maximin.md) (2024): **every** [Condorcet method](../../07_Concepts/topics/condorcet/README.md) must show this paradox once there are ≥ 8 voters. The lesson is fair to a fault — it cuts against STAR too, and shows exactly which methods keep the promise and which don't.*
+**Consistency**, also called **reinforcement**, asks a simple question. If two districts independently elect the same candidate, must that candidate still win when the ballots are counted together? In the nine-voter example below, Ada wins both districts. Combining their ballots elects Cara.
+
+> **Try a second example.** In the [comparison table’s STAR count](../robin_star/compare.html#consistency), C wins both districts, facing A in one and B in the other. When all nine ballots count together, A reaches the runoff against C and wins 5–4. The ranked example uses a separate set of ballots.
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/t4by6x) · **[results ↗](https://bettervoting.com/t4by6x/results)** (election `t4by6x`, BV2254) — the combined 9-voter electorate as two races (STAR + Ranked Robin); both elect **Cara**, matching the counts below.
 

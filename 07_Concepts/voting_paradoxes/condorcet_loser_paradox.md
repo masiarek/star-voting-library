@@ -1,6 +1,8 @@
 # The Condorcet loser paradox
 
-*A **Condorcet loser** loses to every other candidate head-to-head. The **Condorcet loser paradox** is a voting method electing that candidate anyway — the one contender the electorate pairwise-rejects against all comers.* (A **simple** paradox in Felsenthal's taxonomy: no hypothetical change is needed; the ballots as cast do it.)
+A **Condorcet loser** loses to every rival in a separate head-to-head contest. Different voters can make up the losing candidate’s opposition in each contest. A tie against even one rival rules out this strict label.
+
+The **Condorcet loser criterion** says a method must never elect that candidate. Electing one produces the paradox. In [the comparison table](../../method_comparisons/robin_star/compare.html#condorcet-loser), the candidate earns no matchup points under either ranked method and would lose a STAR runoff against any other finalist.
 
 → Glossary: [`Condorcet loser`](../GLOSSARY.md) · Felsenthal's taxonomy: [README](README.md)
 

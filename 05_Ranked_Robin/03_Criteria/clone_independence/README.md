@@ -1,6 +1,12 @@
 # Clone independence — can running copies of yourself help you win?
 
-Ranked Robin's headline defense: adding near-identical candidates ("clones") shouldn't change who wins. These cases probe it — first the LH-only pair that shows the clones reshaping the finalist set, then the BV-backed pair (BV2142/BV2143) that pinned the same election on a live BetterVoting count. Both engines elect **C** after the cloning; the interesting part is that the clones still changed the outcome, just not in their own faction's favour.
+**Would adding a near-copy of one candidate change whether another candidate wins?** A method passes independence of clones if every candidate outside the group keeps their win or loss. On a ranked ballot, the copies sit together, with no outsider between them. Voters can put the copies in different orders.
+
+In the [comparison table’s six rankings](../../../method_comparisons/robin_star/compare.html#independence-of-clones), B wins. Put a new candidate E immediately below A on every ballot. A gains a win against E and B picks up a loss. **A now wins under both Copeland and Ranked Robin**, although nobody changed any preference among the original four.
+
+For the STAR example, keep the original scores and give D one star less than B on each ballot. A originally wins the runoff against B, 3–2. D’s 17 stars now push A’s 15 out of the runoff. B beats D 5–0. The extra candidate changes who advances.
+
+Compare [removing the last-place candidate](../../../method_comparisons/robin_star/README.md#local-independence) and [how a tiebreak can affect clones](../../01_Learn/rr_clone_independence.md).
 
 ## The cases
 
