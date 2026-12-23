@@ -10,7 +10,7 @@ Start with a ballot. Ask people to score three ice cream flavors, show what one 
 
 **Say this:** "We're buying one tub of ice cream to share. Chocolate, Vanilla or Mint. Give each one 0 to 5 stars."
 
-**Don't open with "Do you like plurality voting?"** Few people use that word, and the question asks them to defend or attack something before they've seen the alternative. Show the ballot first. Choose-one voting comes up at minute 5, when the same five friends give you a tie.
+**Don't open with "Do you like plurality voting?"** Few people use that word, and the question asks them to defend or attack something before they've seen the alternative. Show the ballot first. Choose-one voting comes up at minute 6, when the same five friends give you a tie.
 
 **If the audience didn't ask for this talk**, such as a council or a club meeting, open with a problem: "Four of seven friends want chocolate. Why did they get vanilla?" Then show [lesson 2](https://youtu.be/CVU0t2y_YeM), which takes a minute and a half. [Teaching STAR Voting](teaching_star_voting.md#where-to-start-depends-on-whos-in-the-room) explains how to choose between the two openings.
 
