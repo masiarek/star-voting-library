@@ -7199,6 +7199,42 @@ _APPROVAL_SHAPES = {
     "expected": "Three sample ballots. Approval elects Vanilla with 3. Choose-One elects Chocolate with 2.",
 }
 
+# The Lab's opening example and the election behind the short video series.
+_FIRST_COUNT = {
+    "test_id": "BV2370",
+    "title": "Five friends pick an ice cream — how STAR Voting works",
+    "description": ("Abby, Ben, Cara, Dan and Ella each give every flavor 0 to 5 stars. The two "
+                    "flavors with the most stars go to the runoff. Each ballot is one vote for the "
+                    "finalist it rated higher. Dan's favorite, Mint, misses the runoff. Does Dan's "
+                    "ballot still count? [Full lesson & tabulation](https://masiarek.github.io/"
+                    "star-voting-library/01_STAR/02_Examples/voting_lab/index.html#start-here)"),
+    "enable_write_in": False,
+    "races": [
+        {"title": "Which ice cream should we buy?", "method": "STAR", "num_winners": 1,
+         "candidates": ["Chocolate", "Vanilla", "Mint"],
+         "ballots": [[5, 2, 0], [5, 2, 1], [1, 5, 2], [4, 1, 5], [2, 5, 0]]},
+    ],
+    "expected": "Chocolate 17, Vanilla 15, Mint 8. Chocolate wins the runoff 3–2.",
+}
+
+# The practice question at the end of the same series.
+_YOUR_TURN = {
+    "test_id": "BV2371",
+    "title": "Six friends and four flavors — count a STAR election yourself",
+    "description": ("Abby, Ben, Cara, Dan, Ella and Finn each give every flavor 0 to 5 stars. Add the "
+                    "stars and find the two finalists. Then give each ballot's vote to the finalist it "
+                    "rated higher. Who wins? Which ballot rates the finalists equally? "
+                    "[Full lesson & tabulation](https://masiarek.github.io/"
+                    "star-voting-library/01_STAR/02_Examples/voting_lab/index.html#your-turn)"),
+    "enable_write_in": False,
+    "races": [
+        {"title": "Which ice cream should we buy?", "method": "STAR", "num_winners": 1,
+         "candidates": ["Chocolate", "Vanilla", "Mint", "Strawberry"],
+         "ballots": [[5, 3, 0, 1], [5, 1, 0, 2], [2, 0, 4, 5], [2, 1, 5, 3], [3, 0, 5, 4], [5, 4, 0, 5]]},
+    ],
+    "expected": "Chocolate 22, Strawberry 20, Mint 14, Vanilla 9. Strawberry wins the runoff 3–2 with 1 equal.",
+}
+
 # Individual changes to the exercise 10 and flower ballots. Keep ELECTIONS empty.
 _TWO_TESTS_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
                    "07_Concepts/topics/favorite_betrayal_and_later_no_harm.html)")

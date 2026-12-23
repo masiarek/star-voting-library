@@ -1,0 +1,25 @@
+election_title: BV2371 — Six friends and four flavors — count a STAR election yourself
+
+bv_test_id: BV2371
+bv_election_id: 9wrtc2
+bv_results_url: https://bettervoting.com/9wrtc2/results
+
+scenario_description: |-
+  Can you count a STAR election yourself?
+  Abby, Ben, Cara, Dan, Ella and Finn give every flavor 0 to 5 stars. The ballots below are in that order. Chocolate gets 22 stars, Strawberry 20, Mint 14 and Vanilla 9, so Chocolate and Strawberry go to the runoff.
+  Abby and Ben prefer Chocolate. Cara, Dan and Ella prefer Strawberry. Finn gives both 5 stars, which shows equal support. Strawberry wins 3–2.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry
+  5,3,0,1
+  5,1,0,2
+  2,0,4,5
+  2,1,5,3
+  3,0,5,4
+  5,4,0,5
+
+expected_winners: [Strawberry]
+
+# file: bv2371_9wrtc2_lab_your_turn.yaml

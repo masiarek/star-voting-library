@@ -1,0 +1,122 @@
+======================================================================
+SOURCE FILE:     bv2371_9wrtc2_lab_your_turn.yaml
+TABULATED FILE:  bv2371_9wrtc2_lab_your_turn_tabulated.txt
+======================================================================
+
+election_title: BV2371 — Six friends and four flavors — count a STAR election yourself
+
+bv_test_id: BV2371
+bv_election_id: 9wrtc2
+bv_results_url: https://bettervoting.com/9wrtc2/results
+
+scenario_description: |-
+  Can you count a STAR election yourself?
+  Abby, Ben, Cara, Dan, Ella and Finn give every flavor 0 to 5 stars. The ballots below are in that order. Chocolate gets 22 stars, Strawberry 20, Mint 14 and Vanilla 9, so Chocolate and Strawberry go to the runoff.
+  Abby and Ben prefer Chocolate. Cara, Dan and Ella prefer Strawberry. Finn gives both 5 stars, which shows equal support. Strawberry wins 3–2.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry
+  5,3,0,1
+  5,1,0,2
+  2,0,4,5
+  2,1,5,3
+  3,0,5,4
+  5,4,0,5
+
+expected_winners: [Strawberry]
+
+# file: bv2371_9wrtc2_lab_your_turn.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2371 — Six friends and four flavors — count a STAR election yourself ===
+  Can you count a STAR election yourself?
+  Abby, Ben, Cara, Dan, Ella and Finn give every flavor 0 to 5 stars. The ballots below are in that order. Chocolate gets 22 stars, Strawberry 20, Mint 14 and Vanilla 9, so Chocolate and Strawberry go to the runoff.
+  Abby and Ben prefer Chocolate. Cara, Dan and Ella prefer Strawberry. Finn gives both 5 stars, which shows equal support. Strawberry wins 3–2.
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                   |  * Chocolate   |    Vanilla    |      Mint     | * Strawberry  |
+-------------------------------------------------------------------------------------
+     * Chocolate > |      ---       |  6 - 0 - 0    |  3 - 0 - 3    |  2 - 1 - 3    |
+         Vanilla > |   0 - 0 - 6    |     ---       |  3 - 0 - 3    |  1 - 0 - 5    |
+            Mint > |   3 - 0 - 3    |  3 - 0 - 3    |     ---       |  2 - 0 - 4    |
+    * Strawberry > |   3 - 1 - 2    |  5 - 0 - 1    |  4 - 0 - 2    |     ---       |
+
+[Condorcet Winner]
+  Condorcet Winner: Strawberry — matches the STAR winner
+
+[Condorcet Loser]
+  No strict Condorcet loser; jointly weak Condorcet losers: Vanilla, Mint (winless — pairwise ties)
+
+[Divergence from STAR]
+  STAR                   = Strawberry
+  Choose-One (Plurality) = Chocolate   (differs from STAR)
+  RCV-IRV                = Chocolate   (differs from STAR)
+  Approval               = Chocolate   (differs from STAR)
+  Note: 1 of 6 ballots (17%) had equal non-zero scores, so their ranks were
+        decided by candidate priority order. The RCV-IRV result may be an
+        artifact of score-to-rank tie-breaking rather than a deep
+        difference.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+  Full round-by-round reports (generated for review):
+  RCV-IRV rounds: cases_tabulated/bv2371_9wrtc2_lab_your_turn_RCV-IRV_tabulated.txt
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Chocolate)
+ - Runoff Round Winner   = (Strawberry)
+  Candidate Chocolate earned the highest total score, but
+  Candidate Strawberry won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 6 ballots.
+Chocolate,Vanilla,Mint,Strawberry
+        5,      3,   0,         1
+        5,      1,   0,         2
+        2,      0,   4,         5
+        2,      1,   5,         3
+        3,      0,   5,         4
+        5,      4,   0,         5
+
+[Score Distribution] (how many ballots gave each star rating)
+                 Score
+Candidate   5  4  3  2  1  0  | Total   Avg
+Chocolate   3  0  1  2  0  0  |    22   3.7
+Vanilla     0  1  1  0  2  2  |     9   1.5
+Mint        2  1  0  0  0  3  |    14   2.3
+Strawberry  2  1  1  1  1  0  |    20   3.3
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 22 -- First place
+   Strawberry    -- 20 -- Second place
+   Mint          -- 14
+   Vanilla       --  9
+ Chocolate and Strawberry advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Strawberry    -- 3 -- First place
+   Chocolate     -- 2
+   Equal Support -- 1
+ Strawberry wins.
+   Runoff math:
+     6  ballots cast
+   − 1  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Strawberry 3 (60%)  ·  Chocolate 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Strawberry
