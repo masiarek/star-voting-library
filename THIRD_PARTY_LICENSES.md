@@ -5,6 +5,8 @@ Everything — runtime, tooling, and vendored code — is permissive (MIT / BSD 
 
 ## Vendored code (copied into this repository)
 
+The rest of the repository is under the [MIT license](LICENSE). The code below keeps its own copyright notice.
+
 | Project | Where | License | Notice file |
 |---------|-------|---------|-------------|
 | [Condorcet PHP](https://github.com/julien-boudry/Condorcet/tree/e86a1fd8e03215ab72541fdccac8966c3f74c162/src/Algo/Methods/Schulze) (Julien Boudry) | Schulze winning votes, adapted to JavaScript | MIT | Included in [schulze.mjs](05_Ranked_Robin/02_Examples/voting_lab/schulze.mjs) |
