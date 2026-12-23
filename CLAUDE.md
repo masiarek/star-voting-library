@@ -111,7 +111,7 @@ taxonomy from memory:** see `07_Concepts/tips/TIPS_terminology.md` and `GLOSSARY
   docs under descriptive names (e.g. `README_larry_hastings.md`, `FORK_NOTES.md`), but
   the one overview is always `README.md`.
 - **The repo publishes as a searchable website** — <https://masiarek.github.io/star-voting-library/>, built by root `mkdocs.yml` (MkDocs Material) straight from the repo's own Markdown and deployed by `.github/workflows/docs.yml` on every push to master. Two rules stay here because they bite outside any site task: **`site/` is generated output — never commit**, and a **`redirects.redirect_maps` entry is permanent** — published URLs are quoted in BetterVoting election descriptions that can never be edited, so a deleted redirect is an unfixable 404. For everything else — the plugin-vs-hook decision, `NAV_ORDER` and sidebar order, local preview, the two kinds of redirect and when to retire one → **load the `site-build` skill**. Details + known nits: [`website_build.md`](07_Concepts/about_this_repo/website_build.md).
-- **Research-paper topics live OUTSIDE this repo**, in the private companion <https://github.com/masiarek/star-voting-research-topics> — don't search this repo for them. Adding or editing a topic → **load the `research-topics` skill**.
+- **Research-paper topics live OUTSIDE this repo**, in the public companion <https://github.com/masiarek/star-voting-research-topics> — don't search this repo for them. Adding or editing a topic → **load the `research-topics` skill**.
 - **When creating education pages or cross-referencing, prefer the `.md` page over
   the raw `.yaml` (and MD/links in general).**
   The generated per-election pages (`<set>_pages/<name>.md`, built by
