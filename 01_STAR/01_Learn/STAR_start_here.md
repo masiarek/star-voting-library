@@ -10,6 +10,8 @@ And here's the whole thing on paper — one voter's finished STAR ballot:
 
 *Score every candidate 0 to 5 — order **and** strength, at a glance. That's the ballot; the rest of this page is what happens to it.*
 
+*Rather watch? [Seven short videos](video_lessons.md) cover the same ground, one question at a time.*
+
 Here's the plan: a small, familiar problem, then that ballot's two rules, then the count — and at the end, for contrast, what the *usual* way of voting does with the very same five people. That's it. Ready?
 
 ---
@@ -143,6 +145,7 @@ Then, when you're ready: **the two rounds in depth** ([Scoring Round](the_count/
 ## Sources
 
 - Equal Vote Coalition — [STAR Voting overview](https://www.equal.vote/star)
+- [STAR Voting, step by step](video_lessons.md) (seven short videos)
 - ["How Does STAR Voting Work?" (short video)](https://www.youtube.com/watch?v=fKg0fRL88zc)
 - [bettervoting.com](https://bettervoting.com) · [help, FAQ & hand-count guides](https://docs.bettervoting.com)
 - **More explainers, videos & guides:** [STAR Voting — resources & further watching](reference/STAR_resources.md)
