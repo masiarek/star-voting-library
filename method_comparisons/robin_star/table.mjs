@@ -47,9 +47,13 @@ const rows = criteria.map(([name,question,ratings,reason,examples=[]],i)=>{
   const label = add(row,'th');
   label.scope = 'row';
   label.className = 'criterion';
-  add(label,'a',name).href = guides[name];
-  const button = add(label,'button',question);
-  button.className = 'question';
+  const button = add(label,'button');
+  button.className = 'details';
+  button.setAttribute('aria-label',name+' details');
+  const guide = add(label,'a');
+  guide.href = guides[name];
+  add(guide,'strong',name);
+  add(guide,'span',question);
   for (const mark of ratings) {
     const [symbol,meaning] = marks[mark];
     const badge = add(row.insertCell(),'b',symbol);
