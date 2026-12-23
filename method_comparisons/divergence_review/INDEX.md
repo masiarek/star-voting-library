@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **300** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **299** elections with at least one ranked choice, **179** (60%) have a different winner under at least one method. The remaining **120** agree.
+- Scanned **302** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **301** elections with at least one ranked choice, **180** (60%) have a different winner under at least one method. The remaining **121** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
@@ -15,7 +15,7 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 |---|---:|
 | IRV_OUTLIER_RR_WITH_STAR | 36 |
 | STAR_OUTLIER_RR_WITH_IRV | 14 |
-| IRV_DIFFERS_ARTIFACT | 25 |
+| IRV_DIFFERS_ARTIFACT | 26 |
 | CYCLE_OR_THREE_WAY | 44 |
 | APPROVAL_OR_MINOR | 60 |
 
@@ -28,9 +28,9 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (175 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (176 cases; identical library copies merged).
 
-**113 of these 175 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**114 of these 176 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
 ### IRV_OUTLIER_RR_WITH_STAR — 35
 
@@ -148,7 +148,7 @@ _STAR is the outlier — Ranked Robin sides with RCV-IRV (show it anyway, for ev
 - **[bv2332_g6hjr9_star](cases/STAR_OUTLIER_RR_WITH_IRV/bv2332_g6hjr9_star.md)** — `method_comparisons/winner_tests/cases/bv2332_g6hjr9_star.yaml` (6c/5b)  ·  [BV ↗](https://bettervoting.com/g6hjr9/results)  
     STAR=**B** · IRV=D · RR=D · Approval=E · Score=B · Condorcet=D
 
-### IRV_DIFFERS_ARTIFACT — 25
+### IRV_DIFFERS_ARTIFACT — 26
 
 _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or flips under reversed priority) — log, do NOT bark on IRV_
 
@@ -164,6 +164,9 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
 - **[bv2301_w4jf67_lab_dessert](cases/IRV_DIFFERS_ARTIFACT/bv2301_w4jf67_lab_dessert.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2301_w4jf67_lab_dessert.yaml` (3c/3b)  ·  [BV ↗](https://bettervoting.com/w4jf67/results)  
     STAR=**Pie** · IRV=Cake · RR=Pie · Approval=Cake · Score=Pie · Condorcet=Pie  
     _flags: 2 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Pie, strict=Cake)_
+- **[bv2371_9wrtc2_lab_your_turn](cases/IRV_DIFFERS_ARTIFACT/bv2371_9wrtc2_lab_your_turn.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2371_9wrtc2_lab_your_turn.yaml` (4c/6b)  ·  [BV ↗](https://bettervoting.com/9wrtc2/results)  
+    STAR=**Strawberry** · IRV=Chocolate · RR=Strawberry · Approval=Chocolate · Score=Chocolate · Condorcet=Strawberry  
+    _flags: 1 tied-score ballot(s); IRV flips on reversed priority_
 - **[majority_vs_consensus_51_49](cases/IRV_DIFFERS_ARTIFACT/majority_vs_consensus_51_49.md)** — `01_STAR/03_Criteria/majority_criterion/cases/majority_vs_consensus_51_49.yaml` (3c/100b)  
     STAR=**Celia** · IRV=Alma · RR=Celia · Approval=Celia · Score=Celia · Condorcet=Celia  
     _flags: 3 tied-score ballot(s); RR conv-sensitive (weak=Celia, strict=Alma)_

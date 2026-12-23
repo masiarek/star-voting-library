@@ -1,0 +1,24 @@
+election_title: BV2370 — Five friends pick an ice cream — how STAR Voting works
+
+bv_test_id: BV2370
+bv_election_id: 37w3yf
+bv_results_url: https://bettervoting.com/37w3yf/results
+
+scenario_description: |-
+  How does STAR Voting work?
+  Abby, Ben, Cara, Dan and Ella give every flavor 0 to 5 stars. The ballots below are in that order. Chocolate gets 17 stars, Vanilla 15 and Mint 8, so Chocolate and Vanilla go to the runoff. Chocolate wins 3–2.
+  Dan's favorite is Mint, which misses the runoff. Dan gave Chocolate 4 and Vanilla 1, so Dan's ballot still counts for Chocolate and makes it 3–2.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint
+  5,2,0
+  5,2,1
+  1,5,2
+  4,1,5
+  2,5,0
+
+expected_winners: [Chocolate]
+
+# file: bv2370_37w3yf_lab_first_count.yaml

@@ -1,4 +1,5 @@
 import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from './practice.mjs?v=4';
+import {choiceColor, drawBars, voterNames} from './bars.mjs?v=1';
 
 // Approval permits independent checks. Plurality uses one radio group per
 // ballot, including an explicit blank option for clearing a vote.
@@ -8,14 +9,19 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
   const grid = el('rows').closest('.grid');
   const totals = add(add(grid.querySelector('table'),'tfoot',''),'tr','');
   totals.id = method+'-totals';
-  let item, rows, report, title;
+  // Each ballot keeps its voter through edits, removal and Undo.
+  let item, rows, voters, seen, drawn, report, title;
+  const tint = i => choiceColor(item.names,item.names[i]);
 
   function load(lesson) {
     item = lesson;
     rows = structuredClone(item.rows);
     undo.length = 0;
+    voters = [];
+    seen = 0;
+    drawn = null;
     el('headings').replaceChildren();
-    for (const name of ['#', ...item.names,single?'Blank':'Checks','']) {
+    for (const name of ['Voter', ...item.names,single?'Blank':'Checks','']) {
       const th = add(el('headings'),'th',name);
       th.scope = 'col';
       if (!name) th.setAttribute('aria-label','Remove');
@@ -25,7 +31,13 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
 
   function snapshot() {
     if (undo.length === 100) undo.shift();
-    undo.push(structuredClone(rows));
+    undo.push(structuredClone({rows,voters,seen}));
+  }
+
+  // New ballots join at the end. A name is never handed to a second person.
+  function nameVoters() {
+    voters.length = Math.min(voters.length,rows.length);
+    while (voters.length < rows.length) voters.push({id:seen, name:voterNames[seen++] ?? ''});
   }
 
   function append(row) {
@@ -45,7 +57,11 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
     el('rows').replaceChildren();
     rows.forEach((row,i) => {
       const tr = el('rows').insertRow();
-      tr.insertCell().textContent = i+1;
+      const {name:person} = voters[i];
+      const voter = tr.insertCell();
+      voter.className = 'voter';
+      add(voter,'small',i+1);
+      voter.append(person ? ' '+person : '');
       const options = single ? [...row, Number(!row.includes(1))] : row;
       options.forEach((value,j) => {
         const box = add(add(tr.insertCell(),'label',''),'input','');
@@ -64,10 +80,12 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
       if (!single) tr.insertCell();
       const remove = add(tr.insertCell(),'button','×');
       remove.id = 'remove-'+i;
-      remove.setAttribute('aria-label','Remove ballot '+(i+1));
+      remove.title = 'Remove '+(person ? person+'’s ballot' : 'ballot '+(i+1));
+      remove.setAttribute('aria-label',remove.title);
       remove.onclick = () => {
         snapshot();
         rows.splice(i,1);
+        voters.splice(i,1);
         render();
         (el('remove-'+Math.min(i,rows.length-1)) ?? el('add')).focus({preventScroll:true});
       };
@@ -82,7 +100,7 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
     });
     totals.replaceChildren();
     add(totals,'th','Total').scope = 'row';
-    report.totals.forEach((n,i) => add(totals,'td',n,'c'+i));
+    report.totals.forEach((n,i) => add(totals,'td',n,tint(i)));
     add(totals,'td',single?report.blank:report.marks);
     add(totals,'td','');
     el('equations').replaceChildren();
@@ -120,21 +138,37 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
       else pre.append(line);
     }
     const charts = el('charts');
-    charts.replaceChildren();
-    if (!rows.length) return add(charts,'p',report.result);
-    const section = add(charts,'section','');
+    // Keep the bars that are on screen, so a changed vote moves to its new row.
+    const box = charts.querySelector('.vote-tiles') ?? document.createElement('div');
+    box.className = 'vote-tiles';
+    if (!rows.length) {
+      drawn = null;
+      charts.replaceChildren();
+      return add(charts,'p',report.result);
+    }
+    for (const node of [...charts.children]) if (!node.contains(box)) node.remove();
+    const section = box.parentNode ?? add(charts,'section','');
+    for (const node of [...section.children]) if (node !== box) node.remove();
     const base = single ? report.marks : rows.length;
     add(section,'h3',single?'Share of valid votes':'Approval by choice');
     add(section,'p',single ? 'Each vote counts for one choice. Blank ballots are left out of the percentages.' :
       'Each bar shows the share of all ballots that approved that choice. One ballot can approve several choices.');
-    for (const i of report.ranked) {
+    // One tile per voter. Leave room for one more, so a new ballot extends the bars.
+    const slots = Math.max(rows.length,item.rows.length+1);
+    const lines = report.ranked.map(i => {
       const n = report.totals[i];
-      const bar = add(section,'div',item.names[i],'bar c'+i);
-      const track = add(bar,'div','');
-      track.setAttribute('aria-hidden','true');
-      add(track,'div','').style.width = (base?100*n/base:0)+'%';
-      bar.append(base ? n+' of '+base+' · '+rate(n,base) : '0 votes');
-    }
+      return {
+        name:item.names[i], color:tint(i), size:base/slots, caption:base ? n+' of '+base+' · '+rate(n,base) : '0 votes',
+        parts:rows.length <= 24 ? rows.flatMap((row,b) => row[i] ? [{id:voters[b].id, size:1/slots,
+          text:rows.length <= 9 && voters[b].name || (rows.length <= 12 ? String(b+1) : '')}] : [])
+          : [{id:'all', size:n/slots, text:''}]
+      };
+    });
+    const heading = [...section.children].filter(node => node !== box);
+    if (box.parentNode) heading.forEach(node => section.insertBefore(node,box));
+    else section.append(box);
+    drawBars(box,lines,drawn === item);
+    drawn = item;
     if (single) {
       add(section,'p','Valid votes · '+base+'   ·   Blank ballots · '+report.blank);
       if (base) add(section,'p',report.note);
@@ -144,6 +178,7 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
   }
 
   function render(rebuild=true) {
+    nameVoters();
     report = count(item,rows);
     const standard = JSON.stringify(rows) === JSON.stringify(item.rows);
     title = standard ? item.title : item.title.split(' · ')[0]+' · Edited ballots';
@@ -209,6 +244,6 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
     el('check-'+(rows.length-1)+'-0').focus();
   };
   el('add-random').onclick = () => append(single ? choice(Math.floor(Math.random()*item.names.length)) : item.names.map(()=>Math.floor(Math.random()*2)));
-  el('undo').onclick = () => { rows = undo.pop(); render(); };
+  el('undo').onclick = () => { ({rows,voters,seen} = undo.pop()); render(); };
   startLab(lessons, method, load, fullReport);
 }
