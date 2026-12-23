@@ -198,6 +198,11 @@ def build_payload(template, spec):
     # election inherits the template's state and stays permanent.
     if spec.get("state"):
         elec["state"] = spec["state"]
+    # BetterVoting's "I have read the instructions" checkbox. Set False on a spec
+    # for a live audience poll. Otherwise the template decides, and "pet" asks.
+    if "require_instruction_confirmation" in spec:
+        elec.setdefault("settings", {})["require_instruction_confirmation"] = bool(
+            spec["require_instruction_confirmation"])
     # A template must never decide who can manage the new election.
     key = _integration_key()
     if key is None:
@@ -725,6 +730,9 @@ def dry_run(spec):
     if len(nb) > 1:
         print(f"  ⚠ races disagree on ballot count {sorted(nb)} — the create will fail "
               f"(every voter votes every race).")
+    print("  read-instructions checkbox: "
+          + ("from the template" if "require_instruction_confirmation" not in spec
+             else "ON" if spec["require_instruction_confirmation"] else "off"))
     if nb == {0}:
         print("  note: zero ballots — minted empty, for a poll that collects real votes.")
 

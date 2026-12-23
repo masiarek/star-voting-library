@@ -7235,6 +7235,29 @@ _YOUR_TURN = {
     "expected": "Chocolate 22, Strawberry 20, Mint 14, Vanilla 9. Strawberry wins the runoff 3–2 with 1 equal.",
 }
 
+# An open poll for the 30-minute STAR training. The audience casts every ballot.
+# BV2186 (2wfth7) has the same idea with one race and makes voters confirm that
+# they read the instructions. This one asks both ways and skips the checkbox.
+_SPLIT_FLAVORS = ["Milk Chocolate", "Dark Chocolate", "Chocolate Fudge",
+                  "Vanilla", "Strawberry", "Mint"]
+VOTE_SPLIT_POLL_SPEC = {
+    "test_id": "BV2374",
+    "title": "Vote Splitting: Pick an Ice Cream",
+    "description": ("We're buying one ice cream to share. First choose only one flavor. Then "
+                    "give every flavor 0 to 5 stars. Three of the six are chocolate. Do both "
+                    "ballots pick the same winner? [Full lesson & tabulation](https://masiarek."
+                    "github.io/star-voting-library/method_comparisons/split_voting/index.html)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [
+        {"title": "Choose only one flavor", "method": "Plurality",
+         "num_winners": 1, "candidates": _SPLIT_FLAVORS, "ballots": []},
+        {"title": "Give every flavor 0 to 5 stars", "method": "STAR",
+         "num_winners": 1, "candidates": _SPLIT_FLAVORS, "ballots": []},
+    ],
+    "expected": "No synthetic ballots. The result depends on who votes.",
+}
+
 # Individual changes to the exercise 10 and flower ballots. Keep ELECTIONS empty.
 _TWO_TESTS_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
                    "07_Concepts/topics/favorite_betrayal_and_later_no_harm.html)")

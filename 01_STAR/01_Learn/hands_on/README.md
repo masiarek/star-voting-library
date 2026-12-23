@@ -2,8 +2,9 @@
 
 **Level: reference · for presenters**
 
-Do STAR, don't just read about it. Three ways to make the method tangible for a class, a club, a council, or a skeptical uncle — from printing real paper ballots to counting an election with a pencil.
+Do STAR, don't just read about it. Four ways to make the method tangible for a class, a club, a council, or a skeptical uncle — from printing real paper ballots to counting an election with a pencil.
 
+- **[STAR training · 10 and 30 minutes](star_training.md)** — a timed script with questions to ask, built on five ice cream ballots in the STAR Voting Lab and the matching videos.
 - **[Run a paper-ballot STAR demo](running_a_paper_ballot_demo.md)** — the crowd favorite. Create an election on **[BetterVoting](https://bettervoting.com)**, print matching **paper ballots** (a print-ready PDF, with a live "scan to vote" QR and the election id baked in) from its export, let the room vote on paper and/or by phone, **hand-count**, and check it against BetterVoting's official tally. Two independent counts that agree. Tool: [`bv_ballot_sheet.py`](../../../STARVote_LH_tabulation_engine/tools_adam/bv_ballot_sheet.py) ([spec](../../../STARVote_LH_tabulation_engine/tools_adam/bv_ballot_sheet_FSD.md)).
 - **[Count a STAR election by hand](count_star_by_hand.md)** — tally a real election with pencil and paper (add the stars → top two → count the runoff), so "STAR is simple and hand-countable" stops being a claim and becomes something you've done.
 - **[Teaching STAR Voting](teaching_star_voting.md)** — the presenter's companion: the order to teach it in, the terms to use, which examples to reach for, and the misconceptions to head off.

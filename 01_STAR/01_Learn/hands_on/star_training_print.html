@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR training · Ballots to print</title>
+<style>
+/* Layout and wording follow the Equal Vote Coalition's STAR ballot (../img/star_ballot_official_evc.png). */
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#f4f7f5;color:#111;font:16px/1.4 Verdana,"DejaVu Sans",system-ui,sans-serif}
+.screen{max-width:8in;margin:auto;padding:22px 16px 6px;font-family:system-ui,sans-serif}
+.screen h1{margin:0 0 6px;font-size:28px;letter-spacing:-.03em}
+.screen a{color:#006b60;font-weight:650}
+.screen button{border:0;border-radius:10px;background:#006b60;color:#fff;font:650 16px system-ui;padding:11px 18px;cursor:pointer;margin:0 6px 6px 0}
+.sheet{width:8in;height:10.3in;margin:16px auto;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:.14in}
+.blank{grid-template-rows:1fr 1fr}
+.filled{grid-template-rows:repeat(3,2.85in) 1fr}
+.ballot{border:2.5px solid #000;display:flex;flex-direction:column;padding:.12in 0 .1in;min-width:0}
+.ballot>:not(table){margin-inline:.2in}
+.logo{display:flex;align-items:center;justify-content:center;gap:8px}
+.logo svg{width:.42in;height:.42in}
+.logo b{display:block;font:italic 900 23px/1 "Arial Black",Verdana,sans-serif;letter-spacing:-.01em}
+.logo small{display:block;font:italic 800 8.4px/1.5 Verdana,sans-serif;letter-spacing:.04em}
+.ask{margin-block:7px 3px;font-size:12.5px;font-weight:700;text-align:center}
+ul{margin-block:2px 4px;padding-left:15px;font-size:11.5px;line-height:1.38}
+.name{margin-block:2px 4px;font-size:18px;letter-spacing:-.02em}
+table{border-collapse:collapse;width:100%}
+.scores th,.scores td{padding:0;text-align:center}
+.scores thead th{width:.4in;font-size:11px}
+.scores thead th:first-child{width:auto}
+.scores thead svg{display:block;width:.36in;height:.36in;margin:0 auto 1px}
+.scores tbody tr{border-block:1.5px solid #a2c4c9}
+.scores tbody tr:nth-child(odd){background:#e1f0f3}
+.scores tbody th{text-align:left;padding-left:.2in;font-size:14px}
+.scores td:last-child,.scores thead th:last-child{padding-right:.1in;width:.5in}
+.scores td span{display:inline-block;width:.29in;height:.24in;margin:.055in 0;border:1.8px solid #000;border-radius:50%;background:#fff;font-size:10px;font-weight:700;line-height:.205in;vertical-align:middle}
+.scores td .on{background:#000;color:#000}
+.rule{margin-block:7px 0;font-size:11px;line-height:1.4;text-align:center}
+.codes{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1.5px solid #a2c4c9;padding-top:7px}
+.codes>div{display:flex;align-items:center;gap:5px;font-size:9.5px;line-height:1.35}
+.codes b{display:block;font-size:11px}
+.codes .site{font-size:8.8px;font-weight:700}
+.qr{flex:none;width:.84in;height:.84in}
+.tally{grid-column:1/3;font-size:12px}
+.tally h2{font-size:15px;margin:0 0 4px}
+.tally th,.tally td{border:1px solid #888;height:.27in;padding:0 7px;font-size:12px;text-align:left}
+@page{size:letter portrait;margin:.3in .25in}
+@media print{
+ body{background:#fff}
+ .screen{display:none}
+ .sheet{margin:0;break-after:page}
+ .sheet:last-of-type{break-after:auto}
+ .only-blank .filled,.only-filled .blank{display:none}
+}
+@media screen and (max-width:8.4in){.sheet{zoom:.45}}
+</style>
+</head>
+<body>
+<div class="screen">
+<h1>Ballots to print</h1>
+<p>For <a href="star_training.html">STAR training · 10 and 30 minutes</a>. The first sheet has four blank ballots, so print one sheet for every four people and cut them apart. The second sheet has the six ballots from <a href="https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&amp;report=steps">Your turn</a> to count by hand. Use US Letter paper, in color or black and white.</p>
+<p><button type="button" data-print="only-blank">Print blank ballots</button><button type="button" data-print="only-filled">Print ballots to count</button></p>
+</div>
+<section class="sheet blank" aria-label="Four blank ballots"></section>
+<section class="sheet filled" aria-label="Six ballots to count"></section>
+<template id="qr-poll"><svg viewBox="0 0 87 87" class="qr"><path transform="scale(3)" stroke="#111" d="M2 2.5h7m1 0h2m1 0h2m1 0h1m3 0h7m-25 1h1m5 0h1m5 0h1m5 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m2 0h4m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m2 0h1m2 0h2m-17 1h1m1 0h1m3 0h2m1 0h2m5 0h1m2 0h1m2 0h1m1 0h1m-24 1h1m3 0h1m1 0h6m2 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m1 0h3m2 0h2m1 0h1m2 0h2m1 0h2m1 0h2m1 0h1m-25 1h1m6 0h1m3 0h2m1 0h4m3 0h1m-19 1h1m2 0h2m1 0h2m1 0h1m1 0h2m2 0h2m4 0h1m-24 1h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h5m3 0h2m-25 1h5m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m-22 1h2m2 0h6m2 0h1m3 0h3m-22 1h2m1 0h4m5 0h1m2 0h6m2 0h1m-16 1h1m1 0h1m4 0h2m3 0h1m3 0h1m-25 1h7m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m7 0h3m3 0h1m-21 1h1m1 0h3m1 0h1m4 0h2m2 0h6m2 0h1m-24 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h1m2 0h3m1 0h2m-25 1h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-21 1h7m1 0h2m2 0h1m3 0h3m2 0h1m2 0h1"/></svg></template>
+<template id="qr-videos"><svg viewBox="0 0 111 111" class="qr"><path transform="scale(3)" stroke="#111" d="M2 2.5h7m2 0h3m1 0h1m2 0h5m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h3m1 0h1m2 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h5m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h2m3 0h3m4 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m3 0h2m5 0h2m1 0h1m-25 1h1m1 0h5m3 0h6m1 0h1m4 0h1m3 0h5m-31 1h1m1 0h1m4 0h1m1 0h1m4 0h1m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-30 1h7m1 0h2m2 0h2m1 0h1m2 0h2m1 0h1m3 0h1m1 0h2m-31 1h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h5m4 0h5m-31 1h1m1 0h3m2 0h1m2 0h1m5 0h2m1 0h3m1 0h1m3 0h1m1 0h2m-33 1h2m1 0h1m4 0h5m1 0h4m3 0h3m5 0h1m1 0h2m-33 1h2m1 0h6m1 0h1m1 0h2m6 0h3m1 0h3m3 0h2m-31 1h1m8 0h1m2 0h1m2 0h1m2 0h4m2 0h2m1 0h3m-30 1h6m1 0h5m3 0h4m2 0h4m1 0h2m3 0h1m-28 1h1m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7m1 0h4m-33 1h3m3 0h1m2 0h1m1 0h3m1 0h3m2 0h1m1 0h1m2 0h4m1 0h1m-31 1h1m4 0h1m1 0h2m1 0h2m3 0h1m1 0h2m1 0h4m3 0h4m-29 1h2m1 0h2m3 0h2m1 0h1m1 0h2m5 0h1m1 0h2m2 0h2m1 0h1m-32 1h1m1 0h2m1 0h1m2 0h2m1 0h5m1 0h6m2 0h1m1 0h1m4 0h1m-33 1h1m2 0h1m2 0h8m1 0h3m3 0h2m1 0h2m1 0h1m1 0h3m-32 1h1m1 0h2m3 0h1m3 0h2m1 0h2m5 0h1m3 0h2m2 0h4m-33 1h1m1 0h6m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h6m-22 1h1m3 0h1m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m1 0h3m-33 1h7m5 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h5m2 0h1m1 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h3m3 0h1m2 0h2m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h4m3 0h2m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h8m1 0h1m-30 1h1m5 0h1m5 0h1m3 0h1m1 0h5m2 0h1m2 0h3m-31 1h7m1 0h1m1 0h1m2 0h1m3 0h1m4 0h3m2 0h1m1 0h1m1 0h1"/></svg></template>
+<script>
+const flavors = ['Chocolate','Vanilla','Mint'];
+// The six ballots from Your turn in the STAR Voting Lab (BetterVoting 9wrtc2).
+const quizFlavors = ['Chocolate','Vanilla','Mint','Strawberry'];
+const quiz = {Abby:[5,3,0,1],Ben:[5,1,0,2],Cara:[2,0,4,5],Dan:[2,1,5,3],Ella:[3,0,5,4],Finn:[5,4,0,5]};
+const scale = [0,1,2,3,4,5];
+const points = "50,6 61,38 95,38 67,58 78,90 50,71 22,90 33,58 5,38 39,38";
+const head = n => '<svg viewBox="0 0 100 100" aria-hidden="true">'+(n ? '<polygon points="'+points+'" fill="none" stroke="#a2c4c9" stroke-width="6" stroke-linejoin="round"/>' : '')+
+  '<text x="50" y="66" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="900" font-size="'+(n ? 38 : 44)+'">'+n+'</text></svg>';
+const grid = (names,scores) => '<table class="scores"><thead><tr><th></th>'+scale.map(n => '<th scope="col">'+(n === 0 ? 'Worst' : n === 5 ? 'Best' : '&nbsp;')+head(n)+'</th>').join('')+'</tr></thead><tbody>'+
+  names.map((name,i) => '<tr><th scope="row">'+name+'</th>'+scale.map(n =>
+    '<td><span'+(scores && scores[i] === n ? ' class="on"' : '')+'>'+n+'</span></td>').join('')+'</tr>').join('')+'</tbody></table>';
+const code = (id,verb,what,site) => '<div>'+document.getElementById(id).innerHTML+'<span><b>'+verb+'</b>'+what+'<br><span class="site">'+site+'</span></span></div>';
+const logo = '<div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="'+points+'" fill="none" stroke="#7fa0ad" stroke-width="7" stroke-linejoin="round"/><path d="M31,52 L44,65 L74,30" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+  '<div><b>STAR VOTING</b><small>SCORE - THEN - AUTOMATIC - RUNOFF</small></div></div>';
+const blank = '<div class="ballot">'+logo+'<p class="ask">Practice ballot · Which ice cream?</p>'+
+  '<ul><li>Give your favorite five stars.</li><li>Give your last choice zero or leave blank.</li><li>Equal scores are allowed.</li><li>Score other flavors as desired.</li></ul>'+
+  grid(flavors)+'<p class="rule">The two highest scoring flavors are finalists.<br>Your full vote goes to the finalist you prefer.<br>The finalist with the most votes wins.</p>'+
+  '<div class="codes">'+code('qr-videos','Watch','Seven short videos','starvoting.org')+code('qr-poll','Try it','Make your own poll','bettervoting.com')+'</div></div>';
+document.querySelector('.blank').innerHTML = blank.repeat(4);
+document.querySelector('.filled').innerHTML = Object.entries(quiz).map(([voter,scores]) =>
+  '<div class="ballot"><h2 class="name">'+voter+'’s ballot</h2>'+grid(quizFlavors,scores)+'</div>').join('')+
+  '<div class="tally"><h2>Your count</h2><table><tbody><tr><th></th>'+quizFlavors.map(n => '<th>'+n+'</th>').join('')+'<th>Equal support</th></tr>'+
+  '<tr><th>1. Total stars</th><td></td><td></td><td></td><td></td><td>—</td></tr><tr><th>2. Runoff votes, top two only</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>';
+for (const button of document.querySelectorAll('[data-print]')) button.onclick = () => {
+  document.body.className = button.dataset.print;
+  print();
+};
+</script>
+</body>
+</html>

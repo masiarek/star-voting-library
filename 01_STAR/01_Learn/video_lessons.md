@@ -4,7 +4,7 @@
 
 **[Watch the playlist](https://www.youtube.com/playlist?list=PLTdLq9UWxGho)** · [Start with lesson 1](https://youtu.be/uRbaVV84XVE) · [Open the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps)
 
-A few friends pick one ice cream to share. Each lesson takes one question, shows the count in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) and changes a ballot to see what happens. The videos run from 1 to 2 minutes and have English captions.
+A few friends pick one ice cream to share. Each lesson takes one question, shows the count in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) and changes a ballot to see what happens. The videos run from 1 to 2 minutes and have English captions. Showing them to a group? The [training page](hands_on/star_training.md) lists where to pause and what to ask.
 
 | Lesson | Watch | Then try it yourself |
 |---|---|---|
