@@ -109,7 +109,7 @@ Then open Start here in the Lab, add the four friends and put their scores in Ab
 
 ## Questions you'll probably get
 
-- **"Why not just choose one?"** Similar choices split their supporters. In [lesson 2](https://youtu.be/CVU0t2y_YeM), four of seven friends want chocolate and vanilla wins.
+- **"Why not just choose one?"** Similar choices split their supporters. In [lesson 2](https://youtu.be/CVU0t2y_YeM), four of seven friends want chocolate and vanilla wins. For a bigger split, show [100 voters and three chocolates](../../../method_comparisons/split_voting/_main/_main_pages/02_icecream_chocolate_split.md): 66 chocolate fans split 24–22–20 and Vanilla wins with 34. With STAR, Milk Chocolate wins. [Vote splitting](../../../method_comparisons/split_voting/README.md) has the rest.
 - **"Do I have to score everyone?"** No. A blank counts as 0. If you have a second choice, give it some stars so your ballot can still help if your favorite is out.
 - **"What if I give two the same score?"** Both get the stars. If they're the two finalists, your ballot says either one is fine.
 - **"Isn't this ranked choice voting?"** No. A ranked ballot asks for an order. A STAR ballot asks for a score, so you can show how much you like each choice.

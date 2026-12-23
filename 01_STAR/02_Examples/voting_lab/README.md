@@ -175,6 +175,8 @@ In Plurality, each person picks one favorite. Vanilla wins 3–2–2. The separa
 
 **Try it.** Add a ballot giving Vanilla 5 and both chocolates 0. Milk and Vanilla now tie at 20 stars and tie again 4–4 in the runoff. Vanilla wins on five-star ratings, 4–2.
 
+**Go bigger.** [100 voters and three chocolates](../../../method_comparisons/split_voting/_main/_main_pages/02_icecream_chocolate_split.md) splits 66 chocolate fans 24–22–20, so Vanilla wins Plurality with 34. See [vote splitting](../../../method_comparisons/split_voting/README.md) for smaller and larger examples.
+
 ## Pets
 
 **13 of 14 · Can nine Dog fans decide between Cat and Fish?**
