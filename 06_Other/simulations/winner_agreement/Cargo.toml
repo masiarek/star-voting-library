@@ -1,0 +1,13 @@
+[package]
+name = "paired-election-pilot"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "Paired synthetic elections comparing STAR and RCV-IRV"
+repository = "https://github.com/masiarek/star-voting-library"
+
+[dependencies]
+star-tabulation = { git = "https://github.com/masiarek/star-tabulation", rev = "40ef9c387138b923dd7a38f0b6a46416f75f9077" }
+rand = "=0.9.2"
+rand_chacha = "=0.9.0"

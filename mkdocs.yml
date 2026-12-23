@@ -100,6 +100,7 @@ extra_css:
 # labels, which MkDocs derives from folder names — see the module docstring.
 hooks:
   - mkdocs_hooks.py
+  - 06_Other/simulations/winner_agreement/download.py
 
 plugins:
   # Material's search defaults are tuned for a small doc set with few tags.
@@ -972,6 +973,8 @@ exclude_docs: |
   /site
   /AGENTS.md
   /mkdocs_hooks.py
+  /06_Other/simulations/winner_agreement/download.py
+  /06_Other/simulations/winner_agreement/target/
   /ballots.pdf
   /_notes
   _demo_dropbox/

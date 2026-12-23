@@ -1,0 +1,17 @@
+model,voters,outcome,n,excess_pp,low_pp,high_pp
+groups,17,disagreement,1000,-3.6,-6.48007,-0.71993
+groups,17,shuffle_flip,1000,-0.99688,-2.55824,0.56449
+groups,101,disagreement,1000,-3.35,-6.55203,-0.14797
+groups,101,shuffle_flip,1000,-0.21406,-2.09222,1.66409
+independent,17,disagreement,1000,-1.2,-4.48928,2.08928
+independent,17,shuffle_flip,1000,-1.23438,-3.17906,0.71031
+independent,101,disagreement,1000,0.75,-2.78354,4.28354
+independent,101,shuffle_flip,1000,1.96094,-0.04517,3.96704
+line,17,disagreement,1000,-1.7,-4.777,1.377
+line,17,shuffle_flip,1000,-0.35,-2.18434,1.48434
+line,101,disagreement,1000,-1.45,-4.30213,1.40213
+line,101,shuffle_flip,1000,0.10938,-1.66117,1.87992
+overlap,17,disagreement,1000,-2.3,-5.44657,0.84657
+overlap,17,shuffle_flip,1000,-1.35312,-3.0133,0.30705
+overlap,101,disagreement,1000,-1.2,-4.6796,2.2796
+overlap,101,shuffle_flip,1000,0.61875,-1.32632,2.56382
