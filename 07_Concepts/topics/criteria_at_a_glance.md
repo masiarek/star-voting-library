@@ -18,7 +18,7 @@ So use this table to *navigate to the worked cases*, not to crown a winner.
 
 ## The table
 
-[**Compare Ranked Robin, Copeland and STAR on 15 criteria**](../../method_comparisons/robin_star/compare.html). Follow each criterion name to its guide, or expand the question to check the reasoning and ballots.
+[**Compare Ranked Robin, Copeland and STAR on 15 criteria**](../../method_comparisons/robin_star/compare.html). Each criterion links to its guide. Use **+** to check the reasoning and ballots in the table.
 
 Each **criterion name** links to an explanation of that criterion; where a cell's **✗ is itself a link** (blue), it opens a *runnable* election demonstrating that failure. (More below in [Watch the failures happen](#watch-the-failures-happen-runnable).)
 
