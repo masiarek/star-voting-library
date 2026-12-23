@@ -23,6 +23,8 @@ Start from the question people are asking.
 
 **Most people need views 1 and 2.** Put them first and link to the rest. Everyone gets the answer straight away, and nobody who wants the details is left out.
 
+**Where to find them.** In the [STAR Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&report=steps), **Charts** gives you view 2 and the **Text report** covers views 3 and 5. A BetterVoting results page shows views 2 and 5. The Library's full count pages have views 5 to 8.
+
 ## The eight views
 
 ### 1 · One sentence
@@ -51,7 +53,7 @@ The bars add up the stars. The tiles below show the runoff, one tile per ballot.
 
 1. **Add the stars.** Chocolate 22, Strawberry 20, Mint 14, Vanilla 9.
 2. **The top two advance.** Chocolate and Strawberry are the finalists.
-3. **Look at each ballot again.** It gives one vote to the finalist it scored higher.
+3. **Look at each ballot again.** It gives one vote to the finalist it scored higher. Finn scored them equally, so that ballot adds a vote to neither.
 4. **Count those votes.** Strawberry 3, Chocolate 2. Strawberry wins.
 
 Follow one voter to make it stick. Dan's favorite was Mint, which didn't advance. Dan's ballot still counted in the runoff, for Strawberry. You can [change these ballots in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&report=steps) and watch the count move.
