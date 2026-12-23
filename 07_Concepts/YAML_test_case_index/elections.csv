@@ -520,6 +520,7 @@ LH:zero_support_star_pr,Zero support — nobody scored anybody (allocated),1,sin
 b4yr3v,BV2231 — FairVote-vs-STAR check: Washington 2010 honest — STAR elects the moderate Berkey,1,single-race,100,STAR,BV
 b628x9,BV2347 — STAR — Total stars break a runoff tie (BV code test case),1,single-race,2,STAR,BV
 b6xrdr,"BV2207 — Favorite betrayal in STAR, 2 of 2 — nine voters demote their favorite and it pays",1,single-race,57,STAR,BV
+b7m6kv,Which ice cream should we share?,1,single-race,5,STAR,BV
 bfjqmg,Runoff_04 — the reversal holds at scale (67/33),1,single-race,9,STAR,BV
 bgcmxx,"BV2228 — Favorite Betrayal — the RCV-IRV betrayal (2 voters rank the compromise first, and it wins)",1,single-race,34,IRV,BV
 bj8dfc,"BV2202 — The Transfer Machine, fully ranked — a book club buys two novels by STV",1,single-race,9,STV,BV
@@ -575,6 +576,7 @@ tfm64p,"BV2259 — Read the ballot, name the method: four voters score four cand
 tg4779,"BV2182 — Why STAR Has an Automatic Runoff — a Runoff Reversal, with an Equal-Support ballot",1,single-race,10,STAR,BV
 th3pbp,"BV2265 — Two-seat board by Bloc STAR: one more honest voter, and the council gets worse for them",1,single-race,7,STAR,BV
 tk776t,BV2201 — The Transfer Machine — a book club buys two novels by STV,1,single-race,9,STV,BV
+tkp82b,Which ice cream should we share?,1,single-race,5,STAR,BV
 txq4kp,BV2348 — STAR — Five-star ratings break a double tie (BV code test case),1,single-race,2,STAR,BV
 v9rhhr,"BV2247 — Replant the Park — Bloc STAR with 7 trees, 4 seats, and wildcards",1,single-race,44,STAR,BV
 vb3xv2,BV830 — No Condorcet winner (top-two tie) — STAR breaks it by score,1,single-race,3,STAR,BV

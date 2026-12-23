@@ -1,0 +1,449 @@
+{
+  "Election": {
+    "election_id": "tkp82b",
+    "title": "Which ice cream should we share?",
+    "description": "Abby, Ben, Cara, Dan and Ella give every flavor 0 to 5 stars. Without Strawberry on the list, the same friends picked Chocolate. What changes now? Test case BV2372. [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/bettervoting_lessons.html#the-poll)",
+    "frontend_url": "",
+    "start_time": null,
+    "end_time": null,
+    "owner_id": "ea09e7c7-b00d-427a-bef8-32ade437d49d",
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "closed",
+    "races": [
+      {
+        "title": "Which ice cream should we share?",
+        "race_id": "0",
+        "num_winners": 1,
+        "voting_method": "STAR",
+        "candidates": [
+          {
+            "candidate_id": "c-vhy",
+            "candidate_name": "Chocolate"
+          },
+          {
+            "candidate_id": "c-4jw",
+            "candidate_name": "Vanilla"
+          },
+          {
+            "candidate_id": "c-vkw",
+            "candidate_name": "Mint"
+          },
+          {
+            "candidate_id": "c-fdv",
+            "candidate_name": "Strawberry"
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {
+        "voter_id": true
+      },
+      "ballot_updates": false,
+      "public_results": true,
+      "random_candidate_order": true,
+      "require_instruction_confirmation": false,
+      "draggable_ballot": false,
+      "term_type": "poll",
+      "max_rankings": 6
+    },
+    "claim_key_hash": "fb5ede737cb54ab1d20e4ca1af4e55828ac07c6514d15df50f5f31b0bbb9a94b",
+    "is_public": false,
+    "create_date": "2026-12-23T14:53:02.472Z",
+    "update_date": "1798037797423",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [
+    {
+      "ballot_id": "b-4xqry3yy",
+      "election_id": "tkp82b",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-vhy",
+              "score": 1
+            },
+            {
+              "candidate_id": "c-4jw",
+              "score": 3
+            },
+            {
+              "candidate_id": "c-vkw",
+              "score": 5
+            },
+            {
+              "candidate_id": "c-fdv",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-m4mhmj8x",
+      "election_id": "tkp82b",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-vhy",
+              "score": 4
+            },
+            {
+              "candidate_id": "c-4jw",
+              "score": 2
+            },
+            {
+              "candidate_id": "c-vkw",
+              "score": 0
+            },
+            {
+              "candidate_id": "c-fdv",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-hk9twkwr",
+      "election_id": "tkp82b",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-vhy",
+              "score": 2
+            },
+            {
+              "candidate_id": "c-4jw",
+              "score": 1
+            },
+            {
+              "candidate_id": "c-vkw",
+              "score": 0
+            },
+            {
+              "candidate_id": "c-fdv",
+              "score": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-4kbfx4xk",
+      "election_id": "tkp82b",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-vhy",
+              "score": 5
+            },
+            {
+              "candidate_id": "c-4jw",
+              "score": 2
+            },
+            {
+              "candidate_id": "c-vkw",
+              "score": 0
+            },
+            {
+              "candidate_id": "c-fdv",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-2y7tdfrm",
+      "election_id": "tkp82b",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-vhy",
+              "score": 3
+            },
+            {
+              "candidate_id": "c-4jw",
+              "score": 0
+            },
+            {
+              "candidate_id": "c-vkw",
+              "score": 4
+            },
+            {
+              "candidate_id": "c-fdv",
+              "score": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Results": [
+    {
+      "votingMethod": "STAR",
+      "elected": [
+        {
+          "id": "c-fdv",
+          "name": "Strawberry",
+          "tieBreakOrder": 3,
+          "votesPreferredOver": {
+            "c-vkw": 4,
+            "c-4jw": 5,
+            "c-vhy": 3,
+            "c-fdv": 0
+          },
+          "winsAgainst": {
+            "c-vkw": true,
+            "c-4jw": true,
+            "c-vhy": true,
+            "c-fdv": false
+          },
+          "score": 21,
+          "fiveStarCount": 2
+        }
+      ],
+      "tied": [],
+      "other": [
+        {
+          "id": "c-vhy",
+          "name": "Chocolate",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "c-vkw": 3,
+            "c-4jw": 4,
+            "c-vhy": 0,
+            "c-fdv": 1
+          },
+          "winsAgainst": {
+            "c-vkw": true,
+            "c-4jw": true,
+            "c-vhy": false,
+            "c-fdv": false
+          },
+          "score": 15,
+          "fiveStarCount": 1
+        },
+        {
+          "id": "c-vkw",
+          "name": "Mint",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "c-vkw": 0,
+            "c-4jw": 2,
+            "c-vhy": 2,
+            "c-fdv": 1
+          },
+          "winsAgainst": {
+            "c-vkw": false,
+            "c-4jw": false,
+            "c-vhy": false,
+            "c-fdv": false
+          },
+          "score": 9,
+          "fiveStarCount": 1
+        },
+        {
+          "id": "c-4jw",
+          "name": "Vanilla",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "c-vkw": 3,
+            "c-4jw": 0,
+            "c-vhy": 1,
+            "c-fdv": 0
+          },
+          "winsAgainst": {
+            "c-vkw": true,
+            "c-4jw": false,
+            "c-vhy": false,
+            "c-fdv": false
+          },
+          "score": 8,
+          "fiveStarCount": 0
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "c-fdv",
+              "name": "Strawberry",
+              "tieBreakOrder": 3,
+              "votesPreferredOver": {
+                "c-vkw": 4,
+                "c-4jw": 5,
+                "c-vhy": 3,
+                "c-fdv": 0
+              },
+              "winsAgainst": {
+                "c-vkw": true,
+                "c-4jw": true,
+                "c-vhy": true,
+                "c-fdv": false
+              },
+              "score": 21,
+              "fiveStarCount": 2
+            }
+          ],
+          "runner_up": [
+            {
+              "id": "c-vhy",
+              "name": "Chocolate",
+              "tieBreakOrder": 2,
+              "votesPreferredOver": {
+                "c-vkw": 3,
+                "c-4jw": 4,
+                "c-vhy": 0,
+                "c-fdv": 1
+              },
+              "winsAgainst": {
+                "c-vkw": true,
+                "c-4jw": true,
+                "c-vhy": false,
+                "c-fdv": false
+              },
+              "score": 15,
+              "fiveStarCount": 1
+            }
+          ],
+          "tied": [],
+          "tieBreakType": "none",
+          "logs": [
+            {
+              "key": "tabulation_logs.star.advance_to_runoff_basic",
+              "names": [
+                "Strawberry",
+                "Chocolate"
+              ],
+              "stars": [
+                "21",
+                "15"
+              ]
+            },
+            {
+              "key": "tabulation_logs.star.runoff_win",
+              "winner": "Strawberry",
+              "runner_up": "Chocolate",
+              "winner_votes": 3,
+              "runner_up_votes": 1,
+              "equal_votes": 1
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "c-fdv",
+            "name": "Strawberry",
+            "tieBreakOrder": 3,
+            "votesPreferredOver": {
+              "c-vkw": 4,
+              "c-4jw": 5,
+              "c-vhy": 3,
+              "c-fdv": 0
+            },
+            "winsAgainst": {
+              "c-vkw": true,
+              "c-4jw": true,
+              "c-vhy": true,
+              "c-fdv": false
+            },
+            "score": 21,
+            "fiveStarCount": 2
+          },
+          {
+            "id": "c-vhy",
+            "name": "Chocolate",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "c-vkw": 3,
+              "c-4jw": 4,
+              "c-vhy": 0,
+              "c-fdv": 1
+            },
+            "winsAgainst": {
+              "c-vkw": true,
+              "c-4jw": true,
+              "c-vhy": false,
+              "c-fdv": false
+            },
+            "score": 15,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "c-vkw",
+            "name": "Mint",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "c-vkw": 0,
+              "c-4jw": 2,
+              "c-vhy": 2,
+              "c-fdv": 1
+            },
+            "winsAgainst": {
+              "c-vkw": false,
+              "c-4jw": false,
+              "c-vhy": false,
+              "c-fdv": false
+            },
+            "score": 9,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "c-4jw",
+            "name": "Vanilla",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "c-vkw": 3,
+              "c-4jw": 0,
+              "c-vhy": 1,
+              "c-fdv": 0
+            },
+            "winsAgainst": {
+              "c-vkw": true,
+              "c-4jw": false,
+              "c-vhy": false,
+              "c-fdv": false
+            },
+            "score": 8,
+            "fiveStarCount": 0
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 5
+      },
+      "tieBreakType": "none",
+      "perm": [
+        "c-vkw",
+        "c-4jw",
+        "c-vhy",
+        "c-fdv"
+      ]
+    }
+  ]
+}
