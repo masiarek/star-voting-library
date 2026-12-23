@@ -7238,6 +7238,7 @@ _YOUR_TURN = {
 # An open poll for the 30-minute STAR training. The audience casts every ballot.
 # BV2186 (2wfth7) has the same idea with one race and makes voters confirm that
 # they read the instructions. This one asks both ways and skips the checkbox.
+# Created 2026-12-23 -> f72x9p, in Adam's signed-in session. Do not mint it again.
 _SPLIT_FLAVORS = ["Milk Chocolate", "Dark Chocolate", "Chocolate Fudge",
                   "Vanilla", "Strawberry", "Mint"]
 VOTE_SPLIT_POLL_SPEC = {

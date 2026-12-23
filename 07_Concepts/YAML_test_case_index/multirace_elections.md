@@ -1180,6 +1180,15 @@ Every race row carries a **results ↗** link to the live tabulation. BetterVoti
 | BV2342 — Approval — which flavors would you enjoy? | Approval | 3 | **Vanilla** | [results ↗](https://bettervoting.com/h78yqh/results) |
 | BV2342 — Choose-One — which flavor is your favorite? | Plurality | 3 | **Chocolate** | [results ↗](https://bettervoting.com/h78yqh/results) |
 
+## BV2374 — Vote Splitting: Pick an Ice Cream
+
+**Election** [`f72x9p`](https://bettervoting.com/f72x9p/results) · **2 races** · **0 ballots** · [frozen export](../../method_comparisons/split_voting/_main/bv2374_f72x9p_vote_splitting_poll_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2374 — Choose only one flavor | Plurality | 6 | **Milk Chocolate** | [results ↗](https://bettervoting.com/f72x9p/results) |
+| BV2374 — Give every flavor 0 to 5 stars | STAR | 6 | **Vanilla** | [results ↗](https://bettervoting.com/f72x9p/results) |
+
 ## BV655 - “equal opposition” vote - the “Same-Score Ballots” 
 
 **Election** [`jfrk9t`](https://bettervoting.com/jfrk9t/results) · **2 races** · **2 ballots** · [frozen export](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bv655_jfrk9t_equal_opposition_bv_export.json)

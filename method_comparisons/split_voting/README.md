@@ -21,6 +21,8 @@ Two things follow that are worth having straight from the beginning:
 - **It is not a counting error.** The first election below is counted perfectly. The trouble is upstream of the count.
 - **It is not the voters' fault.** Nobody in these examples votes dishonestly or strategically. The ballot simply has nowhere to record what would have changed the result.
 
+**Vote in one yourself:** [Vote Splitting: Pick an Ice Cream](https://bettervoting.com/f72x9p) has six flavors, three of them chocolate. Choose only one, then give every flavor 0 to 5 stars. It's an open poll, so its [results](https://bettervoting.com/f72x9p/results) change as people vote.
+
 ## Start here: the smallest one
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/9cff2d) · **[results ↗](https://bettervoting.com/9cff2d/results)** (election `9cff2d`, Test ID **BV2296**)

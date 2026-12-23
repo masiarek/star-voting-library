@@ -100,6 +100,7 @@ python3 STARVote_LH_tabulation_engine/tools_adam/bv_ballot_sheet.py \
 - the **meta** version, [`bettervoting.com/meta_pets`](https://bettervoting.com/meta_pets) — the *same* pets voted **four ways** (Plurality / IRV / Approval / STAR), for a class to see how the method changes the winner. Pair it with [Criteria at a glance](../../../07_Concepts/topics/criteria_at_a_glance.md).
 - **[Bond Brothers Beer Picks](https://bettervoting.com/yt3232)** (`bettervoting.com/yt3232`) — 9 Bond Brothers (Cary, NC) beers across the whole spectrum, a crowded-field demo for a meetup.
 - **[Best Ice Cream Flavor](https://bettervoting.com/2wfth7)** (`bettervoting.com/2wfth7`) — 8 flavors with a **3-flavor chocolate cluster**, engineered to *show* vote-splitting; online write-ins on. ([results](https://bettervoting.com/2wfth7/results))
+- **[Vote Splitting: Pick an Ice Cream](https://bettervoting.com/f72x9p)** (`bettervoting.com/f72x9p`) — 6 flavors, 3 of them chocolate, voted **two ways** (Choose One, then STAR) with no read-instructions step. ([results](https://bettervoting.com/f72x9p/results))
 
 **Output — a print-ready PDF** (`--out ballots.pdf`), one ballot per page, straight to the printer. It's rendered from the ballot HTML by headless Chromium, so the **`playwright`** library is required (`playwright install chromium` once); if it's missing the tool tells you the install command. Each ballot carries:
 

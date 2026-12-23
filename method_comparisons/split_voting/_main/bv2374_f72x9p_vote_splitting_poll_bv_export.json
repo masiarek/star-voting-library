@@ -1,0 +1,1133 @@
+{
+  "Election": {
+    "election_id": "f72x9p",
+    "title": "BV2374 — Vote Splitting: Pick an Ice Cream",
+    "description": "We're buying one ice cream to share. First choose only one flavor. Then give every flavor 0 to 5 stars. Three of the six are chocolate. Do both ballots pick the same winner? [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/method_comparisons/split_voting/index.html)",
+    "frontend_url": "",
+    "start_time": null,
+    "end_time": null,
+    "owner_id": "ea09e7c7-b00d-427a-bef8-32ade437d49d",
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "open",
+    "races": [
+      {
+        "title": "BV2374 — Choose only one flavor",
+        "description": "",
+        "race_id": "r-twq",
+        "num_winners": 1,
+        "voting_method": "Plurality",
+        "candidates": [
+          {
+            "candidate_id": "c-jdj",
+            "candidate_name": "Milk Chocolate"
+          },
+          {
+            "candidate_id": "c-hj8",
+            "candidate_name": "Dark Chocolate"
+          },
+          {
+            "candidate_id": "c-jwp",
+            "candidate_name": "Chocolate Fudge"
+          },
+          {
+            "candidate_id": "c-dy6",
+            "candidate_name": "Vanilla"
+          },
+          {
+            "candidate_id": "c-p4c",
+            "candidate_name": "Strawberry"
+          },
+          {
+            "candidate_id": "c-63v",
+            "candidate_name": "Mint"
+          }
+        ]
+      },
+      {
+        "title": "BV2374 — Give every flavor 0 to 5 stars",
+        "description": "",
+        "race_id": "r-hv3",
+        "num_winners": 1,
+        "voting_method": "STAR",
+        "candidates": [
+          {
+            "candidate_id": "c-rjr",
+            "candidate_name": "Milk Chocolate"
+          },
+          {
+            "candidate_id": "c-mb2",
+            "candidate_name": "Dark Chocolate"
+          },
+          {
+            "candidate_id": "c-bkx",
+            "candidate_name": "Chocolate Fudge"
+          },
+          {
+            "candidate_id": "c-mhk",
+            "candidate_name": "Vanilla"
+          },
+          {
+            "candidate_id": "c-43g",
+            "candidate_name": "Strawberry"
+          },
+          {
+            "candidate_id": "c-6f7",
+            "candidate_name": "Mint"
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {},
+      "ballot_updates": false,
+      "public_results": true,
+      "random_candidate_order": false,
+      "require_instruction_confirmation": false,
+      "draggable_ballot": false,
+      "term_type": "poll",
+      "max_rankings": 6
+    },
+    "claim_key_hash": "d1e30ab407204fb5cb153864bcb7ab8872404a2f9b63ac22bf9a7749c50a4b05",
+    "is_public": false,
+    "create_date": "2026-12-23T21:56:17.939Z",
+    "update_date": "1798063133281",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [],
+  "Results": [
+    {
+      "votingMethod": "Plurality",
+      "elected": [
+        {
+          "id": "c-jdj",
+          "name": "Milk Chocolate",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        }
+      ],
+      "tied": [
+        {
+          "id": "c-jdj",
+          "name": "Milk Chocolate",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-p4c",
+          "name": "Strawberry",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-63v",
+          "name": "Mint",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-hj8",
+          "name": "Dark Chocolate",
+          "tieBreakOrder": 3,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-dy6",
+          "name": "Vanilla",
+          "tieBreakOrder": 4,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-jwp",
+          "name": "Chocolate Fudge",
+          "tieBreakOrder": 5,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        }
+      ],
+      "other": [
+        {
+          "id": "c-p4c",
+          "name": "Strawberry",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-63v",
+          "name": "Mint",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-hj8",
+          "name": "Dark Chocolate",
+          "tieBreakOrder": 3,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-dy6",
+          "name": "Vanilla",
+          "tieBreakOrder": 4,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        },
+        {
+          "id": "c-jwp",
+          "name": "Chocolate Fudge",
+          "tieBreakOrder": 5,
+          "votesPreferredOver": {
+            "c-jdj": 0,
+            "c-p4c": 0,
+            "c-63v": 0,
+            "c-hj8": 0,
+            "c-dy6": 0,
+            "c-jwp": 0
+          },
+          "winsAgainst": {
+            "c-jdj": false,
+            "c-p4c": false,
+            "c-63v": false,
+            "c-hj8": false,
+            "c-dy6": false,
+            "c-jwp": false
+          },
+          "score": 0
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "c-jdj",
+              "name": "Milk Chocolate",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "c-jdj": 0,
+                "c-p4c": 0,
+                "c-63v": 0,
+                "c-hj8": 0,
+                "c-dy6": 0,
+                "c-jwp": 0
+              },
+              "winsAgainst": {
+                "c-jdj": false,
+                "c-p4c": false,
+                "c-63v": false,
+                "c-hj8": false,
+                "c-dy6": false,
+                "c-jwp": false
+              },
+              "score": 0
+            }
+          ],
+          "runner_up": [],
+          "logs": [
+            "Milk Chocolate, Strawberry, Mint, Dark Chocolate, Vanilla, and Chocolate Fudge all tied with the most votes",
+            "Milk Chocolate wins the round after a random tiebreaker"
+          ],
+          "tieBreakType": "random",
+          "tied": [
+            {
+              "id": "c-jdj",
+              "name": "Milk Chocolate",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "c-jdj": 0,
+                "c-p4c": 0,
+                "c-63v": 0,
+                "c-hj8": 0,
+                "c-dy6": 0,
+                "c-jwp": 0
+              },
+              "winsAgainst": {
+                "c-jdj": false,
+                "c-p4c": false,
+                "c-63v": false,
+                "c-hj8": false,
+                "c-dy6": false,
+                "c-jwp": false
+              },
+              "score": 0
+            },
+            {
+              "id": "c-p4c",
+              "name": "Strawberry",
+              "tieBreakOrder": 1,
+              "votesPreferredOver": {
+                "c-jdj": 0,
+                "c-p4c": 0,
+                "c-63v": 0,
+                "c-hj8": 0,
+                "c-dy6": 0,
+                "c-jwp": 0
+              },
+              "winsAgainst": {
+                "c-jdj": false,
+                "c-p4c": false,
+                "c-63v": false,
+                "c-hj8": false,
+                "c-dy6": false,
+                "c-jwp": false
+              },
+              "score": 0
+            },
+            {
+              "id": "c-63v",
+              "name": "Mint",
+              "tieBreakOrder": 2,
+              "votesPreferredOver": {
+                "c-jdj": 0,
+                "c-p4c": 0,
+                "c-63v": 0,
+                "c-hj8": 0,
+                "c-dy6": 0,
+                "c-jwp": 0
+              },
+              "winsAgainst": {
+                "c-jdj": false,
+                "c-p4c": false,
+                "c-63v": false,
+                "c-hj8": false,
+                "c-dy6": false,
+                "c-jwp": false
+              },
+              "score": 0
+            },
+            {
+              "id": "c-hj8",
+              "name": "Dark Chocolate",
+              "tieBreakOrder": 3,
+              "votesPreferredOver": {
+                "c-jdj": 0,
+                "c-p4c": 0,
+                "c-63v": 0,
+                "c-hj8": 0,
+                "c-dy6": 0,
+                "c-jwp": 0
+              },
+              "winsAgainst": {
+                "c-jdj": false,
+                "c-p4c": false,
+                "c-63v": false,
+                "c-hj8": false,
+                "c-dy6": false,
+                "c-jwp": false
+              },
+              "score": 0
+            },
+            {
+              "id": "c-dy6",
+              "name": "Vanilla",
+              "tieBreakOrder": 4,
+              "votesPreferredOver": {
+                "c-jdj": 0,
+                "c-p4c": 0,
+                "c-63v": 0,
+                "c-hj8": 0,
+                "c-dy6": 0,
+                "c-jwp": 0
+              },
+              "winsAgainst": {
+                "c-jdj": false,
+                "c-p4c": false,
+                "c-63v": false,
+                "c-hj8": false,
+                "c-dy6": false,
+                "c-jwp": false
+              },
+              "score": 0
+            },
+            {
+              "id": "c-jwp",
+              "name": "Chocolate Fudge",
+              "tieBreakOrder": 5,
+              "votesPreferredOver": {
+                "c-jdj": 0,
+                "c-p4c": 0,
+                "c-63v": 0,
+                "c-hj8": 0,
+                "c-dy6": 0,
+                "c-jwp": 0
+              },
+              "winsAgainst": {
+                "c-jdj": false,
+                "c-p4c": false,
+                "c-63v": false,
+                "c-hj8": false,
+                "c-dy6": false,
+                "c-jwp": false
+              },
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "c-jdj",
+            "name": "Milk Chocolate",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "c-jdj": 0,
+              "c-p4c": 0,
+              "c-63v": 0,
+              "c-hj8": 0,
+              "c-dy6": 0,
+              "c-jwp": 0
+            },
+            "winsAgainst": {
+              "c-jdj": false,
+              "c-p4c": false,
+              "c-63v": false,
+              "c-hj8": false,
+              "c-dy6": false,
+              "c-jwp": false
+            },
+            "score": 0
+          },
+          {
+            "id": "c-p4c",
+            "name": "Strawberry",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "c-jdj": 0,
+              "c-p4c": 0,
+              "c-63v": 0,
+              "c-hj8": 0,
+              "c-dy6": 0,
+              "c-jwp": 0
+            },
+            "winsAgainst": {
+              "c-jdj": false,
+              "c-p4c": false,
+              "c-63v": false,
+              "c-hj8": false,
+              "c-dy6": false,
+              "c-jwp": false
+            },
+            "score": 0
+          },
+          {
+            "id": "c-63v",
+            "name": "Mint",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "c-jdj": 0,
+              "c-p4c": 0,
+              "c-63v": 0,
+              "c-hj8": 0,
+              "c-dy6": 0,
+              "c-jwp": 0
+            },
+            "winsAgainst": {
+              "c-jdj": false,
+              "c-p4c": false,
+              "c-63v": false,
+              "c-hj8": false,
+              "c-dy6": false,
+              "c-jwp": false
+            },
+            "score": 0
+          },
+          {
+            "id": "c-hj8",
+            "name": "Dark Chocolate",
+            "tieBreakOrder": 3,
+            "votesPreferredOver": {
+              "c-jdj": 0,
+              "c-p4c": 0,
+              "c-63v": 0,
+              "c-hj8": 0,
+              "c-dy6": 0,
+              "c-jwp": 0
+            },
+            "winsAgainst": {
+              "c-jdj": false,
+              "c-p4c": false,
+              "c-63v": false,
+              "c-hj8": false,
+              "c-dy6": false,
+              "c-jwp": false
+            },
+            "score": 0
+          },
+          {
+            "id": "c-dy6",
+            "name": "Vanilla",
+            "tieBreakOrder": 4,
+            "votesPreferredOver": {
+              "c-jdj": 0,
+              "c-p4c": 0,
+              "c-63v": 0,
+              "c-hj8": 0,
+              "c-dy6": 0,
+              "c-jwp": 0
+            },
+            "winsAgainst": {
+              "c-jdj": false,
+              "c-p4c": false,
+              "c-63v": false,
+              "c-hj8": false,
+              "c-dy6": false,
+              "c-jwp": false
+            },
+            "score": 0
+          },
+          {
+            "id": "c-jwp",
+            "name": "Chocolate Fudge",
+            "tieBreakOrder": 5,
+            "votesPreferredOver": {
+              "c-jdj": 0,
+              "c-p4c": 0,
+              "c-63v": 0,
+              "c-hj8": 0,
+              "c-dy6": 0,
+              "c-jwp": 0
+            },
+            "winsAgainst": {
+              "c-jdj": false,
+              "c-p4c": false,
+              "c-63v": false,
+              "c-hj8": false,
+              "c-dy6": false,
+              "c-jwp": false
+            },
+            "score": 0
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nOvervotes": 0,
+        "nTallyVotes": 0
+      },
+      "tieBreakType": "random",
+      "perm": [
+        "c-jdj",
+        "c-p4c",
+        "c-63v",
+        "c-hj8",
+        "c-dy6",
+        "c-jwp"
+      ]
+    },
+    {
+      "votingMethod": "STAR",
+      "elected": [
+        {
+          "id": "c-mhk",
+          "name": "Vanilla",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "c-mhk": 0,
+            "c-rjr": 0,
+            "c-mb2": 0,
+            "c-43g": 0,
+            "c-bkx": 0,
+            "c-6f7": 0
+          },
+          "winsAgainst": {
+            "c-mhk": false,
+            "c-rjr": false,
+            "c-mb2": false,
+            "c-43g": false,
+            "c-bkx": false,
+            "c-6f7": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        }
+      ],
+      "tied": [],
+      "other": [
+        {
+          "id": "c-rjr",
+          "name": "Milk Chocolate",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "c-mhk": 0,
+            "c-rjr": 0,
+            "c-mb2": 0,
+            "c-43g": 0,
+            "c-bkx": 0,
+            "c-6f7": 0
+          },
+          "winsAgainst": {
+            "c-mhk": false,
+            "c-rjr": false,
+            "c-mb2": false,
+            "c-43g": false,
+            "c-bkx": false,
+            "c-6f7": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        },
+        {
+          "id": "c-mb2",
+          "name": "Dark Chocolate",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "c-mhk": 0,
+            "c-rjr": 0,
+            "c-mb2": 0,
+            "c-43g": 0,
+            "c-bkx": 0,
+            "c-6f7": 0
+          },
+          "winsAgainst": {
+            "c-mhk": false,
+            "c-rjr": false,
+            "c-mb2": false,
+            "c-43g": false,
+            "c-bkx": false,
+            "c-6f7": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        },
+        {
+          "id": "c-43g",
+          "name": "Strawberry",
+          "tieBreakOrder": 3,
+          "votesPreferredOver": {
+            "c-mhk": 0,
+            "c-rjr": 0,
+            "c-mb2": 0,
+            "c-43g": 0,
+            "c-bkx": 0,
+            "c-6f7": 0
+          },
+          "winsAgainst": {
+            "c-mhk": false,
+            "c-rjr": false,
+            "c-mb2": false,
+            "c-43g": false,
+            "c-bkx": false,
+            "c-6f7": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        },
+        {
+          "id": "c-bkx",
+          "name": "Chocolate Fudge",
+          "tieBreakOrder": 4,
+          "votesPreferredOver": {
+            "c-mhk": 0,
+            "c-rjr": 0,
+            "c-mb2": 0,
+            "c-43g": 0,
+            "c-bkx": 0,
+            "c-6f7": 0
+          },
+          "winsAgainst": {
+            "c-mhk": false,
+            "c-rjr": false,
+            "c-mb2": false,
+            "c-43g": false,
+            "c-bkx": false,
+            "c-6f7": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        },
+        {
+          "id": "c-6f7",
+          "name": "Mint",
+          "tieBreakOrder": 5,
+          "votesPreferredOver": {
+            "c-mhk": 0,
+            "c-rjr": 0,
+            "c-mb2": 0,
+            "c-43g": 0,
+            "c-bkx": 0,
+            "c-6f7": 0
+          },
+          "winsAgainst": {
+            "c-mhk": false,
+            "c-rjr": false,
+            "c-mb2": false,
+            "c-43g": false,
+            "c-bkx": false,
+            "c-6f7": false
+          },
+          "score": 0,
+          "fiveStarCount": 0
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "c-mhk",
+              "name": "Vanilla",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "c-mhk": 0,
+                "c-rjr": 0,
+                "c-mb2": 0,
+                "c-43g": 0,
+                "c-bkx": 0,
+                "c-6f7": 0
+              },
+              "winsAgainst": {
+                "c-mhk": false,
+                "c-rjr": false,
+                "c-mb2": false,
+                "c-43g": false,
+                "c-bkx": false,
+                "c-6f7": false
+              },
+              "score": 0,
+              "fiveStarCount": 0
+            }
+          ],
+          "runner_up": [
+            {
+              "id": "c-rjr",
+              "name": "Milk Chocolate",
+              "tieBreakOrder": 1,
+              "votesPreferredOver": {
+                "c-mhk": 0,
+                "c-rjr": 0,
+                "c-mb2": 0,
+                "c-43g": 0,
+                "c-bkx": 0,
+                "c-6f7": 0
+              },
+              "winsAgainst": {
+                "c-mhk": false,
+                "c-rjr": false,
+                "c-mb2": false,
+                "c-43g": false,
+                "c-bkx": false,
+                "c-6f7": false
+              },
+              "score": 0,
+              "fiveStarCount": 0
+            }
+          ],
+          "tied": [],
+          "tieBreakType": "random",
+          "logs": [
+            {
+              "key": "tabulation_logs.star.score_tied",
+              "names": [
+                "Vanilla",
+                "Milk Chocolate",
+                "Dark Chocolate",
+                "Strawberry",
+                "Chocolate Fudge",
+                "Mint"
+              ],
+              "score": 0
+            },
+            {
+              "key": "tabulation_logs.star.pairwise_too_many_candidates"
+            },
+            {
+              "key": "tabulation_logs.star.five_star_tied",
+              "names": [
+                "Vanilla",
+                "Milk Chocolate",
+                "Dark Chocolate",
+                "Strawberry",
+                "Chocolate Fudge",
+                "Mint"
+              ],
+              "votes": 0
+            },
+            {
+              "key": "tabulation_logs.star.random_first",
+              "name": "Vanilla",
+              "tiebreak_candidate_names": "Vanilla, Milk Chocolate, Dark Chocolate, Strawberry, Chocolate Fudge, Mint"
+            },
+            {
+              "key": "tabulation_logs.star.random_second",
+              "name": "Milk Chocolate",
+              "tiebreak_candidate_names": "Vanilla, Milk Chocolate, Dark Chocolate, Strawberry, Chocolate Fudge, Mint"
+            },
+            {
+              "key": "tabulation_logs.star.advance_to_runoff_tiebreak",
+              "names": [
+                "Vanilla",
+                "Milk Chocolate"
+              ]
+            },
+            {
+              "key": "tabulation_logs.star.runoff_tied",
+              "names": [
+                "Vanilla",
+                "Milk Chocolate"
+              ],
+              "votes": 0,
+              "equal_votes": 0
+            },
+            {
+              "key": "tabulation_logs.star.runoff_score_tie",
+              "names": [
+                "Vanilla",
+                "Milk Chocolate"
+              ],
+              "stars": 0
+            },
+            {
+              "key": "tabulation_logs.star.runoff_five_star_tie",
+              "names": [
+                "Vanilla",
+                "Milk Chocolate"
+              ],
+              "votes": 0
+            },
+            {
+              "key": "tabulation_logs.star.runoff_random",
+              "winner": "Vanilla",
+              "runner_up": "Milk Chocolate",
+              "tiebreak_candidate_names": "Vanilla, Milk Chocolate, Dark Chocolate, Strawberry, Chocolate Fudge, Mint"
+            },
+            {
+              "key": "tabulation_logs.star.runoff_tiebreak",
+              "winner": "Vanilla",
+              "runner_up": "Milk Chocolate"
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "c-mhk",
+            "name": "Vanilla",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "c-mhk": 0,
+              "c-rjr": 0,
+              "c-mb2": 0,
+              "c-43g": 0,
+              "c-bkx": 0,
+              "c-6f7": 0
+            },
+            "winsAgainst": {
+              "c-mhk": false,
+              "c-rjr": false,
+              "c-mb2": false,
+              "c-43g": false,
+              "c-bkx": false,
+              "c-6f7": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          },
+          {
+            "id": "c-rjr",
+            "name": "Milk Chocolate",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "c-mhk": 0,
+              "c-rjr": 0,
+              "c-mb2": 0,
+              "c-43g": 0,
+              "c-bkx": 0,
+              "c-6f7": 0
+            },
+            "winsAgainst": {
+              "c-mhk": false,
+              "c-rjr": false,
+              "c-mb2": false,
+              "c-43g": false,
+              "c-bkx": false,
+              "c-6f7": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          },
+          {
+            "id": "c-mb2",
+            "name": "Dark Chocolate",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "c-mhk": 0,
+              "c-rjr": 0,
+              "c-mb2": 0,
+              "c-43g": 0,
+              "c-bkx": 0,
+              "c-6f7": 0
+            },
+            "winsAgainst": {
+              "c-mhk": false,
+              "c-rjr": false,
+              "c-mb2": false,
+              "c-43g": false,
+              "c-bkx": false,
+              "c-6f7": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          },
+          {
+            "id": "c-43g",
+            "name": "Strawberry",
+            "tieBreakOrder": 3,
+            "votesPreferredOver": {
+              "c-mhk": 0,
+              "c-rjr": 0,
+              "c-mb2": 0,
+              "c-43g": 0,
+              "c-bkx": 0,
+              "c-6f7": 0
+            },
+            "winsAgainst": {
+              "c-mhk": false,
+              "c-rjr": false,
+              "c-mb2": false,
+              "c-43g": false,
+              "c-bkx": false,
+              "c-6f7": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          },
+          {
+            "id": "c-bkx",
+            "name": "Chocolate Fudge",
+            "tieBreakOrder": 4,
+            "votesPreferredOver": {
+              "c-mhk": 0,
+              "c-rjr": 0,
+              "c-mb2": 0,
+              "c-43g": 0,
+              "c-bkx": 0,
+              "c-6f7": 0
+            },
+            "winsAgainst": {
+              "c-mhk": false,
+              "c-rjr": false,
+              "c-mb2": false,
+              "c-43g": false,
+              "c-bkx": false,
+              "c-6f7": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          },
+          {
+            "id": "c-6f7",
+            "name": "Mint",
+            "tieBreakOrder": 5,
+            "votesPreferredOver": {
+              "c-mhk": 0,
+              "c-rjr": 0,
+              "c-mb2": 0,
+              "c-43g": 0,
+              "c-bkx": 0,
+              "c-6f7": 0
+            },
+            "winsAgainst": {
+              "c-mhk": false,
+              "c-rjr": false,
+              "c-mb2": false,
+              "c-43g": false,
+              "c-bkx": false,
+              "c-6f7": false
+            },
+            "score": 0,
+            "fiveStarCount": 0
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 0
+      },
+      "tieBreakType": "random",
+      "perm": [
+        "c-mhk",
+        "c-rjr",
+        "c-mb2",
+        "c-43g",
+        "c-bkx",
+        "c-6f7"
+      ]
+    }
+  ]
+}

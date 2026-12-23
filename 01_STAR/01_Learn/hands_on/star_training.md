@@ -77,7 +77,9 @@ The first ten minutes stay the same. The rest is practice.
 | 10–15 | Play [lesson 2](https://youtu.be/CVU0t2y_YeM) and pause at 0:32 and 0:53. Or open [Chocolate](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=chocolate&report=steps). | At 0:32: "What if Dark wasn't on the menu?" Milk would win 4–3. At 0:53: "Same friends with STAR. Who wins?" Milk wins 4–2. |
 | 15–20 | Open [Five friends](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps). Remove Dan's ballot, then select **Undo**. | "Dan stays home. Who wins now?" The runoff ties 2–2 and Vanilla wins on total stars, 14 to 13. "Now Dan is back." Chocolate wins 3–2. |
 | 20–26 | Hand out the six [Your turn ballots](star_training_print.html) and let pairs count them. Check the answer in the [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&report=steps) or with [lesson 7](https://youtu.be/7GCf8bSUmQ0). | "Which two are the finalists? Who wins the runoff? What happened to Finn's vote?" Chocolate has 22 stars and Strawberry 20. Strawberry wins 3–2. Finn gave both 5, so Finn shows equal support. |
-| 26–30 | Take questions. With a group, open a BetterVoting poll you made beforehand and let everyone vote by phone. | "Which snack should we bring next time?" Read out the two finalists, then the winner. |
+| 26–30 | Take questions. With a group, open [Vote Splitting: Pick an Ice Cream](https://bettervoting.com/f72x9p) and let everyone vote by phone. Then show the [results](https://bettervoting.com/f72x9p/results). | "Which flavor won when you could choose only one? Which flavor won with stars?" Three of the six flavors are chocolate, so the chocolate fans may split. |
+
+The poll stays open, so votes from earlier groups stay in the count. For a count of your own, make a poll before the talk with the same two questions: choose only one flavor, then give every flavor 0 to 5 stars.
 
 ## Lab or BetterVoting?
 
