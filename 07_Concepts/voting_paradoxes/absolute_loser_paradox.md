@@ -1,6 +1,8 @@
 # The absolute loser paradox
 
-*An **absolute loser** is a candidate whom an outright **majority of voters rank dead last**. The **absolute loser paradox** is a voting method electing that candidate anyway.* (A **simple** paradox in Felsenthal's taxonomy — and the most viscerally wrong-feeling one: most voters said "anyone but this one," and got this one.)
+A **majority loser**, also called an **absolute loser**, is a candidate whom more than half the voters put alone in last place. On a STAR ballot that means a lower score than every rival, even if the voter gave the candidate some stars.
+
+The **majority loser criterion** says this candidate must lose. Electing that candidate produces the absolute loser paradox. The same majority would choose *any* opponent over this candidate. That explains why [Copeland, Ranked Robin and STAR](../../method_comparisons/robin_star/compare.html#majority-loser) all pass this test.
 
 → Glossary: [`absolute loser`](../GLOSSARY.md) · Felsenthal's taxonomy: [README](README.md)
 

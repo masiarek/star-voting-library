@@ -1,26 +1,50 @@
 # The Majority Criterion (and the Relaxed Majority Criterion)
 
-*Plain-language first, jargon and references at the very bottom. This is the "a majority scored them highest but they still lost?!" idea — the objection FairVote raises most against STAR — and Equal Vote's answer to it.*
-
-Part of the [Concepts by topic](../README.md) hub. Closely tied to [Later-No-Harm](#the-same-fork-as-later-no-harm) and [STAR's honest limits #8](../../../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md).
-
-**This page is about the *criterion* — a property of a method.** For the *words* — what makes someone a "majority candidate" or a "minority winner," which of the five senses you're using, what "majority" even means on a score ballot, and why the bare winning percentage is the weakest form of the argument — see [Majority & minority candidates](majority_and_minority_candidates.md). For the Approval camp's tour of the same ground, tested section by section, see ["The Majority Illusion," claim-checked](the_majority_illusion_claim_checked.md) — whose centerpiece example turns out to hold an *absolute* majority that [STAR elects](../../../method_comparisons/ces_majority_illusion/README.md) and Score doesn't.
-
-**And before you read STAR's ✗ here next to its ✗ on Condorcet: those are one failure, not two.** The Condorcet criterion *implies* the majority criterion (a majority's strict favorite beats everyone head-to-head), so failing this one guarantees failing that one — there was never a version of STAR that failed one and passed the other. The proof, the five-ballot election showing both at once, and the score-ballot precondition that decides which of this folder's two cases triggers it: [Condorcet implies majority](condorcet_implies_majority.md).
-
----
-
 ## The plain-English version
 
-A **majority** just means *more than half the voters*. The **Majority Criterion** is a simple fairness rule people expect from an election:
+**If more than half the voters put the same candidate alone in first place, must that candidate win?** A voting method passes the **majority criterion** if the answer is always yes.
 
-> If more than half of voters like candidate X best, X should win.
+On a ranked ballot, look for a candidate ranked above everyone else. On a STAR ballot, look for a candidate with more stars than every rival on that ballot. A score of 2 can be the highest. If two candidates tie at 5, that ballot has no *single* favorite.
 
-Choose-One (plurality) and RCV-IRV always obey this rule. **STAR does not always obey it** — and that's the thing critics point at. It sounds damning until you see *when* it happens, because it turns out STAR only breaks the rule in a very specific, arguably-healthy situation.
+### How a favorite with three of five first places can lose
+
+Here are the [comparison table’s practice ballots](../../../method_comparisons/robin_star/compare.html#majority). Each group of voters gives the scores shown.
+
+| Voters | A | B | C |
+|---|---:|---:|---:|
+| 3 | 2 | 1 | 0 |
+| 2 | 0 | 5 | 4 |
+| **Total stars** | **6** | **13** | **8** |
+
+- **Count first places.** Three out of five voters put A first. The majority criterion calls for A to win.
+- **Compare pairs.** Those same three voters prefer A to B and A to C. A wins each matchup 3–2. Both [Copeland and Ranked Robin](../../../method_comparisons/robin_star/README.md) elect A.
+- **Count stars.** B and C have the two highest totals. All five voters score B above C, so B wins the [STAR runoff](../../../01_STAR/01_Learn/the_count/STAR_Automatic_Runoff.md) 5–0.
+
+**The finalist selection matters.** A would win either runoff. The 5–0 result tells us how voters compare B with C, while the majority test asks who came first on the original ballots.
+
+A candidate who beats every rival one at a time is a [Condorcet winner](../condorcet/README.md). A majority favorite always qualifies. The reverse can fail because different voters can supply the winning votes in each matchup. [See the proof and another five-ballot count](condorcet_implies_majority.md#watch-it-happen-on-five-ballots).
+
+[Choose-One](../plurality.md) and [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) both elect a strict majority favorite. For other meanings of “majority,” see [majority and minority candidates](majority_and_minority_candidates.md), [The Majority Illusion, claim-checked](the_majority_illusion_claim_checked.md) and [a case where STAR and Score disagree](../../../method_comparisons/ces_majority_illusion/README.md).
+
+## Mutual majority
+
+**More than half the voters prefer every member of a group to every outsider. Must someone in the group win?** The voters can disagree about which member they like best. The [majority criterion](#the-plain-english-version) is the special case of a group of one.
+
+In the [Mutual majority row](../../../method_comparisons/robin_star/compare.html#mutual-majority), three voters put **both A and B** above C and D.
+
+| Voters | A | B | C | D |
+|---|---:|---:|---:|---:|
+| 3 | 3 | 2 | 1 | 0 |
+| 2 | 0 | 1 | 4 | 5 |
+| **Total stars** | **9** | **8** | **11** | **10** |
+
+A and B each beat both outsiders 3–2. A also beats B, so Copeland and Ranked Robin elect A. STAR sends C and D to the runoff on total stars. **C wins 3–2** even though the majority put both A and B ahead of C.
+
+Compare the [Smith criterion](../smith_set.md). Mutual majority requires the *same voters* to favor the group. The Smith set depends on who wins the matchups, so the voters backing each win can change.
 
 ## The whole idea in two tiny elections
 
-Five voters. Three of them (a **60% majority**) love **Ada** — they give her the top score, 5. The other two can't stand Ada (they give her 0) but love **Bruno** and **Cleo** (5 each). The only thing we change between the two elections is *how generous Ada's own supporters are to everyone else.*
+Does giving the favorite 5 stars change the guarantee? Three of five voters give Ada 5 stars. The other two give her 0 and give Bruno and Cleo 5 each. Watch what happens when Ada’s supporters change just their score for Cleo.
 
 **Election A — Ada's majority backs only ONE other candidate** ([`bv95a`](../../../01_STAR/03_Criteria/majority_criterion/bv95a_9m6rxr_favorite_survives_one_rival.md)). They give Bruno a 4 and Cleo a 0:
 
@@ -50,11 +74,9 @@ Now Ada — the top choice of a clear majority — **loses**. That's the Majorit
 
 ## The point everyone misses
 
-Look at *what it took* to make Ada lose: her own majority had to spread real support across **two** other candidates. If they'd backed only one (Election A), Ada was safe. STAR's failure needs the majority to be generous to a *second* rival — which is a much narrower, harder-to-trigger situation than it first sounds.
+With a clear cutoff, a majority favorite can lose in STAR only if **two rivals finish ahead on total stars**. In Election A only Bruno clears Ada’s 15. In Election B, Cleo also clears 15. A majority favorite can miss the runoff even with the maximum score from every supporter.
 
-And notice *why* Ada loses in Election B: **almost everyone likes Bruno** (the majority gave him a 4, the minority a 5), while 40% of voters actively reject Ada. STAR is deciding that a broadly-liked candidate nobody hates (Bruno) is a better representative than a divisive one that 40% score at rock bottom (Ada). Whether that's a bug or a feature is the whole debate. FairVote sees "the majority was overruled." Equal Vote sees "a polarizing candidate was correctly passed over for a consensus one."
-
-"Polarizing" in that sentence is not a mood — it is **variance**, and it can be computed from the ballots rather than asserted. For the arithmetic behind the word, the smallest election where spread is the *only* difference between two candidates, and the reason raw variance is a worse divisiveness score than it looks on a bounded ballot: [Variance — the statistical name for "divisive"](../variance_and_polarization.md).
+Bruno receives only 4s and 5s. Ada receives both 0s and 5s. The ballots show broad support for Bruno and a majority of first places for Ada. Which property should decide the result? [Variance and polarization](../variance_and_polarization.md) explains how to measure the spread of scores.
 
 ## A sharper version of the objection — *whose* majority is it?
 
@@ -82,21 +104,11 @@ Methods that **pass** RMC: RCV-IRV, **STAR**, Unified Primary, 3-2-1. Methods th
 
 ## The same fork as Later-No-Harm
 
-Here's the deep connection — the Majority-Criterion failure and STAR's **Later-No-Harm** failure ([honest limit #3](../../../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md)) are *the same event*, described two ways.
+[Later-no-harm](../favorite_betrayal_and_later_no_harm.md) asks whether giving a lower choice some support can cost a higher choice a win. The majority criterion asks whether a majority’s favorite wins. The two questions can have different answers.
 
-- **Later-No-Harm** (a voter's-eye view): "scoring my *later* choices should never hurt my favorite." STAR breaks this.
-- **Majority Criterion** (the electorate's view): "a majority's favorite should win." STAR can break this.
+In Election A, change Cleo’s score from 0 to 3 on **one** Ada ballot. Cleo rises from 10 to 13, still behind Ada’s 15. Make the change on a second ballot and Cleo reaches 16, taking Ada’s runoff place. Ada remains the strict favorite on three ballots. That second edit illustrates both failures at once.
 
-In Election B, the majority's honest 3 for Cleo (a *later* preference) is exactly what pushed Ada out of the finals. Their later support harmed their favorite — a Later-No-Harm failure — and *because* it did, the majority's favorite lost — a Majority-Criterion failure. **They are one phenomenon.** If Ada's voters had "bullet voted" (Ada 5, everyone else 0), both rules would hold — Ada would win. STAR's failures here happen *only because voters honestly expressed support they were told was safe to give.*
-
-This is a deliberate design fork, and it also explains [why STAR isn't Condorcet-compliant](../condorcet/README.md) (honest limit #1):
-
-| | keeps Later-No-Harm + Majority Criterion | rewards broad / consensus support |
-|---|:--:|:--:|
-| **RCV-IRV** (only counts first choices) | ✅ | ❌ (center squeeze) |
-| **STAR** (runoff weighs strength & breadth) | ❌ | ✅ (resists center squeeze) |
-
-You cannot have both columns at once — that's a theorem, not a preference (see references). STAR picks the right column; IRV picks the left. Everything else follows.
+See [STAR’s limits](../../../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md) and [the comparison across four methods](../criteria_at_a_glance.md) for other ways these guarantees differ.
 
 ## Which methods, and where
 
@@ -106,7 +118,7 @@ You cannot have both columns at once — that's a theorem, not a preference (see
 | RCV-IRV | ✅ | ✅ | [rcv_irv_vs_star](../rcv_irv_vs_star.md) |
 | **STAR** | ❌ *(needs 2 rivals)* | ✅ | [STAR honest limits #8](../../../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md) |
 | Score | ❌ *(1 rival)* | ❌ | [range voting](../../../06_Other/Range/concepts/range_voting.md) |
-| Approval | ❌ *(1 rival)* | ❌ | [approval](../../../04_Approval/01_Learn/README.md) — worked in [the Approval camp's own example](../../../method_comparisons/approval_majority_criterion/README.md) |
+| Approval | ❌ *(underlying preferences)* | ❌ | [approval](../../../04_Approval/01_Learn/README.md) — worked in [the Approval camp's own example](../../../method_comparisons/approval_majority_criterion/README.md) |
 
 Worked demonstrations in this repo — each with its own per-election page: [BV95a — favorite survives](../../../01_STAR/03_Criteria/majority_criterion/bv95a_9m6rxr_favorite_survives_one_rival.md) / [BV95b — favorite loses](../../../01_STAR/03_Criteria/majority_criterion/bv95b_7pdq3r_favorite_loses_two_rivals.md), plus the [Black Curtain set](../../../method_comparisons/black_curtain/README.md) (a polarizing "winner" vs a hidden consensus).
 
@@ -118,15 +130,15 @@ Worked demonstrations in this repo — each with its own per-election page: [BV9
 
 Now the precise, technical statements (for readers who want them):
 
-**Majority criterion (formal).** *If a strict majority of voters rank a single candidate first (or, for cardinal ballots, give one candidate a strictly higher score than every other), that candidate must be elected.* For rated ballots it's often stated as the **majority-favorite criterion**. STAR, Score, and Approval fail it; plurality, IRV, and all Condorcet methods pass it.
+**Majority criterion (formal).** *If a strict majority of voters rank a single candidate first (or, for cardinal ballots, give one candidate a strictly higher score than every other), that candidate must be elected.* For rated ballots it's often stated as the **majority-favorite criterion**. STAR and Score can fail it. Plurality, RCV-IRV and all Condorcet methods pass. For Approval, distinguish a voter’s favorite from what they marked. A voter may have a strict favorite and approve several candidates. If a majority approves only the same single candidate, that candidate necessarily wins.
 
 **Bullet voting / factional bullet voting.** Casting a ballot that supports *only* one candidate (max for your favorite, zero for all others), forgoing honest support for compromise candidates — the strategic response the strict criterion is hypothesized to encourage.
 
-**Relaxed Majority Criterion (RMC).** Frohnmayer's weakening (above): a majority may give a second candidate a score of `max − 1` and still be guaranteed their `max`-scored favorite wins. Passed by IRV, STAR, Unified Primary, 3-2-1; failed by Score and Approval. It formalizes "how *severe* is the majority-criterion failure" rather than the binary "does it ever occur."
+**Relaxed Majority Criterion (RMC).** Frohnmayer's weakening (above): a majority may give a second candidate a score of `max − 1` and still be guaranteed their `max`-scored favorite wins. Passed by RCV-IRV, STAR, Unified Primary, 3-2-1; failed by Score and Approval. It formalizes "how *severe* is the majority-criterion failure" rather than the binary "does it ever occur."
 
 **"Weak majority criterion" — a different weakening, and a weaker one.** The Center for Election Science uses this phrase for the claim that Approval and Score effectively satisfy the criterion because a majority *can always force* their favorite by bullet voting (defined below) — max for their first choice, zero for everyone else. The premise is true. The label oversells it, and the difference from RMC is the whole point: RMC asks whether the majority can support a second choice **honestly** and still win; "weak" majority compliance only says they can win **if they stop doing so**. That is a statement about a strategy the voters have available, not about a property the method has — by the same move, almost any method "weakly" satisfies almost anything, since coordinated voters can usually force a result. It also concedes what its own camp elsewhere disputes: that Score and Approval give a majority a live reason to withhold honest support from their second choice. Distinguish the two whenever the phrase appears, and ask which one is being claimed. Worked, on the article that popularized it: ["The Majority Illusion," claim-checked](the_majority_illusion_claim_checked.md).
 
-**Later-No-Harm (LNH).** *Adding a lower preference to your ballot must not decrease the probability that a candidate you rank higher wins.* Satisfied by IRV; failed by STAR/Score/Approval by construction (the runoff/total can promote your second choice over your first).
+**Later-No-Harm (LNH).** *Adding a lower preference to your ballot must not decrease the probability that a candidate you rank higher wins.* RCV-IRV meets this criterion. STAR, Score and Approval can all fail it.
 
 **The incompatibility.** No monotonic method can satisfy both **Later-No-Harm** and the **Condorcet criterion** (Woodall); more broadly, Arrow's and Gibbard–Satterthwaite's theorems guarantee every deterministic method with ≥3 candidates trades away *some* desirable property and has *some* scenario rewarding insincere voting. So "STAR fails the majority criterion" is not a unique defect — it is one face of a universal set of trade-offs.
 

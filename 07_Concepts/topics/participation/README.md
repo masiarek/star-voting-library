@@ -1,10 +1,12 @@
 # Topic: Participation (can showing up to vote ever hurt you?)
 
-**Topic hub — a cross-method view.** The **Participation criterion**: adding sincere ballots that prefer X over Y must never change the winner *from* X *to* Y. A method that fails it has the **no-show paradox** — an electorate where some voters get a *better* result by staying home than by casting an honest ballot. Read forward, the same failure is the **Twin paradox**: new voters who agree with you exactly arrive, and your group's outcome gets *worse*.
+**Could you get a worse result by voting sincerely than by staying home?** A method passes the participation criterion if joining in can never hurt you this way. A counterexample is called a **no-show paradox**.
 
-> **The one idea to take away:** *"vote — it can only help your side" is a promise a voting method can keep or break.* Pure score-summing methods keep it structurally; every method with an elimination or runoff stage — RCV-IRV, Coombs, plurality-runoff, **and STAR** — plus every Condorcet-consistent method (Moulin's theorem) can break it in some electorate. The differences are *how often* and *how visibly*.
+In the [STAR example in the comparison table](../../../method_comparisons/robin_star/compare.html#participation), B wins before you vote. You give C 5 stars, B 2 and A 1. Your ballot lifts C into the runoff in B’s place. A beats C 4–3, so voting changes the winner from your second choice to your last. The same row includes a separate example for Copeland and Ranked Robin.
 
-> **The three-candidate exception.** Moulin's theorem needs **≥ 4 candidates**. Restricted to *exactly three*, Brandt, Dong & Peters (2024) prove there **is** a no-show-immune family of Condorcet extensions — the refinements of [maximin](../../voting_paradoxes/minimax.md) (leximin, Nanson), and *uniquely* so among homogeneous rules. The escape hatch closes again at four candidates. See [Condorcet-Consistent Choice Among Three Candidates](../condorcet/three_candidate_maximin.md).
+[RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) can also fail this test, as the example below shows. A related **twin paradox** occurs when new voters with the same preferences as you join and your group gets a worse outcome.
+
+> **The three-candidate exception.** With at least four candidates, Moulin’s theorem rules out guaranteeing both participation and election of the [Condorcet winner](../condorcet/README.md) whenever one exists. Restricted to *exactly three*, Brandt, Dong & Peters (2024) prove there **is** a no-show-immune family of Condorcet extensions — the refinements of [maximin](../../voting_paradoxes/minimax.md) (leximin, Nanson), and *uniquely* so among homogeneous rules. The escape hatch closes again at four candidates. See [Condorcet-Consistent Choice Among Three Candidates](../condorcet/three_candidate_maximin.md).
 
 ## The live demonstration — one electorate, told twice (BV2174 / BV2175)
 

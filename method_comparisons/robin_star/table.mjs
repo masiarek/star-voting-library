@@ -1,4 +1,4 @@
-import {criteria} from './criteria.mjs';
+import {criteria, guides} from './criteria.mjs?v=2';
 import {count} from '../../05_Ranked_Robin/02_Examples/voting_lab/count.mjs?v=2';
 
 function add(parent,tag,value='') {
@@ -43,11 +43,13 @@ const marks = {y:['✓','Guaranteed'],n:['×','Can fail'],x:['—','Outside the 
 const body = document.getElementById('body');
 const rows = criteria.map(([name,question,ratings,reason,examples=[]],i)=>{
   const row = body.insertRow();
+  row.id = name.toLowerCase().replaceAll(' ','-');
   const label = add(row,'th');
   label.scope = 'row';
-  const button = add(label,'button',name);
+  label.className = 'criterion';
+  add(label,'a',name).href = guides[name];
+  const button = add(label,'button',question);
   button.className = 'question';
-  add(button,'small',question);
   for (const mark of ratings) {
     const [symbol,meaning] = marks[mark];
     const badge = add(row.insertCell(),'b',symbol);
@@ -59,13 +61,14 @@ const rows = criteria.map(([name,question,ratings,reason,examples=[]],i)=>{
   const more = body.insertRow();
   more.className = 'reason';
   more.id = 'why-'+(i+1);
-  more.hidden = true;
+  // A guide can link back to its open example, e.g. compare.html#mutual-majority.
+  more.hidden = location.hash !== '#'+row.id;
   const cell = more.insertCell();
   cell.colSpan = 4;
   add(cell,'p',reason);
   for (const data of examples) example(cell,data);
   button.setAttribute('aria-controls',more.id);
-  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-expanded',String(!more.hidden));
   button.onclick = ()=>{
     more.hidden = !more.hidden;
     button.setAttribute('aria-expanded',String(!more.hidden));

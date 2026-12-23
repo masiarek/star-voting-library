@@ -19,15 +19,17 @@ The Smith set is the *principled* part of that answer. Before asking "who wins t
 
 ## The definition: the smallest club that beats everyone outside
 
-Call a group of candidates a **dominating set** if every member beats every non-member head-to-head. The whole field is trivially dominating (there's no one outside), so dominating sets always exist — and a neat theorem says they're **nested**: of any two, one contains the other. That means there is always a unique *smallest* one:
+**The Smith criterion says the winner must come from the Smith set.** To find the set, look for the smallest nonempty group in which every member beats every outsider head-to-head. The voters who supply those wins can change from matchup to matchup. Compare [mutual majority](majority_criterion/README.md#mutual-majority), where the same voters have to back the group.
 
-> **The Smith set is the smallest non-empty group of candidates such that every member beats every candidate outside the group in a head-to-head matchup.**
+Try [the five-ballot example](../../method_comparisons/robin_star/compare.html#smith-criterion). A beats B and C by 3–2 each. A alone forms the Smith set. A method that elects B on those ballots fails this test.
+
+A group that beats every outsider is called a **dominating set**. The whole field qualifies because there are no outsiders. Any two such groups are nested. Otherwise, a member unique to each group would have to beat the other, which is impossible. That leaves exactly one smallest group.
 
 Three consequences fall straight out of the definition:
 
-- **If a Condorcet winner exists, the Smith set is just `{that winner}`** — a one-member club. The set only grows when a cycle appears, which is why it's called the *generalized* Condorcet winner.
+- **If a Condorcet winner exists, the Smith set is just `{that winner}`** — a one-member club. A cycle or a tied matchup at the top can make the set larger.
 - **In a cycle, the whole cyclic clump at the top is in the club.** You can't admit "just the strongest one" — whoever you pick, someone else in the cycle beats them.
-- **A [Condorcet loser](../GLOSSARY.md) can never make the club** — everyone beats them, so the club works fine without them.
+- **A [Condorcet loser](../voting_paradoxes/condorcet_loser_paradox.md) can never make the club** — everyone beats them, so the club works fine without them.
 
 One set, several names — the literature is messy: **Smith set** (after mathematician John H. Smith, 1973 — no relation to Warren D. Smith of [range voting](../../06_Other/Range/concepts/range_voting.md)), **top cycle**, **GETCHA** ("Generalized Top-Choice Assumption," Schwartz's older coinage), and textbook framings like **"generalized Condorcet candidates"** (Börgers, [*Mathematics of Social Choice*](../books/social_choice_theory.md)).
 
