@@ -1,6 +1,6 @@
-# STAR Voting Lab · Thirteen practice elections
+# STAR Voting Lab · Fourteen practice scenarios
 
-**[Start with five friends and three flavors](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first)** · [Open the teaching guide](https://masiarek.github.io/star-secure-spec/phase1/play.html?guide=scenarios) · [Learn the count](../../01_Learn/STAR_start_here.md)
+**[Start with one ballot](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&report=steps)** · [See five friends counted](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) · [Open the teaching guide](https://masiarek.github.io/star-secure-spec/phase1/play.html?guide=scenarios) · [Learn the count](../../01_Learn/STAR_start_here.md)
 
 **Prefer to watch first?** [Seven short videos](../../01_Learn/video_lessons.md) use four of these elections, one question at a time.
 
@@ -10,11 +10,11 @@
 
 **Prefer a checklist?** [Try Approval Voting](../../../04_Approval/02_Examples/voting_lab/play.html). Each check gives that choice one vote, and the highest total wins.
 
-Can a flavor get the most stars and still lose? Use these invented elections to find out. The first ten start with at most six ballots each, so you can check each step by hand.
+Can a flavor get the most stars and still lose? Use these invented elections to find out. The first eleven start with at most six ballots each, so you can check each step by hand.
 
 In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it rated higher. An equal score gives neither a vote. The finalist with more votes wins.
 
-**Try the examples in order.** Predict the winner, change one ballot and follow the **Text report** or **Charts**. Start here shows one complete count. Snacks and Ice cream show why both rounds matter. Lunch and Dessert keep the totals fixed. The next three move a tie from one step to another. Finish by changing the finalists and building your own surprise.
+**Try the examples in order.** Predict the winner, change one ballot and follow the **Text report** or **Charts**. Start here follows one ballot and adds four friends. Five friends shows the complete count. Snacks and Ice cream show why both rounds matter. Lunch and Dessert keep the totals fixed. The next three move a tie from one step to another. Finish by changing the finalists and building your own surprise.
 
 **What breaks a tie?** The Lab follows the [Library’s tiebreaks](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). A tie for a finalist spot starts with head-to-head comparisons. A runoff tie starts with total stars. If a tie remains, count five-star ratings, then use the recorded draw if needed. The Lab keeps each example’s original draw order when you edit scores. BetterVoting has its own [tie rules](https://docs.bettervoting.com/help/ties.html).
 
@@ -22,9 +22,21 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 ## Start here
 
-**1 of 13 · How does STAR Voting work?**
+**1 of 14 · What does one ballot do?**
 
-[Full count](cases/cases_pages/bv2370_37w3yf_lab_first_count.md) · [Try Start here in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) · [Watch the video](https://youtu.be/uRbaVV84XVE) · **[BetterVoting results ↗](https://bettervoting.com/37w3yf/results)** · [Text report](cases/cases_tabulated/bv2370_37w3yf_lab_first_count_tabulated.txt)
+[Try Start here in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&report=steps) · [Use it in a 10-minute talk](../../01_Learn/hands_on/star_training.md)
+
+Abby gives Chocolate 5 stars, Vanilla 2 and Mint 0. The stars go into each flavor's total. Then the ballot becomes one vote for the finalist with the higher score, so Chocolate gets Abby's vote.
+
+Add Ben, Cara, Dan and Ella one at a time. The runoff goes 1–0, 2–0, 2–1, 3–1 and 3–2. These are the same five ballots as Five friends below.
+
+**Try it.** When everyone is in, change Abby's scores to your own. The other four split 2–2. Can you change the winner?
+
+## Five friends
+
+**2 of 14 · How does STAR Voting work?**
+
+[Full count](cases/cases_pages/bv2370_37w3yf_lab_first_count.md) · [Try Five friends in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) · [Watch the video](https://youtu.be/uRbaVV84XVE) · **[BetterVoting results ↗](https://bettervoting.com/37w3yf/results)** · [Text report](cases/cases_tabulated/bv2370_37w3yf_lab_first_count_tabulated.txt)
 
 Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in that order.
 
@@ -45,7 +57,7 @@ Chocolate and Vanilla have the most stars, so they go to the runoff. Chocolate w
 
 ## Snacks
 
-**2 of 13 · Do different scores always mean disagreement?**
+**3 of 14 · Do different scores always mean disagreement?**
 
 [Full count](cases/cases_pages/bv2298_xwr4m3_lab_snacks.md) · [Try Snacks in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks) · **[BetterVoting results ↗](https://bettervoting.com/xwr4m3/results)** · [Text report](cases/cases_tabulated/bv2298_xwr4m3_lab_snacks_tabulated.txt)
 
@@ -57,7 +69,7 @@ Every ballot puts Popcorn above Pretzels, even the one that scores them 2 and 1.
 
 ## Ice cream
 
-**3 of 13 · Can one ballot help both finalists?**
+**4 of 14 · Can one ballot help both finalists?**
 
 [Full count](cases/cases_pages/bv2299_77qq74_lab_ice_cream.md) · [Try Ice cream in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise) · [Watch the video](https://youtu.be/WQz2uB_4zmo) · **[BetterVoting results ↗](https://bettervoting.com/77qq74/results)** · [Text report](cases/cases_tabulated/bv2299_77qq74_lab_ice_cream_tabulated.txt)
 
@@ -67,7 +79,7 @@ Chocolate leads 18–15, yet Vanilla wins 3–2. Look at ballots 2 and 3. Each c
 
 ## Lunch
 
-**4 of 13 · How much does the size of a preference matter?**
+**5 of 14 · How much does the size of a preference matter?**
 
 [Full count](cases/cases_pages/bv2300_qdpg77_lab_lunch.md) · [Try Lunch in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=lunch) · **[BetterVoting results ↗](https://bettervoting.com/qdpg77/results)** · [Text report](cases/cases_tabulated/bv2300_qdpg77_lab_lunch_tabulated.txt)
 
@@ -79,7 +91,7 @@ Pizza earns 10 stars, Tacos 11 and Soup 0. The columns in Dessert have the same 
 
 ## Dessert
 
-**5 of 13 · Can the same star totals produce a different winner?**
+**6 of 14 · Can the same star totals produce a different winner?**
 
 [Full count](cases/cases_pages/bv2301_w4jf67_lab_dessert.md) · [Try Dessert in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=dessert) · **[BetterVoting results ↗](https://bettervoting.com/w4jf67/results)** · [Text report](cases/cases_tabulated/bv2301_w4jf67_lab_dessert_tabulated.txt)
 
@@ -89,7 +101,7 @@ Cake matches Pizza at 10 stars, Pie matches Tacos at 11 and Flan matches Soup at
 
 ## Fruit
 
-**6 of 13 · Do tied leaders prevent a runoff?**
+**7 of 14 · Do tied leaders prevent a runoff?**
 
 [Full count](cases/cases_pages/bv2302_3wffgk_lab_fruit.md) · [Try Fruit in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=fruit) · **[BetterVoting results ↗](https://bettervoting.com/3wffgk/results)** · [Text report](cases/cases_tabulated/bv2302_3wffgk_lab_fruit_tabulated.txt)
 
@@ -99,7 +111,7 @@ Apple and Mango each have 10 points. There are two places for the two leaders, s
 
 ## Breakfast
 
-**7 of 13 · What if two choices tie for one spot?**
+**8 of 14 · What if two choices tie for one spot?**
 
 [Full count](cases/cases_pages/bv2303_g2vym7_lab_breakfast.md) · [Try Breakfast in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=breakfast) · **[BetterVoting results ↗](https://bettervoting.com/g2vym7/results)** · [Text report](cases/cases_tabulated/bv2303_g2vym7_lab_breakfast_tabulated.txt)
 
@@ -109,7 +121,7 @@ Waffles earns 13 stars. Toast and Eggs each earn 6. One ballot favors Toast, one
 
 ## Gelato
 
-**8 of 13 · Can a runoff tie when the star totals differ?**
+**9 of 14 · Can a runoff tie when the star totals differ?**
 
 [Full count](cases/cases_pages/bv2304_cbkjwv_lab_gelato.md) · [Try Gelato in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=gelato) · **[BetterVoting results ↗](https://bettervoting.com/cbkjwv/results)** · [Text report](cases/cases_tabulated/bv2304_cbkjwv_lab_gelato_tabulated.txt)
 
@@ -119,7 +131,7 @@ Coffee and Pistachio each win two ballots. The Lab breaks the 2–2 tie using to
 
 ## Sorbet
 
-**9 of 13 · When must you compare a different pair?**
+**10 of 14 · When must you compare a different pair?**
 
 [Full count](cases/cases_pages/bv2305_rrt23b_lab_sorbet.md) · [Try Sorbet in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=sorbet) · **[BetterVoting results ↗](https://bettervoting.com/rrt23b/results)** · [Text report](cases/cases_tabulated/bv2305_rrt23b_lab_sorbet_tabulated.txt)
 
@@ -129,7 +141,7 @@ Berry leads with 17 stars. Lime has 12, while Peach and Coconut have 11 each. Be
 
 ## Your turn
 
-**10 of 13 · Can you count one yourself?**
+**11 of 14 · Can you count one yourself?**
 
 [Full count](cases/cases_pages/bv2371_9wrtc2_lab_your_turn.md) · [Try Your turn in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz) · [Watch the video](https://youtu.be/7GCf8bSUmQ0) · **[BetterVoting results ↗](https://bettervoting.com/9wrtc2/results)** · [Text report](cases/cases_tabulated/bv2371_9wrtc2_lab_your_turn_tabulated.txt)
 
@@ -155,7 +167,7 @@ Chocolate has 22 stars, Strawberry 20, Mint 14 and Vanilla 9. Chocolate and Stra
 
 ## Chocolate
 
-**11 of 13 · Can two similar choices split the vote?**
+**12 of 14 · Can two similar choices split the vote?**
 
 [Try Chocolate in STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=chocolate) · [Watch the video](https://youtu.be/CVU0t2y_YeM) · [Try Plurality](../../../06_Other/Plurality/voting_lab/play.html) · [Full count](../../../method_comparisons/split_voting/_main/_main_pages/08b_smallest_spoiler_star.md) · [BetterVoting results, race 2](https://bettervoting.com/9cff2d/results)
 
@@ -165,7 +177,7 @@ In Plurality, each person picks one favorite. Vanilla wins 3–2–2. The separa
 
 ## Pets
 
-**12 of 13 · Can nine Dog fans decide between Cat and Fish?**
+**13 of 14 · Can nine Dog fans decide between Cat and Fish?**
 
 [Try Pets in STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=pets) · [Try Pets in Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=pets) · [Full count](../../../method_comparisons/pet_poll_four_methods/cases/cases_pages/bv2132_ykjjhy_pet_star.md)
 
@@ -173,18 +185,16 @@ Dog wins Plurality with nine votes to Fish’s seven and Cat’s six. In STAR, C
 
 **Try it.** Add a ballot giving Dog 5 and the others 0. Dog reaches 50 stars. The new voter rates the finalists equally, so the runoff stays 15–7.
 
-## Bakery
+## Puzzle
 
-**13 of 13 · Can you design a runoff surprise?**
+**14 of 14 · Can you design a runoff surprise?**
 
-[Try Bakery in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=empty) · **[BetterVoting results ↗](https://bettervoting.com/d96kcr/results)**
+[Try Puzzle in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=empty) · [One solution, counted](cases/cases_pages/bakery_worked_example.md) · [Text report](cases/cases_tabulated/bakery_worked_example_tabulated.txt)
 
-**BV2306 starts with no ballots.** The [original export](cases/bv2306_d96kcr_lab_bakery_bv_export.json) has an empty ballot list. Voting closed with zero ballots. Its raw export contains a draw at zero votes, which gives no evidence of a preference. There is no winner to teach here.
+Abby and Ben both give Chocolate 5 stars, Vanilla 3 and Mint 0. Chocolate leads 10–6 on stars and wins the runoff 2–0.
 
-In the Lab, use **Add ballot** three times. Make Muffin lead on points and Bagel win the runoff. Donut is the third choice.
+**Your turn.** Add Cara's ballot so that Vanilla has the most stars and Chocolate still wins.
 
-**One solution to try in the Lab.** Give Bagel 5, 5 and 0 across the three ballots. Give Muffin 3, 3 and 5, and Donut three zeros. Bagel wins 2–1 despite trailing 10–11. Now redistribute Muffin’s 11 points as 5, 5 and 1. Compare the result with Dessert.
+**One solution.** Cara gives Vanilla 5 and Chocolate 0. Vanilla leads 11–10 on stars, but Abby and Ben prefer Chocolate, so Chocolate wins 2–1. Now redistribute Vanilla's 11 stars as 5, 5 and 1. Compare the result with Dessert.
 
-[Full count for this three-ballot solution](cases/cases_pages/bakery_worked_example.md) · [Text report](cases/cases_tabulated/bakery_worked_example_tabulated.txt)
-
-These three practice ballots belong only to the worked example. The public Bakery election started empty.
+**Why there's no BetterVoting link.** An earlier version of this puzzle opened with no ballots. Its public election, [BV2306](https://bettervoting.com/d96kcr/results), closed empty ([original export](cases/bv2306_d96kcr_lab_bakery_bv_export.json)), so it has no count to compare.

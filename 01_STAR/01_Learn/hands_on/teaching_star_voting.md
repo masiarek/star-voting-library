@@ -4,6 +4,8 @@
 
 **Level: reference · for presenters**
 
+**Short on time?** Use the timed script in [STAR training · 10 and 30 minutes](star_training.md).
+
 ## Where to start depends on who's in the room
 
 There are two orders. The dividing line is **not** how smart or informed the audience is — it's whether they showed up already wanting the answer.

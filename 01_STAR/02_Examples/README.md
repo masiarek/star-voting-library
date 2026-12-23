@@ -4,7 +4,7 @@ The core single-winner STAR sequence: the smallest examples that introduce one i
 
 Then the headline lesson, as its own set: **[Runoff Reversal — top scorer ≠ winner](runoff_overturns_leader/README.md)**, where the Automatic Runoff overturns the Scoring-Round leader.
 
-**[STAR Voting Lab · Thirteen practice elections](voting_lab/README.md)** — Predict a result, edit a ballot and see how the two rounds change. Start with five friends choosing an ice cream and finish by designing your own Bakery election.
+**[STAR Voting Lab · Fourteen practice scenarios](voting_lab/README.md)** — Predict a result, edit a ballot and see how the two rounds change. Start with one ice cream ballot, add four friends and finish with a puzzle: one more ballot, and the choice with the most stars loses.
 
 ## The arc
 

@@ -366,7 +366,7 @@ _Only Approval (or a minor method) differs — usually a threshold story, not an
 - **[reversal_jarring_c3_b100](cases/APPROVAL_OR_MINOR/reversal_jarring_c3_b100.md)** — `01_STAR/02_Examples/runoff_overturns_leader/cases/reversal_jarring_c3_b100.yaml` (3c/100b)  
     STAR=**Rye** · IRV=Rye · RR=Rye · Approval=Uma · Score=Uma · Condorcet=Rye
 - **[bakery_worked_example](cases/APPROVAL_OR_MINOR/bakery_worked_example.md)** — `01_STAR/02_Examples/voting_lab/cases/bakery_worked_example.yaml` (3c/3b)  
-    STAR=**Bagel** · IRV=Bagel · RR=Bagel · Approval=Muffin · Score=Muffin · Condorcet=Bagel
+    STAR=**Chocolate** · IRV=Chocolate · RR=Chocolate · Approval=Vanilla · Score=Vanilla · Condorcet=Chocolate
 - **[bv2299_77qq74_lab_ice_cream](cases/APPROVAL_OR_MINOR/bv2299_77qq74_lab_ice_cream.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/77qq74/results)  
     STAR=**Vanilla** · IRV=Vanilla · RR=Vanilla · Approval=Chocolate · Score=Chocolate · Condorcet=Vanilla  
     _also at: `method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_star.yaml`_

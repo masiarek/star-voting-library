@@ -255,7 +255,7 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | `alaska_upward_before` | Upward monotonicity (Alaska 2022) — BEFORE: Peltola  | 1 | single-race | 200 | IRV | LH-only |
 | `approval_bloc_2seats_c4_b6` | Bloc Approval — 2 seats, majority sweep | 1 | single-race | 6 | Approval | LH-only |
 | `approval_bloc_3seats_c6_b5` | Bloc Approval — 3-seat city council at-large | 1 | single-race | 5 | Approval | LH-only |
-| `bakery_worked_example` | STAR Voting Lab 9 of 9 — Bakery · Worked example wit | 1 | single-race | 3 | STAR | LH-only |
+| `bakery_worked_example` | STAR Voting Lab puzzle · One solution with three pra | 1 | single-race | 3 | STAR | LH-only |
 | `balance_base_irv_c3_b9` | Equal-vote balance — base (IRV elects the Condorcet  | 1 | single-race | 9 | IRV | LH-only |
 | `balance_plus_opposite_c3_b15` | Equal-vote balance — plus 3 opposite pairs (IRV flip | 1 | single-race | 15 | IRV | LH-only |
 | `ballot_expressiveness_c9_irv_top5` | Nine candidates, 25 voters — ranking only five, coun | 1 | single-race | 25 | IRV | LH-only |
