@@ -41,6 +41,11 @@ Each link goes to the reader-friendly page; the tabulatable `.yaml` sits beside 
 
 - [Same mean, different spread](cases/cases_pages/same_mean_different_spread_c2_b5.md) — a flat 3 from everyone vs three 5s and two 0s, both totalling 15; Score can't separate them, Approval takes the consensus candidate, the runoff takes the polarizing one. The lesson it backs is [Variance — the statistical name for "divisive"](../../07_Concepts/topics/variance_and_polarization.md)
 
+**Reading a BetterVoting results page.** Two small polls with the same five friends.
+
+- [Three flavors, one quick poll](cases/cases_pages/bv2373_b7m6kv_three_flavors.md) — Chocolate beats Mint 3–2 on the first five ballots; the poll stays open for practice · **[live ↗](https://bettervoting.com/b7m6kv/results)**
+- [Strawberry joins the list](cases/cases_pages/bv2372_tkp82b_strawberry_joins.md) — a fourth flavor changes the winner, and one ballot gives both finalists equal support; the lesson it backs is [BetterVoting, step by step](../01_Learn/bettervoting_lessons.md#4-how-do-i-read-the-results) · **[live ↗](https://bettervoting.com/tkp82b/results)**
+
 **Larger fields & the runoff.** Where the scoring round has to choose two finalists.
 
 - [Large field (9 candidates) — Equal Support decides](cases/cases_pages/06a_c9_b3_large-field-equal-support.md) · [Large field — the runoff overturns the leader](cases/cases_pages/06b_c9_runoff-overturns-leader.md) · [Tennessee capital (the classic)](cases/cases_pages/09_c4_b100_tennessee-capital.md) · [When Condorcet, Score & Runoff disagree](cases/cases_pages/three_winners_cw_score_runoff.md)

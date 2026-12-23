@@ -1,0 +1,369 @@
+{
+  "Election": {
+    "election_id": "b7m6kv",
+    "title": "Which ice cream should we share?",
+    "description": null,
+    "frontend_url": "",
+    "start_time": null,
+    "end_time": null,
+    "owner_id": null,
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "open",
+    "races": [
+      {
+        "title": "Which ice cream should we share?",
+        "race_id": "0",
+        "num_winners": 1,
+        "voting_method": "STAR",
+        "candidates": [
+          {
+            "candidate_id": "c-hpc",
+            "candidate_name": "Chocolate"
+          },
+          {
+            "candidate_id": "c-c3b",
+            "candidate_name": "Vanilla"
+          },
+          {
+            "candidate_id": "c-qbr",
+            "candidate_name": "Mint"
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {
+        "voter_id": true
+      },
+      "ballot_updates": false,
+      "public_results": true,
+      "random_candidate_order": true,
+      "require_instruction_confirmation": false,
+      "draggable_ballot": false,
+      "term_type": "poll"
+    },
+    "claim_key_hash": "203d439d03d0044ccb205e4e8ac516e27bd84d292d0e1802aaa9bdd0c54a522c",
+    "is_public": false,
+    "create_date": "2026-12-23T14:51:13.836Z",
+    "update_date": "1798037473971",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [
+    {
+      "ballot_id": "b-qg7g6bg6",
+      "election_id": "b7m6kv",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-hpc",
+              "score": 1
+            },
+            {
+              "candidate_id": "c-c3b",
+              "score": 3
+            },
+            {
+              "candidate_id": "c-qbr",
+              "score": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-944rhyjg",
+      "election_id": "b7m6kv",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-hpc",
+              "score": 3
+            },
+            {
+              "candidate_id": "c-c3b",
+              "score": 0
+            },
+            {
+              "candidate_id": "c-qbr",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-4r6kcfm6",
+      "election_id": "b7m6kv",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-hpc",
+              "score": 4
+            },
+            {
+              "candidate_id": "c-c3b",
+              "score": 2
+            },
+            {
+              "candidate_id": "c-qbr",
+              "score": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-wygx9rqk",
+      "election_id": "b7m6kv",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-hpc",
+              "score": 2
+            },
+            {
+              "candidate_id": "c-c3b",
+              "score": 1
+            },
+            {
+              "candidate_id": "c-qbr",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-w3qpbxyw",
+      "election_id": "b7m6kv",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "0",
+          "scores": [
+            {
+              "candidate_id": "c-hpc",
+              "score": 5
+            },
+            {
+              "candidate_id": "c-c3b",
+              "score": 2
+            },
+            {
+              "candidate_id": "c-qbr",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Results": [
+    {
+      "votingMethod": "STAR",
+      "elected": [
+        {
+          "id": "c-hpc",
+          "name": "Chocolate",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "c-qbr": 3,
+            "c-c3b": 4,
+            "c-hpc": 0
+          },
+          "winsAgainst": {
+            "c-qbr": true,
+            "c-c3b": true,
+            "c-hpc": false
+          },
+          "score": 15,
+          "fiveStarCount": 1
+        }
+      ],
+      "tied": [],
+      "other": [
+        {
+          "id": "c-qbr",
+          "name": "Mint",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "c-qbr": 0,
+            "c-c3b": 2,
+            "c-hpc": 2
+          },
+          "winsAgainst": {
+            "c-qbr": false,
+            "c-c3b": false,
+            "c-hpc": false
+          },
+          "score": 9,
+          "fiveStarCount": 1
+        },
+        {
+          "id": "c-c3b",
+          "name": "Vanilla",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "c-qbr": 3,
+            "c-c3b": 0,
+            "c-hpc": 1
+          },
+          "winsAgainst": {
+            "c-qbr": true,
+            "c-c3b": false,
+            "c-hpc": false
+          },
+          "score": 8,
+          "fiveStarCount": 0
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "c-hpc",
+              "name": "Chocolate",
+              "tieBreakOrder": 2,
+              "votesPreferredOver": {
+                "c-qbr": 3,
+                "c-c3b": 4,
+                "c-hpc": 0
+              },
+              "winsAgainst": {
+                "c-qbr": true,
+                "c-c3b": true,
+                "c-hpc": false
+              },
+              "score": 15,
+              "fiveStarCount": 1
+            }
+          ],
+          "runner_up": [
+            {
+              "id": "c-qbr",
+              "name": "Mint",
+              "tieBreakOrder": 0,
+              "votesPreferredOver": {
+                "c-qbr": 0,
+                "c-c3b": 2,
+                "c-hpc": 2
+              },
+              "winsAgainst": {
+                "c-qbr": false,
+                "c-c3b": false,
+                "c-hpc": false
+              },
+              "score": 9,
+              "fiveStarCount": 1
+            }
+          ],
+          "tied": [],
+          "tieBreakType": "none",
+          "logs": [
+            {
+              "key": "tabulation_logs.star.advance_to_runoff_basic",
+              "names": [
+                "Chocolate",
+                "Mint"
+              ],
+              "stars": [
+                "15",
+                "9"
+              ]
+            },
+            {
+              "key": "tabulation_logs.star.runoff_win",
+              "winner": "Chocolate",
+              "runner_up": "Mint",
+              "winner_votes": 3,
+              "runner_up_votes": 2,
+              "equal_votes": 0
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "c-hpc",
+            "name": "Chocolate",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "c-qbr": 3,
+              "c-c3b": 4,
+              "c-hpc": 0
+            },
+            "winsAgainst": {
+              "c-qbr": true,
+              "c-c3b": true,
+              "c-hpc": false
+            },
+            "score": 15,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "c-qbr",
+            "name": "Mint",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "c-qbr": 0,
+              "c-c3b": 2,
+              "c-hpc": 2
+            },
+            "winsAgainst": {
+              "c-qbr": false,
+              "c-c3b": false,
+              "c-hpc": false
+            },
+            "score": 9,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "c-c3b",
+            "name": "Vanilla",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "c-qbr": 3,
+              "c-c3b": 0,
+              "c-hpc": 1
+            },
+            "winsAgainst": {
+              "c-qbr": true,
+              "c-c3b": false,
+              "c-hpc": false
+            },
+            "score": 8,
+            "fiveStarCount": 0
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 5
+      },
+      "tieBreakType": "none",
+      "perm": [
+        "c-qbr",
+        "c-c3b",
+        "c-hpc"
+      ]
+    }
+  ]
+}

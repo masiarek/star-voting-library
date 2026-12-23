@@ -1,0 +1,103 @@
+======================================================================
+SOURCE FILE:     bv2372_tkp82b_strawberry_joins.yaml
+TABULATED FILE:  bv2372_tkp82b_strawberry_joins_tabulated.txt
+======================================================================
+
+election_title: BV2372 — Which ice cream should we share? — Strawberry joins the list
+
+bv_test_id: BV2372
+bv_election_id: tkp82b
+bv_results_url: https://bettervoting.com/tkp82b/results
+
+scenario_description: |-
+  How do you read a BetterVoting results page?
+  Abby, Ben, Cara, Dan and Ella give every flavor 0 to 5 stars. The ballots below are in that order. Strawberry gets 21 stars, Chocolate 15, Mint 9 and Vanilla 8, so Strawberry and Chocolate go to the runoff.
+  Ben, Cara and Dan prefer Strawberry. Abby prefers Chocolate. Ella gives both 4 stars, which shows equal support. Strawberry wins 3–1.
+  Without Strawberry on the list, the same scores give Chocolate a 3–2 win over Mint.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry
+  5,2,0,3
+  2,1,0,5
+  3,0,4,5
+  1,3,5,4
+  4,2,0,4
+
+expected_winners: [Strawberry]
+
+# file: bv2372_tkp82b_strawberry_joins.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2372 — Which ice cream should we share? — Strawberry joins the list ===
+  How do you read a BetterVoting results page?
+  Abby, Ben, Cara, Dan and Ella give every flavor 0 to 5 stars. The ballots below are in that order. Strawberry gets 21 stars, Chocolate 15, Mint 9 and Vanilla 8, so Strawberry and Chocolate go to the runoff.
+  Ben, Cara and Dan prefer Strawberry. Abby prefers Chocolate. Ella gives both 4 stars, which shows equal support. Strawberry wins 3–1.
+  Without Strawberry on the list, the same scores give Chocolate a 3–2 win over Mint.
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                   |  * Chocolate   |    Vanilla    |      Mint     | * Strawberry  |
+-------------------------------------------------------------------------------------
+     * Chocolate > |      ---       |  4 - 0 - 1    |  3 - 0 - 2    |  1 - 1 - 3    |
+         Vanilla > |   1 - 0 - 4    |     ---       |  3 - 0 - 2    |  0 - 0 - 5    |
+            Mint > |   2 - 0 - 3    |  2 - 0 - 3    |     ---       |  1 - 0 - 4    |
+    * Strawberry > |   3 - 1 - 1    |  5 - 0 - 0    |  4 - 0 - 1    |     ---       |
+
+[Condorcet Winner]
+  Condorcet Winner: Strawberry — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Strawberry
+  Choose-One (Plurality) = Chocolate   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+Chocolate,Vanilla,Mint,Strawberry
+        5,      2,   0,         3
+        2,      1,   0,         5
+        3,      0,   4,         5
+        1,      3,   5,         4
+        4,      2,   0,         4
+
+[Score Distribution] (how many ballots gave each star rating)
+                 Score
+Candidate   5  4  3  2  1  0  | Total   Avg
+Chocolate   1  1  1  1  1  0  |    15   3.0
+Vanilla     0  0  1  2  1  1  |     8   1.6
+Mint        1  1  0  0  0  3  |     9   1.8
+Strawberry  2  2  1  0  0  0  |    21   4.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Strawberry    -- 21 -- First place
+   Chocolate     -- 15 -- Second place
+   Mint          --  9
+   Vanilla       --  8
+ Strawberry and Chocolate advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Strawberry    -- 3 -- First place
+   Chocolate     -- 1
+   Equal Support -- 1
+ Strawberry wins.
+   Runoff math:
+     5  ballots cast
+   − 1  Equal Support (no preference between the two finalists)
+     ─
+     4  voters with a preference  (majority = 3)
+           Strawberry 3 (75%)  ·  Chocolate 1 (25%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Strawberry

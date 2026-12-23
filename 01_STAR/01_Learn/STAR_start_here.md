@@ -140,7 +140,7 @@ You've seen the two rounds turn once. Now watch them on more elections, smallest
 
 Then, when you're ready: **the two rounds in depth** ([Scoring Round](the_count/STAR_Scoring_Round.md) · [Automatic Runoff](the_count/STAR_Automatic_Runoff.md)), the [full learning path (101 / 201 / 301)](../../07_Concepts/CURRICULUM.md), and — if you want the *political* case — [two-party dominance](../../07_Concepts/topics/two_party_dominance.md) and [Why STAR Voting](../../07_Concepts/topics/Why_STAR_Voting.md).
 
-**Try it for real:** cast a STAR ballot or run your own election at [bettervoting.com](https://bettervoting.com).
+**Try it for real:** cast a STAR ballot or run your own election at [bettervoting.com](https://bettervoting.com). [BetterVoting, step by step](bettervoting_lessons.md) shows how to make a poll, share it and read the results.
 
 ## Sources
 
