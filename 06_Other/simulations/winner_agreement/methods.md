@@ -11,7 +11,7 @@ python3 reproduce.py --quick
 python3 check_all.py
 ```
 
-The [quick check](reproduce.py) runs the mathematical control, Rust tests, the first five trials per setting and every map. The [complete check](check_all.py) regenerates all 152,000 field counts, checks the multiway tiebreak comparison, compares the saved tables, reruns the [preference gap](welfare.py) and [candidate entry](entry.py) analyses and verifies that [the viewer](explore.html) matches its [template](viewer.html.in) and data. It uses temporary files, leaving the reference tables intact. Run `python3 build_view.py` to [rebuild the viewer](build_view.py) after an edit.
+The [quick check](reproduce.py) runs the mathematical control, Rust tests, the first five trials per setting and every map. The [complete check](check_all.py) regenerates all 152,000 field counts, checks the multiway tiebreak comparison, compares the saved tables, reruns the [preference gap](welfare.py), [candidate entry](entry.py) and [robustness](robustness.py) analyses and verifies that [the viewer](explore.html) matches its [template](viewer.html.in) and data. It uses temporary files, leaving the reference tables intact. Run `python3 build_view.py` to [rebuild the viewer](build_view.py) after an edit.
 
 For separate raw exports, use the following commands. The preference gap and candidate entry analyses produce one row per observation before the Python scripts aggregate them.
 
@@ -21,6 +21,7 @@ cargo run --release --locked -- tiebreaks > fresh-tiebreaks.csv
 cargo run --release --locked -- maps > fresh-map.csv
 cargo run --release --locked -- entry > fresh-entry.csv
 cargo run --release --locked -- welfare > fresh-welfare.csv
+cargo run --release --locked --bin robustness > fresh-robustness.csv
 ```
 
 The comparison uses uncompressed bytes for the trial and map files. The generator uses double-precision logarithms and trigonometric functions. If results differ on another platform, compare the first differing trial and record the operating system and compiler version.
@@ -89,6 +90,7 @@ The [sensitivity table](data/tiebreaks.csv) lists every qualifying field. The al
 | [map.csv.gz](data/map.csv.gz) | Five candidate counts, two spreads and 81 × 81 translated voter centers. Grid indices i and j map to (i/40−1, 1−j/40). One centered Gaussian sample of 101 voters, one fixed layout, one shuffle. |
 | [welfare.csv](data/welfare.csv) | Optional raw preference gaps by method, for all elections and when the two winners differ. Deltas are STAR minus RCV-IRV. Low and high columns use paired gaps. Average the worst 10% separately per winner, weighting the last observation fractionally. |
 | [entry.csv](data/entry.csv) | Separate screen for a newcomer in the previous winner’s group who splits first choices. The outcome of interest is a different group winning after entry. Eligible denominator is `split`. The final three columns require the same prior winner across both draws, then count outsider wins under both. Group identity comes from the generating center. |
+| [robustness.csv](data/robustness.csv) | Output of the [second program](src/bin/robustness.rs), with its own seed. `top_mark` is the highest score and `stretched` marks ballots that use both ends of the scale. Columns named `a_vs_b` count different winners. Those naming `shuffled` count out of 32 per election. `shuffle_pairs_same` counts matching ordered pairs out of 992 per election. `best_guess_seen` and `best_guess_held_out` count how often the most common shuffled winner wins again, out of all 32 shuffles and out of the 16 held back. `star_winner_preferred` counts disagreements where more voters rank STAR’s winner above RCV-IRV’s. |
 
 ## What the intervals mean
 

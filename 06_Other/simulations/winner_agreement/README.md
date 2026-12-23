@@ -28,11 +28,11 @@ Start with seven candidates and 101 voters. Give each voter a separate random pr
 
 **How often did the ranked winner change?** In 15,772 comparisons, or 49.29%. **How much did agreement change?** From 56.80% before shuffling to 58.13% afterward. Gains and losses nearly canceled. The estimated change was +1.33 percentage points, with a paired 95% simulation interval of −1.38 to +4.05 points.
 
-There is a mathematical reason to expect the same average agreement in this model. When preference values are independent, continuous and identically distributed, all candidate orders inside a score group are equally likely given those scores. A uniform shuffle has the same conditional distribution as the original order. Individual winners can still change. Shared candidate positions can break that symmetry.
+There is a [mathematical reason](theory.md#2-when-shuffling-cannot-change-the-average) to expect the same average agreement in this model. When preference values are independent, continuous and identically distributed, all candidate orders inside a score group are equally likely given those scores. A uniform shuffle has the same conditional distribution as the original order. Individual winners can still change. Shared candidate positions can break that symmetry.
 
 ## Few candidates and many candidates
 
-With only two candidates, an odd number of voters and no equal scores, both rules must agree. Each voter favors the same person in either count. The same reasoning applies when RCV-IRV reaches the same two finalists as STAR and every voter gives them different scores.
+With only two candidates, an odd number of voters and no equal scores, both rules [must agree](theory.md#1-only-close-finals-can-split-the-methods). Each voter favors the same person in either count. The same reasoning applies when RCV-IRV reaches the same two finalists as STAR and every voter gives them different scores.
 
 In the tighter group model with 101 voters and three candidates, the rules agreed 845 times in 1,000. Of 563 elections with an immediate ranked majority, STAR elected that same person 518 times. In 18 the majority favorite missed the runoff and in 27 that candidate reached it but lost.
 
@@ -84,6 +84,15 @@ The priority is independent of the ballot shuffles and fixed across field sizes 
 
 **Would BetterVoting always give the same STAR result?** With three or more candidates tied for a finalist spot, the Library compares head-to-head wins first. BetterVoting goes directly to five-star ratings. Holding the draw fixed, switching that one rule changed 674 of 152,000 STAR winners (0.44%). Agreement with RCV-IRV moved by just +0.0125 percentage points. See the [three-ballot example and comparison by electorate size](methods.md#when-the-star-tiebreak-changes-the-winner).
 
+## Do the results hold up?
+
+We changed the main assumptions one at a time and counted 10,000 elections per setting at 101 voters, using a separate program. Read [the robustness checks](robustness.md) for every table and [the proofs](theory.md) for the patterns that need no simulation.
+
+- **Finer scores.** With seven candidates in the three models where voters share a map, a scale of 0 to 100 removed most of the guesswork about equal scores. Disagreement between the methods moved by less than two points. There they disagree because they count differently.
+- **Stretched ballots.** Letting each voter use the whole star scale lowered disagreement by 4 to 6 points with three candidates in three of the four models. With seven candidates no rate moved by more than 2.6 points.
+- **Counting equal ranks.** Approval-IRV is a rule from research that gives every candidate tied at the top of a ballot a full vote. Against STAR it disagreed in 14.1% to 17.1% of elections in the two group models with seven candidates. The RCV-IRV used in elections disagreed in about half. On a 0 to 100 scale, with few equal scores left, Approval-IRV disagreed almost as often as RCV-IRV.
+- **Whom the majority prefers.** With seven candidates on a shared map, most voters preferred STAR’s winner in 81% to 88% of the disagreements. With independent preferences they more often preferred RCV-IRV’s winner.
+
 ## Two follow-up questions
 
 **How far is the winner from a voter’s favorite?** Subtract the winner’s original preference value from that of the voter’s favorite. In the tighter groups at three candidates and 101 voters, the average gap was 0.119 for STAR and 0.123 for RCV-IRV. The [preference gap table](data/welfare.csv) also gives the mean gap for each winner’s worst-served tenth. Model units depend on the distance and scale assumptions. They do not measure actual happiness.
@@ -92,7 +101,7 @@ The priority is independent of the ballot shuffles and fixed across field sizes 
 
 ## How to read and repeat the study
 
-This exploratory pilot uses synthetic preferences. Its fixed scoring scale, complete rankings, candidate placement and tiebreak policy are assumptions. Election frequencies in the model do not predict how often real voters would produce these outcomes. See the [public pilot review](https://github.com/masiarek/star-voting-research-topics/blob/master/reviews/star_irv_study_review.md) for challenges to those assumptions.
+This exploratory pilot uses synthetic preferences. Its fixed scoring scale, complete rankings, candidate placement and tiebreak policy are assumptions. The [robustness checks](robustness.md) test some of them. Election frequencies in the model do not predict how often real voters would produce these outcomes. See the [public pilot review](https://github.com/masiarek/star-voting-research-topics/blob/master/reviews/star_irv_study_review.md) for challenges to those assumptions.
 
 The [Yee diagrams](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/explore.html#yee) are a separate illustration. Each point is the center of the same translated group of 101 voters. Fixed candidate positions and the same voter offsets let you compare the two winners point by point. The area of a color has no real-world frequency interpretation without a distribution over centers. See also the [spatial voting guide](../../../07_Concepts/topics/spatial_voting_model.md#yee-diagrams-the-methods-fingerprint).
 
@@ -102,10 +111,11 @@ The [Yee diagrams](https://masiarek.github.io/star-voting-library/06_Other/simul
 # Check the first five trials per setting and the maps
 python3 reproduce.py --quick
 
-# Regenerate and check all results, both extensions and the interactive report
+# Regenerate and check all results, the extensions and the interactive report.
+# This keeps every processor core busy for several minutes.
 python3 check_all.py
 ```
 
 The [Rust simulation](src/main.rs) uses seed 20261222 and the [pinned STAR tabulator](https://github.com/masiarek/star-tabulation/tree/40ef9c387138b923dd7a38f0b6a46416f75f9077). The earlier [Election Search study](https://masiarek.github.io/election-search/candidate-count.html) used a different design. The [two-candidate control](controls.py) checks an independent mathematical prediction. The [data guide](methods.md) explains the saved tables, uncertainty estimates and replication checks.
 
-**Scope and credit.** This is an exploratory software demonstration. OpenAI Codex assisted with simulation design, implementation, checks, analysis and writing. The code and accompanying materials are available under the [MIT license](https://github.com/masiarek/star-voting-library/blob/master/06_Other/simulations/winner_agreement/LICENSE).
+**Scope and credit.** This is an exploratory software demonstration. OpenAI Codex assisted with simulation design, implementation, checks, analysis and writing. Anthropic’s Claude assisted with the robustness checks and proofs. The code and accompanying materials are available under the [MIT license](https://github.com/masiarek/star-voting-library/blob/master/06_Other/simulations/winner_agreement/LICENSE).
