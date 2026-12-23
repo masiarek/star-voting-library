@@ -14,7 +14,7 @@ STRICT MODE. A profile is discarded the moment ANY round needs a tie-break rung,
 in the base profile and in the modified one. So a hit never depends on a lot
 order, and the resulting case can be published without pinning `lot_numbers`.
 
-The four searches, and what they returned (2026-08-04):
+The searches, and what they returned (2026-08-04, shortlist added 2026-12-22):
 
   participation  HITS. A voter joins, votes honestly, and their own ballot rates
                  the resulting council LOWER than the one they would have got by
@@ -27,8 +27,9 @@ The four searches, and what they returned (2026-08-04):
   monotonicity   NO HITS in ~377,000 tie-free profiles across 8 shapes (3-6
                  candidates, 7-11 voters, 2-3 seats), raising a seated candidate
                  by +1 on one ballot, to 5 on one ballot, and by +1 on every
-                 subset of up to 5 ballots. See the argument below — for two
-                 seats it looks provable, not merely unobserved.
+                 subset of up to 5 ballots. Now proved; see below.
+  shortlist      NO HITS, and none possible: with N seats, the council is the top
+                 N+1 star totals minus one.
 
 REPRODUCING THE SHIPPED PROFILES (the ballots are the letter-named originals of
 the BV cases; the candidates were renamed on promotion):
@@ -42,14 +43,16 @@ only 2-1 with four voters at Equal Support; hit 2 has every voter expressing a
 preference and the winner of seat 2 beating ALL three rivals, which is the
 stronger teaching profile.
 
-WHY MONOTONICITY LOOKS SAFE (two seats). Say w wins seat 2, and raise w. Raising w
-can only push w UP the scoring round, so the only way it disturbs seat 1 is by
-entering the finalist pair — evicting the OTHER finalist, never the score leader X.
-The new seat-1 runoff is therefore X vs w. But w won seat 2 in the original, and X
-(the overall score leader) is the top scorer of any pool containing X, so X was
-w's seat-2 opponent and w beat X head to head. Raising w cannot reverse that. So w
-wins the new seat-1 runoff and keeps a seat. Extending this to N seats — where the
-raise can disturb any earlier seat, not just the first — is the open half.
+WHY MONOTONICITY HOLDS (any number of seats, no tiebreaks). Settled 2026-12-22; the
+readable version is 02_STAR_Bloc/03_Criteria/monotonicity/README.md. A runoff's loser
+has more stars than everyone who missed that runoff, so they go straight into the
+next one. Each seat therefore brings in one new name, and N seats use only the top
+N+1 star totals ("shortlist" checks this). A shortlisted candidate w is seated iff w
+beats someone below them on that list, or beats the candidate y who is waiting when w
+comes in. Raising w keeps the list's members and the others' order, moves w up, and
+never worsens w's matchups. Someone below w stays below w. If y is still above w then
+y is still waiting when w comes in, and otherwise y is now below w. Either way w wins
+a runoff.
 """
 import argparse
 import itertools
@@ -170,7 +173,7 @@ def search_spoiler(trials, ncand, nvoters, seats, rng):
 
 def search_monotonicity(trials, ncand, nvoters, seats, rng, max_ballots=3):
     """Raise a seated candidate (+1 on up to max_ballots ballots) and see if they
-    lose their seat. Returned nothing so far — see the module docstring."""
+    lose their seat. A hit would contradict the proof in the module docstring."""
     cands = names(ncand)
     for _ in range(trials):
         ballots = [rand_ballot(cands, rng) for _ in range(nvoters)]
@@ -193,11 +196,28 @@ def search_monotonicity(trials, ncand, nvoters, seats, rng, max_ballots=3):
                                    f"{[i + 1 for i in combo]} cost {w} a seat"}
 
 
+def search_shortlist(trials, ncand, nvoters, seats, rng):
+    """The council is not the top N+1 star totals minus one. A hit would contradict
+    the proof in the module docstring."""
+    cands = names(ncand)
+    for _ in range(trials):
+        ballots = [rand_ballot(cands, rng) for _ in range(nvoters)]
+        base = bloc_star(ballots, cands, seats)
+        if base is None:
+            continue
+        sc = scores(ballots, cands)
+        order = sorted(cands, key=lambda c: -sc[c])
+        if not set(base) <= set(order[:seats + 1]):
+            yield {"ballots": ballots, "cands": cands, "base": base, "after": None,
+                   "note": f"council reaches past the top {seats + 1}"}
+
+
 SEARCHES = {
     "participation": search_participation,
     "seat-order": search_seat_order,
     "spoiler": search_spoiler,
     "monotonicity": search_monotonicity,
+    "shortlist": search_shortlist,
 }
 
 
@@ -227,9 +247,9 @@ def main():
         if found >= args.hits:
             break
     if not found:
-        if args.search == "monotonicity":
+        if args.search in ("monotonicity", "shortlist"):
             print("no hits — which IS the result here; see the module docstring for "
-                  "why two seats look provably safe")
+                  "the proof")
         else:
             print("no hits at this shape — try other -c/-v/-s or another --seed; the "
                   "docstring records the shapes that hit")
