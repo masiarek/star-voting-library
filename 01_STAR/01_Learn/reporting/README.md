@@ -6,6 +6,8 @@
 
 This folder is a **hub**: short, reporting-focused pages that link out to the canonical deep-dives rather than restate them.
 
+**Start here: [Reporting a single-winner STAR result](reporting_a_star_result.md).** One small election shown eight ways, from one sentence to the full ballots. It says which view suits which audience and lists the traps.
+
 ## One result, every number printed
 
 [![STAR. Total stars Vanilla 15, Chocolate 18, Mint 6. Chocolate and Vanilla advance. Runoff Chocolate 2, Vanilla 3, equal support 0. Vanilla wins.](../../02_Examples/voting_lab/cases/img/bv2299_77qq74_lab_ice_cream_star.svg)](../../02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md)

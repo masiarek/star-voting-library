@@ -33,6 +33,10 @@ Chocolate,Vanilla,Mint,Strawberry
 
 ## What the engine says
 
+<img src="../img/bv2371_9wrtc2_lab_your_turn_star.svg" width="380" alt="STAR. Total stars Chocolate 22, Vanilla 9, Mint 14, Strawberry 20. Chocolate and Strawberry advance. Runoff Chocolate 2, Strawberry 3, equal support 1. Strawberry wins.">
+
+*The STAR card. Total stars for each candidate, split into one piece per ballot; then one tile per ballot in the automatic runoff, with each finalist's count and share of the voters who had a preference.*
+
 The count, step by step — the rounds and how the winner is reached:
 
 <!-- --8<-- [start:report] -->
