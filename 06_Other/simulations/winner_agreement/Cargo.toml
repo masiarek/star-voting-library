@@ -3,6 +3,7 @@ name = "paired-election-pilot"
 version = "0.1.0"
 edition = "2024"
 publish = false
+default-run = "paired-election-pilot"
 license = "MIT"
 description = "Paired synthetic elections comparing STAR and RCV-IRV"
 repository = "https://github.com/masiarek/star-voting-library"
