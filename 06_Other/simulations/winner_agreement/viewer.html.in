@@ -110,6 +110,13 @@
       margin: 19px 0 13px;
       align-items: flex-end;
     }
+    .model-control .meta {
+      align-items: baseline;
+      font-size: 14px;
+    }
+    .model-control select {
+      width: 100%;
+    }
     .sheet {
       background: white;
       border-radius: 12px;
@@ -360,14 +367,22 @@
         rankings. Then test how much changes when all we know are the scores.
       </p>
       <div class="bar">
-        <label
-          >Voter model<select id="model">
+        <div class="model-control">
+          <div class="meta">
+            <label for="model">Voter model</label>
+            <a
+              href="https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/index.html#voters-and-candidates"
+              target="_blank"
+              rel="noopener"
+            >Models explained <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+          </div>
+          <select id="model">
             <option value="groups">Three tighter groups</option>
             <option value="overlap">Three overlapping groups</option>
             <option value="line">Voters on one line</option>
             <option value="independent">Independent utilities</option>
-          </select></label
-        >
+          </select>
+        </div>
         <label
           >Voters<select id="people">
             <option>101</option>
@@ -638,7 +653,7 @@
         groups:
           "Three voter groups with expected shares of 50%, 30% and 20%. Spread within each group is 0.18 per axis.",
         overlap:
-          "The same group memberships, candidate positions and voter offsets, with spread increased to 0.42 per axis.",
+          "Voters spread farther from their group centers (0.42 per axis). Group memberships and candidate positions stay the same.",
         line: "Each voter and candidate is placed independently on a line. Closer candidates rank higher.",
         independent:
           "Each voter draws an independent preference value for each candidate. This is a baseline without shared groups.",

@@ -51,16 +51,26 @@ At 20 candidates, even the most evenly spread scores leave groups of 4, 4, 3, 3,
 
 ## Voters and candidates
 
-Each trial starts with a pool of 20 candidates. Count the first two, add one and repeat through 20. Keep existing voters, scores and relative rankings fixed. The two electorate sizes are 17 and 101. Each of four models uses 1,000 trials at each electorate size, for 152,000 field counts. Adjacent sizes share their underlying trial.
+The **Voter model** menu controls how the simulation decides how much each voter likes each candidate. We call that preference value a *utility*. Both voting methods start with the same values. A higher value gives a candidate a higher rank and can earn them more stars.
 
-| Model | Preference values |
+| Voter model | How it works |
 |---|---|
-| Independent | An independent uniform draw from 0 to 1 for every voter and candidate. |
-| One line | Uniform positions on a unit line. Preference is one minus distance. |
-| Tighter groups | Voters and candidates cluster around three points on two axes. Preference is one minus half the Euclidean distance. |
-| Overlapping groups | Keep candidates, group memberships and the direction of each voter’s offset fixed. Increase voter spread from 0.18 to 0.42 per axis. |
+| **Three tighter groups** | Imagine a map with two issues, one on each axis. Voters and candidates cluster around three places on the map. Voters prefer nearby candidates, so neighbors often share favorites. |
+| **Three overlapping groups** | Keep the same candidates and group memberships. Spread voters farther from their group centers. A voter may find a candidate from another group closer than anyone in their own. |
+| **Voters on one line** | Imagine everyone choosing a position on one issue, such as how much to spend on a park. Each voter prefers candidates whose proposed budget is closest to theirs. |
+| **Independent utilities** | Draw a separate random preference value for every voter and candidate. Liking one candidate gives no clue about how much that voter likes another. This gives a baseline without shared groups or issues. |
 
-In the group models, each voter and candidate independently joins a group with probabilities 50%, 30% and 20%. Group centers are (−0.55, −0.30), (0.55, −0.30) and (0, 0.60). Normal offsets are independent on the two axes. Candidate spread stays at 0.18. For all models we sort the original preference values to make rankings. For scores we constrain each value to 0–1, multiply by five and round to the nearest star.
+**Try it.** In the [interactive chart](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/explore.html#fields), keep 101 voters and seven candidates. Switch between the first two models. See how the agreement rate changes when the same groups overlap more.
+
+### How the simulation makes ballots
+
+In the two group models, each voter and candidate independently joins a group with probabilities 50%, 30% and 20%. Group centers are (−0.55, −0.30), (0.55, −0.30) and (0, 0.60). Offsets on the two axes follow independent normal distributions. The standard deviation per axis stays at 0.18 for candidates. For voters it increases from 0.18 to 0.42 along the same directions. Utility is one minus half the straight-line distance.
+
+On one line, voter and candidate positions are independent uniform draws from 0 to 1. Utility is one minus the distance between their positions. In the independent model, each utility is itself a uniform draw from 0 to 1.
+
+For all four models we sort the original values to make rankings. For STAR scores we constrain each value to 0–1, multiply by five and round to the nearest star. For example, utilities of 0.84 and 0.76 give two candidates different ranks but four stars each. For more background, see [Election simulation models](../../../07_Concepts/topics/election_simulation_models.md).
+
+Each trial starts with a pool of 20 candidates. Count the first two, add one and repeat through 20. Keep existing voters, scores and relative rankings fixed. The two electorate sizes are 17 and 101. Each of four models uses 1,000 trials at each electorate size, for 152,000 field counts. Adjacent sizes share their underlying trial.
 
 With 20 candidates and 101 voters, widening the groups moved agreement from 20.1% to 18.7%. The frequency of a changed RCV-IRV winner after shuffling rose from 66.28% to 78.75%. Widening the groups also changes distances and which scores get used. The experiment cannot isolate group overlap from these effects.
 
