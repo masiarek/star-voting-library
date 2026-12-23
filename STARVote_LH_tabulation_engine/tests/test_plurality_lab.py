@@ -76,7 +76,7 @@ def test_counts_and_experiments():
         const tables = [item.rows,changed,[],...all.flatMap(a=>all.flatMap(b=>all.map(c=>[a,b,c])))];
         const results = tables.map(rows=>{
           const r = count(item,rows);
-          const text = transcript(item.title,item.names,rows,r,true);
+          const text = transcript(item.title,item.names,rows,r);
           assert.ok(text.includes(r.result));
           assert.doesNotMatch(text,/NaN|undefined|Infinity/);
           if (!rows.length) assert.ok(!r.winner && !r.tie.length);

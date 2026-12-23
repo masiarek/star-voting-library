@@ -1,7 +1,7 @@
 import {lessons} from './scenarios.mjs?v=1';
 import {count, finalistTie, share, unit, transcript} from './count.mjs?v=2';
 
-import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from '../../../voting_lab/practice.mjs?v=4';
+import {el, scenario, add, dialog, download, showView, startLab} from '../../../voting_lab/practice.mjs?v=5';
 
 const seats = el('seats');
 const seat = el('seat');
@@ -215,29 +215,6 @@ function render() {
   showView();
 }
 
-// Full tabulation separates actual runoffs from hypothetical pairings.
-function fullReport() {
-  const {names, scores, fives, over, lot, rounds} = report;
-  const lines = [el('live-text').textContent];
-  if (rows.length) {
-    const col = s => String(s).padStart(8);
-    lines.push('[All candidates]', ['Name','Stars','Fives'].map(col).join(''));
-    names.forEach((n,i) => lines.push([n,scores[i],fives[i]].map(col).join('')));
-    lines.push('', '[All head-to-head comparisons]', 'Each row counts ballots rating the row candidate above the column candidate.',
-      'Only the two finalists in each seat’s runoff decide that seat.',col('')+names.map(col).join(''));
-    names.forEach((n,i) => lines.push(col(n)+over[i].map((v,j)=>col(i===j?'—':v)).join('')));
-    lines.push('', '[Preference on each ballot]', col('Ballot')+rounds.map(r=>col('Seat '+r.seat)).join(''));
-    rows.forEach((row,i) => lines.push(col(i+1)+rounds.map(({pair:[a,b]}) =>
-      col(row[a]===row[b]?'Equal':names[row[a]>row[b]?a:b])).join('')));
-    lines.push('', item.lot ? '[Recorded draw order]' : '[Column order for practice]', lot.join(' → '), 'Use this order only after all earlier tiebreaks tie.');
-  }
-  const text = lines.join('\n');
-  el('details').textContent = text;
-  download('save-full',text,filename()+'_full');
-  dialog('report');
-  updateAddress();
-}
-
 seats.onchange = () => { snapshot(); render(); };
 seat.onchange = preferences;
 el('try').onclick = () => {
@@ -255,4 +232,4 @@ el('undo').onclick = () => {
   seats.value = String(previous.seats);
   render();
 };
-startLab(lessons, 'bloc', load, fullReport);
+startLab(lessons, 'bloc', load);

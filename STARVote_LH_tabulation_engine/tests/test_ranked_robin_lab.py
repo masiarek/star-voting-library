@@ -41,7 +41,7 @@ def lessons():
         const results = [item.rows,trial].map(rows=>{
           const r = count(item,rows);
           const irv = instantRunoff(item.names,rows);
-          const text = transcript(item.title,item,rows,r,true);
+          const text = transcript(item.title,item,rows,r);
           assert.ok(text.includes(rows.length?r.result:r.note));
           assert.doesNotMatch(text,/undefined|Infinity|NaN/);
           return {rows,r,irv,lines:comparison(item.names,r,irv)};

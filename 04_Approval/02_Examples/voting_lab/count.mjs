@@ -29,7 +29,7 @@ export function count({names,lot}, rows) {
   return {totals,marks,blank,ranked,winner,tie,result};
 }
 
-export function transcript(title, names, rows, report, full=false) {
+export function transcript(title, names, rows, report) {
   const {totals,marks,blank,ranked,tie,result} = report;
   const n = rows.length;
   const lines = ['[Approval Voting · Single winner]',title+' · Practice','',
@@ -50,15 +50,5 @@ export function transcript(title, names, rows, report, full=false) {
   if (marks>n) lines.push('One ballot can approve several choices, so the rates can add up to more than 100%.');
   if (tie.length) lines.push('','[Tiebreak]',...tie);
   lines.push('', '[Result]',result);
-  if (full && n) {
-    lines.push('', '[How many choices did each ballot approve?]');
-    const sizes = rows.map(row=>row.reduce((a,b)=>a+b,0));
-    for (let i=0; i<=names.length; i++) lines.push(unit(i,'check')+' · '+unit(sizes.filter(v=>v===i).length,'ballot'));
-    lines.push('', '[Choices approved together]', 'Read across a row to see how many ballots checked both choices.',
-      'The diagonal shows the total for each choice.', '');
-    const col = x=>String(x).padStart(width+2);
-    lines.push(col('')+names.map(col).join(''));
-    names.forEach((name,i) => lines.push(col(name)+names.map((_,j)=>col(rows.filter(row=>row[i] && row[j]).length)).join('')));
-  }
   return lines.join('\n');
 }

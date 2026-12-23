@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plurality Voting Lab · STAR Voting Library</title>
-<link rel="stylesheet" href="../../../voting_lab/lab.css?v=5">
+<link rel="stylesheet" href="../../../voting_lab/lab.css?v=6">
 <link rel="stylesheet" href="../../../voting_lab/marks.css?v=2">
-<script type="module" src="lab.mjs?v=4"></script>
+<script type="module" src="lab.mjs?v=5"></script>
 </head>
 <body>
 <header>
@@ -90,7 +90,6 @@
         <p id="lesson"></p>
         <button id="try"></button>
       </aside>
-      <button id="advanced" aria-controls="report" aria-haspopup="dialog">Advanced · Full tabulation</button>
       <details id="references" hidden>
         <summary>Original example</summary>
         <nav aria-label="Starting example">
@@ -124,11 +123,6 @@
 <dialog id="tie-help" aria-labelledby="tie-title">
   <form method="dialog" class="line"><h2 id="tie-title">What broke the tie?</h2><button>Close</button></form>
   <div id="tie-steps"></div>
-</dialog>
-<dialog id="report" aria-labelledby="report-title">
-  <form method="dialog" class="line"><h2 id="report-title">Full tabulation</h2><button>Close</button></form>
-  <a id="save-full">Download .txt</a>
-  <pre id="details" tabindex="0"></pre>
 </dialog>
 </body>
 </html>

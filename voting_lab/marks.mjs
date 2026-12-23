@@ -1,4 +1,4 @@
-import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from './practice.mjs?v=4';
+import {el, scenario, add, dialog, download, showView, startLab} from './practice.mjs?v=5';
 import {choiceColor, drawBars, voterNames} from './bars.mjs?v=1';
 
 // Approval permits independent checks. Plurality uses one radio group per
@@ -210,14 +210,6 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
     showView();
   }
 
-  function fullReport() {
-    const text = transcript(title,item.names,rows,report,true);
-    el('details').textContent = text;
-    download('save-full',text,method+'_'+scenario.value+'_full');
-    dialog('report');
-    updateAddress();
-  }
-
   function experiment() {
     if (!item.changes) return structuredClone(item.append);
     const next = structuredClone(item.rows);
@@ -245,5 +237,5 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
   };
   el('add-random').onclick = () => append(single ? choice(Math.floor(Math.random()*item.names.length)) : item.names.map(()=>Math.floor(Math.random()*2)));
   el('undo').onclick = () => { ({rows,voters,seen} = undo.pop()); render(); };
-  startLab(lessons, method, load, fullReport);
+  startLab(lessons, method, load);
 }

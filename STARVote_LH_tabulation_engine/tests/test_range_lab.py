@@ -34,7 +34,7 @@ def test_range_lessons():
         }
         const results = [item.rows,changed,[item.names.map(()=>0)]].map(rows=>{
           const r = count(item,rows);
-          const text = transcript(item.title,item,rows,r,true);
+          const text = transcript(item.title,item,rows,r);
           assert.doesNotMatch(text,/Infinity|NaN|undefined/);
           assert.ok(text.includes('0 to '+item.max) && text.includes(rows.length?r.result:r.note));
           return {rows,r};

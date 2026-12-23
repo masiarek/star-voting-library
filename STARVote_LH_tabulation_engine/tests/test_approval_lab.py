@@ -72,7 +72,7 @@ def test_counts(lessons):
         assert.throws(()=>count(item,[[1,0]]),RangeError);
         answers[key] = rows.map(ballots=>{
           const result = count(item,ballots);
-          const text = transcript(item.title,item.names,ballots,result,true);
+          const text = transcript(item.title,item.names,ballots,result);
           assert.ok(text.includes(result.result));
           assert.doesNotMatch(text,/NaN|undefined|Infinity/);
           if (!ballots.length) assert.ok(text.includes('Unavailable') && !result.winner);

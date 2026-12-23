@@ -1,5 +1,5 @@
 import {criteria, guides} from './criteria.mjs?v=2';
-import {count} from '../../05_Ranked_Robin/02_Examples/voting_lab/count.mjs?v=2';
+import {count} from '../../05_Ranked_Robin/02_Examples/voting_lab/count.mjs?v=3';
 
 function add(parent,tag,value='') {
   const node = document.createElement(tag);

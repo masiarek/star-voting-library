@@ -1,8 +1,8 @@
-import {el, scenario, add, dialog, download, updateAddress, showView, startLab} from './practice.mjs?v=4';
+import {el, scenario, add, dialog, download, showView, startLab} from './practice.mjs?v=5';
 
 // The two numeric ballot editors share controls, history and report handling.
 // Their counting rules and method-specific displays live in the respective labs.
-export function startNumbers(method, lessons, {count, transcript, setup, update, charts, extra, random}) {
+export function startNumbers(method, lessons, {count, transcript, setup, update, charts, random}) {
   const grid = el('rows').closest('.grid');
   const undo = [];
   const ranking = method==='robin';
@@ -154,13 +154,7 @@ export function startNumbers(method, lessons, {count, transcript, setup, update,
     render(true);
     el('undo').focus({preventScroll:true});
   };
-  startLab(lessons,method,load,()=>{
-    const full = transcript(title,item,rows,report,true)+(extra?.() ?? '');
-    el('details').textContent = full;
-    download('save-full',full,method+'_'+scenario.value+'_full');
-    dialog('report');
-    updateAddress();
-  });
+  startLab(lessons,method,load);
 }
 
 export function bar(parent, name, index, value, max, caption) {

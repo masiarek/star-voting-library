@@ -1,7 +1,7 @@
-import {add,el,scenario} from '../../../voting_lab/practice.mjs?v=4';
-import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=2';
+import {add,el,scenario} from '../../../voting_lab/practice.mjs?v=5';
+import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=3';
 import {lessons} from './scenarios.mjs?v=1';
-import {count,transcript} from './count.mjs?v=1';
+import {count,transcript} from './count.mjs?v=2';
 
 const totals = add(el('rows').closest('table').createTFoot(),'tr','');
 function setup(item) {

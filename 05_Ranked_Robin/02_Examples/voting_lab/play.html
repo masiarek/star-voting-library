@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranked Robin Lab · STAR Voting Library</title>
-<link rel="stylesheet" href="../../../voting_lab/lab.css?v=5">
+<link rel="stylesheet" href="../../../voting_lab/lab.css?v=6">
 <link rel="stylesheet" href="../../../voting_lab/numbers.css?v=1">
 <style>
 #schulze{color:#17564c;font-weight:650;margin:10px 0}
@@ -12,7 +12,7 @@
 #method-notes{font-size:14px;margin:10px 0}
 .text #pet-source a,.text #method-notes summary,.text #method-notes a,.text #schulze:not(.different){color:#a7e8dc}
 </style>
-<script type="module" src="lab.mjs?v=4"></script>
+<script type="module" src="lab.mjs?v=5"></script>
 </head>
 <body>
 <header>
@@ -109,7 +109,6 @@
         <p id="lesson"></p>
         <button id="try"></button>
       </aside>
-      <button id="advanced" aria-controls="report" aria-haspopup="dialog">Advanced · Full tabulation</button>
       <details id="references" hidden>
         <summary>Original example</summary>
         <nav aria-label="Starting example">
@@ -146,11 +145,6 @@
   <form method="dialog" class="line"><h2 id="tie-title">What broke the tie?</h2><button>Close</button></form>
   <div id="tie-steps"></div>
   <p><a href="../../01_Learn/rr_tiebreak_lh_vs_bv.html" target="_blank" rel="noopener">How the Library and BetterVoting break ties ↗</a></p>
-</dialog>
-<dialog id="report" aria-labelledby="report-title">
-  <form method="dialog" class="line"><h2 id="report-title">Full tabulation</h2><button>Close</button></form>
-  <a id="save-full">Download .txt</a>
-  <pre id="details" tabindex="0"></pre>
 </dialog>
 </body>
 </html>

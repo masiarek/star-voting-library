@@ -97,7 +97,7 @@ Pizza earns 10 stars, Tacos 11 and Soup 0. The columns in Dessert have the same 
 
 Cake matches Pizza at 10 stars, Pie matches Tacos at 11 and Flan matches Soup at 0. The first two ballots give both finalists 5. Only the third favors a finalist, so Pie wins 1–0.
 
-**Try it.** Open the advanced report. Pie wins one of three ballots overall but all of the ballots that express a preference. Which denominator answers each question?
+**Try it.** Open the text report. Pie wins one of three ballots overall but all of the ballots that express a preference. Which denominator answers each question?
 
 ## Fruit
 

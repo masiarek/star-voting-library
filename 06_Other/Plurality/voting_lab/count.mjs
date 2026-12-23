@@ -37,7 +37,7 @@ export function count({names,lot}, rows) {
   return {totals,marks,blank,over,ranked,votes,winner,tie,result,note};
 }
 
-export function transcript(title, names, rows, report, full=false) {
+export function transcript(title, names, rows, report) {
   const {totals,marks,blank,over,ranked,votes,tie,result,note} = report;
   const lines = ['[Plurality · Single winner]',title+' · Practice','',
     'Tabulating '+unit(rows.length,'ballot')+'.','Each voter can choose one option.'];
@@ -53,14 +53,5 @@ export function transcript(title, names, rows, report, full=false) {
   if (marks) lines.push('',note);
   if (tie.length) lines.push('','[Tiebreak]',...tie);
   lines.push('', '[Result]',result);
-  if (full && rows.length) {
-    lines.push('', '[Which ballots counted for each choice?]');
-    for (const name of [...names,'Blank','Overvote']) {
-      const ids = votes.flatMap((v,i)=>v===name?[i+1]:[]);
-      if (ids.length) lines.push(name.padStart(width)+'  '+ids.join(', '));
-    }
-    lines.push('', '[Check the count]', marks+' valid + '+blank+' blank + '+over+' overvotes = '+rows.length+' ballots');
-    if (marks) lines.push('Lead over second place · '+unit(totals[ranked[0]]-totals[ranked[1]],'vote'));
-  }
   return lines.join('\n');
 }

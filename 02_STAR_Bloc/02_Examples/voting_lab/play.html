@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
-<link rel="stylesheet" href="bloc.css?v=8">
-<script type="module" src="lab.mjs?v=7"></script>
+<link rel="stylesheet" href="bloc.css?v=9">
+<script type="module" src="lab.mjs?v=8"></script>
 </head>
 <body>
 <header>
@@ -97,7 +97,6 @@
         <p id="lesson"></p>
         <button id="try"></button>
       </aside>
-      <button id="advanced" aria-controls="report" aria-haspopup="dialog">Advanced · Full tabulation</button>
       <details id="references" hidden>
         <summary>Original example</summary>
         <nav aria-label="Starting example">
@@ -137,11 +136,6 @@
   <form method="dialog" class="line"><h2 id="tie-title">What broke the tie?</h2><button>Close</button></form>
   <div id="tie-steps"></div>
   <a href="../../01_Learn/bloc_tiebreaks.html" target="_blank" rel="noopener">See the Library’s worked examples ↗</a>
-</dialog>
-<dialog id="report" aria-labelledby="report-title">
-  <form method="dialog" class="line"><h2 id="report-title">Full tabulation</h2><button>Close</button></form>
-  <a id="save-full">Download .txt</a>
-  <pre id="details" tabindex="0"></pre>
 </dialog>
 </body>
 </html>
