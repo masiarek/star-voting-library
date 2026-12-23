@@ -11,6 +11,10 @@
     <rect width="60" height="60" rx="15" fill="#fff0c8"/>
     <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17q11-5 20 2 9-7 20-2v27q-11-4-20 2-9-6-20-2Z" fill="#ffc94d"/><path d="M14 13q9-2 16 5 7-7 16-5v26q-9-1-16 5-7-6-16-5Z" fill="#fffdf4"/><path d="M30 19v24m-11-22 6 2m-6 5 6 2m11-9 5-2m-5 9 5-2"/><path d="M36 15v12l3-3 3 1V13Z" fill="#ffbd33"/></g>
   </symbol>
+  <symbol id="play" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="15" fill="#e4eaff"/>
+    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="42" height="28" rx="5" fill="#fff"/><path d="m25 21 13 7-13 7Z" fill="#ffc94d"/><path d="M14 49h32"/><circle cx="25" cy="49" r="2.6" fill="#a8bdf9"/></g>
+  </symbol>
   <symbol id="people" viewBox="0 0 60 60">
     <rect width="60" height="60" rx="15" fill="#e4eaff"/>
     <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="24" r="5" fill="#fff"/><circle cx="43" cy="24" r="5" fill="#fff"/><path d="M7 41a10 10 0 0 1 20 0zm26 0a10 10 0 0 1 20 0Z" fill="#fff"/><circle cx="30" cy="19" r="7" fill="#92aaf7"/><path d="M16 45a14 14 0 0 1 28 0Z" fill="#92aaf7"/></g>

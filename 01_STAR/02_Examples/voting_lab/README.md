@@ -2,6 +2,8 @@
 
 **[Start with five friends and three flavors](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first)** · [Open the teaching guide](https://masiarek.github.io/star-secure-spec/phase1/play.html?guide=scenarios) · [Learn the count](../../01_Learn/STAR_start_here.md)
 
+**Prefer to watch first?** [Seven short videos](../../01_Learn/video_lessons.md) use four of these elections, one question at a time.
+
 **Practicing together?** [Start or join a STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/) to share one ice cream poll. Use the [Room guide](room.html) to close voting or check a saved count.
 
 **More than one winner?** Choose **Bloc STAR Voting** in the Lab or [start with the two-seat committee](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html). Remove the first winner and count all the ballots again for the next seat. The six Bloc lessons have their own starting scores and seat counts.
@@ -22,7 +24,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 **1 of 13 · How does STAR Voting work?**
 
-[Full count](cases/cases_pages/bv2370_37w3yf_lab_first_count.md) · [Try Start here in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) · **[BetterVoting results ↗](https://bettervoting.com/37w3yf/results)** · [Text report](cases/cases_tabulated/bv2370_37w3yf_lab_first_count_tabulated.txt)
+[Full count](cases/cases_pages/bv2370_37w3yf_lab_first_count.md) · [Try Start here in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) · [Watch the video](https://youtu.be/uRbaVV84XVE) · **[BetterVoting results ↗](https://bettervoting.com/37w3yf/results)** · [Text report](cases/cases_tabulated/bv2370_37w3yf_lab_first_count_tabulated.txt)
 
 Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in that order.
 
@@ -57,7 +59,7 @@ Every ballot puts Popcorn above Pretzels, even the one that scores them 2 and 1.
 
 **3 of 13 · Can one ballot help both finalists?**
 
-[Full count](cases/cases_pages/bv2299_77qq74_lab_ice_cream.md) · [Try Ice cream in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise) · **[BetterVoting results ↗](https://bettervoting.com/77qq74/results)** · [Text report](cases/cases_tabulated/bv2299_77qq74_lab_ice_cream_tabulated.txt)
+[Full count](cases/cases_pages/bv2299_77qq74_lab_ice_cream.md) · [Try Ice cream in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise) · [Watch the video](https://youtu.be/WQz2uB_4zmo) · **[BetterVoting results ↗](https://bettervoting.com/77qq74/results)** · [Text report](cases/cases_tabulated/bv2299_77qq74_lab_ice_cream_tabulated.txt)
 
 Chocolate leads 18–15, yet Vanilla wins 3–2. Look at ballots 2 and 3. Each contributes 4 points to Chocolate and 5 to Vanilla, then favors Vanilla in the runoff.
 
@@ -129,7 +131,7 @@ Berry leads with 17 stars. Lime has 12, while Peach and Coconut have 11 each. Be
 
 **10 of 13 · Can you count one yourself?**
 
-[Full count](cases/cases_pages/bv2371_9wrtc2_lab_your_turn.md) · [Try Your turn in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz) · **[BetterVoting results ↗](https://bettervoting.com/9wrtc2/results)** · [Text report](cases/cases_tabulated/bv2371_9wrtc2_lab_your_turn_tabulated.txt)
+[Full count](cases/cases_pages/bv2371_9wrtc2_lab_your_turn.md) · [Try Your turn in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz) · [Watch the video](https://youtu.be/7GCf8bSUmQ0) · **[BetterVoting results ↗](https://bettervoting.com/9wrtc2/results)** · [Text report](cases/cases_tabulated/bv2371_9wrtc2_lab_your_turn_tabulated.txt)
 
 Six friends pick one ice cream to share. Find the two finalists, count the runoff votes and name the winner before you open the answer.
 
@@ -155,7 +157,7 @@ Chocolate has 22 stars, Strawberry 20, Mint 14 and Vanilla 9. Chocolate and Stra
 
 **11 of 13 · Can two similar choices split the vote?**
 
-[Try Chocolate in STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=chocolate) · [Try Plurality](../../../06_Other/Plurality/voting_lab/play.html) · [Full count](../../../method_comparisons/split_voting/_main/_main_pages/08b_smallest_spoiler_star.md) · [BetterVoting results, race 2](https://bettervoting.com/9cff2d/results)
+[Try Chocolate in STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=chocolate) · [Watch the video](https://youtu.be/CVU0t2y_YeM) · [Try Plurality](../../../06_Other/Plurality/voting_lab/play.html) · [Full count](../../../method_comparisons/split_voting/_main/_main_pages/08b_smallest_spoiler_star.md) · [BetterVoting results, race 2](https://bettervoting.com/9cff2d/results)
 
 In Plurality, each person picks one favorite. Vanilla wins 3–2–2. The separate STAR ratings show why that matters. All four chocolate fans prefer **both** Milk Chocolate and Dark Chocolate to Vanilla. The chocolates get 20 and 18 stars to Vanilla’s 15. Two Vanilla voters prefer Milk to Dark and one rates them equally. Milk wins 4–2.
 
