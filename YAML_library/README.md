@@ -12,7 +12,7 @@ The folder you're standing in holds the two *ends* of that journey — the impor
 
 ## Practice files
 
-[Validate a file and see seven report styles](../01_STAR/01_Learn/reporting/report_styles.html#upload=1&style=audit) · [Supported formats and conversions](../01_STAR/01_Learn/reporting/reporting_formats.md) · [Files that pass and fail](../01_STAR/01_Learn/reporting/samples/README.md) · [All the links](../01_STAR/01_Learn/reporting/reporting_links.md)
+[Validate a file and see seven report styles](../01_STAR/01_Learn/reporting/report_styles.html#upload=1&style=audit) · [Supported formats and conversions](../01_STAR/01_Learn/reporting/reporting_formats.md) · [Files that pass and fail](../01_STAR/01_Learn/reporting/samples/README.md) · [Conversion links](../01_STAR/01_Learn/reporting/reporting_links.md#conversion) · [Validation links](../01_STAR/01_Learn/reporting/reporting_links.md#validation)
 
 **Single Winner STAR Voting** fills one seat. Write `STAR` for the method and `1` for the number of winners. The first line under `ballots` names the choices. Each line below it gives one voter’s scores in that same order. The vertical bar in `|-` keeps the rows on separate lines.
 
