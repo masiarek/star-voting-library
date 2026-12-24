@@ -59,6 +59,8 @@ Show this on screen at the end. It opens [STAR Voting, step by step](https://www
 
 <img src="img/star_playlist_qr.svg" alt="QR code that opens the STAR Voting, step by step playlist on YouTube" width="280">
 
+**If they want more.** [BetterVoting, step by step](../bettervoting_lessons.md) shows how to make a real poll, in four videos of about a minute and a half. [Choosing a voting method, step by step](../voting_method_lessons.md) compares STAR with other methods, in seven videos of 1 to 2 minutes, and ends with the case against STAR.
+
 ### What happens at minute 7
 
 The other four friends give Chocolate 12 stars, Vanilla 13 and Mint 8, and their runoff votes split 2–2.
