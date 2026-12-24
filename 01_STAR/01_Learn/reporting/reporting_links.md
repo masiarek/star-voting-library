@@ -2,7 +2,12 @@
 
 Find the page for the job: read a result, understand a number, convert a file or check one. For the story in order, start at [STAR Reporting](README.md).
 
-[Start here](#start-here) · [Read a result](#read-a-result) · [Understand the numbers](#understand-the-numbers) · [Choose a report](#choose-a-report) · [Get and convert files](#get-and-convert-files) · [Check a file](#check-a-file) · [Build or test software](#build-or-test-software)
+| Section | Use it to |
+|---|---|
+| [Reporting](#reporting) | Read a result, understand the numbers or choose a report |
+| [Conversion](#conversion) | Get a file, validate it and change its format |
+| [Validation](#validation) | Check a file before you count or convert it |
+| [Software](#software) | Build or test a program that counts elections |
 
 ## Start here
 
@@ -13,7 +18,9 @@ Find the page for the job: read a result, understand a number, convert a file or
 | Pick a file format and see what is missing | [STAR election files and reports](reporting_formats.md) |
 | Change some scores and watch the count | [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) |
 
-## Read a result
+## Reporting
+
+### Read a result
 
 | Page | What you get |
 |---|---|
@@ -26,7 +33,7 @@ Find the page for the job: read a result, understand a number, convert a file or
 | [Ann, Bob and Cal, full text report](../../02_Examples/cases/cases_tabulated/bv2187_qrw6wb_ann-bob-cal_tabulated.txt) | A complete report on three ballots (BV2187) |
 | [Five ballots, two winners](visual_replay.md) | An animated count of the same ballots by STAR and by RCV-IRV |
 
-## Understand the numbers
+### Understand the numbers
 
 | Page | The question it answers |
 |---|---|
@@ -42,7 +49,7 @@ Find the page for the job: read a result, understand a number, convert a file or
 | [Preference matrix and Condorcet check](reporting_LH/matrix.md) | Who wins each head-to-head matchup? |
 | [Six friends, methods compared](report_styles.html#case=six-friends&style=audit) | Would another voting method pick another winner? |
 
-## Choose a report
+### Choose a report
 
 | Page | What it covers |
 |---|---|
@@ -51,12 +58,15 @@ Find the page for the job: read a result, understand a number, convert a file or
 | [The Library’s text report](reporting_LH/README.md) | Scores, matrix, both rounds and the runoff arithmetic |
 | [Shorter and longer text reports](reporting_LH/options.md) | What `--full` and each option add or remove |
 
-## Get and convert files
+## Conversion
+
+**Validate first.** Open [Use your own ballots](report_styles.html#upload=1&style=audit), press **Validate**, and convert once the file passes. If it is rejected, see [Validation](#validation).
 
 Keep the original file. Turning scores into ranks loses information, and turning ranks into scores invents some.
 
 | Page | What you get |
 |---|---|
+| [Convert your own ballots](report_styles.html#upload=1&style=audit) | Election YAML, score CSV or rank CSV, after the file passes |
 | [Export from BetterVoting](https://docs.bettervoting.com/help/exporting_your_data.html) | How to download ballots as CSV or JSON |
 | [What the BetterVoting JSON contains](../../../07_Concepts/tabulation_engines/BV/bv_json_export_format.md) | Each field explained |
 | [From BetterVoting JSON to a Library file](../../../YAML_library/README.md#1_positive-the-bettervoting-import-pipeline) | The import steps, with an example |
@@ -67,12 +77,13 @@ Keep the original file. Turning scores into ranks loses information, and turning
 | [Strict and shared ranks](../../../07_Concepts/scores_and_ranks/strict_vs_weak_ranks.md) | Which ranked ballots allow ties |
 | [ABIF](../../../07_Concepts/scores_and_ranks/abif_format.md) | Another text format for ballots, compared with ours |
 
-## Check a file
+## Validation
 
-The **report gallery**, the **Lab and Room** and the **Library engine** each accept different files. Use the rules for the one you are using.
+Check a file before you count or [convert](#conversion) it. The **report gallery**, the **Lab and Room** and the **Library engine** each accept different files. Use the rules for the one you are using.
 
 | Page | Applies to |
 |---|---|
+| [Validate your own ballots](report_styles.html#upload=1&style=audit) | Report gallery. Practice files only. |
 | [What the gallery accepts](reporting_formats.md#import-checks) | Report gallery |
 | [Sample files that pass and fail](samples/README.md) | Report gallery. Each sample lists the expected result. |
 | [Practice file rules](../../../YAML_library/README.md#practice-files) | Lab and Room |
@@ -82,7 +93,9 @@ The **report gallery**, the **Lab and Room** and the **Library engine** each acc
 | [YAML template](../../../YAML_library/YAML_authoring_template.md) | Writing a Library file by hand |
 | [Eight lines of CSV, eight questions](../../../YAML_library/csv_ambiguity.md) | Any CSV. Shows why numbers alone are not enough. |
 
-## Build or test software
+## Software
+
+Build or test a program that counts elections.
 
 | Page | What it is for |
 |---|---|
