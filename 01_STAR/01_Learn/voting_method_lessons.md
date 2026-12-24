@@ -55,7 +55,7 @@ Vanilla also wins when you ask everyone "Chocolate or Vanilla?", 5–4. First ch
 
 So an accurate winner represents as many voters as possible, as well as possible. That is close to how the [2023 study](reference/wolk_quinn_ogren_2023.md) describes an ideal winner.
 
-**The two answers can disagree.** Sometimes the choice with the most stars is not the one more voters prefer. Fair people disagree about who should win then.
+**The two answers can disagree.** Sometimes the choice with the most stars is not the one more voters prefer. Fair people disagree about who should win then. Try it with [The Black Curtain](../../method_comparisons/black_curtain/README.md). In its first election all five voters give B 8 out of 9, but three of them like C a little more. STAR picks C, and simply adding the scores picks B. Who should win?
 
 **Question to discuss.** Which matters more to you, the total stars or the one-on-one vote?
 
@@ -180,5 +180,7 @@ We still like STAR because we think it does well on all five questions. It isn't
 ---
 
 The friends and their ballots are made up.
+
+**Teaching with these lessons?** [The approach, topics and full video scripts](voting_method_scripts.md)
 
 *Up: [STAR concept pages](README.md) · [Welcome to STAR Voting](STAR_start_here.md) · [STAR Voting, step by step](video_lessons.md)*
