@@ -49,11 +49,13 @@ function yamlGrid(text) {
 }
 
 /** @typedef {number|"BLANK"|"ABSTAIN"|"RACE_ABSTAIN"} Mark */
-/** @param {string} text @param {string} filename @param {"room"|"lab"} target */
+/** @param {string} text @param {string} filename @param {"room"|"lab"|"report"} target */
 export function parsePractice(text, filename, target) {
-  check(target === "room" || target === "lab", "Choose the Lab or Room.");
+  check(["room","lab","report"].includes(target), "Choose the Lab, Room or report gallery.");
   const room = target === "room";
-  const limit = room ? 50 : 100;
+  const report = target === "report";
+  const limit = report ? 1000 : room ? 50 : 100;
+  const maxChoices = report ? 20 : 5;
   check(new TextEncoder().encode(text).length <= maxBytes, "Choose a file up to 32 KB.");
   const yaml = /\.ya?ml$/i.test(filename);
   check(yaml || /\.csv$/i.test(filename), "Choose a .yaml, .yml or .csv file.");
@@ -65,18 +67,20 @@ export function parsePractice(text, filename, target) {
     throw new Error("Check the commas and quotation marks in the score table.");
   }
   const choices = records.shift();
-  check(choices && choices.length >= 2 && choices.length <= 5 && records.length,
-    "Start with 2–5 choice names and include at least one ballot. Reports and totals cannot be imported.");
+  check(choices && choices.length >= 2 && choices.length <= maxChoices && records.length,
+    "Start with 2–"+maxChoices+" choice names and include at least one ballot. Reports and totals cannot be imported.");
   for (const [i, name] of choices.entries()) {
     check(name && name.length <= 32 && /^[\p{L}\p{N}]/u.test(name) &&
       !/[\p{C}\p{Zl}\p{Zp}@<>]/u.test(name) && !/^(?:count|weight|voter[ _-]?id|email)$/i.test(name),
       "Column " + (i+1) + " needs a choice name of 1–32 characters. Leave out IDs and weights.");
-    check(room || /^[a-zA-Z0-9_-]+$/.test(name),
+    check(!report || !/^[0-5]$/.test(name), "Add candidate names above the scores.");
+    check(room || report || /^[a-zA-Z0-9_-]+$/.test(name),
       "For Lab columns use short names with letters A–Z, numbers, underscores or hyphens.");
   }
   check(new Set(choices.map(s => s.normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim())).size === choices.length,
     "Give each choice a different name in the first row.");
   if (draw) {
+    check(!report, "This file specifies a draw. Use the Library engine to apply the recorded order.");
     check(draw.length === choices.length && choices.every(s => draw.includes(s)),
       "The draw must list each choice exactly once.");
     check(!room, "This file specifies a draw. Open it in the Lab to keep that order. Each new Room makes its own draw.");
@@ -98,7 +102,7 @@ export function parsePractice(text, filename, target) {
       if (yaml && room && value === "-") return "BLANK";
       const cell = where + ", column " + (j+1) + ". ";
       if (yaml && value === "~" && !wholeRace) throw new Error(cell + "A whole-race abstention needs ~ in every column.");
-      if (yaml && !room && ["~","&","-"].includes(value)) throw new Error(cell + "Use the Room to review blanks or abstentions. The Lab needs explicit scores.");
+      if (yaml && !room && ["~","&","-"].includes(value)) throw new Error(cell + "Use the Room to review blanks or abstentions. Use explicit scores.");
       throw new Error(cell + "Enter a whole number from 0 to 5. An empty cell is ambiguous.");
     });
     check(wholeRace || scores.some(m => typeof m === "number"), where + " needs at least one numeric score.");

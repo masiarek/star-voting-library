@@ -129,6 +129,8 @@ Two independent counts that agree are worth more than one long report. If their 
 
 ## Before you share a result
 
+[Choose a file format and check the evidence](reporting_formats.md) · [Try these six ballots in the audit view](report_styles.html#case=six-friends&style=audit)
+
 - The winner is named first.
 - Stars and votes are never mixed up.
 - Every percentage says what it is out of.

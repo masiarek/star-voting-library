@@ -53,12 +53,52 @@ ul.notes{margin:6px 0 0;padding-left:20px}
 .favs{font-size:15px}
 svg text{fill:var(--ink)}svg .m{fill:var(--muted)}
 .all .card{margin-bottom:22px}
+summary{font-weight:650;color:var(--accent);cursor:pointer}
+#inputType,#showAs{display:block}#importBox{padding:12px 18px}#importBox:not([open]){display:inline-block;margin:0}
+#paste{box-sizing:border-box;display:block;width:100%;font:15px/1.45 ui-monospace,monospace;resize:vertical;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:.7em;border-radius:6px}
+#openFile{max-width:100%}#saveHint{white-space:pre-line;overflow-wrap:anywhere}
+.bar label{max-width:100%}.bar select{max-width:100%}
+#report:enabled,.primary{background:var(--accent);color:var(--card);font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+#out:focus{outline:none}#out table{max-width:100%}.methods td{text-align:left;white-space:normal}.methods td:last-child{min-width:210px}
+#diagnosis:empty{display:none}#out .card{overflow-x:auto}
+@media print{body,main,.card{background:white!important;color:black!important;padding:0;max-width:none}
+main>:not(#out),.fav,.rules,.steps nav,button{display:none!important}.steps .step{display:block}
+#out .card,.scroll{overflow:visible;border:0}.card{break-after:page}.card:last-child{break-after:auto}
+table,svg{break-inside:avoid}th,td{font-size:9pt;white-space:normal;overflow-wrap:anywhere}
+#out table{width:100%}#out .methods td:last-child{min-width:0}*{print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <main>
 <h1>STAR report styles</h1>
-<p class="lede">One election, seven ways to report it. Pick an election and flip through the styles with <b>Next report</b>. Mark the ones you like with ☆ for the situations they suit. Every number comes from the STAR Voting Library engine's <code>--json</code> result. The ballots are recounted on this page as a check. Each report names the winner first and says whether the result is final, so far, or an example. A design proposal for <a href="https://github.com/masiarek/star-voting-library/issues/18">issue #18</a>.</p>
+<p class="lede">Choose an election and see the same count seven ways. Try a picture for a meeting or the audit report to check every pair. <a href="reporting_formats.html">Formats, examples and limits</a></p>
+<details id="importBox" class="card">
+  <summary>Use your own ballots</summary>
+  <p>Practice only. Your file stays in this tab. Use anonymous examples. The preview stops at an unresolved tie.</p>
+  <div class="bar">
+    <label>Input format <select id="inputType"></select></label>
+    <label>Show as <select id="showAs"></select></label>
+    <label for="openFile">Open file</label><input id="openFile" type="file">
+  </div>
+  <p class="meta" id="help"></p>
+  <label for="paste">Or paste the file contents</label>
+  <textarea id="paste" rows="5" autocomplete="off" spellcheck="false" placeholder="Paste a complete file here"></textarea>
+  <div class="bar"><button id="check" class="primary">1 · Validate</button>
+  <button id="report" disabled>2 · Show report</button><button id="reset">Clear my data</button>
+  <a href="samples/ann-bob-cal.csv" download>Sample CSV</a>
+  <a href="../../02_Examples/cases/bv2187_qrw6wb_ann-bob-cal.yaml" download>Sample YAML</a></div>
+  <p id="diagnosis" role="alert"></p>
+  <div id="conversion" hidden>
+    <label>Convert counted rows to <select id="target">
+      <option value="yaml">Election YAML</option><option value="scores">Score CSV</option>
+      <option value="ranks">Rank CSV</option><option value="notes">Conversion notes · TXT</option>
+    </select></label>
+    <button id="convert">Download ballots</button>
+    <p class="meta">Includes individual ballots. Ranks retain ties and lose score gaps. Download the conversion notes with them.</p>
+    <p id="convertError" class="bad" role="alert"></p>
+  </div>
+</details>
 
 <div class="bar">
   <label for="case">Election</label> <select id="case"></select>
@@ -67,7 +107,29 @@ svg text{fill:var(--ink)}svg .m{fill:var(--muted)}
   <label><input type="checkbox" id="all"> Show all styles</label>
 </div>
 <div class="tabs" id="tabs" role="toolbar" aria-label="Report style"></div>
-<div id="out"></div>
+<div class="bar" id="saveBar">
+  <label for="saveKind">Save as</label>
+  <select id="saveKind">
+    <option value="pdf">Current view · Print / PDF</option>
+    <option value="text">Text record · TXT</option>
+    <optgroup label="Aggregate reports">
+      <option value="candidates">Scores and runoff · CSV</option>
+      <option value="pairs">All pairs · CSV</option>
+      <option value="comparisons">Compare methods · CSV</option>
+      <option value="json">Report · JSON</option><option value="yaml">Report · YAML</option>
+      <option value="xml">Report · XML</option><option value="engine">Original engine result · JSON</option>
+    </optgroup>
+    <optgroup label="Individual ballots · share with care">
+      <option value="scores">Score rows · CSV</option>
+      <option value="source">Input election · YAML</option>
+      <option value="ranks">Derived ranks · CSV</option>
+      <option value="notes">Rank conversion notes · TXT</option>
+    </optgroup>
+  </select>
+  <button id="save" class="primary">Print / PDF</button>
+  <span id="saveHint" class="meta" role="status"></span>
+</div>
+<div id="out" tabindex="-1"></div>
 
 <div class="card">
   <h2>Sizes: what changes with the number of candidates and voters</h2>
@@ -82,9 +144,11 @@ svg text{fill:var(--ink)}svg .m{fill:var(--muted)}
   <div id="favlist" class="meta">None yet. Press ☆ on a style you like.</div>
   <p style="margin-top:10px"><button id="copyfav">Copy my picks</button> <span id="copied" class="meta"></span></p>
 </div>
-<p class="meta">Data: <a href="report_styles_data.js">report_styles_data.js</a>, written by <code>build_report_gallery.py</code> from each case's YAML and the engine's <code>--json</code> result. The score breakdown (how many 5s, 4s … each candidate got) is not in the result contract yet. This page derives it from the ballots.</p>
+<p class="meta">Built-in results come from the Library engine. Practice uploads use a local preview that stops on ties. Score distributions, medians and comparisons are derived from the ballots. <a href="reporting_formats.html">Reporting guide</a> · <a href="https://github.com/masiarek/star-voting-library/issues/18">Design discussion</a></p>
 </main>
 <script src="report_styles_data.js"></script>
+<script src="report-parser.js"></script>
+<script src="report_tools.js"></script>
 <script>
 "use strict";
 const DATA = window.STAR_GALLERY.cases;
@@ -157,11 +221,12 @@ function analyse(c) {
   else { names.forEach(n => colorOf[n] = OTHER); fins.slice().sort((a, b) => names.indexOf(a) - names.indexOf(b)).forEach((f, i) => colorOf[f] = COVE[i]); }
   return {c, r, names, totals, order, winner, loser, fins, pref, run, cast, dist, blankBallots, noStars,
           totalsOk, runoffOk, pw, condorcet, nC, nV, cb: candBand(nC), vb: voterBand(nV), colorOf,
-          leaderLost: order[0] !== winner, title: c.short, status: c.status.text, open: c.status.kind === "open"};
+          leaderLost: totals[order[0]] > totals[winner], title: c.short, status: c.status.text, open: c.status.kind === "open"};
 }
 
 function story(A) {
   const lead = A.order[0];
+  if (A.totals[A.order[0]] === A.totals[A.order[1]]) return A.winner + (A.open ? " leads the runoff after a tie on stars" : " wins the runoff after a tie on stars");
   if (A.nC === 2) return A.open ? `${A.winner} leads ${A.loser} head-to-head so far` : `${A.winner} beats ${A.loser} head-to-head`;
   if (A.leaderLost) return `${A.winner} ${A.open ? "leads the runoff so far" : "wins the runoff"}, though ${lead} ${A.open ? "has" : "had"} the most stars`;
   return A.open ? `${A.winner} leads both rounds so far` : `${A.winner} wins, leading both rounds`;
@@ -197,7 +262,7 @@ function insights(A) {
   if (A.run.equal_support) out.push(`${fmt(A.run.equal_support)} ${plural(A.run.equal_support, "ballot")} scored the two finalists equally${A.blankBallots ? `, including ${fmt(A.blankBallots)} left blank in this race` : ""}. Their stars count in the scoring round, but they add to neither side of the runoff.`);
   if (A.condorcet === A.winner) out.push(`${A.winner} also beats every rival one-on-one (the Condorcet winner).`);
   else if (A.condorcet) out.push(`${A.condorcet} beats every rival one-on-one but ${A.order.indexOf(A.condorcet) > 1 ? "missed the runoff" : "lost"}. That is the Condorcet winner, a different test from STAR's.`);
-  else out.push("No candidate beats every rival one-on-one. The head-to-head results form a cycle.");
+  else out.push("No candidate beats every rival one-on-one. Check for a tied comparison or a cycle.");
   const w = A.pref[A.winner], l = A.pref[A.loser];
   if (w - l <= 1 || (A.run.decided_voters && (w - l) / A.run.decided_voters < .05)) out.push(`The runoff is close: ${fmt(w)} to ${fmt(l)}.`);
   return out;
@@ -299,6 +364,19 @@ function matrix(A) {
   return `<p class="meta">${heat ? "Heatmap: each cell is the row candidate's margin over the column candidate (green = wins)." : "Each cell: voters preferring the row candidate – voters preferring the column candidate."}</p><div class="scroll"><table><thead><tr><th></th>${names.map(b => `<th>${esc(b)}</th>`).join("")}</tr></thead><tbody>${names.map(a => `<tr><th>${sw(A, a)}${esc(a)}</th>${names.map(b => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
+function evidence(A) {
+  const s=ReportTools.summary(A), total=A.cast, d=A.run.decided_voters;
+  const methods=s.comparisons.map(row=>`<tr><td>${esc(row.method)}</td><td>${esc(row.leaders)}</td><td>${esc(row.assumption)}</td></tr>`).join("");
+  const pairs=s.pairs.map(row=>`<tr><td>${esc(row.first)}</td><td>${esc(row.second)}</td><td>${row.prefer_first}</td><td>${row.prefer_second}</td><td>${row.equal_support}</td><td>${row.margin}</td></tr>`).join("");
+  return `<h3>Which percentage?</h3><p>${esc(A.winner)} received ${A.pref[A.winner]} of ${total} ballots (${pct(A.pref[A.winner],total)}%) and ${d ? A.pref[A.winner]+" of "+d+" preference votes ("+pct(A.pref[A.winner],d)+"%)" : "no preference votes. The share between finalists is undefined"}. Equal Support stays in the first denominator only.</p>
+    <h3>Comparisons · estimates from these scores</h3>
+    <p class="meta">Columns in order · ${esc(A.names.join(", "))}. A slash separates tied leaders. Assumptions can change the outcome. <a href="reporting_formats.html#scores-ranks-and-new-assumptions">How scores become ranks</a></p>
+    <div class="scroll"><table class="methods"><thead><tr><th>Method</th><th>Leader(s)</th><th>Rule</th></tr></thead><tbody>${methods}</tbody></table></div>
+    <details><summary>All ${s.pairs.length} head-to-head comparisons</summary>
+    <p class="meta">Margin = first minus second. Equal Support adds to neither side.</p>
+    <div class="scroll"><table><thead><tr><th>First</th><th>Second</th><th>Prefer first</th><th>Prefer second</th><th>Equal Support</th><th>Margin</th></tr></thead><tbody>${pairs}</tbody></table></div></details>`;
+}
+
 const RENDER = {
   headline(A) {
     const lead = A.order[0];
@@ -332,23 +410,26 @@ const RENDER = {
   },
   audit(A) {
     const r = A.r, run = A.run;
-    const distRows = A.order.map(n => { const d = A.dist[n]; return `<tr><td>${sw(A, n)}${esc(n)}</td>${[5,4,3,2,1,0].map(k => `<td>${fmt(d[k])}</td>`).join("")}<td>${fmt(d.blank)}</td><td><b>${fmt(A.totals[n])}</b></td><td>${(A.totals[n] / A.cast).toFixed(2)}</td></tr>`; }).join("");
+    const stats = ReportTools.summary(A).candidates;
+    const distRows = A.order.map((n,i) => { const d = A.dist[n]; return `<tr><td>${sw(A, n)}${esc(n)}</td>${[5,4,3,2,1,0].map(k => `<td>${fmt(d[k])}</td>`).join("")}<td>${fmt(d.blank)}</td><td><b>${fmt(A.totals[n])}</b></td><td>${(A.totals[n] / A.cast).toFixed(2)}</td><td>${stats[i].median}</td></tr>`; }).join("");
     const lead = A.order[0];
     return `<h3>Result</h3><table><tr><td>${A.open ? "Leading so far" : "Winner"}</td><td><b>${esc(A.winner)}</b></td></tr><tr><td>Status</td><td>${esc(A.status)}</td></tr></table>
-    <h3>Inputs</h3><table><tr><td>Ballots cast</td><td>${fmt(A.cast)}</td></tr><tr><td>Left blank in this race</td><td>${fmt(A.blankBallots)}</td></tr><tr><td>Gave no stars to anyone (blank or all 0)</td><td>${fmt(A.noStars)}</td></tr><tr><td>Candidates</td><td>${A.nC}</td></tr><tr><td>Source</td><td>${A.c.derived ? "derived from BV2299 (not stored)" : `<a href="https://github.com/masiarek/star-voting-library/blob/master/${esc(A.c.source)}">${esc(A.c.source.split("/").pop())}</a>`}</td></tr><tr><td>Engine</td><td>${esc(r.engine.name)} · starvote ${esc(r.engine.starvote_version)}</td></tr>${r.source.sha256 ? `<tr><td>File SHA-256</td><td><code>${esc(r.source.sha256.slice(0, 16))}…</code></td></tr>` : ""}</table>
-    <h3>Scoring round: score distribution</h3><div class="scroll"><table><thead><tr><th>Candidate</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th><th>Blank</th><th>Stars</th><th>Average</th></tr></thead><tbody>${distRows}</tbody></table></div>
+    <h3>Inputs</h3><table><tr><td>Ballots cast</td><td>${fmt(A.cast)}</td></tr><tr><td>Left blank in this race</td><td>${fmt(A.blankBallots)}</td></tr><tr><td>Gave no stars to anyone (blank or all 0)</td><td>${fmt(A.noStars)}</td></tr><tr><td>Candidates</td><td>${A.nC}</td></tr><tr><td>Source</td><td>${A.c.local ? esc(A.c.source) : A.c.derived ? "derived from BV2299 (not stored)" : `<a href="https://github.com/masiarek/star-voting-library/blob/master/${esc(A.c.source)}">${esc(A.c.source.split("/").pop())}</a>`}</td></tr><tr><td>Engine</td><td>${A.c.local ? "Browser practice preview" : esc(r.engine.name)+" · starvote "+esc(r.engine.starvote_version)}</td></tr>${r.source?.sha256 ? `<tr><td>File SHA-256</td><td><code>${esc(r.source.sha256.slice(0, 16))}…</code></td></tr>` : ""}</table>
+    <h3>Scoring round: score distribution</h3><div class="scroll"><table><thead><tr><th>Candidate</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th><th>Blank</th><th>Stars</th><th>Average</th><th>Median</th></tr></thead><tbody>${distRows}</tbody></table></div>
     <p>Finalists: <b>${esc(A.fins.join(" and "))}</b>.</p>
     <h3>Automatic runoff</h3><table><tr><td>Ballots cast</td><td>${fmt(run.ballots_cast)}</td></tr><tr><td>− Equal Support (no preference between finalists${A.noStars ? `, incl. ${fmt(A.noStars)} with no stars at all` : ""})</td><td>${fmt(run.equal_support)}</td></tr><tr><td>= Voters with a preference</td><td>${fmt(run.decided_voters)}</td></tr><tr><td>Majority of those</td><td>${fmt(run.majority)}</td></tr><tr><td>${sw(A, A.winner)}${esc(A.winner)}</td><td><b>${fmt(A.pref[A.winner])}</b> (${pct(A.pref[A.winner], run.decided_voters)}%)</td></tr><tr><td>${sw(A, A.loser)}${esc(A.loser)}</td><td>${fmt(A.pref[A.loser])} (${pct(A.pref[A.loser], run.decided_voters)}%)</td></tr></table>${run.tied ? `<p class="bad">The runoff is tied; see the tiebreak in the engine report.</p>` : ""}
     <h3>Head-to-head</h3>${matrix(A)}
-    <h3>Three tests</h3><table><tr><td>STAR winner${A.open ? " so far" : ""}</td><td>${esc(A.winner)}</td></tr><tr><td>Most stars</td><td>${esc(lead)}</td></tr><tr><td>Beats every rival one-on-one</td><td>${A.condorcet ? esc(A.condorcet) : "nobody (a cycle)"}</td></tr></table>
-    <h3>Checks</h3><p>${A.totalsOk ? '<span class="ok">✓</span> Star totals recounted from the ballots match the engine.' : '<span class="bad">✗ Star totals recounted from the ballots differ from the engine.</span>'}<br>${A.runoffOk ? '<span class="ok">✓</span> Runoff counts recounted from the ballots match the engine.' : '<span class="bad">✗ Runoff counts recounted from the ballots differ from the engine.</span>'}</p>`;
+    <h3>Three tests</h3><table><tr><td>STAR winner${A.open ? " so far" : ""}</td><td>${esc(A.winner)}</td></tr><tr><td>Most stars</td><td>${esc(lead)}</td></tr><tr><td>Beats every rival one-on-one</td><td>${A.condorcet ? esc(A.condorcet) : "no outright head-to-head winner"}</td></tr></table>
+    ${evidence(A)}
+    <h3>Checks</h3><p>${A.totalsOk ? '<span class="ok">✓</span> Star totals recounted from the ballots match the displayed result.' : '<span class="bad">✗ Star totals recounted from the ballots differ from the engine.</span>'}<br>${A.runoffOk ? '<span class="ok">✓</span> Runoff counts recounted from the ballots match the displayed result.' : '<span class="bad">✗ Runoff counts recounted from the ballots differ from the engine.</span>'}</p>`;
   },
   story(A) {
     const lead = A.order[0], second = A.order[1], third = A.order[2];
     const w = A.pref[A.winner], l = A.pref[A.loser], e = A.run.equal_support;
     const p = [];
     p.push(`${A.winner} ${A.open ? `is ahead of ${A.loser} so far, ${runoffPhrase(A)},` : `won, beating ${A.loser} ${runoffPhrase(A)}`} in the automatic runoff.${A.open ? " Voting was still open when these ballots were counted, so this could change." : ""} ${fmt(A.cast)} ${plural(A.cast, "voter")} scored ${A.nC} candidates from zero to five stars.`);
-    if (A.nC > 2) p.push(`${lead} collected the most stars, ${fmt(A.totals[lead])}, ahead of ${second} with ${fmt(A.totals[second])}${third ? ` and ${third} with ${fmt(A.totals[third])}` : ""}${A.nC > 3 ? `. The other ${A.nC - 3} trailed` : ""}. The top two, ${A.fins[0]} and ${A.fins[1]}, went on to the automatic runoff.`);
+    if (A.totals[lead] === A.totals[second]) p.push(`${lead} and ${second} tied at ${A.totals[lead]} stars each. Both advanced.`);
+    else if (A.nC > 2) p.push(`${lead} collected the most stars, ${fmt(A.totals[lead])}, ahead of ${second} with ${fmt(A.totals[second])}${third ? ` and ${third} with ${fmt(A.totals[third])}` : ""}${A.nC > 3 ? `. The other ${A.nC - 3} trailed` : ""}. The top two, ${A.fins[0]} and ${A.fins[1]}, went on to the automatic runoff.`);
     else p.push(`With only two candidates, both went straight to the runoff. ${lead} had more stars, ${fmt(A.totals[lead])} to ${fmt(A.totals[second])}.`);
     p.push(`In the runoff every ballot counted once, for whichever finalist it scored higher. ${fmt(w)} ${plural(w, "voter")} preferred ${A.winner} and ${fmt(l)} preferred ${A.loser}${e ? `. Another ${fmt(e)} gave the two the same score and so backed neither` : ""}.${A.vb ? ` That gives ${A.winner} ${pct(w, A.run.decided_voters)}% of the voters who had a preference.` : ""}`);
     if (A.leaderLost) p.push(`This is what the runoff is for. ${lead} had the most stars, but more voters liked ${A.winner} better when the choice came down to these two.`);
@@ -368,7 +449,7 @@ const RENDER = {
       `Finalists: ${A.fins.join(", ")}`,
       `Automatic runoff: ${A.winner} ${fmt(A.pref[A.winner])} · ${A.loser} ${fmt(A.pref[A.loser])} · Equal Support ${fmt(run.equal_support)}`,
       `  ${fmt(d)} voters had a preference; majority ${fmt(run.majority)}. ${A.winner} ${pct(A.pref[A.winner], d)}%.`,
-      `Source: ${A.c.derived ? "derived from BV2299 without Mint" : A.c.source} · ${A.r.engine.name} (starvote ${A.r.engine.starvote_version})`,
+      A.c.local ? `Source: ${A.c.source} · ${A.c.why}` : `Source: ${A.c.derived ? "derived from BV2299 without Mint" : A.c.source} · ${A.r.engine.name} (starvote ${A.r.engine.starvote_version})`,
     ];
     return `<pre id="textrec">${esc(lines.join("\n"))}</pre><button data-copy="textrec">Copy text</button>`;
   },
@@ -394,8 +475,10 @@ function draw() {
   out.className = state.all ? "all" : "";
   out.innerHTML = `<p class="meta">${esc(c.title)}: ${esc(c.why)}${c.page ? ` <a href="${esc(c.page)}">Case page</a>.` : ""}</p>` +
     (state.all ? STYLES.map(s => renderStyle(A, s)).join("") : renderStyle(A, STYLES.find(s => s.id === state.style)));
+  el("showAs").value=state.style;
+  showDownload(A);
   drawGrid(A); drawFavs();
-  history.replaceState(null, "", `#case=${c.id}&style=${state.all ? "all" : state.style}`);
+  history.replaceState(null, "", c.local ? "#practice" : `#case=${c.id}&style=${state.all ? "all" : state.style}`);
 }
 function drawGrid(A) {
   const cells = {};
@@ -434,9 +517,134 @@ document.getElementById("prev").onclick = () => move(-1);
 document.getElementById("case").onchange = e => { state.caseId = e.target.value; draw(); };
 document.getElementById("all").onchange = e => { state.all = e.target.checked; draw(); };
 document.getElementById("copyfav").onclick = () => { navigator.clipboard?.writeText(favText()); document.getElementById("copied").textContent = "Copied. Paste it into issue #18 or a message."; };
+// File changes invalidate both the checked data and the previous practice result.
+const el = id => document.getElementById(id);
+const inputHelp = {
+  yaml:"Library YAML with voting_method: STAR, num_winners: 1 and a literal ballots block.",
+  scores:"Names on row 1. One complete ballot per row, in that order.",
+  bv:"One STAR race with Election and Ballots. Up to 2 MiB. Identifiers stay out of reports.",
+  bvcsv:"Confirm that this is one STAR race. The first columns must be ballot_id and voter_group. CSV cannot prove its voting method.",
+  library:"A Library _tabulated.txt with the original YAML before TABULATION RESULTS.",
+  lab:"A Lab live report with Tabulating … ballots and a complete score table.",
+  ranks:"Model only. Use consecutive ranks starting at 1, ties allowed. Each row maps its best group to 5, last to 0, with even spacing and halves rounded up. This creates new scores."
+};
+el("inputType").innerHTML = Object.entries(ReportTools.formats).map(([k,[name]]) => `<option value="${k}">${name}</option>`).join("");
+el("showAs").innerHTML = STYLES.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+let checked, revision=0;
+function invalidate() {
+  revision++;
+  checked=null;
+  el("conversion").hidden=true;
+  el("convertError").textContent="";
+  el("report").disabled=true;
+  el("diagnosis").textContent="";
+  const type=el("inputType").value;
+  el("help").textContent=inputHelp[type]+" 2–20 choices, 1–1,000 rows. Complete 0–5 scores unless using ranks. 32 KiB for text and score grids.";
+  el("openFile").accept=({yaml:".yaml,.yml",bv:".json",lab:".txt",library:".txt"})[type] || ".csv";
+  if (state.caseId==="practice") {
+    state.caseId=DATA[0].id;
+    draw();
+  }
+  el("case").querySelector('[value="practice"]')?.remove();
+  if (DATA.at(-1).local) DATA.pop();
+}
+el("inputType").onchange=invalidate;
+el("paste").oninput=()=>{el("openFile").value=""; invalidate();};
+el("openFile").onchange=()=>{el("paste").value=""; invalidate();};
+el("reset").onclick=()=>{el("paste").value=""; el("openFile").value=""; invalidate(); draw();};
+function message(status,error=false) {
+  el("diagnosis").className=error ? "bad" : "ok";
+  el("diagnosis").textContent=status;
+}
+el("check").onclick=async () => {
+  invalidate();
+  const version=revision, file=el("openFile").files[0], type=el("inputType").value;
+  try {
+    if (file && file.size > (type==="bv" ? 2097152 : 32768)) throw new Error(type==="bv" ? "Choose JSON up to 2 MiB." : "Choose a file up to 32 KiB.");
+    const raw=file ? new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()) : el("paste").value;
+    if (version!==revision) return;
+    checked=ReportTools.validate(raw,type,file?.name);
+    message("Valid · "+checked.names.length+" choices · "+checked.received+" received · "+checked.rows.length+" counted. "+checked.note);
+    el("report").disabled=false;
+    el("conversion").hidden=false;
+  } catch (e) {
+    if (version===revision) message("Validation failed. "+(e instanceof TypeError ? "Use a readable UTF-8 file." : e.message)+" No practice report created.",true);
+  }
+};
+el("convert").onclick=()=>{
+  if (!checked) return;
+  el("convertError").textContent="";
+  try {
+    const [suffix,data]=ReportTools.convert(checked,el("target").value);
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));
+    a.download="practice-"+suffix;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  } catch(e) { el("convertError").textContent=e.message; }
+};
+el("report").onclick=()=>{
+  if (!checked) return;
+  const c=ReportTools.preview(checked);
+  if (c.stop) {
+    message("Valid input. "+c.stop+" Star totals · "+c.scoring.map(s=>s.candidate+" "+s.value).join(", "),true);
+    return;
+  }
+  if (DATA.at(-1).local) DATA.pop();
+  DATA.push(c);
+  if (!el("case").querySelector('[value="practice"]')) el("case").add(new Option(c.short,c.id));
+  state.caseId=c.id;
+  state.style=el("showAs").value;
+  state.all=el("all").checked=false;
+  el("importBox").open=false;
+  draw();
+  el("out").focus();
+};
+function showDownload(A) {
+  const select=el("saveKind");
+  const complete=!A.names.some(n=>A.dist[n].blank);
+  for (const option of select.options) {
+    option.disabled = (option.value==="engine" && A.c.local) ||
+      (option.value==="source" && (!A.c.source || A.c.local)) ||
+      (["ranks","notes","scores"].includes(option.value) && !complete);
+  }
+  if (select.selectedOptions[0].disabled) select.value="json";
+  select.onchange=()=>{
+    const k=select.value;
+    el("save").textContent=k==="pdf" ? "Print / PDF" : "Download";
+    el("saveHint").className="meta";
+    el("saveHint").textContent= k==="ranks" || k==="notes" ? ReportTools.rankExport(A.c).report :
+      k==="scores" || k==="source" ? "Contains individual ballots. Share only with permission." :
+      k==="engine" ? "Unchanged Library result, separate from the gallery summary." :
+      k==="pdf" ? "Print the selected view or save it as a PDF." : "";
+  };
+  select.onchange();
+  el("save").onclick=()=>{
+    const k=select.value;
+    try {
+      if (k==="pdf") { window.print(); return; }
+      const a=document.createElement("a");
+      if (k==="source") {
+        a.href="../../../"+A.c.source;
+        a.download=A.c.source.split("/").pop();
+      } else {
+        const [suffix,data]= k==="text" ? ["record.txt",new DOMParser().parseFromString(RENDER.text(A),"text/html").querySelector("pre").textContent] : ReportTools.download(A,k);
+        const ext=suffix.split(".").pop();
+        const mime={csv:"text/csv",json:"application/json",yaml:"application/yaml",xml:"application/xml",txt:"text/plain"}[ext];
+        a.href=URL.createObjectURL(new Blob([data],{type:mime+";charset=utf-8"}));
+        a.download=A.c.id+"-"+suffix;
+        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      }
+      a.click();
+    } catch(e) { el("saveHint").className="bad"; el("saveHint").textContent=e.message; }
+  };
+}
+invalidate();
+
 const h = new URLSearchParams(location.hash.slice(1));
 if (DATA.some(c => c.id === h.get("case"))) state.caseId = h.get("case");
 if (h.get("style") === "all") state.all = true; else if (STYLES.some(s => s.id === h.get("style"))) state.style = h.get("style");
+if (h.has("upload") || location.hash==="#practice") el("importBox").open=true;
 document.getElementById("all").checked = state.all;
 draw();
 </script>

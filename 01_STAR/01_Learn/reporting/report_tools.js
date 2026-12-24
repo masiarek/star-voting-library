@@ -1,0 +1,299 @@
+// Local practice imports and derived reports. The versioned Library engine result
+// is always kept separate and can be exported unchanged for the built-in cases.
+const ReportTools = (() => {
+  "use strict";
+  const requireValue = (ok, message) => { if (!ok) throw new Error(message); };
+  const unique = items => new Set(items).size === items.length;
+  const text = s => typeof s === "string" && s.trim().length > 0;
+  const quote = x => '"' + String(x).replaceAll('"','""') + '"';
+  const csv = rows => rows.map(row => row.map(quote).join(",")).join("\r\n") + "\r\n";
+  const formats = {
+    yaml:["Library YAML",/\.ya?ml$/i], scores:["Score CSV",/\.csv$/i],
+    bv:["BetterVoting STAR JSON",/\.json$/i], bvcsv:["BetterVoting STAR CSV",/\.csv$/i],
+    library:["Library full text",/\.txt$/i], lab:["Lab live text",/\.txt$/i],
+    ranks:["Rank CSV · model stars",/\.csv$/i]
+  };
+
+  function betterVoting(input) {
+    let archive;
+    try { archive = JSON.parse(input); } catch { throw new Error("Invalid JSON. Check the quotes and commas."); }
+    const races = archive?.Election?.races, ballots = archive?.Ballots;
+    requireValue(Array.isArray(races) && races.length === 1 && Array.isArray(ballots),
+      "Select a BetterVoting archive containing Election, one race and Ballots. A result summary has no ballot rows.");
+    const race = races[0];
+    requireValue(race?.voting_method === "STAR" && race.num_winners === 1 && text(race.race_id),
+      "The race must be STAR with one winner and a race ID.");
+    const list = race.candidates;
+    requireValue(Array.isArray(list) && list.length >= 2 && list.length <= 20 &&
+      list.every(c => text(c?.candidate_id) && text(c.candidate_name)), "Check the candidate names and IDs. Use 2–20 candidates.");
+    const ids = list.map(c => c.candidate_id);
+    requireValue(unique(ids), "Duplicate candidate ID in election setup.");
+    requireValue(ballots.length > 0 && ballots.length <= 1000, "Use 1–1,000 ballots.");
+    const rows = ballots.map((b,i) => {
+      const where = "Ballot " + (i+1) + ". ";
+      const votes = b?.votes;
+      requireValue(Array.isArray(votes) && votes.length === 1 && votes[0]?.race_id === race.race_id,
+        where + "Expected one vote for the declared race.");
+      const marks = votes[0].scores;
+      requireValue(Array.isArray(marks) && marks.length === ids.length &&
+        marks.every(m => ids.includes(m?.candidate_id)) && unique(marks.map(m => m.candidate_id)),
+        where + "Include every candidate ID exactly once.");
+      const byId = new Map(marks.map(m => [m.candidate_id,m.score]));
+      return ids.map((id,j) => {
+        const n = byId.get(id);
+        requireValue(Number.isInteger(n) && n >= 0 && n <= 5, where + "Candidate " + (j+1) + " needs an integer from 0 to 5.");
+        return n;
+      });
+    });
+    // Drop the archive's identifiers, metadata and any recorded winner.
+    return csv([list.map(c => c.candidate_name), ...rows]);
+  }
+
+  function table(s) {
+    try { return StarFiles.parseCsv(s, {bom:true, trim:true}); }
+    catch { throw new Error("Check the number of columns, commas and quoted fields in the CSV."); }
+  }
+
+  function modelRanks(s) {
+    const [names,...rows] = table(s);
+    requireValue(names && names.length >= 2 && names.length <= 20 && rows.length && rows.length <= 1000,
+      "Start with 2–20 names and include 1–1,000 complete rank rows.");
+    let collisions = 0;
+    const grid = rows.map((row,i) => {
+      const where = "Rank row " + (i+1) + ". ";
+      requireValue(row.every(x => /^[1-9]\d*$/.test(x) && +x <= names.length),
+        where + "Rank every choice from 1 to the number of candidates.");
+      const tiers = [...new Set(row.map(Number))].sort((a,b) => a-b);
+      requireValue(tiers.length > 1 && tiers.every((v,j) => v === j+1),
+        where + "Use consecutive ranks from 1, with at least two different ranks.");
+      if (tiers.length > 6) collisions++;
+      return row.map(rank => Math.round(5 * (tiers.length - Number(rank)) / (tiers.length - 1)));
+    });
+    return {grid:csv([names,...grid]), note:"Modeled stars from dense ranks. Best group 5, last 0, equal spacing, halves rounded up. " +
+      collisions + " of " + rows.length + " rows merged distinct ranks. Original intensities are unknown."};
+  }
+
+  function validate(input, type, filename = "") {
+    requireValue(Object.hasOwn(formats,type), "Choose the source format.");
+    const [format,extension] = formats[type];
+    requireValue(!filename || extension.test(filename), "The file extension does not match " + format + ". Check your source selection.");
+    requireValue(!(type==="scores" && /(^|-)ranks\.csv$/i.test(filename)), "This is a rank export. Select Rank CSV to model scores.");
+    requireValue(text(input), "Choose a file or paste the complete ballot table.");
+    const bytes = new TextEncoder().encode(input).length;
+    requireValue(bytes <= (type === "bv" ? 2*1024*1024 : 32768), type === "bv" ? "Use a JSON file up to 2 MiB." : "Use a file up to 32 KiB.");
+    let grid = input.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"), note = "";
+    if (type === "library") {
+      const data = /^=+\nSOURCE FILE:[^\n]+\nTABULATED FILE:[^\n]+\n=+\n([\s\S]+?)\n=+\nTABULATION RESULTS\n=+\n/.exec(grid);
+      requireValue(data, "Use a Library full text report with the original YAML before TABULATION RESULTS.");
+      grid = data[1];
+      note = "Read the source YAML. The printed result was not used.";
+    } else if (type === "lab") {
+      const m = /^Tabulating (\d+) ballots?\.\n([\s\S]+?)\n\n\[Scoring round\]$/m.exec(grid);
+      requireValue(grid.startsWith("[Single Winner STAR Voting]\n") && m && m[2].split("\n").length === Number(m[1])+1,
+        "Use the Lab live text with the stated number of rows preceding [Scoring round].");
+      grid = m[2];
+      note = "Read only the Lab score rows. Custom tie settings do not transfer.";
+    } else if (type === "bv") grid = betterVoting(grid);
+    else if (type === "bvcsv") {
+      const rows = table(grid);
+      requireValue(rows[0]?.[0] === "ballot_id" && rows[0][1] === "voter_group" &&
+        !rows[0].some(n => n.includes("!!") || ["overvote_rank","has_duplicate_rank"].includes(n)),
+        "Expected one STAR race with ballot_id, voter_group, then candidate columns.");
+      grid = csv(rows.map(row => row.slice(2)));
+    } else if (type === "ranks") {
+      ({grid,note} = modelRanks(grid));
+    } else if (type === "scores") {
+      requireValue(!/^\s*"?ballot_id"?\s*,/i.test(grid), "Choose BetterVoting STAR CSV to remove metadata columns.");
+    }
+    const yaml = type === "yaml" || type === "library";
+    const {choices,rows} = StarFiles.parsePractice(grid, yaml ? "input.yaml" : "input.csv", "report");
+    const bv = type === "bv" || type === "bvcsv";
+    const flat = row => row.every(x => x === row[0]);
+    const counted = bv ? rows.filter(row => !flat(row)) : rows;
+    const excluded = rows.length - counted.length;
+    requireValue(counted.length, "All BetterVoting rows were flat. No ballots remain to count.");
+    if (bv) note = "BetterVoting practice rule. " + excluded + " flat rows set aside. No identifiers retained.";
+    else if (rows.some(flat)) note += " Complete equal-score rows retained under the Library rule.";
+    return {names:choices, rows:counted, received:rows.length, excluded, format, note:note.trim()};
+  }
+
+  // The practice preview stops before any tie rule. It never masquerades as
+  // the Library --json contract or silently applies candidate order.
+  function preview(data) {
+    const {names,rows,format,note,received,excluded} = data;
+    const n = rows.length;
+    const scoring = names.map((candidate,i) => ({candidate,value:rows.reduce((v,r) => v+r[i],0)}))
+      .sort((a,b) => b.value-a.value);
+    if (scoring[2]?.value === scoring[1].value) {
+      return {stop:"Tie at the finalist cutoff (" + scoring[1].value + " stars). No finalists selected. Check the election’s tiebreak rule.",scoring};
+    }
+    const prefer = Object.fromEntries(names.map((a,i) => [a,Object.fromEntries(names.flatMap((b,j) => {
+      if (i===j) return [];
+      const x = rows.filter(r => r[i]>r[j]).length, y = rows.filter(r => r[j]>r[i]).length;
+      return [[b,{for:x,against:y,equal_support:n-x-y}]];
+    }))]));
+    const [a,b] = scoring.slice(0,2).map(s => s.candidate), pair = prefer[a][b];
+    const votes = [pair.for,pair.against], d = votes[0]+votes[1];
+    if (pair.for === pair.against) {
+      return {stop:"Runoff tied. " + a + " " + pair.for + "–" + pair.against + " " + b +
+        ". Equal Support " + pair.equal_support + ". " + (d ? "" : "No preference votes. Finalist percentages are undefined. ") +
+        "No winner selected. Check the election’s tiebreak rule.",scoring};
+    }
+    const groups = new Map();
+    for (const row of rows) {
+      const key = row.join(",");
+      if (!groups.has(key)) groups.set(key,[0,row.map(String)]);
+      groups.get(key)[0]++;
+    }
+    const winner = pair.for > pair.against ? a : b;
+    const runoff = {finalists:[a,b].map((candidate,i) => ({candidate,preferred_by:votes[i]})),
+      equal_support:pair.equal_support,decided_voters:d,ballots_cast:n,majority:Math.floor(d/2)+1,tied:false};
+    return {id:"practice", local:true, names, groups:[...groups.values()].sort((x,y) => y[0]-x[0]),
+      originalRows:rows, received,excluded, short:"My practice ballots", title:format, source:format,
+      why:note || "Single-winner preview from complete score rows.", status:{kind:"example",text:"Practice · local preview"},
+      result:{election:{ballots_cast:n},rounds:{scoring,finalists:[a,b],runoff},result:{winners:[winner]},
+        pairwise:{prefer},tiebreaks:[]}};
+  }
+
+  const scores = c => c.originalRows || c.groups.flatMap(([n,row]) => Array.from({length:n},() => row.map(Number)));
+  // Conversion runs independently of winner selection, including on valid ties.
+  function convert(checked,kind) {
+    const {names,rows,note,format}=checked;
+    if (kind==="ranks" || kind==="notes") {
+      const result=rankExport({names,originalRows:rows,title:format,why:note,status:{text:"Practice · derived from validated rows"}});
+      return kind==="ranks" ? ["ranks.csv",csv([names,...result.ranks])] : ["conversion.txt",result.report];
+    }
+    requireValue(kind==="yaml" || kind==="scores","Select a ballot format.");
+    const yaml=kind==="yaml";
+    if (yaml) requireValue(names.every(n => !/[#,"\\]/.test(n) && n===n.trim()),
+      "Some names contain separators or quotes. Use score CSV to keep the names intact.");
+    const output=yaml ? "# "+format+". "+note+"\nvoting_method: STAR\nnum_winners: 1\nballots: |-\n"+
+      [names,...rows].map(r=>"  "+r.join(",")).join("\n")+"\n" : csv([names,...rows]);
+    const parsed=validate(output,yaml ? "yaml" : "scores");
+    requireValue(JSON.stringify(parsed.names)===JSON.stringify(names) && JSON.stringify(parsed.rows)===JSON.stringify(rows),
+      "The conversion changed a name or mark. No file created.");
+    return [yaml ? "election.yaml" : "scores.csv", output];
+  }
+  const dense = row => {
+    const levels = [...new Set(row)].sort((a,b) => b-a);
+    return row.map(n => levels.indexOf(n)+1);
+  };
+  function rankExport(c) {
+    const rows = scores(c);
+    requireValue(rows.every(row => row.every(Number.isInteger)), "Rank export needs explicit scores, including zeros. Review missing marks first.");
+    const ranks = rows.map(dense);
+    const tied = ranks.filter(row => !unique(row)).length;
+    const shared = ranks.filter(row => row.filter(n => n===1).length>1).length;
+    const report = ["Derived ranks · " + c.title, c.status.text, c.why,
+      "Columns in order · " + c.names.join(", "), rows.length + " counted rows in, " + ranks.length + " rank rows out.",
+      "Highest score = rank 1. Equal scores share a rank. The next distinct score gets the next integer.",
+      "Explicit zero is ranked. Missing marks block conversion. No alphabetical or random tiebreak.",
+      tied + " rows with equal scores, including " + shared + " with shared favorites.",
+      "Gaps between star ratings are lost. This is not a strict ranking or a new vote."].join("\n");
+    return {ranks,report};
+  }
+  function comparisons(c) {
+    const rows = scores(c), names = c.names;
+    const top = counts => names.filter((_,i) => counts[i] === Math.max(...counts)).join(" / ");
+    const byName = new Map(c.result.rounds.scoring.map(s => [s.candidate,s.value]));
+    const items = [["Score Voting",top(names.map(n => byName.get(n))),"Most total stars. No runoff."]];
+    if (rows.some(row => row.some(x => !Number.isInteger(x)))) {
+      return [...items,["Other projections","Withheld","Resolve missing marks before deriving preferences."]];
+    }
+    for (const cutoff of [3,4,5]) {
+      const counts = names.map((_,i) => rows.filter(row => row[i]>=cutoff).length);
+      items.push(["Approval at "+cutoff+"+",top(counts),"Assume at least "+cutoff+" stars means approval. Counts in column order · "+counts.join(", ")+"."]);
+    }
+    const active = names.map((_,i) => i);
+    let result,reason;
+    while (active.length) {
+      const counts = names.map(() => 0);
+      let ambiguous = 0;
+      for (const row of rows) {
+        const best = Math.max(...active.map(i => row[i]));
+        const first = active.filter(i => row[i] === best);
+        if (first.length!==1) ambiguous++;
+        else counts[first[0]]++;
+      }
+      if (ambiguous) {
+        result = "Withheld";
+        reason = "Shared highest remaining score on "+ambiguous+" ballot(s). No order assumed.";
+      } else if (active.length===names.length) {
+        items.push(["Plurality",top(counts),"One vote per sole favorite · "+counts.join(", ")+"."]);
+      }
+      if (ambiguous) {
+        if (active.length===names.length) items.push(["Plurality",result,reason]);
+        break;
+      }
+      const winner = active.find(i => counts[i]>rows.length/2);
+      if (winner !== undefined) {
+        result=names[winner]; reason="Majority after "+(names.length-active.length)+" elimination(s)."; break;
+      }
+      const least = Math.min(...active.map(i => counts[i]));
+      const last = active.filter(i => counts[i]===least);
+      if (last.length!==1) { result="Withheld"; reason="Tie for elimination. No draw assumed."; break; }
+      active.splice(active.indexOf(last[0]),1);
+    }
+    return [...items,["RCV-IRV",result,reason+" Rank all scores, including zero."]];
+  }
+
+  function summary(A) {
+    const c = A.c, r = A.r;
+    requireValue(A.totalsOk && A.runoffOk && c.groups.reduce((n,[k]) => n+k,0)===A.cast,
+      "The score or runoff check failed. Review the ballot source.");
+    const candidates = A.order.map(n => {
+      const d = A.dist[n], buckets = [0,1,2,3,4,5].map(i => d[i]);
+      const at = i => {
+        let seen=d.blank;
+        return buckets.findIndex(count => (seen+=count)>i);
+      };
+      const median=(at(Math.floor((A.cast-1)/2))+at(Math.floor(A.cast/2)))/2;
+      return {candidate:n,stars:A.totals[n],mean:+(A.totals[n]/A.cast).toFixed(3),median,
+        ...Object.fromEntries(buckets.map((k,i) => ["stars_"+i,k])),blank:d.blank,
+        finalist:A.fins.includes(n),runoff_votes:A.pref[n] ?? null};
+    });
+    const pairs = A.names.flatMap((a,i) => A.names.slice(i+1).map(b => {
+      const x = A.pw[a][b];
+      requireValue(x.for+x.against+x.equal_support===A.cast, "Pairwise total mismatch. Check the source.");
+      return {first:a,second:b,prefer_first:x.for,prefer_second:x.against,equal_support:x.equal_support,margin:x.for-x.against};
+    }));
+    const methods=comparisons(c).map(([method,leaders,assumption]) => ({method,leaders,assumption}));
+    return {report_version:"1.0", title:c.title, status:A.status, source:c.source || c.why,
+      origin:c.local ? "Browser practice preview" : r.engine, note:c.why,
+      winner:A.winner, received:c.received ?? A.cast, excluded:c.excluded ?? 0, counted:A.cast,
+      columns:A.names, candidates,runoff:A.run,tiebreaks:r.tiebreaks, pairs, comparisons:methods};
+  }
+
+  // Fixed field names and list elements. No user strings in element names.
+  function xml(name,value) {
+    const escape = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    if (value===null) return "<"+name+' null="true"/>';
+    const children=Array.isArray(value) ? value.map(x => xml("item",x)).join("") :
+      typeof value==="object" ? Object.entries(value).map(([k,v]) => xml(k,v)).join("") : escape(value);
+    return "<"+name+">"+children+"</"+name+">";
+  }
+
+  function download(A,kind) {
+    const c = A.c, info=summary(A);
+    if (kind==="engine") {
+      requireValue(!c.local, "Only built-in cases have a Library engine result.");
+      return ["engine.json",JSON.stringify(A.r,null,2)];
+    }
+    if (kind==="json") return ["summary.json",JSON.stringify(info,null,2)];
+    if (kind==="yaml") return ["summary.yaml",StarFiles.stringify(info,{aliasDuplicateObjects:false})];
+    if (kind==="xml") return ["summary.xml",'<?xml version="1.0" encoding="UTF-8"?>\n'+xml("star_report",info)];
+    if (kind==="ranks" || kind==="notes") {
+      const {ranks,report} = rankExport(c);
+      return kind==="ranks" ? ["ranks.csv",csv([A.names,...ranks])] : ["conversion.txt",report];
+    }
+    if (kind==="scores") {
+      const rows=scores(c);
+      requireValue(rows.every(r => r.every(Number.isInteger)), "Blank marks present. Use the source file to preserve the marks.");
+      return ["scores.csv",csv([A.names,...rows])];
+    }
+    const data=info[kind];
+    requireValue(["pairs","candidates","comparisons"].includes(kind),"Choose a report format.");
+    return [kind+".csv",csv([Object.keys(data[0]),...data.map(r => Object.values(r).map(x => x ?? ""))])];
+  }
+  return {validate,formats,preview,summary,rankExport,download,convert};
+})();
