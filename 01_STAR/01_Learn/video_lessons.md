@@ -88,7 +88,7 @@ Six friends, four flavors and four questions. Pause at each question, write down
 
 ## Teaching with the videos
 
-Play one lesson, stop before the count and ask everyone to predict the winner. Then open the link next to it and let someone change a score. After lesson 7, [make your own poll on BetterVoting](bettervoting_lessons.md) or [run a paper-ballot demo](hands_on/running_a_paper_ballot_demo.md).
+Play one lesson, stop before the count and ask everyone to predict the winner. Then open the link next to it and let someone change a score. After lesson 7, [compare STAR with other methods](voting_method_lessons.md), [make your own poll on BetterVoting](bettervoting_lessons.md) or [run a paper-ballot demo](hands_on/running_a_paper_ballot_demo.md).
 
 **More videos.** [How Does STAR Voting Work?](https://www.youtube.com/watch?v=fKg0fRL88zc) by the [Equal Vote Coalition](https://www.equalvote.org/) · [Videos and guides from other sources](reference/STAR_resources.md)
 

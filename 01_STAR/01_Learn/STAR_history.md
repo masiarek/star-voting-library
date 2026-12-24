@@ -22,11 +22,12 @@ Around 2017, modeling work from the Center for Election Science — the kind of 
 | **2019** | Equal Vote Coalition incorporates as a 501(c)(3) (founders **Sara Wolk** & Brian Skinner). The **Multnomah County Democratic Party** adopts STAR for internal elections. |
 | **2020** | **STAR Voting Action** (a 501(c)(4) advocacy arm) is formed. The **Independent Party of Oregon** uses STAR in its primary — its first statewide binding use; per Frohnmayer, ~**90% of voters used the full 0–5 range** and the star (approval) ratings tracked public approval polling. The **Democratic Party of Oregon** uses it for national-convention delegate elections. A **Eugene** referral dies on a 4–4 city-council deadlock. |
 | **2022–23** | The **Libertarian Party of Oregon** authorizes STAR for internal elections. |
+| **May 2024** | **Eugene, Oregon — Measure 20-349** fails (~36% yes, [Ballotpedia](https://ballotpedia.org/Lane_County,_Oregon_ballot_measures)). |
 | **Nov 2024** | **Oakridge, Oregon** measure fails (~46% yes). |
 
 ## Where it stands
 
-The pattern so far: STAR has been **adopted widely for party and organizational elections** — where a board or membership can just choose it — while **government ballot measures have not yet passed**, losing in Lane County (2018) and Oakridge (2024) and stalling in Eugene (2020). Its home base remains Oregon, though interest and pilot use have spread beyond it, and the free [BetterVoting](https://bettervoting.com) platform now lets anyone run a STAR election online.
+The pattern so far: STAR has been **adopted widely for party and organizational elections** — where a board or membership can just choose it — while **government ballot measures have not yet passed**, losing in Lane County (2018), Eugene (May 2024) and Oakridge (November 2024). Its home base remains Oregon, though interest and pilot use have spread beyond it, and the free [BetterVoting](https://bettervoting.com) platform now lets anyone run a STAR election online.
 
 That "not yet at the government level" is worth stating plainly rather than glossing — it's the honest counterweight to STAR's strong showing in simulations and its enthusiastic organizational uptake.
 
