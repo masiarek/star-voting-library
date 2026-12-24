@@ -64,13 +64,24 @@ Ann,Bob,Cal
 
 | Input | Accepted in the gallery | What stops or changes the preview |
 |---|---|---|
-| Score CSV | UTF-8, a header of distinct candidate names, then one complete row of whole numbers from 0 through 5 per ballot. | Wrong width, duplicate names, blank cells, fractions, out-of-range scores or an unsupported header stop the whole import. Choose the input type explicitly when numbers are ranks. |
+| Score CSV | UTF-8, a header of distinct candidate names, then one row of whole numbers from 0 through 5 per ballot. Separate cells with commas, tabs or semicolons. Tabs are what you get when you paste from a spreadsheet. Spaces around a number are ignored. | Wrong width, duplicate names, fractions, out-of-range scores or an unsupported header stop the whole import. So does a [blank cell](#blank-cells), unless you choose to count it as 0. Choose the input type explicitly when numbers are ranks. |
 | Library YAML | A single STAR contest with `num_winners: 1` and a literal ballot block. The [practice file rules](../../../YAML_library/README.md#practice-files) also explain repeated ballots. | Duplicate keys, unsupported fields, recorded draws, marker symbols and other methods need review or the full engine. Expected winners are never used to pick the winner. |
 | Library or Lab text | A Library source block before the tabulation, or the Lab’s complete numeric table and declared row count. | The preview uses the scores, never a winner mentioned in the prose. A partial report cannot stand in for a complete file. |
 | BetterVoting | Choose BetterVoting STAR CSV explicitly, or open a single-race STAR JSON archive. The gallery ignores voter groups and ballot identifiers in its output. | The CSV has no method field, so confirm STAR at the source. Multiple races, unknown or repeated candidate IDs and incomplete scores need the original system. |
 | Rank CSV | Choose ranks explicitly. The first choice is rank 1. Equal numbers share a place. | This is a model. Review the conversion notes before interpreting a winner. |
 
 The gallery accepts **2–20 choices** and **1–1,000 ballots** after expanding copies. The score grid or YAML file must fit in **32 KiB**. Larger exports need the full engine. A tie across the finalist cutoff or a tied runoff stops the practice decision. Consult the [tie rules](../../../07_Concepts/tabulation_engines/tiebreak_ladders.md) before claiming a winner.
+
+#### Blank cells
+
+An empty cell, a cell holding only spaces and the Library’s blank mark `-` are all blank. A blank can mean that the voter gave no stars, or that somebody skipped a cell while typing. The file cannot say which, so you choose with **Blank cells** next to the input format.
+
+| Choice | What happens |
+|---|---|
+| **Stop and show me** (starting choice) | The import stops at the first blank and names its row and column. |
+| **Count as 0 stars** | Each blank becomes 0 and the message says how many there were. A ballot with no scores at all is an abstention, so it is set aside and reported. |
+
+A blank adds 0 to a candidate’s total in both BetterVoting and the Library. [Abstention, zero and “none of the above”](../properties_and_limits/abstention_vs_zero_vs_nota.md) explains the difference for the voter. Converted files contain the zeros, so keep the original if you need to know which cells were blank. The choice applies to **Score CSV** only.
 
 **A flat ballot is a separate question.** BetterVoting’s STAR export may include a row giving *everyone* the same score. The BetterVoting import sets those rows aside and reports how many. The Library counts complete numeric rows as supplied. A counted ballot tying only the finalists still contributes its stars. Compare the [two bookkeeping rules](reporting_diff_BV_LH.md) before comparing totals. A valid file alone cannot show that every eligible ballot arrived or that everyone voted only once.
 

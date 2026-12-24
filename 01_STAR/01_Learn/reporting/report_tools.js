@@ -49,9 +49,33 @@ const ReportTools = (() => {
     return csv([list.map(c => c.candidate_name), ...rows]);
   }
 
-  function table(s) {
-    try { return StarFiles.parseCsv(s, {bom:true, trim:true}); }
+  function table(s, options = {}) {
+    try { return StarFiles.parseCsv(s, {bom:true, trim:true, ...options}); }
     catch { throw new Error("Check the number of columns, commas and quoted fields in the CSV."); }
+  }
+
+  // Score tables may be pasted from a spreadsheet, which separates cells with tabs.
+  // A blank cell stops the import unless the reader chooses to count it as zero.
+  // "-" is the Library's own mark for a blank. Row numbers stay those of the source,
+  // so completely blank ballots are listed in skip and removed after the row checks.
+  function scoreTable(s, blanks) {
+    const source = s.replace(/\n+$/,"\n");
+    const header = source.split("\n",1)[0];
+    const delimiter = ["\t",",",";"].find(mark => header.includes(mark));
+    requireValue(delimiter, "Put the names on row 1 and separate the cells with commas, tabs or semicolons. A space does not separate cells, because a name can contain one.");
+    const [names,...rows] = table(source, {delimiter, relax_column_count:true});
+    const blank = x => x === "" || x === "-";
+    const notes = delimiter === "," ? [] : ["Cells were separated by " + (delimiter === ";" ? "semicolons." : "tabs.")];
+    if (blanks !== "zero") {
+      rows.forEach((row,i) => row.forEach((x,j) => requireValue(!blank(x), "Score row " + (i+1) + ", column " + (j+1) +
+        ". This cell is blank. Correct the file, or set Blank cells to Count as 0 stars.")));
+      return {grid:csv([names,...rows]), note:notes.join(" "), skip:new Set()};
+    }
+    const skip = new Set(rows.flatMap((row,i) => row.length === names.length && row.every(blank) ? [i] : []));
+    const filled = rows.filter((_,i) => !skip.has(i)).flat().filter(blank).length;
+    if (filled) notes.push(filled + (filled === 1 ? " blank cell" : " blank cells") + " counted as 0 stars.");
+    if (skip.size) notes.push(skip.size + (skip.size === 1 ? " completely blank ballot" : " completely blank ballots") + " set aside.");
+    return {grid:csv([names,...rows.map(row => row.map(x => blank(x) ? "0" : x))]), note:notes.join(" "), skip};
   }
 
   function modelRanks(s) {
@@ -73,7 +97,7 @@ const ReportTools = (() => {
       collisions + " of " + rows.length + " rows merged distinct ranks. Original intensities are unknown."};
   }
 
-  function validate(input, type, filename = "") {
+  function validate(input, type, filename = "", {blanks = "stop"} = {}) {
     requireValue(Object.hasOwn(formats,type), "Choose the source format.");
     const [format,extension] = formats[type];
     requireValue(!filename || extension.test(filename), "The file extension does not match " + format + ". Check your source selection.");
@@ -81,7 +105,7 @@ const ReportTools = (() => {
     requireValue(text(input), "Choose a file or paste the complete ballot table.");
     const bytes = new TextEncoder().encode(input).length;
     requireValue(bytes <= (type === "bv" ? 2*1024*1024 : 32768), type === "bv" ? "Use a JSON file up to 2 MiB." : "Use a file up to 32 KiB.");
-    let grid = input.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"), note = "";
+    let grid = input.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"), note = "", skip = new Set();
     if (type === "library") {
       const data = /^=+\nSOURCE FILE:[^\n]+\nTABULATED FILE:[^\n]+\n=+\n([\s\S]+?)\n=+\nTABULATION RESULTS\n=+\n/.exec(grid);
       requireValue(data, "Use a Library full text report with the original YAML before TABULATION RESULTS.");
@@ -103,17 +127,18 @@ const ReportTools = (() => {
     } else if (type === "ranks") {
       ({grid,note} = modelRanks(grid));
     } else if (type === "scores") {
-      requireValue(!/^\s*"?ballot_id"?\s*,/i.test(grid), "Choose BetterVoting STAR CSV to remove metadata columns.");
+      requireValue(!/^\s*"?ballot_id"?\s*[,;\t]/i.test(grid), "Choose BetterVoting STAR CSV to remove metadata columns.");
+      ({grid,note,skip} = scoreTable(grid,blanks));
     }
     const yaml = type === "yaml" || type === "library";
     const {choices,rows} = StarFiles.parsePractice(grid, yaml ? "input.yaml" : "input.csv", "report");
     const bv = type === "bv" || type === "bvcsv";
     const flat = row => row.every(x => x === row[0]);
-    const counted = bv ? rows.filter(row => !flat(row)) : rows;
+    const counted = bv ? rows.filter(row => !flat(row)) : rows.filter((_,i) => !skip.has(i));
     const excluded = rows.length - counted.length;
-    requireValue(counted.length, "All BetterVoting rows were flat. No ballots remain to count.");
+    requireValue(counted.length, bv ? "All BetterVoting rows were flat. No ballots remain to count." : "Every ballot is blank. No scores to count.");
     if (bv) note = "BetterVoting practice rule. " + excluded + " flat rows set aside. No identifiers retained.";
-    else if (rows.some(flat)) note += " Complete equal-score rows retained under the Library rule.";
+    else if (counted.some(flat)) note += " Complete equal-score rows retained under the Library rule.";
     return {names:choices, rows:counted, received:rows.length, excluded, format, note:note.trim()};
   }
 
@@ -187,7 +212,7 @@ const ReportTools = (() => {
     const report = ["Derived ranks · " + c.title, c.status.text, c.why,
       "Columns in order · " + c.names.join(", "), rows.length + " counted rows in, " + ranks.length + " rank rows out.",
       "Highest score = rank 1. Equal scores share a rank. The next distinct score gets the next integer.",
-      "Explicit zero is ranked. Missing marks block conversion. No alphabetical or random tiebreak.",
+      "Zero is ranked. Unresolved blanks block conversion. No alphabetical or random tiebreak.",
       tied + " rows with equal scores, including " + shared + " with shared favorites.",
       "Gaps between star ratings are lost. This is not a strict ranking or a new vote."].join("\n");
     return {ranks,report};
