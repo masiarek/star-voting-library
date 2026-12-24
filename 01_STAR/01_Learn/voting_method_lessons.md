@@ -69,9 +69,9 @@ So an accurate winner represents as many voters as possible, as well as possible
 | Ben | Vanilla | Mint | Chocolate |
 | Cara | Mint | Chocolate | Vanilla |
 
-Chocolate beats Vanilla 2–1. Vanilla beats Mint 2–1. And Mint beats Chocolate 2–1. The group goes in a circle, so whoever wins, two of the three friends would rather have something else.
+Chocolate beats Vanilla 2–1. Vanilla beats Mint 2–1. And Mint beats Chocolate 2–1 ([see it on BetterVoting](https://bettervoting.com/2cyyxj/results)). The group goes in a circle, so whoever wins, two of the three friends would rather have something else.
 
-Say Chocolate wins. Take Vanilla off the menu and Mint beats Chocolate 2–1. A flavor that lost would change the winner.
+Say Chocolate wins. Take Vanilla off the menu and Mint beats Chocolate 2–1. A flavor that lost would change the winner. BetterVoting has to draw a winner at random here, so look at the one-on-one votes and not at who won.
 
 In 1950 [Kenneth Arrow](../../07_Concepts/topics/arrow_theorem_and_star.md) proved that with three or more choices, no method based on rankings can always keep three promises that sound fair:
 
@@ -93,7 +93,7 @@ A checklist can't tell you if a problem is common or one in a thousand. So ask h
 
 **Question to discuss.** Which of the three tests would you want a method to pass?
 
-**Keep reading.** [Every test, side by side](../../07_Concepts/topics/criteria_at_a_glance.md) · [Backups and favorites](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md)
+**Keep reading.** [The three ballots, counted](../../05_Ranked_Robin/02_Examples/cases/cases_pages/bv2375_2cyyxj_1_three_flavors_circle.md) · [Every test, side by side](../../07_Concepts/topics/criteria_at_a_glance.md) · [Backups and favorites](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md)
 
 ## 4. Can you measure a voting method?
 

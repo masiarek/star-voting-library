@@ -1,0 +1,81 @@
+======================================================================
+SOURCE FILE:     bv2375_2cyyxj_1_three_flavors_circle.yaml
+TABULATED FILE:  bv2375_2cyyxj_1_three_flavors_circle_tabulated.txt
+======================================================================
+
+election_title: "BV2375 — Three friends, three flavors — a circle"
+
+bv_test_id: BV2375
+bv_election_id: 2cyyxj
+bv_results_url: https://bettervoting.com/2cyyxj/results
+
+scenario_description: |-
+  Can a group go around in a circle?
+  Abby, Ben and Cara each rank three flavors. The ballots below are in that order.
+  Chocolate beats Vanilla 2–1, Vanilla beats Mint 2–1 and Mint beats Chocolate 2–1. Every flavor wins once and loses once, by the same margin, so this is a three-way tie.
+  Something has to break the tie. BetterVoting drew the order Chocolate, Vanilla, Mint at random, and the lot order below copies it. Do not read anything into who won.
+  This is race 1 of two. In race 2 Vanilla is off the menu.
+
+voting_method: RankedRobin
+num_winners: 1
+lot_numbers: [Chocolate, Vanilla, Mint]
+
+ballots: |-
+  Chocolate>Vanilla>Mint
+  Vanilla>Mint>Chocolate
+  Mint>Chocolate>Vanilla
+
+expected_winners:
+  - Chocolate
+
+# file: bv2375_2cyyxj_1_three_flavors_circle.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Ranked Robin (RCV-RR / Copeland) Method (single winner) ---
+ Tabulating 3 ballots (ranked ballots).
+
+Ballots:
+     1 × Chocolate > Vanilla > Mint
+     1 × Vanilla > Mint > Chocolate
+     1 × Mint > Chocolate > Vanilla
+
+Round-Robin — every pair, head-to-head (For – Against):
+   Chocolate  beats Vanilla     2 – 1
+   Mint       beats Chocolate   2 – 1
+   Vanilla    beats Mint        2 – 1
+
+--- Pairwise (Round-Robin) Matrix ---
+Head-to-head / pairwise comparison — the Ranked Robin tally
+Legend: For - Equal Support - Against   (row vs column)
+              |  Chocolate  |  Vanilla   |   Mint     |
+-------------------------------------------------------
+  Chocolate > |     ---     | 2 - 0 - 1  | 1 - 0 - 2  |
+    Vanilla > |  1 - 0 - 2  |    ---     | 2 - 0 - 1  |
+       Mint > |  2 - 0 - 1  | 1 - 0 - 2  |    ---     |
+
+Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by the Ranked Robin degrees, then lot order):
+    #  Candidate  W–L–T  Copeland  Margin  vs finalists  Beats
+    1  Chocolate  1–1–0         1      +0             0  Vanilla
+    2  Vanilla    1–1–0         1      +0             0  Mint
+    3  Mint       1–1–0         1      +0             0  Chocolate
+
+Winner — Ranked Robin (RCV-RR): Chocolate
+   *** 3 candidates tie for the most wins (Chocolate, Vanilla, Mint) — a Condorcet cycle (no candidate beats all others). Neither the 1st nor the 2nd Degree tiebreaker separates them — resolved by lot order. (This is where Minimax / Ranked Pairs / Schulze differ — see 05_Ranked_Robin/01_Learn/cycle_resolution.md.)
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (3 of 3): Chocolate, Vanilla, Mint
+   Outside (0):        —
+   More than one member ⇒ NO Condorcet winner: the top of the tournament is a
+   cycle, so the strongest "candidate" is a set, not a person. Which member of
+   the set should win is exactly what Minimax / Ranked Pairs / Schulze disagree
+   about — see 05_Ranked_Robin/01_Learn/cycle_resolution.md.
+   Ranked Robin (RCV-RR) winner Chocolate is INSIDE the Smith set. ✓
+      Guaranteed: Ranked Robin (Copeland) is Smith-efficient — every member of
+      the set outscores every outsider, so the top of the win–loss table is
+      always inside the set, however the tie among them is then broken.
+   More: 07_Concepts/topics/smith_set.md

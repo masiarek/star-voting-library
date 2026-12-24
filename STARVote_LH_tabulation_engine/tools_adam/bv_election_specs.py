@@ -7346,3 +7346,28 @@ _TWO_TESTS = [
 #   tieBreakType 'random' whether or not a tie occurred — bettervoting#1507 —
 #   so the label alone never tells you; here the tie is real.)
 #   Backs 02_STAR_Bloc/02_Examples/bloc_shapes/README.md.
+
+# Three friends go in a circle (video 3 of "Choosing a voting method, step by step").
+_CIRCLE_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                "01_STAR/01_Learn/voting_method_lessons.html)")
+THREE_FRIENDS_CIRCLE_SPEC = {
+    "test_id": "BV2375",
+    "title": "Three friends, three flavors — a circle",
+    "description": ("Abby, Ben and Cara each rank three flavors. Chocolate beats Vanilla 2-1, Vanilla "
+                    "beats Mint 2-1 and Mint beats Chocolate 2-1. Race 1 is a three-way tie that "
+                    "BetterVoting breaks at random, so ignore who won it. In race 2 Vanilla is off "
+                    "the menu and Mint wins 2-1. Made-up ballots." + _CIRCLE_LINK),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [
+        {"title": "All three flavors", "method": "RankedRobin", "num_winners": 1,
+         "max_rankings": 3, "candidates": ["Chocolate", "Vanilla", "Mint"],
+         "ballots": [[1, 2, 3], [3, 1, 2], [2, 3, 1]]},
+        {"title": "Vanilla is off the menu", "method": "RankedRobin", "num_winners": 1,
+         "max_rankings": 2, "candidates": ["Chocolate", "Mint"],
+         "ballots": [[1, 2], [2, 1], [2, 1]]},
+    ],
+    "expected": "Race 1: three-way tie, one win each (random winner). Race 2: Mint 2-1.",
+}
+ELECTIONS: list = []
+# Previously: [THREE_FRIENDS_CIRCLE_SPEC]   # BV2375 -> 2cyyxj (2026-12-23). Do not mint it again.

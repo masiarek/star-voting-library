@@ -8,13 +8,13 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**739 election files** (616 single-winner, 123 multi-winner) across 18 method(s).
+**741 election files** (618 single-winner, 123 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
 | STAR | 329 |
 | RCV-IRV (Hare) | 62 |
-| Ranked Robin (RCV-RR / Copeland) | 107 |
+| Ranked Robin (RCV-RR / Copeland) | 109 |
 | Approval | 33 |
 | STV (proportional RCV) | 11 |
 | Bloc STAR | 2 |
@@ -432,11 +432,13 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`irv_district_A`](../../method_comparisons/summability_demo/cases/cases_pages/irv_district_A.md) | `method_comparisons/summability_demo/cases/` | 1 | Summability demo — RCV-IRV district A (B wins) → _B_ | [`.yaml`](../../method_comparisons/summability_demo/cases/irv_district_A.yaml) |
 | [`irv_district_B`](../../method_comparisons/summability_demo/cases/cases_pages/irv_district_B.md) | `method_comparisons/summability_demo/cases/` | 1 | Summability demo — RCV-IRV district B (B wins) → _B_ | [`.yaml`](../../method_comparisons/summability_demo/cases/irv_district_B.yaml) |
 
-## Ranked Robin (RCV-RR / Copeland)  (107)
+## Ranked Robin (RCV-RR / Copeland)  (109)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
 | [`ex09_game_night_cycle`](../../01_STAR/05_Practice/cases/cases_pages/ex09_game_night_cycle.md) | `01_STAR/05_Practice/cases/` | 1 | Exercise 9 — Game night: nobody is unbeatable (a Ranked Robin ladder drill) → _Azul_ | [`.yaml`](../../01_STAR/05_Practice/cases/ex09_game_night_cycle.yaml) |
+| [`bv2375_2cyyxj_1_three_flavors_circle`](../../05_Ranked_Robin/02_Examples/cases/cases_pages/bv2375_2cyyxj_1_three_flavors_circle.md) | `05_Ranked_Robin/02_Examples/cases/` | 1 | BV2375 — Three friends, three flavors — a circle → _Chocolate_ | [`.yaml`](../../05_Ranked_Robin/02_Examples/cases/bv2375_2cyyxj_1_three_flavors_circle.yaml) |
+| [`bv2375_2cyyxj_2_vanilla_off_the_menu`](../../05_Ranked_Robin/02_Examples/cases/cases_pages/bv2375_2cyyxj_2_vanilla_off_the_menu.md) | `05_Ranked_Robin/02_Examples/cases/` | 1 | BV2375 — Three friends, two flavors — Vanilla is off the menu → _Mint_ | [`.yaml`](../../05_Ranked_Robin/02_Examples/cases/bv2375_2cyyxj_2_vanilla_off_the_menu.yaml) |
 | [`ranked_robin_consensus_center`](../../05_Ranked_Robin/02_Examples/cases/cases_pages/ranked_robin_consensus_center.md) | `05_Ranked_Robin/02_Examples/cases/` | 1 | Ranked Robin (RCV-RR) — the consensus center wins the round-robin → _Ben_ | [`.yaml`](../../05_Ranked_Robin/02_Examples/cases/ranked_robin_consensus_center.yaml) |
 | [`ranked_robin_intro_c3_b7`](../../05_Ranked_Robin/02_Examples/cases/cases_pages/ranked_robin_intro_c3_b7.md) | `05_Ranked_Robin/02_Examples/cases/` | 1 | Ranked Robin (RCV-RR) — the smallest round-robin that shows the report → _Ben_ | [`.yaml`](../../05_Ranked_Robin/02_Examples/cases/ranked_robin_intro_c3_b7.yaml) |
 | [`rr_blank_is_last_c4_b3`](../../05_Ranked_Robin/02_Examples/cases/cases_pages/rr_blank_is_last_c4_b3.md) | `05_Ranked_Robin/02_Examples/cases/` | 1 | Ranked Robin — a blank is ranked LAST (and rank numbers don't matter) → _Ada_ | [`.yaml`](../../05_Ranked_Robin/02_Examples/cases/rr_blank_is_last_c4_b3.yaml) |

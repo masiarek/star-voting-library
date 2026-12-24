@@ -29,7 +29,7 @@ Videos 1 to 5 tell that story. Video 6 adds a question that numbers alone don't 
 - **One narrator.** The narrator talks straight to the viewer. A version with two voices, a teacher and a student who asks questions, is possible.
 - **Five questions hold it together.** Equal, honest, accurate, expressive and simple, from the [Equal Vote Coalition](https://www.equalvote.org/criteria). They appear in video 1 and come back in 5 and 7.
 - **Say who is talking.** Videos 1, 4 and 7 tell viewers that the questions, the study and the series come from people who support STAR.
-- **Every number can be checked.** The ballots are on [BetterVoting](https://bettervoting.com/7223mh/results) and the study is [free to read](https://link.springer.com/article/10.1007/s10602-022-09389-3).
+- **Every number can be checked.** The [nine friends](https://bettervoting.com/7223mh/results) and the [circle of three](https://bettervoting.com/2cyyxj/results) are on BetterVoting, and the study is [free to read](https://link.springer.com/article/10.1007/s10602-022-09389-3).
 
 ## What we were careful about
 

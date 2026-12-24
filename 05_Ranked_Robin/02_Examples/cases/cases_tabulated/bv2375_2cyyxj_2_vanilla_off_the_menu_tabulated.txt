@@ -1,0 +1,71 @@
+======================================================================
+SOURCE FILE:     bv2375_2cyyxj_2_vanilla_off_the_menu.yaml
+TABULATED FILE:  bv2375_2cyyxj_2_vanilla_off_the_menu_tabulated.txt
+======================================================================
+
+election_title: "BV2375 — Three friends, two flavors — Vanilla is off the menu"
+
+bv_test_id: BV2375
+bv_election_id: 2cyyxj
+bv_results_url: https://bettervoting.com/2cyyxj/results
+
+scenario_description: |-
+  What happens to the winner when a flavor that lost goes away?
+  Abby, Ben and Cara keep the same tastes as in race 1. Only Vanilla is gone.
+  Abby prefers Chocolate. Ben and Cara prefer Mint. Mint wins 2–1.
+  If race 1 had picked Chocolate, taking away a flavor that lost would have changed the winner.
+
+voting_method: RankedRobin
+num_winners: 1
+
+ballots: |-
+  Chocolate>Mint
+  Mint>Chocolate
+  Mint>Chocolate
+
+expected_winners:
+  - Mint
+
+# file: bv2375_2cyyxj_2_vanilla_off_the_menu.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Ranked Robin (RCV-RR / Copeland) Method (single winner) ---
+ Tabulating 3 ballots (ranked ballots).
+
+Ballots:
+     1 × Chocolate > Mint
+     2 × Mint > Chocolate
+
+Round-Robin — every pair, head-to-head (For – Against):
+   Mint       beats Chocolate   2 – 1
+
+--- Pairwise (Round-Robin) Matrix ---
+Head-to-head / pairwise comparison — the Ranked Robin tally
+Legend: For - Equal Support - Against   (row vs column)
+              |  Chocolate  |   Mint     |
+------------------------------------------
+  Chocolate > |     ---     | 1 - 0 - 2  |
+       Mint > |  2 - 0 - 1  |    ---     |
+
+Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by the Ranked Robin degrees, then lot order):
+    #  Candidate  W–L–T  Copeland  Margin  Beats
+    1  Mint       1–0–0         1      +1  Chocolate
+    2  Chocolate  0–1–0         0      -1  —
+
+Winner — Ranked Robin (RCV-RR): Mint
+   beats every opponent head-to-head — the Condorcet winner.
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 2): Mint
+   Outside (1):        Chocolate
+   One member ⇒ Mint is the Condorcet winner, beating every rival head-to-head.
+   Ranked Robin (RCV-RR) winner Mint is INSIDE the Smith set. ✓
+      Guaranteed: Ranked Robin (Copeland) is Smith-efficient — every member of
+      the set outscores every outsider, so the top of the win–loss table is
+      always inside the set, however the tie among them is then broken.
+   More: 07_Concepts/topics/smith_set.md

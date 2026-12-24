@@ -1,0 +1,24 @@
+election_title: "BV2375 — Three friends, two flavors — Vanilla is off the menu"
+
+bv_test_id: BV2375
+bv_election_id: 2cyyxj
+bv_results_url: https://bettervoting.com/2cyyxj/results
+
+scenario_description: |-
+  What happens to the winner when a flavor that lost goes away?
+  Abby, Ben and Cara keep the same tastes as in race 1. Only Vanilla is gone.
+  Abby prefers Chocolate. Ben and Cara prefer Mint. Mint wins 2–1.
+  If race 1 had picked Chocolate, taking away a flavor that lost would have changed the winner.
+
+voting_method: RankedRobin
+num_winners: 1
+
+ballots: |-
+  Chocolate>Mint
+  Mint>Chocolate
+  Mint>Chocolate
+
+expected_winners:
+  - Mint
+
+# file: bv2375_2cyyxj_2_vanilla_off_the_menu.yaml

@@ -1189,6 +1189,15 @@ Every race row carries a **results ↗** link to the live tabulation. BetterVoti
 | BV2374 — Choose only one flavor | Plurality | 6 | **Milk Chocolate** | [results ↗](https://bettervoting.com/f72x9p/results) |
 | BV2374 — Give every flavor 0 to 5 stars | STAR | 6 | **Vanilla** | [results ↗](https://bettervoting.com/f72x9p/results) |
 
+## BV2375 — Three friends, three flavors — a circle
+
+**Election** [`2cyyxj`](https://bettervoting.com/2cyyxj/results) · **2 races** · **3 ballots** · [frozen export](../../05_Ranked_Robin/02_Examples/cases/bv2375_2cyyxj_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2375 — All three flavors | RankedRobin | 3 | **Chocolate** | [results ↗](https://bettervoting.com/2cyyxj/results) |
+| BV2375 — Vanilla is off the menu | RankedRobin | 2 | **Mint** | [results ↗](https://bettervoting.com/2cyyxj/results) |
+
 ## BV655 - “equal opposition” vote - the “Same-Score Ballots” 
 
 **Election** [`jfrk9t`](https://bettervoting.com/jfrk9t/results) · **2 races** · **2 ballots** · [frozen export](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bv655_jfrk9t_equal_opposition_bv_export.json)

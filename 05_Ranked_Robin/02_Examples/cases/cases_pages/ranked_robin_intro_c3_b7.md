@@ -103,4 +103,4 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 05_Ranked_Robin/
 - [Ties & tie-breaking (topic hub)](../../../../07_Concepts/topics/ties/README.md)
 - [Glossary](../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../07_Concepts/YAML_test_case_index/README.md)
 
-More cases in this set: [ranked_robin_consensus_center](ranked_robin_consensus_center.md) · [rr_blank_is_last_c4_b3](rr_blank_is_last_c4_b3.md)
+More cases in this set: [bv2375_2cyyxj_1_three_flavors_circle](bv2375_2cyyxj_1_three_flavors_circle.md) · [bv2375_2cyyxj_2_vanilla_off_the_menu](bv2375_2cyyxj_2_vanilla_off_the_menu.md) · [ranked_robin_consensus_center](ranked_robin_consensus_center.md) · [rr_blank_is_last_c4_b3](rr_blank_is_last_c4_b3.md)

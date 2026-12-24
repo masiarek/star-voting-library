@@ -1,0 +1,26 @@
+election_title: "BV2375 — Three friends, three flavors — a circle"
+
+bv_test_id: BV2375
+bv_election_id: 2cyyxj
+bv_results_url: https://bettervoting.com/2cyyxj/results
+
+scenario_description: |-
+  Can a group go around in a circle?
+  Abby, Ben and Cara each rank three flavors. The ballots below are in that order.
+  Chocolate beats Vanilla 2–1, Vanilla beats Mint 2–1 and Mint beats Chocolate 2–1. Every flavor wins once and loses once, by the same margin, so this is a three-way tie.
+  Something has to break the tie. BetterVoting drew the order Chocolate, Vanilla, Mint at random, and the lot order below copies it. Do not read anything into who won.
+  This is race 1 of two. In race 2 Vanilla is off the menu.
+
+voting_method: RankedRobin
+num_winners: 1
+lot_numbers: [Chocolate, Vanilla, Mint]
+
+ballots: |-
+  Chocolate>Vanilla>Mint
+  Vanilla>Mint>Chocolate
+  Mint>Chocolate>Vanilla
+
+expected_winners:
+  - Chocolate
+
+# file: bv2375_2cyyxj_1_three_flavors_circle.yaml
