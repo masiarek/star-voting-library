@@ -42,26 +42,39 @@ import starvote_larry_hastings as engine  # noqa: E402
 OUT = REPO / "01_STAR/01_Learn/reporting/report_styles_data.js"
 SITE = "https://masiarek.github.io/star-voting-library/"
 
-# (id, path, short label, why it is here). Order = order in the picker.
+# What each report says about its own status. A count is only final once voting
+# has closed, and the ballots here cannot tell you that, so it is stated per case.
+#   final    voting has closed on BetterVoting
+#   open     a snapshot of a poll that was still taking votes
+#   example  a fixed set of ballots, with nothing left to count
+FINAL = ("final", "Final · voting closed")
+EXAMPLE = ("example", "Example · a fixed set of ballots")
+
+
+def snapshot(day: str) -> tuple[str, str]:
+    return ("open", f"So far · counted {day}, while voting was still open")
+
+
+# (id, path, short label, why it is here, status). Order = order in the picker.
 CASES = [
     ("ice-cream", "01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml",
-     "Ice cream", "The Lab's runoff surprise: the star leader loses the runoff."),
+     "Ice cream", "The Lab's runoff surprise: the star leader loses the runoff.", FINAL),
     ("lunch", "01_STAR/02_Examples/cases/bv2184_fyy886_lunch_vote.yaml",
-     "Team lunch", "The Library's canonical story election."),
+     "Team lunch", "The Library's canonical story election.", EXAMPLE),
     ("two", None, "Ice cream, final two (derived)",
-     "The ice-cream ballots with Mint removed: with two candidates both advance."),
+     "The ice-cream ballots with Mint removed: with two candidates both advance.", EXAMPLE),
     ("tennessee", "01_STAR/02_Examples/cases/09_c4_b100_tennessee-capital.yaml",
-     "Tennessee capital", "The textbook four-city profile, 100 voters."),
+     "Tennessee capital", "The textbook four-city profile, 100 voters.", EXAMPLE),
     ("alaska", "method_comparisons/alaska_2022_general/cases/bv2214_m3hb6y_alaska_2022_general.yaml",
-     "Alaska 2022 general (model)", "The Library's 200-voter model of a real race."),
+     "Alaska 2022 general (model)", "The Library's 200-voter model of a real race.", EXAMPLE),
     ("large-field", "01_STAR/02_Examples/cases/06a_c9_b3_large-field-equal-support.yaml",
-     "Nine candidates, three voters", "A large field with Equal Support in the runoff."),
+     "Nine candidates, three voters", "A large field with Equal Support in the runoff.", EXAMPLE),
     ("florida", "01_STAR/04_Real_Elections/florida_2026_star_poll/cases/bxj8pxc_senate.yaml",
-     "Florida 2026 Senate poll", "A real BetterVoting poll: seven candidates, blanks, many equal finalists."),
+     "Florida 2026 Senate poll", "A real BetterVoting poll: seven candidates, blanks, many equal finalists.", snapshot("22 August 2026")),
     ("pets", "01_STAR/04_Real_Elections/pet_real_bv_election/cases/best_pet_c7_b461.yaml",
-     "Best pet (real election)", "A real BetterVoting election: seven pets, 461 ballots."),
+     "Best pet (real election)", "A real BetterVoting election: seven pets, 461 ballots.", snapshot("28 June 2026")),
     ("fifteen", "03_STAR_PR/02_Examples/cases/rrv_sample_c15_b13_three-parties.yaml",
-     "Fifteen candidates, three parties", "BetterVoting's RRV sample counted as single-winner STAR."),
+     "Fifteen candidates, three parties", "BetterVoting's RRV sample counted as single-winner STAR.", EXAMPLE),
 ]
 
 WEIGHT = re.compile(r"^\s*(?:count\s*:\s*)?\d+\s*[:×x*]\s*", re.I)
@@ -113,13 +126,14 @@ def derived_two(tmp: Path) -> Path:
 def build() -> str:
     cases = []
     with tempfile.TemporaryDirectory() as tmp:
-        for cid, rel, short, why in CASES:
+        for cid, rel, short, why, (kind, status) in CASES:
             path = derived_two(Path(tmp)) if rel is None else REPO / rel
             names, groups, election = ballot_groups(path)
             result = engine_json(path)
             result["source"].pop("sha256", None) if rel is None else None
             cases.append({
                 "id": cid, "short": short, "why": why,
+                "status": {"kind": kind, "text": status},
                 "title": election.get("title") or result["election"]["title"],
                 "source": rel, "derived": rel is None,
                 "page": page_url(rel) if rel else None,

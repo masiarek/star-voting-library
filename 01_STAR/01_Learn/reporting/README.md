@@ -12,7 +12,9 @@ This folder is a **hub**: short, reporting-focused pages that link out to the ca
 
 [![STAR. Total stars Vanilla 15, Chocolate 18, Mint 6. Chocolate and Vanilla advance. Runoff Chocolate 2, Vanilla 3, equal support 0. Vanilla wins.](../../02_Examples/voting_lab/cases/img/bv2299_77qq74_lab_ice_cream_star.svg)](../../02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md)
 
-**Chocolate leads on stars, Vanilla wins the runoff.** The bars add up each candidate's stars, one piece per ballot: Chocolate 18, Vanilla 15, Mint 6. The top two go to the automatic runoff, where each ballot is one tile for the finalist it scored higher. Three ballots prefer Vanilla, so Vanilla wins 3–2, with 60% of the voters who had a preference. This STAR card is the one picture the Library and [Election Search](https://masiarek.github.io/election-search/) share. Every count is printed on it, so nothing waits behind a hover or a different view. [Open the ice cream case](../../02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md).
+**Vanilla wins, beating Chocolate 3–2 in the automatic runoff.** Chocolate had the most stars. The result is final: voting has closed.
+
+The bars add up each candidate's stars, one piece per ballot: Chocolate 18, Vanilla 15, Mint 6. The top two go to the automatic runoff, where each ballot is one tile for the finalist it scored higher. Three ballots prefer Vanilla and two prefer Chocolate, so Vanilla has 60% of the voters who had a preference. This STAR card is the one picture the Library and [Election Search](https://masiarek.github.io/election-search/) share. Every count is printed on it, so nothing waits behind a hover or a different view. [Open the ice cream case](../../02_Examples/voting_lab/cases/cases_pages/bv2299_77qq74_lab_ice_cream.md).
 
 [Watch five ballots elect two winners](visual_replay.md). Play the scoring round and runoff, then follow the same voters through [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md). See why the candidate with the most stars can lose a head-to-head comparison.
 
@@ -29,6 +31,18 @@ A STAR result is a short funnel, and every report shows the same stages:
 3. **Automatic Runoff** — each ballot goes to whichever finalist it scored higher.
 4. **Percentages** — the winner needs a majority of the voters **with a preference** between the two finalists. (→ [Runoff percentages — two denominators](../the_count/runoff_percentages.md))
 5. **No-preference ballots** — ballots that score the two finalists equally are **Equal Support** (counted in the score round, set aside from the runoff percentage); a fully blank ballot is an **abstention**. (→ [`GLOSSARY`](../../../07_Concepts/GLOSSARY.md))
+
+## Final, or so far?
+
+The numbers alone don't say whether voting has closed, so every report needs a line that does. Put it next to the winner.
+
+| Status | Write | Example |
+|---|---|---|
+| Voting has closed | "Vanilla **wins**. Final, voting closed." | The ice cream election above |
+| Voting is still open | "Dog **leads so far**. 461 ballots, counted 28 June 2026." | [Best pet](report_styles.html#case=pets&style=headline) |
+| A made-up or fixed set of ballots | "Example." | [Tennessee capital](report_styles.html#case=tennessee&style=headline) |
+
+BetterVoting writes *Preliminary results* until voting closes, then *Official results*. The LH engine counts whatever ballots it is given and can't know whether more are coming, so add the status yourself when you share its report.
 
 ## The two reports
 

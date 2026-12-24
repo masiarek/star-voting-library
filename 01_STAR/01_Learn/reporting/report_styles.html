@@ -21,9 +21,12 @@ select,button{font:inherit;font-size:15px;padding:7px 12px;border-radius:8px;bor
 button{cursor:pointer}button:hover{border-color:var(--accent)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
 .tabs button[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px;overflow-x:auto}
+select{max-width:100%}
 .meta{color:var(--muted);font-size:14px}
 .bestfor{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--muted);margin:0 0 12px}
+.status{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft);margin:0 0 10px}
+.status.open{border-color:var(--warn);color:var(--warn)}
 .fav[aria-pressed=true]{background:#f6c452;border-color:#d9a730;color:#3d2a00}
 .rules{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
 table{border-collapse:collapse;font-size:14px}
@@ -55,7 +58,7 @@ svg text{fill:var(--ink)}svg .m{fill:var(--muted)}
 <body>
 <main>
 <h1>STAR report styles</h1>
-<p class="lede">One election, seven ways to report it. Pick an election and flip through the styles with <b>Next report</b>. Mark the ones you like with ☆ for the situations they suit. Every number comes from the STAR Voting Library engine's <code>--json</code> result. The ballots are recounted on this page as a check. A design proposal for <a href="https://github.com/masiarek/star-voting-library/issues/18">issue #18</a>.</p>
+<p class="lede">One election, seven ways to report it. Pick an election and flip through the styles with <b>Next report</b>. Mark the ones you like with ☆ for the situations they suit. Every number comes from the STAR Voting Library engine's <code>--json</code> result. The ballots are recounted on this page as a check. Each report names the winner first and says whether the result is final, so far, or an example. A design proposal for <a href="https://github.com/masiarek/star-voting-library/issues/18">issue #18</a>.</p>
 
 <div class="bar">
   <label for="case">Election</label> <select id="case"></select>
@@ -154,15 +157,16 @@ function analyse(c) {
   else { names.forEach(n => colorOf[n] = OTHER); fins.slice().sort((a, b) => names.indexOf(a) - names.indexOf(b)).forEach((f, i) => colorOf[f] = COVE[i]); }
   return {c, r, names, totals, order, winner, loser, fins, pref, run, cast, dist, blankBallots, noStars,
           totalsOk, runoffOk, pw, condorcet, nC, nV, cb: candBand(nC), vb: voterBand(nV), colorOf,
-          leaderLost: order[0] !== winner, title: c.short};
+          leaderLost: order[0] !== winner, title: c.short, status: c.status.text, open: c.status.kind === "open"};
 }
 
 function story(A) {
   const lead = A.order[0];
-  if (A.nC === 2) return `${A.winner} beats ${A.loser} head-to-head`;
-  if (A.leaderLost) return `${lead} leads on stars, ${A.winner} wins the runoff`;
-  return `${A.winner} leads on stars and wins the runoff`;
+  if (A.nC === 2) return A.open ? `${A.winner} leads ${A.loser} head-to-head so far` : `${A.winner} beats ${A.loser} head-to-head`;
+  if (A.leaderLost) return `${A.winner} ${A.open ? "leads the runoff so far" : "wins the runoff"}, though ${lead} ${A.open ? "has" : "had"} the most stars`;
+  return A.open ? `${A.winner} leads both rounds so far` : `${A.winner} wins, leading both rounds`;
 }
+const statusChip = A => `<div class="status${A.open ? " open" : ""}">${esc(A.status)}</div>`;
 function runoffPhrase(A) {
   const w = A.pref[A.winner], l = A.pref[A.loser], d = A.run.decided_voters;
   if (A.vb === 2) return `${pct(w, d)}% to ${pct(l, d)}% of voters with a preference (${fmt(w)} to ${fmt(l)})`;
@@ -188,7 +192,7 @@ function splitBar(A) {
 
 function insights(A) {
   const out = [], lead = A.order[0];
-  if (A.leaderLost) out.push(`${lead} has the most stars (${fmt(A.totals[lead])}) but loses the runoff. More voters scored ${A.winner} higher than ${A.loser}.`);
+  if (A.leaderLost) out.push(`${A.winner} ${A.open ? "is ahead" : "wins"} because more voters scored ${A.winner} higher than ${A.loser}, even though ${lead} has the most stars (${fmt(A.totals[lead])}).`);
   else if (A.nC > 2) out.push(`${A.winner} leads in both rounds: the most stars and a majority of the voters with a preference.`);
   if (A.run.equal_support) out.push(`${fmt(A.run.equal_support)} ${plural(A.run.equal_support, "ballot")} scored the two finalists equally${A.blankBallots ? `, including ${fmt(A.blankBallots)} left blank in this race` : ""}. Their stars count in the scoring round, but they add to neither side of the runoff.`);
   if (A.condorcet === A.winner) out.push(`${A.winner} also beats every rival one-on-one (the Condorcet winner).`);
@@ -221,7 +225,7 @@ function ballotTable(A, withRunoff) {
 
 function picture(A) {
   const {shown, rest} = leaders(A);
-  const W = 780, leftW = 430, rowH = 36, top = 70;
+  const W = 780, leftW = 430, rowH = 36, top = 94;
   const max = Math.max(...shown.map(n => A.totals[n]), 1), barX = 150, barMax = leftW - barX - 60;
   const op = {5:1,4:.78,3:.58,2:.42,1:.28};
   let s = "", y = top;
@@ -272,10 +276,10 @@ function picture(A) {
     ry += 60;
   }
   const H = Math.max(leftH, ry) + 44;
-  const head = `<text x="20" y="30" font-size="19" font-weight="600">${esc(story(A))}</text>`;
+  const head = `<text x="20" y="30" font-size="19" font-weight="600">${esc(story(A))}</text><text x="20" y="51" font-size="13"${A.open ? ' font-weight="600"' : ' class="m"'}>${esc(A.status)}</text>`;
   const foot = `<text x="20" y="${H - 16}" class="m" font-size="12">${esc(A.title)} · ${fmt(A.cast)} ${plural(A.cast, "ballot")} · darker = 5-star pieces, lighter = fewer stars</text>`;
-  const alt = `${story(A)}. Stars: ${A.order.slice(0, 6).map(n => n + " " + A.totals[n]).join(", ")}. Runoff: ${A.winner} ${A.pref[A.winner]}, ${A.loser} ${A.pref[A.loser]}, equal ${A.run.equal_support}.`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(alt)}" style="max-width:${W}px;display:block"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="none" stroke="var(--line)"/>${head}${A.nC === 2 ? `<text x="20" y="${top + 10}" class="m" font-size="14">Two candidates: both advance.</text><text x="20" y="${top + 32}" class="m" font-size="14">Stars: ${esc(A.order.map(n => n + " " + A.totals[n]).join(", "))}</text>` : s}${A.nC === 2 ? r.replace(/x="(\d+(\.\d+)?)"/g, (m, v) => `x="${v - leftW + 270}"`) : r}${foot}</svg>`;
+  const alt = `${story(A)}. ${A.status}. Stars: ${A.order.slice(0, 6).map(n => n + " " + A.totals[n]).join(", ")}. Runoff: ${A.winner} ${A.pref[A.winner]}, ${A.loser} ${A.pref[A.loser]}, equal ${A.run.equal_support}.`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(alt)}" style="max-width:${W}px;display:block"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="none" stroke="var(--line)"/>${head}${A.nC === 2 ? `<text x="20" y="${top + 10}" class="m" font-size="14">Two candidates: both advance.</text><text x="20" y="${top + 32}" class="m" font-size="14">Stars: ${esc(A.order.map(n => n + " " + A.totals[n]).join(", "))}</text>` : s}${A.nC === 2 ? r.replace(/ x="(\d+(\.\d+)?)"/g, (m, v) => ` x="${v - leftW + 270}"`) : r}${foot}</svg>`;
 }
 
 function matrix(A) {
@@ -298,15 +302,15 @@ function matrix(A) {
 const RENDER = {
   headline(A) {
     const lead = A.order[0];
-    const s = A.nC === 2 ? `${A.winner} beats ${A.loser}, ${runoffPhrase(A)}.`
-      : `${A.winner} wins, beating ${A.loser} ${runoffPhrase(A)} in the runoff${A.leaderLost ? `, though ${lead} had the most stars` : ""}.`;
-    return `<p class="headline">${esc(s)}</p><p class="meta">${esc(A.title)} · ${fmt(A.cast)} ${plural(A.cast, "ballot")} · ${A.nC} candidates · STAR Voting</p>`;
+    const s = A.nC === 2 ? `${A.winner} ${A.open ? "leads" : "beats"} ${A.loser}${A.open ? " so far" : ""}, ${runoffPhrase(A)}.`
+      : `${A.winner} ${A.open ? "leads so far, ahead of" : "wins, beating"} ${A.loser} ${runoffPhrase(A)} in the runoff${A.leaderLost ? `, though ${lead} ${A.open ? "has" : "had"} the most stars` : ""}.`;
+    return `${statusChip(A)}<p class="headline">${esc(s)}</p><p class="meta">${esc(A.title)} · ${fmt(A.cast)} ${plural(A.cast, "ballot")} · ${A.nC} candidates · STAR Voting</p>`;
   },
   card(A) {
     const {shown, rest} = leaders(A);
     const list = A.order.filter(n => shown.includes(n)).slice(0, A.cb <= 1 ? 6 : 4).map(n => `<tr><td>${sw(A, n)}${esc(n)}${A.fins.includes(n) ? " · finalist" : ""}</td><td>${fmt(A.totals[n])} stars</td>${A.vb === 2 ? `<td>avg ${(A.totals[n] / A.cast).toFixed(2)}</td>` : ""}</tr>`).join("");
     const more = A.nC - Math.min(A.nC, A.cb <= 1 ? 6 : 4);
-    return `<div style="max-width:440px"><div class="meta">Winner</div><div class="big">${sw(A, A.winner)}${esc(A.winner)} ✓</div><p class="meta" style="margin-top:6px">Automatic runoff</p>${splitBar(A)}<p class="meta" style="margin:14px 0 4px">Scoring round</p><table style="width:100%">${list}</table>${more > 0 ? `<p class="meta">+ ${more} more ${plural(more, "candidate")}</p>` : ""}<p class="meta" style="margin-top:10px">${fmt(A.cast)} ${plural(A.cast, "ballot")} · ${esc(A.title)}</p></div>`;
+    return `<div style="max-width:440px">${statusChip(A)}<div class="meta">${A.open ? "Leading so far" : "Winner"}</div><div class="big">${sw(A, A.winner)}${esc(A.winner)} ✓</div><p class="meta" style="margin-top:6px">Automatic runoff</p>${splitBar(A)}<p class="meta" style="margin:14px 0 4px">Scoring round</p><table style="width:100%">${list}</table>${more > 0 ? `<p class="meta">+ ${more} more ${plural(more, "candidate")}</p>` : ""}<p class="meta" style="margin-top:10px">${fmt(A.cast)} ${plural(A.cast, "ballot")} · ${esc(A.title)}</p></div>`;
   },
   picture(A) { return picture(A); },
   teach(A) {
@@ -322,41 +326,43 @@ const RENDER = {
       ["Add up the stars", `<p>Add each candidate's stars across all ballots.</p><div class="scroll"><table>${sums}</table></div>${rest.length ? `<p class="meta">+ ${rest.length} more ${plural(rest.length, "candidate")} with fewer stars.</p>` : ""}`],
       ["The top two advance", A.nC === 2 ? `<p>With two candidates, both advance.</p>` : `<p><b>${esc(A.fins[0])}</b> (${fmt(A.totals[A.fins[0]])}) and <b>${esc(A.fins[1])}</b> (${fmt(A.totals[A.fins[1]])}) have the most stars, so they meet in the automatic runoff.${A.order.length > 2 ? ` ${esc(A.order[2])} comes third with ${fmt(A.totals[A.order[2]])}.` : ""}</p>`],
       ["Each ballot backs the finalist it scored higher", `<p>Now each ballot counts once. It goes to whichever finalist it gave more stars. Equal scores count as <b>Equal Support</b> for neither.</p>${A.vb === 2 ? "" : ballotTable(A, true)}${splitBar(A)}`],
-      ["The result", `<p class="headline" style="font-size:22px">${esc(A.winner)} wins ${runoffPhrase(A)}.</p><h3>What to notice</h3><ul class="notes">${insights(A).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`],
+      ["The result", `<p class="headline" style="font-size:22px">${esc(A.winner)} ${A.open ? "leads so far," : "wins"} ${runoffPhrase(A)}.</p><h3>What to notice</h3><ul class="notes">${insights(A).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`],
     ];
-    return `<div class="steps">${steps.map((s, i) => `<section class="step${i ? "" : " on"}" data-i="${i}"><h3>Step ${i + 1} of ${steps.length} · ${esc(s[0])}</h3>${s[1]}</section>`).join("")}<nav><button data-step="-1">← Back</button><button data-step="1">Next step →</button><span class="meta" data-label>Step 1 of ${steps.length}</span></nav></div>`;
+    return `${statusChip(A)}<div class="steps">${steps.map((s, i) => `<section class="step${i ? "" : " on"}" data-i="${i}"><h3>Step ${i + 1} of ${steps.length} · ${esc(s[0])}</h3>${s[1]}</section>`).join("")}<nav><button data-step="-1">← Back</button><button data-step="1">Next step →</button><span class="meta" data-label>Step 1 of ${steps.length}</span></nav></div>`;
   },
   audit(A) {
     const r = A.r, run = A.run;
     const distRows = A.order.map(n => { const d = A.dist[n]; return `<tr><td>${sw(A, n)}${esc(n)}</td>${[5,4,3,2,1,0].map(k => `<td>${fmt(d[k])}</td>`).join("")}<td>${fmt(d.blank)}</td><td><b>${fmt(A.totals[n])}</b></td><td>${(A.totals[n] / A.cast).toFixed(2)}</td></tr>`; }).join("");
     const lead = A.order[0];
-    return `<h3>Inputs</h3><table><tr><td>Ballots cast</td><td>${fmt(A.cast)}</td></tr><tr><td>Left blank in this race</td><td>${fmt(A.blankBallots)}</td></tr><tr><td>Gave no stars to anyone (blank or all 0)</td><td>${fmt(A.noStars)}</td></tr><tr><td>Candidates</td><td>${A.nC}</td></tr><tr><td>Source</td><td>${A.c.derived ? "derived from BV2299 (not stored)" : `<a href="https://github.com/masiarek/star-voting-library/blob/master/${esc(A.c.source)}">${esc(A.c.source.split("/").pop())}</a>`}</td></tr><tr><td>Engine</td><td>${esc(r.engine.name)} · starvote ${esc(r.engine.starvote_version)}</td></tr>${r.source.sha256 ? `<tr><td>File SHA-256</td><td><code>${esc(r.source.sha256.slice(0, 16))}…</code></td></tr>` : ""}</table>
+    return `<h3>Result</h3><table><tr><td>${A.open ? "Leading so far" : "Winner"}</td><td><b>${esc(A.winner)}</b></td></tr><tr><td>Status</td><td>${esc(A.status)}</td></tr></table>
+    <h3>Inputs</h3><table><tr><td>Ballots cast</td><td>${fmt(A.cast)}</td></tr><tr><td>Left blank in this race</td><td>${fmt(A.blankBallots)}</td></tr><tr><td>Gave no stars to anyone (blank or all 0)</td><td>${fmt(A.noStars)}</td></tr><tr><td>Candidates</td><td>${A.nC}</td></tr><tr><td>Source</td><td>${A.c.derived ? "derived from BV2299 (not stored)" : `<a href="https://github.com/masiarek/star-voting-library/blob/master/${esc(A.c.source)}">${esc(A.c.source.split("/").pop())}</a>`}</td></tr><tr><td>Engine</td><td>${esc(r.engine.name)} · starvote ${esc(r.engine.starvote_version)}</td></tr>${r.source.sha256 ? `<tr><td>File SHA-256</td><td><code>${esc(r.source.sha256.slice(0, 16))}…</code></td></tr>` : ""}</table>
     <h3>Scoring round: score distribution</h3><div class="scroll"><table><thead><tr><th>Candidate</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th><th>Blank</th><th>Stars</th><th>Average</th></tr></thead><tbody>${distRows}</tbody></table></div>
     <p>Finalists: <b>${esc(A.fins.join(" and "))}</b>.</p>
     <h3>Automatic runoff</h3><table><tr><td>Ballots cast</td><td>${fmt(run.ballots_cast)}</td></tr><tr><td>− Equal Support (no preference between finalists${A.noStars ? `, incl. ${fmt(A.noStars)} with no stars at all` : ""})</td><td>${fmt(run.equal_support)}</td></tr><tr><td>= Voters with a preference</td><td>${fmt(run.decided_voters)}</td></tr><tr><td>Majority of those</td><td>${fmt(run.majority)}</td></tr><tr><td>${sw(A, A.winner)}${esc(A.winner)}</td><td><b>${fmt(A.pref[A.winner])}</b> (${pct(A.pref[A.winner], run.decided_voters)}%)</td></tr><tr><td>${sw(A, A.loser)}${esc(A.loser)}</td><td>${fmt(A.pref[A.loser])} (${pct(A.pref[A.loser], run.decided_voters)}%)</td></tr></table>${run.tied ? `<p class="bad">The runoff is tied; see the tiebreak in the engine report.</p>` : ""}
     <h3>Head-to-head</h3>${matrix(A)}
-    <h3>Three tests</h3><table><tr><td>STAR winner</td><td>${esc(A.winner)}</td></tr><tr><td>Most stars</td><td>${esc(lead)}</td></tr><tr><td>Beats every rival one-on-one</td><td>${A.condorcet ? esc(A.condorcet) : "nobody (a cycle)"}</td></tr></table>
+    <h3>Three tests</h3><table><tr><td>STAR winner${A.open ? " so far" : ""}</td><td>${esc(A.winner)}</td></tr><tr><td>Most stars</td><td>${esc(lead)}</td></tr><tr><td>Beats every rival one-on-one</td><td>${A.condorcet ? esc(A.condorcet) : "nobody (a cycle)"}</td></tr></table>
     <h3>Checks</h3><p>${A.totalsOk ? '<span class="ok">✓</span> Star totals recounted from the ballots match the engine.' : '<span class="bad">✗ Star totals recounted from the ballots differ from the engine.</span>'}<br>${A.runoffOk ? '<span class="ok">✓</span> Runoff counts recounted from the ballots match the engine.' : '<span class="bad">✗ Runoff counts recounted from the ballots differ from the engine.</span>'}</p>`;
   },
   story(A) {
     const lead = A.order[0], second = A.order[1], third = A.order[2];
     const w = A.pref[A.winner], l = A.pref[A.loser], e = A.run.equal_support;
     const p = [];
-    p.push(`${fmt(A.cast)} ${plural(A.cast, "voter")} scored ${A.nC} candidates from zero to five stars.`);
+    p.push(`${A.winner} ${A.open ? `is ahead of ${A.loser} so far, ${runoffPhrase(A)},` : `won, beating ${A.loser} ${runoffPhrase(A)}`} in the automatic runoff.${A.open ? " Voting was still open when these ballots were counted, so this could change." : ""} ${fmt(A.cast)} ${plural(A.cast, "voter")} scored ${A.nC} candidates from zero to five stars.`);
     if (A.nC > 2) p.push(`${lead} collected the most stars, ${fmt(A.totals[lead])}, ahead of ${second} with ${fmt(A.totals[second])}${third ? ` and ${third} with ${fmt(A.totals[third])}` : ""}${A.nC > 3 ? `. The other ${A.nC - 3} trailed` : ""}. The top two, ${A.fins[0]} and ${A.fins[1]}, went on to the automatic runoff.`);
     else p.push(`With only two candidates, both went straight to the runoff. ${lead} had more stars, ${fmt(A.totals[lead])} to ${fmt(A.totals[second])}.`);
-    p.push(`In the runoff every ballot counted once, for whichever finalist it scored higher. ${fmt(w)} ${plural(w, "voter")} preferred ${A.winner} and ${fmt(l)} preferred ${A.loser}${e ? `. Another ${fmt(e)} gave the two the same score and so backed neither` : ""}. ${A.winner} won${A.vb ? `, with ${pct(w, A.run.decided_voters)}% of those who had a preference` : ""}.`);
-    if (A.leaderLost) p.push(`That reversal is the point of the runoff. ${lead}'s supporters gave strong scores, but more voters liked ${A.winner} better when the choice came down to these two.`);
+    p.push(`In the runoff every ballot counted once, for whichever finalist it scored higher. ${fmt(w)} ${plural(w, "voter")} preferred ${A.winner} and ${fmt(l)} preferred ${A.loser}${e ? `. Another ${fmt(e)} gave the two the same score and so backed neither` : ""}.${A.vb ? ` That gives ${A.winner} ${pct(w, A.run.decided_voters)}% of the voters who had a preference.` : ""}`);
+    if (A.leaderLost) p.push(`This is what the runoff is for. ${lead} had the most stars, but more voters liked ${A.winner} better when the choice came down to these two.`);
     if (A.condorcet && A.condorcet !== A.winner) p.push(`One more test tells a different story. ${A.condorcet} would have beaten every other candidate one-on-one, yet ${A.order.indexOf(A.condorcet) > 1 ? "never reached the runoff" : "lost the runoff"}. STAR weighs how much voters like each candidate, not only who they prefer.`);
     else if (A.condorcet === A.winner && A.nC > 2) p.push(`${A.winner} would also have beaten every rival in a one-on-one contest.`);
-    return `<div class="story"><div class="kicker">${esc(A.title)}</div><h2>${esc(story(A))}</h2>${p.map(x => `<p>${esc(x)}</p>`).join("")}</div>`;
+    return `<div class="story">${statusChip(A)}<div class="kicker">${esc(A.title)}</div><h2>${esc(story(A))}</h2>${p.map(x => `<p>${esc(x)}</p>`).join("")}</div>`;
   },
   text(A) {
     const {shown, rest} = leaders(A);
     const run = A.run, d = run.decided_voters;
     const lines = [
       `STAR RESULT — ${A.title}`,
-      `Winner: ${A.winner}`,
+      `${A.open ? "Leading so far" : "Winner"}: ${A.winner}`,
+      `Status: ${A.status}`,
       `Ballots cast: ${fmt(A.cast)}${A.blankBallots ? ` (${fmt(A.blankBallots)} blank in this race)` : ""}`,
       `Scoring round (total stars): ${shown.map(n => `${n} ${fmt(A.totals[n])}`).join(" · ")}${rest.length ? ` · ${rest.length} others` : ""}`,
       `Finalists: ${A.fins.join(", ")}`,
