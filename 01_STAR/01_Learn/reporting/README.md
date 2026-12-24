@@ -4,7 +4,11 @@
 
 **One line:** how a STAR result is *reported* — the numbers (scores, runoff counts, percentages), what a "no preference" ballot means (**Equal Support** vs **abstention**), and how the two reports in this repo — **BetterVoting**'s visual display and the **LH `starvote` engine**'s text report — present the same election (and where they occasionally diverge).
 
-This folder is a **hub**: short, reporting-focused pages that link out to the canonical deep-dives rather than restate them.
+| What brings you here? | Start here |
+|---|---|
+| See a result | [Seven views of an election](report_styles.html#case=lunch&style=story) · [Read a result step by step](reporting_a_star_result.md) |
+| Bring my own file | [Validate and preview](report_styles.html#upload=1&style=audit) · [Inputs, downloads and missing features](reporting_formats.md) |
+| Verify a count | [Audit the ice cream election](report_styles.html#case=ice-cream&style=audit) · [Try accepted and rejected files](samples/README.md) |
 
 **Start here: [Reporting a single-winner STAR result](reporting_a_star_result.md).** One small election shown eight ways, from one sentence to the full ballots. It says which view suits which audience and lists the traps.
 

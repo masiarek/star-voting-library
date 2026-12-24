@@ -1,0 +1,17 @@
+# Import checks you can try
+
+Choose [Use your own ballots](../report_styles.html#upload=1&style=audit), select the format below and open the sample or paste its contents. **Validate** checks the complete file. **Show report** runs a practice count only after the input passes.
+
+| Sample | Declare this format | Expected behavior |
+|---|---|---|
+| [Three voters](ann-bob-cal.csv) | Score CSV | Pass. Bob wins the runoff 2–1. [Check the original election](../../../02_Examples/cases/cases_pages/bv2187_qrw6wb_ann-bob-cal.md). |
+| [The same order as ranks](ann-bob-cal-ranks.csv) | Rank CSV | Pass as a model. The second ballot becomes 3, 5, 0. It originally gave Cal 2 stars. |
+| [Practice BetterVoting rows](practice-bv.csv) | BetterVoting STAR CSV | Pass. Set aside the flat first row, then count one ballot. No identifiers in the report. |
+| [Every voter scores both finalists equally](equal-support.csv) | Score CSV | Valid file. The runoff ties 0–0 with two ballots showing Equal Support. No winner without a tie rule. |
+| [A six-star mark](invalid-score.csv) | Score CSV | Reject score row 2, column 2. Use an integer from 0 to 5. |
+| [Missing score](missing-score.csv) | Score CSV | Reject score row 1, column 2. Check the source before filling it in. |
+| [Skipped rank](skipped-rank.csv) | Rank CSV | Reject the gap after rank 1. This conversion requires consecutive ranks. |
+
+The gallery checks structure and values. A plain numeric CSV cannot prove which voting method the author intended. Check its origin before choosing a format.
+
+[File and report guide](../reporting_formats.md) · [YAML Library](../../../../YAML_library/README.md)

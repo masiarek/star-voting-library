@@ -328,6 +328,401 @@ window.STAR_GALLERY = {
    }
   },
   {
+   "id": "ann-bob-cal",
+   "short": "Ann, Bob, Cal",
+   "why": "BV2187 · Follow three ballots from stars to ranks.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
+   "title": "Ann, Bob, Cal - the canonical leading example (single-winner STAR)",
+   "source": "01_STAR/02_Examples/cases/bv2187_qrw6wb_ann-bob-cal.yaml",
+   "derived": false,
+   "page": "https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_pages/bv2187_qrw6wb_ann-bob-cal.html",
+   "names": [
+    "Ann",
+    "Bob",
+    "Cal"
+   ],
+   "groups": [
+    [
+     1,
+     [
+      "5",
+      "4",
+      "0"
+     ]
+    ],
+    [
+     1,
+     [
+      "3",
+      "5",
+      "2"
+     ]
+    ],
+    [
+     1,
+     [
+      "0",
+      "3",
+      "5"
+     ]
+    ]
+   ],
+   "result": {
+    "$schema": "https://masiarek.github.io/star-voting-library/STARVote_LH_tabulation_engine/star_result.schema.json",
+    "schema_version": "1.2.0",
+    "source": {
+     "file": "bv2187_qrw6wb_ann-bob-cal.yaml",
+     "sha256": "c2a7c07ba3bfa8f4de9a1a2efd3a89d71bc829a710e0edbe7f2008fcf164c286"
+    },
+    "election": {
+     "title": "Ann, Bob, Cal - the canonical leading example (single-winner STAR)",
+     "declared_method": "STAR",
+     "method": "star",
+     "family": "score",
+     "seats": 1,
+     "candidates": [
+      "Ann",
+      "Bob",
+      "Cal"
+     ],
+     "ballots_cast": 3,
+     "max_score": 5,
+     "lot_order": null
+    },
+    "result": {
+     "winners": [
+      "Bob"
+     ],
+     "expected_winners": [
+      "Bob"
+     ],
+     "matches_expected": true
+    },
+    "rounds": {
+     "scoring": [
+      {
+       "candidate": "Bob",
+       "value": 12
+      },
+      {
+       "candidate": "Ann",
+       "value": 8
+      },
+      {
+       "candidate": "Cal",
+       "value": 7
+      }
+     ],
+     "finalists": [
+      "Bob",
+      "Ann"
+     ],
+     "runoff": {
+      "finalists": [
+       {
+        "candidate": "Bob",
+        "preferred_by": 2
+       },
+       {
+        "candidate": "Ann",
+        "preferred_by": 1
+       }
+      ],
+      "equal_support": 0,
+      "decided_voters": 3,
+      "ballots_cast": 3,
+      "majority": 2,
+      "tied": false
+     }
+    },
+    "tiebreaks": [],
+    "engine": {
+     "name": "starvote_larry_hastings",
+     "starvote_version": "2.1.6"
+    },
+    "pairwise": {
+     "candidates": [
+      "Ann",
+      "Bob",
+      "Cal"
+     ],
+     "prefer": {
+      "Ann": {
+       "Bob": {
+        "for": 1,
+        "equal_support": 0,
+        "against": 2
+       },
+       "Cal": {
+        "for": 2,
+        "equal_support": 0,
+        "against": 1
+       }
+      },
+      "Bob": {
+       "Ann": {
+        "for": 2,
+        "equal_support": 0,
+        "against": 1
+       },
+       "Cal": {
+        "for": 2,
+        "equal_support": 0,
+        "against": 1
+       }
+      },
+      "Cal": {
+       "Ann": {
+        "for": 1,
+        "equal_support": 0,
+        "against": 2
+       },
+       "Bob": {
+        "for": 1,
+        "equal_support": 0,
+        "against": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "six-friends",
+   "short": "Six friends",
+   "why": "BV2371 · See how a shared favorite affects a comparison.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
+   "title": "BV2371 — Six friends and four flavors — count a STAR election yourself",
+   "source": "01_STAR/02_Examples/voting_lab/cases/bv2371_9wrtc2_lab_your_turn.yaml",
+   "derived": false,
+   "page": "https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2371_9wrtc2_lab_your_turn.html",
+   "names": [
+    "Chocolate",
+    "Vanilla",
+    "Mint",
+    "Strawberry"
+   ],
+   "groups": [
+    [
+     1,
+     [
+      "5",
+      "3",
+      "0",
+      "1"
+     ]
+    ],
+    [
+     1,
+     [
+      "5",
+      "1",
+      "0",
+      "2"
+     ]
+    ],
+    [
+     1,
+     [
+      "2",
+      "0",
+      "4",
+      "5"
+     ]
+    ],
+    [
+     1,
+     [
+      "2",
+      "1",
+      "5",
+      "3"
+     ]
+    ],
+    [
+     1,
+     [
+      "3",
+      "0",
+      "5",
+      "4"
+     ]
+    ],
+    [
+     1,
+     [
+      "5",
+      "4",
+      "0",
+      "5"
+     ]
+    ]
+   ],
+   "result": {
+    "$schema": "https://masiarek.github.io/star-voting-library/STARVote_LH_tabulation_engine/star_result.schema.json",
+    "schema_version": "1.2.0",
+    "source": {
+     "file": "bv2371_9wrtc2_lab_your_turn.yaml",
+     "sha256": "d841f6f59d0d119c0ad40024d4e074f197afe9f49d1305304350cdf9a0ea6a8b"
+    },
+    "election": {
+     "title": "BV2371 — Six friends and four flavors — count a STAR election yourself",
+     "declared_method": "STAR",
+     "method": "star",
+     "family": "score",
+     "seats": 1,
+     "candidates": [
+      "Chocolate",
+      "Vanilla",
+      "Mint",
+      "Strawberry"
+     ],
+     "ballots_cast": 6,
+     "max_score": 5,
+     "lot_order": null
+    },
+    "result": {
+     "winners": [
+      "Strawberry"
+     ],
+     "expected_winners": [
+      "Strawberry"
+     ],
+     "matches_expected": true
+    },
+    "rounds": {
+     "scoring": [
+      {
+       "candidate": "Chocolate",
+       "value": 22
+      },
+      {
+       "candidate": "Strawberry",
+       "value": 20
+      },
+      {
+       "candidate": "Mint",
+       "value": 14
+      },
+      {
+       "candidate": "Vanilla",
+       "value": 9
+      }
+     ],
+     "finalists": [
+      "Chocolate",
+      "Strawberry"
+     ],
+     "runoff": {
+      "finalists": [
+       {
+        "candidate": "Chocolate",
+        "preferred_by": 2
+       },
+       {
+        "candidate": "Strawberry",
+        "preferred_by": 3
+       }
+      ],
+      "equal_support": 1,
+      "decided_voters": 5,
+      "ballots_cast": 6,
+      "majority": 3,
+      "tied": false
+     }
+    },
+    "tiebreaks": [],
+    "engine": {
+     "name": "starvote_larry_hastings",
+     "starvote_version": "2.1.6"
+    },
+    "pairwise": {
+     "candidates": [
+      "Chocolate",
+      "Vanilla",
+      "Mint",
+      "Strawberry"
+     ],
+     "prefer": {
+      "Chocolate": {
+       "Vanilla": {
+        "for": 6,
+        "equal_support": 0,
+        "against": 0
+       },
+       "Mint": {
+        "for": 3,
+        "equal_support": 0,
+        "against": 3
+       },
+       "Strawberry": {
+        "for": 2,
+        "equal_support": 1,
+        "against": 3
+       }
+      },
+      "Vanilla": {
+       "Chocolate": {
+        "for": 0,
+        "equal_support": 0,
+        "against": 6
+       },
+       "Mint": {
+        "for": 3,
+        "equal_support": 0,
+        "against": 3
+       },
+       "Strawberry": {
+        "for": 1,
+        "equal_support": 0,
+        "against": 5
+       }
+      },
+      "Mint": {
+       "Chocolate": {
+        "for": 3,
+        "equal_support": 0,
+        "against": 3
+       },
+       "Vanilla": {
+        "for": 3,
+        "equal_support": 0,
+        "against": 3
+       },
+       "Strawberry": {
+        "for": 2,
+        "equal_support": 0,
+        "against": 4
+       }
+      },
+      "Strawberry": {
+       "Chocolate": {
+        "for": 3,
+        "equal_support": 1,
+        "against": 2
+       },
+       "Vanilla": {
+        "for": 5,
+        "equal_support": 0,
+        "against": 1
+       },
+       "Mint": {
+        "for": 4,
+        "equal_support": 0,
+        "against": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
    "id": "two",
    "short": "Ice cream, final two (derived)",
    "why": "The ice-cream ballots with Mint removed: with two candidates both advance.",
