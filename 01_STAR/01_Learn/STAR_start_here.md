@@ -140,12 +140,14 @@ You've seen the two rounds turn once. Now watch them on more elections, smallest
 
 Then, when you're ready: **the two rounds in depth** ([Scoring Round](the_count/STAR_Scoring_Round.md) · [Automatic Runoff](the_count/STAR_Automatic_Runoff.md)), the [full learning path (101 / 201 / 301)](../../07_Concepts/CURRICULUM.md), and — if you want the *political* case — [two-party dominance](../../07_Concepts/topics/two_party_dominance.md) and [Why STAR Voting](../../07_Concepts/topics/Why_STAR_Voting.md).
 
-**Try it for real:** cast a STAR ballot or run your own election at [bettervoting.com](https://bettervoting.com). [BetterVoting, step by step](bettervoting_lessons.md) shows how to make a poll, share it and read the results.
+**Try it for real:** cast a STAR ballot or run your own election at [bettervoting.com](https://bettervoting.com). [BetterVoting, step by step](bettervoting_lessons.md) shows how to make a poll, share it and read the results, in four short videos.
 
 ## Sources
 
 - Equal Vote Coalition — [STAR Voting overview](https://www.equal.vote/star)
 - [STAR Voting, step by step](video_lessons.md) (seven short videos)
+- [BetterVoting, step by step](bettervoting_lessons.md) (four short videos)
+- [Choosing a voting method, step by step](voting_method_lessons.md) (seven short videos)
 - ["How Does STAR Voting Work?" (short video)](https://www.youtube.com/watch?v=fKg0fRL88zc)
 - [bettervoting.com](https://bettervoting.com) · [help, FAQ & hand-count guides](https://docs.bettervoting.com)
 - **More explainers, videos & guides:** [STAR Voting — resources & further watching](reference/STAR_resources.md)

@@ -2,7 +2,7 @@
 
 **Level: 101 · for presenters**
 
-[Read the seven lessons](voting_method_lessons.md) · [Jump to the scripts](#video-1) · [STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)
+[Watch the playlist](https://www.youtube.com/playlist?list=PLP84PWIXWzJQ) · [Read the seven lessons](voting_method_lessons.md) · [Jump to the scripts](#video-1) · [STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)
 
 This is the plan behind seven short videos, with every script in full. The videos are a first version. Change a script here first, then we record it again.
 
@@ -14,13 +14,13 @@ Videos 1 to 5 tell that story. Video 6 adds a question that numbers alone don't 
 
 | Video | Title | Topic | Length | Link |
 |---|---|---|---|---|
-| 1 | [What makes a voting method good?](#video-1) | Five questions to ask about any voting method | 1:20 | Not uploaded yet |
-| 2 | [What does an accurate result look like?](#video-2) | Accurate and representative | 1:13 | Not uploaded yet |
-| 3 | [Why can't a method pass every test?](#video-3) | Voting criteria and Arrow's theorem | 1:40 | Not uploaded yet |
-| 4 | [Can you measure a voting method?](#video-4) | Statistical analysis | 1:33 | Not uploaded yet |
-| 5 | [Why was STAR Voting invented?](#video-5) | How STAR Voting came about | 1:33 | Not uploaded yet |
-| 6 | [Can you follow the count?](#video-6) | Simple counts, and counting close to home | 1:47 | Not uploaded yet |
-| 7 | [What's the catch?](#video-7) | The case against STAR | 1:33 | Not uploaded yet |
+| 1 | [What makes a voting method good?](#video-1) | Five questions to ask about any voting method | 1:20 | [Watch](https://youtu.be/JQq6F_ViJUQ) |
+| 2 | [What does an accurate result look like?](#video-2) | Accurate and representative | 1:13 | [Watch](https://youtu.be/-HbYFVx1IP0) |
+| 3 | [Why can't a method pass every test?](#video-3) | Voting criteria and Arrow's theorem | 1:40 | [Watch](https://youtu.be/kjbtZo0B4SY) |
+| 4 | [Can you measure a voting method?](#video-4) | Statistical analysis | 1:33 | [Watch](https://youtu.be/KKuyxzE7sLE) |
+| 5 | [Why was STAR Voting invented?](#video-5) | How STAR Voting came about | 1:33 | [Watch](https://youtu.be/D_oTy1p3S6I) |
+| 6 | [Can you follow the count?](#video-6) | Simple counts, and counting close to home | 1:47 | [Watch](https://youtu.be/Njx44GX0pqk) |
+| 7 | [What's the catch?](#video-7) | The case against STAR | 1:33 | [Watch](https://youtu.be/FjhNGZgJM0I) |
 
 ## The approach
 

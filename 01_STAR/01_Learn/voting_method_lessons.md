@@ -1,26 +1,28 @@
-# Choosing a voting method, step by step · Seven short lessons
+# Choosing a voting method, step by step · Seven short videos
 
 **Level: 101 · for voters**
 
-**[Start with lesson 1](#1-what-makes-a-voting-method-good)** · [Compare the methods yourself](../../method_comparisons/README.md) · [STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)
+**[Watch the playlist](https://www.youtube.com/playlist?list=PLP84PWIXWzJQ)** · [Start with lesson 1](https://youtu.be/JQq6F_ViJUQ) · [Compare the methods yourself](../../method_comparisons/README.md) · [STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)
 
-Nine friends pick one ice cream. Their ballots stay the same and the winner changes with the count. So what makes one way of counting better than another? Each lesson takes one question and has a place to stop and decide.
+Nine friends pick one ice cream. Their ballots stay the same and the winner changes with the count. So what makes one way of counting better than another? Each lesson takes one question and has a place to stop and decide. The videos run from 1 to 2 minutes and have English captions, and every lesson is written out below.
 
 New to STAR Voting? [Start with the count](STAR_start_here.md) or [watch seven short videos](video_lessons.md).
 
 **Who is talking?** We like STAR Voting. The five questions below come from the [Equal Vote Coalition](https://www.equalvote.org/criteria), which promotes STAR. The authors of the study in lesson 4 support STAR too. Lesson 7 makes the case against it.
 
-| Lesson | Question | Then try it yourself |
+| Lesson | Watch | Then try it yourself |
 |---|---|---|
-| 1 | [What makes a voting method good?](#1-what-makes-a-voting-method-good) | [Open the nine ballots](https://bettervoting.com/7223mh/results) |
-| 2 | [What does an accurate result look like?](#2-what-does-an-accurate-result-look-like) | [Change a score in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps) |
-| 3 | [Why can't a method pass every test?](#3-why-cant-a-method-pass-every-test) | [Read the tests side by side](../../07_Concepts/topics/criteria_at_a_glance.md) |
-| 4 | [Can you measure a voting method?](#4-can-you-measure-a-voting-method) | [Run your own simulated elections](https://masiarek.github.io/election-search/simulate.html) |
-| 5 | [Why was STAR Voting invented?](#5-why-was-star-voting-invented) | [Fill in a practice ballot](https://masiarek.github.io/star-secure-spec/practice.html) |
-| 6 | [Can you follow the count?](#6-can-you-follow-the-count) | [Count an election by hand](hands_on/count_star_by_hand.md) |
-| 7 | [What's the catch?](#7-whats-the-catch) | [Run a poll with your friends](https://bettervoting.com) |
+| 1 | [What makes a voting method good?](https://youtu.be/JQq6F_ViJUQ) | [Open the nine ballots](https://bettervoting.com/7223mh/results) |
+| 2 | [What does an accurate result look like?](https://youtu.be/-HbYFVx1IP0) | [Change a score in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps) |
+| 3 | [Why can't a method pass every test?](https://youtu.be/kjbtZo0B4SY) | [Read the tests side by side](../../07_Concepts/topics/criteria_at_a_glance.md) |
+| 4 | [Can you measure a voting method?](https://youtu.be/KKuyxzE7sLE) | [Run your own simulated elections](https://masiarek.github.io/election-search/simulate.html) |
+| 5 | [Why was STAR Voting invented?](https://youtu.be/D_oTy1p3S6I) | [Fill in a practice ballot](https://masiarek.github.io/star-secure-spec/practice.html) |
+| 6 | [Can you follow the count?](https://youtu.be/Njx44GX0pqk) | [Count an election by hand](hands_on/count_star_by_hand.md) |
+| 7 | [What's the catch?](https://youtu.be/FjhNGZgJM0I) | [Run a poll with your friends](https://bettervoting.com) |
 
 ## 1. What makes a voting method good?
+
+**[Watch lesson 1](https://youtu.be/JQq6F_ViJUQ)**
 
 | Friend | Chocolate | Vanilla | Mint |
 |---|:---:|:---:|:---:|
@@ -44,6 +46,8 @@ Equal Vote asks five questions about any voting method:
 
 ## 2. What does an accurate result look like?
 
+**[Watch lesson 2](https://youtu.be/-HbYFVx1IP0)**
+
 Ask how each friend feels about the winner.
 
 | If the winner is | Gave it 5 | Gave it 3 | Gave it 0 | Total stars |
@@ -62,6 +66,8 @@ So an accurate winner represents as many voters as possible, as well as possible
 **Keep reading.** [Three notions of "winner"](properties_and_limits/STAR_three_winner_notions.md) · [Why STAR has a second round](the_count/STAR_second_round_FAQ.md)
 
 ## 3. Why can't a method pass every test?
+
+**[Watch lesson 3](https://youtu.be/kjbtZo0B4SY)**
 
 | Friend | First | Second | Third |
 |---|---|---|---|
@@ -97,6 +103,8 @@ A checklist can't tell you if a problem is common or one in a thousand. So ask h
 
 ## 4. Can you measure a voting method?
 
+**[Watch lesson 4](https://youtu.be/KKuyxzE7sLE)**
+
 A computer can invent thousands of groups of voters. It knows what each voter thinks, so it knows which choice is best for the whole group. Then it runs the election and checks how close the winner comes. A method that always finds the best winner scores 100%. Picking at random scores 0%.
 
 Researchers have done this since the 1980s. These numbers come from a [study published in 2023](https://link.springer.com/article/10.1007/s10602-022-09389-3) with 10,000 simulated elections and six candidates in each. We read them from its Figure 3, so take them as "about".
@@ -117,6 +125,8 @@ Researchers have done this since the 1980s. These numbers come from a [study pub
 
 ## 5. Why was STAR Voting invented?
 
+**[Watch lesson 5](https://youtu.be/D_oTy1p3S6I)**
+
 Give every flavor zero to five stars, and the most stars wins. That simple rule is called [Score Voting](../../06_Other/Range/README.md). Abby gives Chocolate 5 and Vanilla 4. That's honest, but those four stars could help Vanilla beat Chocolate. So Abby is tempted to give Vanilla 0.
 
 In 2014 Mark Frohnmayer, in Oregon, suggested a second step. Add the stars, and the top two go on. Then your ballot is one full vote for the finalist you scored higher. Abby can give Vanilla four stars and still vote for Chocolate if those two meet.
@@ -134,6 +144,8 @@ How does STAR do on the five questions?
 **Keep reading.** [A short history of STAR Voting](STAR_history.md) · [An equally weighted vote](properties_and_limits/equally_weighted_vote.md)
 
 ## 6. Can you follow the count?
+
+**[Watch lesson 6](https://youtu.be/Njx44GX0pqk)**
 
 **Can you explain it in one breath?**
 
@@ -164,6 +176,8 @@ Now try instant runoff. The first choices add up to Chocolate 4, Mint 3 and Vani
 
 ## 7. What's the catch?
 
+**[Watch lesson 7](https://youtu.be/FjhNGZgJM0I)**
+
 1. **Some tests are promises.** With instant runoff, a backup choice can never hurt your favorite. STAR can't promise that. If that promise matters most to you, being accurate on average won't replace it.
 2. **Simulated voters aren't real voters.** Change how they behave and the numbers move. In the same study a ranked method did just as well as STAR.
 3. **Look at who is talking.** The five questions and the study come from people who promote STAR. So do these lessons.
@@ -179,7 +193,7 @@ We still like STAR because we think it does well on all five questions. It isn't
 
 ---
 
-The friends and their ballots are made up.
+The friends and their ballots are made up. The voice in the videos is synthetic.
 
 **Teaching with these lessons?** [The approach, topics and full video scripts](voting_method_scripts.md)
 

@@ -7,6 +7,8 @@
 ## Watch (short → longer)
 
 - **[STAR Voting, step by step](../video_lessons.md)** — our own series: seven videos of 1 to 2 minutes, from the first count to one you count yourself.
+- **[BetterVoting, step by step](../bettervoting_lessons.md)** — ours too: four videos of about a minute and a half on making a poll, voting and reading the results.
+- **[Choosing a voting method, step by step](../voting_method_lessons.md)** — ours too: seven videos of 1 to 2 minutes on what makes a count good. The last one makes the case against STAR.
 - **[STAR Voting Explained in Less than One Minute](https://www.youtube.com/shorts/Zy86WYmHvMk)** — a 60-second overview; the quickest possible "what is it."
 - **[How Does STAR Voting Work?](https://www.youtube.com/watch?v=fKg0fRL88zc)** — the standard short explainer of the two rounds (the video this repo's [start-here page](../STAR_start_here.md) cites).
 - **[Equal Vote Coalition — intro talk](https://youtu.be/C_27pYcjsJs)** — a longer walk-through, including a proportional (multi-winner) example.

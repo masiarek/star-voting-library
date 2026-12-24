@@ -1,21 +1,23 @@
-# BetterVoting, step by step · Make a poll, vote and read the results
+# BetterVoting, step by step · Four short videos
 
 **Level: 101 · for voters**
 
-**[Open BetterVoting](https://bettervoting.com)** · [Vote in the practice poll](https://bettervoting.com/b7m6kv) · [See the finished poll](https://bettervoting.com/tkp82b/results)
+**[Watch the playlist](https://www.youtube.com/playlist?list=PLTUYP_CNWz90)** · [Open BetterVoting](https://bettervoting.com) · [Vote in the practice poll](https://bettervoting.com/b7m6kv) · [See the finished poll](https://bettervoting.com/tkp82b/results)
 
-[BetterVoting](https://bettervoting.com) is a free website for polls and elections. Here Abby and four friends use it to pick one ice cream to share. Each lesson takes one question.
+[BetterVoting](https://bettervoting.com) is a free website for polls and elections. Here Abby and four friends use it to pick one ice cream to share. Make a poll, vote and read the results, one question at a time. Each video runs for about a minute and a half and has English captions, and the steps are written out below.
 
 New to STAR Voting? [Start with the count](STAR_start_here.md) or [watch seven short videos](video_lessons.md).
 
-| Lesson | Question | Then try it yourself |
+| Lesson | Watch | Then try it yourself |
 |---|---|---|
-| 1 | [How do I make a STAR poll?](#1-how-do-i-make-a-star-poll) | [Make a poll](https://bettervoting.com) |
-| 2 | [How do my friends vote?](#2-how-do-my-friends-vote) | [Vote in Abby's first poll](https://bettervoting.com/b7m6kv) |
-| 3 | [Can I change my poll later?](#3-can-i-change-my-poll-later) | [Make a draft and change it](https://bettervoting.com) |
-| 4 | [How do I read the results?](#4-how-do-i-read-the-results) | [Read the finished poll](https://bettervoting.com/tkp82b/results) |
+| 1 | [How do I make a STAR poll?](https://youtu.be/vNV5sXfAf64) | [Make a poll](https://bettervoting.com) |
+| 2 | [How do my friends vote?](https://youtu.be/Hq-4xoA80oY) | [Vote in Abby's first poll](https://bettervoting.com/b7m6kv) |
+| 3 | [Can I change my poll later?](https://youtu.be/eSFvqRkYeA0) | [Make a draft and change it](https://bettervoting.com) |
+| 4 | [How do I read the results?](https://youtu.be/N2P2y3Dboo0) | [Read the finished poll](https://bettervoting.com/tkp82b/results) |
 
 ## 1. How do I make a STAR poll?
+
+**[Watch lesson 1](https://youtu.be/vNV5sXfAf64)**
 
 You don't need an account for this kind of poll.
 
@@ -32,6 +34,8 @@ The poll is open right away and has its own page.
 
 ## 2. How do my friends vote?
 
+**[Watch lesson 2](https://youtu.be/Hq-4xoA80oY)**
+
 Click **Share Election**, then **Copy Link**, and send the link. Your friends open it and click **Vote**. They don't need an account in this poll.
 
 - Give your favorite 5 stars and your last choice 0. Two choices can have the same score.
@@ -46,6 +50,8 @@ The results say **Preliminary Results** while the poll is open.
 **Keep reading.** [Ways to fill in a STAR ballot](voting_styles/README.md) · [Can I give two choices the same score?](reference/are_equal_score_votes_discounted.md)
 
 ## 3. Can I change my poll later?
+
+**[Watch lesson 3](https://youtu.be/eSFvqRkYeA0)**
 
 It depends on the button you click at the end.
 
@@ -67,6 +73,8 @@ It depends on the button you click at the end.
 **Question to discuss.** When is a quick poll enough, and when do you want to be able to close it?
 
 ## 4. How do I read the results?
+
+**[Watch lesson 4](https://youtu.be/N2P2y3Dboo0)**
 
 Strawberry joined the list, and the same five friends voted again. This is the page they see.
 
@@ -110,7 +118,7 @@ Strawberry and Chocolate have the most stars, so they go to the runoff. Strawber
 | Three flavors, test case BV2373 | Open for practice, so its results change | [Vote](https://bettervoting.com/b7m6kv) · [Results so far](https://bettervoting.com/b7m6kv/results) · [Full count of the first five ballots](../02_Examples/cases/cases_pages/bv2373_b7m6kv_three_flavors.md) |
 | Four flavors, test case BV2372 | Closed | [Results](https://bettervoting.com/tkp82b/results) · [Full count](../02_Examples/cases/cases_pages/bv2372_tkp82b_strawberry_joins.md) · [Text report](../02_Examples/cases/cases_tabulated/bv2372_tkp82b_strawberry_joins_tabulated.txt) |
 
-The friends and their ballots are made up. The website may look different after December 2026. For every button and setting, see the [BetterVoting help pages](https://docs.bettervoting.com).
+The friends and their ballots are made up, and the voice in the videos is synthetic. The website may look different after December 2026. For every button and setting, see the [BetterVoting help pages](https://docs.bettervoting.com).
 
 ---
 
