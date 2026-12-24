@@ -54,7 +54,7 @@ ul.notes{margin:6px 0 0;padding-left:20px}
 svg text{fill:var(--ink)}svg .m{fill:var(--muted)}
 .all .card{margin-bottom:22px}
 summary{font-weight:650;color:var(--accent);cursor:pointer}
-#inputType,#showAs{display:block}#importBox{padding:12px 18px}#importBox:not([open]){display:inline-block;margin:0}
+#inputType,#showAs,#blanks{display:block}#importBox{padding:12px 18px}#importBox:not([open]){display:inline-block;margin:0}
 #paste{box-sizing:border-box;display:block;width:100%;font:15px/1.45 ui-monospace,monospace;resize:vertical;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:.7em;border-radius:6px}
 #openFile{max-width:100%}#saveHint{white-space:pre-line;overflow-wrap:anywhere}
 .bar label{max-width:100%}.bar select{max-width:100%}
@@ -78,6 +78,7 @@ table,svg{break-inside:avoid}th,td{font-size:9pt;white-space:normal;overflow-wra
   <p>Practice only. Your file stays in this tab. Use anonymous examples. The preview stops at an unresolved tie.</p>
   <div class="bar">
     <label>Input format <select id="inputType"></select></label>
+    <label id="blanksBox">Blank cells <select id="blanks"><option value="stop">Stop and show me</option><option value="zero">Count as 0 stars</option></select></label>
     <label>Show as <select id="showAs"></select></label>
     <label for="openFile">Open file</label><input id="openFile" type="file">
   </div>
@@ -521,7 +522,7 @@ document.getElementById("copyfav").onclick = () => { navigator.clipboard?.writeT
 const el = id => document.getElementById(id);
 const inputHelp = {
   yaml:"Library YAML with voting_method: STAR, num_winners: 1 and a literal ballots block.",
-  scores:"Names on row 1. One complete ballot per row, in that order.",
+  scores:"Names on row 1. One ballot per row, in that order. Separate cells with commas, tabs or semicolons. Spaces around a number are fine.",
   bv:"One STAR race with Election and Ballots. Up to 2 MiB. Identifiers stay out of reports.",
   bvcsv:"Confirm that this is one STAR race. The first columns must be ballot_id and voter_group. CSV cannot prove its voting method.",
   library:"A Library _tabulated.txt with the original YAML before TABULATION RESULTS.",
@@ -539,7 +540,8 @@ function invalidate() {
   el("report").disabled=true;
   el("diagnosis").textContent="";
   const type=el("inputType").value;
-  el("help").textContent=inputHelp[type]+" 2–20 choices, 1–1,000 rows. Complete 0–5 scores unless using ranks. 32 KiB for text and score grids.";
+  el("help").textContent=inputHelp[type]+" 2–20 choices, 1–1,000 rows. "+(type==="ranks" ? "" : "Whole numbers from 0 to 5.")+" 32 KiB for text and score grids.";
+  el("blanksBox").hidden=type!=="scores";
   el("openFile").accept=({yaml:".yaml,.yml",bv:".json",lab:".txt",library:".txt"})[type] || ".csv";
   if (state.caseId==="practice") {
     state.caseId=DATA[0].id;
@@ -549,6 +551,7 @@ function invalidate() {
   if (DATA.at(-1).local) DATA.pop();
 }
 el("inputType").onchange=invalidate;
+el("blanks").onchange=invalidate;
 el("paste").oninput=()=>{el("openFile").value=""; invalidate();};
 el("openFile").onchange=()=>{el("paste").value=""; invalidate();};
 el("reset").onclick=()=>{el("paste").value=""; el("openFile").value=""; invalidate(); draw();};
@@ -563,7 +566,7 @@ el("check").onclick=async () => {
     if (file && file.size > (type==="bv" ? 2097152 : 32768)) throw new Error(type==="bv" ? "Choose JSON up to 2 MiB." : "Choose a file up to 32 KiB.");
     const raw=file ? new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()) : el("paste").value;
     if (version!==revision) return;
-    checked=ReportTools.validate(raw,type,file?.name);
+    checked=ReportTools.validate(raw,type,file?.name,{blanks:el("blanks").value});
     message("Valid · "+checked.names.length+" choices · "+checked.received+" received · "+checked.rows.length+" counted. "+checked.note);
     el("report").disabled=false;
     el("conversion").hidden=false;

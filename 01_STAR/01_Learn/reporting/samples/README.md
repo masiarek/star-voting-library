@@ -9,7 +9,7 @@ Choose [Use your own ballots](../report_styles.html#upload=1&style=audit), selec
 | [Practice BetterVoting rows](practice-bv.csv) | BetterVoting STAR CSV | Pass. Set aside the flat first row, then count one ballot. No identifiers in the report. |
 | [Every voter scores both finalists equally](equal-support.csv) | Score CSV | Valid file. The runoff ties 0–0 with two ballots showing Equal Support. No winner without a tie rule. |
 | [A six-star mark](invalid-score.csv) | Score CSV | Reject score row 2, column 2. Use an integer from 0 to 5. |
-| [Missing score](missing-score.csv) | Score CSV | Reject score row 1, column 2. Check the source before filling it in. |
+| [Missing score](missing-score.csv) | Score CSV | Reject score row 1, column 2. Check the source first. To count it as zero, set **Blank cells** to **Count as 0 stars**. The file then passes with one blank counted as 0. |
 | [Skipped rank](skipped-rank.csv) | Rank CSV | Reject the gap after rank 1. This conversion requires consecutive ranks. |
 | [Two races in one CSV](two-races.csv) | BetterVoting STAR CSV | Reject race-prefixed columns. Select a file for one contest. |
 | [Broken JSON syntax](invalid-archive.json) | BetterVoting STAR JSON | Reject the unmatched brackets before reading the election. |

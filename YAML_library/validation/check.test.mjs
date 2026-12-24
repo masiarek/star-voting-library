@@ -114,6 +114,38 @@ test("reject a wrong declaration, an ambiguous mark, a bad header and out-of-bou
   assert.throws(()=>validate("A,B\n"+"1,0\n".repeat(1001),"scores"),/1000/);
   assert.throws(()=>validate("A,B\n"+"1,0\n".repeat(9000),"scores"),/32/);
 });
+test("blank score cells stop the import unless the reader counts them as zero",()=>{
+  const zero={blanks:"zero"};
+  for (const mark of [""," ","-"]) {
+    const s="Ann,Bob,Cal\n5,"+mark+",0\n3,5,2\n5,4,1\n";
+    assert.throws(()=>validate(s,"scores"),/row 1, column 2.*Count as 0 stars/);
+    const c=validate(s,"scores","",zero);
+    assert.equal(c.rows.map(r=>r.join(",")).join(" "),"5,0,0 3,5,2 5,4,1");
+    assert.match(c.note,/^1 blank cell counted as 0 stars\.$/);
+    assert.match(preview(c).why,/1 blank cell counted/);
+    assert.match(reporter.convert(c,"notes")[1],/1 blank cell counted/);
+    assert.equal(validate(reporter.convert(c,"yaml")[1],"yaml").rows[0].join(","),"5,0,0");
+  }
+  const c=validate("A,B\n,\n5,\n-,3\n","scores","",zero);
+  assert.deepEqual([c.received,c.excluded,c.rows.length],[3,1,2]);
+  assert.match(c.note,/2 blank cells counted as 0 stars\. 1 completely blank ballot set aside\./);
+  assert.throws(()=>validate("A,B\n,\n-,-","scores","",zero),/Every ballot is blank/);
+  // Row numbers match the source even after a blank ballot. Width still counts.
+  assert.throws(()=>validate("A,B\n,\n5,9","scores","",zero),/row 2, column 2/);
+  assert.throws(()=>validate("A,B,C\n5,4","scores","",zero),/row 1 needs one score/);
+  // The choice applies to score tables only.
+  assert.throws(()=>validate("A,B\n1,","ranks","",zero),/Rank row 1/);
+});
+test("score tables pasted from a spreadsheet use tabs or semicolons, never spaces",()=>{
+  for (const mark of ["\t",";",", "]) {
+    const c=validate(["Ann Lee,Bob,Cal","5,4,0","3,5,2","0,3,5"].join("\n").replaceAll(",",mark)+"\n\n","scores");
+    assert.equal(c.names[0],"Ann Lee");
+    assert.equal(preview(c).result.result.winners[0],"Bob");
+  }
+  assert.match(validate("A\tB\n5\t\n1\t2","scores","",{blanks:"zero"}).note,/tabs\. 1 blank cell/);
+  assert.throws(()=>validate("Ann Bob\n5 4","scores"),/A space does not separate cells/);
+  assert.throws(()=>validate("ballot_id\tA\tB\nx\t1\t2","scores"),/BetterVoting/);
+});
 test("BetterVoting uses IDs, discards private metadata and reports excluded flat rows",()=>{
   const raw=JSON.parse(read(cases+"/bv2371_9wrtc2_lab_your_turn_bv_export.json"));
   raw.Ballots[0].votes[0].scores.reverse();
