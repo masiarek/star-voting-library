@@ -411,7 +411,9 @@ def _page_anchors(path):
             slug = exp.group(1) or exp.group(2)
         else:
             t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", htext)  # [txt](url) -> txt
-            slug = _slugify(re.sub(r"[`*_]", "", t))
+            # An underscore inside a word (`1_positive/`) is text, not emphasis,
+            # and MkDocs keeps it in the id.
+            slug = _slugify(re.sub(r"[`*]|(?<!\w)_+|_+(?!\w)", "", t))
         if slug in counts:
             counts[slug] += 1
             anchors.add(f"{slug}_{counts[slug]}")

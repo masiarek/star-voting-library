@@ -114,4 +114,4 @@ These proposals live in the BetterVoting tracker. Their presence here does not m
 - [Bulk uploads #1603](https://github.com/Equal-Vote/bettervoting/issues/1603), [CSV and JSON parsers #1609](https://github.com/Equal-Vote/bettervoting/issues/1609) and [the upload dialog #1610](https://github.com/Equal-Vote/bettervoting/issues/1610).
 - [Export syntax #1581](https://github.com/Equal-Vote/bettervoting/issues/1581), [raw and processed exports #1160](https://github.com/Equal-Vote/bettervoting/issues/1160) and [tiebreak explanations #1432](https://github.com/Equal-Vote/bettervoting/issues/1432).
 
-[Seven report styles](report_styles.html) · [Eight ways to explain a count](reporting_a_star_result.md) · [Reporting home](README.md)
+[Seven report styles](report_styles.html) · [Eight ways to explain a count](reporting_a_star_result.md) · [All the links](reporting_links.md) · [Reporting home](README.md)
