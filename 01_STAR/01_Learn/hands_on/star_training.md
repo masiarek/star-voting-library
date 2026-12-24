@@ -66,7 +66,7 @@ Show this on screen at the end. It opens [STAR Voting, step by step](https://www
 The other four friends give Chocolate 12 stars, Vanilla 13 and Mint 8, and their runoff votes split 2–2.
 
 - **They score Chocolate and Vanilla differently.** Their pick wins 3–2 whenever Chocolate and Vanilla are the finalists.
-- **They score Chocolate and Vanilla the same.** The runoff ties 2–2 and Vanilla wins on total stars. Say: "You told us either one is fine, so the tie goes to the one with more stars."
+- **They score Chocolate and Vanilla the same.** If those two are still the finalists, the runoff ties 2–2 and Vanilla wins on total stars. Say: "You told us either one is fine, so the tie goes to the one with more stars."
 - **They love Mint and give Chocolate 0 or 1.** Mint can reach the runoff in place of Chocolate. Vanilla then wins. Say: "Your stars put Mint in the final. Then more friends preferred Vanilla."
 
 ## The 30-minute training
