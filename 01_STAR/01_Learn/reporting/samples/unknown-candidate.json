@@ -1,0 +1,22 @@
+{
+  "Election": {
+    "races": [{
+      "race_id": "sample",
+      "voting_method": "STAR",
+      "num_winners": 1,
+      "candidates": [
+        {"candidate_id": "a", "candidate_name": "Apple"},
+        {"candidate_id": "b", "candidate_name": "Banana"}
+      ]
+    }]
+  },
+  "Ballots": [{
+    "votes": [{
+      "race_id": "sample",
+      "scores": [
+        {"candidate_id": "a", "score": 5},
+        {"candidate_id": "unknown", "score": 3}
+      ]
+    }]
+  }]
+}

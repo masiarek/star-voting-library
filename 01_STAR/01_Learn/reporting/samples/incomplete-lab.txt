@@ -1,0 +1,9 @@
+[Single Winner STAR Voting]
+A missing ballot · Practice
+
+Tabulating 3 ballots.
+Apple,Banana
+5,2
+1,4
+
+[Scoring round]

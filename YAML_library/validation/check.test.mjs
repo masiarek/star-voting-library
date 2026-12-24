@@ -156,3 +156,12 @@ test("accepted rows convert without a winner, invalid source and lossy names are
   }
   assert.throws(()=>reporter.convert(validate('"A,B",C\n1,0',"scores"),"yaml"),/names/);
 });
+for (const [file,type,reason] of [
+  ["two-races.csv","bvcsv",/one STAR race/],
+  ["invalid-archive.json","bv",/Invalid JSON/],
+  ["unknown-candidate.json","bv",/candidate ID/],
+  ["incomplete-lab.txt","lab",/stated number/],
+  ["totals-only.txt","library",/original YAML/],
+]) test("refuse "+file+" before reporting or converting",()=>{
+  assert.throws(()=>validate(sampleFile(file),type,file),reason);
+});

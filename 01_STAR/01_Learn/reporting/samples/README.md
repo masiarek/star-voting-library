@@ -11,6 +11,12 @@ Choose [Use your own ballots](../report_styles.html#upload=1&style=audit), selec
 | [A six-star mark](invalid-score.csv) | Score CSV | Reject score row 2, column 2. Use an integer from 0 to 5. |
 | [Missing score](missing-score.csv) | Score CSV | Reject score row 1, column 2. Check the source before filling it in. |
 | [Skipped rank](skipped-rank.csv) | Rank CSV | Reject the gap after rank 1. This conversion requires consecutive ranks. |
+| [Two races in one CSV](two-races.csv) | BetterVoting STAR CSV | Reject race-prefixed columns. Select a file for one contest. |
+| [Broken JSON syntax](invalid-archive.json) | BetterVoting STAR JSON | Reject the unmatched brackets before reading the election. |
+| [Unknown candidate](unknown-candidate.json) | BetterVoting STAR JSON | Reject a score that cannot be matched to a declared candidate. |
+| [Incomplete Lab text](incomplete-lab.txt) | Lab live text | Reject the missing third ballot. |
+| [Totals without source](totals-only.txt) | Library full text | Reject totals without the YAML source. |
+| [Two ballot blocks](../../../../YAML_library/2_negative/neg_duplicate_ballots_key.yaml) | Library YAML | Reject a duplicate field rather than overwriting one set of ballots. |
 
 The gallery checks structure and values. A plain numeric CSV cannot prove which voting method the author intended. Check its origin before choosing a format.
 
