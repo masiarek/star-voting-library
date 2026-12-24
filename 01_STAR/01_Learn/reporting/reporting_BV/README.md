@@ -10,6 +10,7 @@
 
 ## What BetterVoting shows
 
+- **Status** — the heading reads *Preliminary results* while voting is open and *Official results* once it has closed. Copy that word when you share a result; the charts look the same either way.
 - **Scoring Round** — a bar chart of total stars; the top two bars are the finalists.
 - **Automatic Runoff** — a chart with a **toggle**:
   - **bar view** uses the *all-voters* numbers (e.g. 42 / 38 / 20) with a dashed **majority-threshold** line labelled "½ of voters **with preference**";

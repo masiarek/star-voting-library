@@ -5,6 +5,10 @@ window.STAR_GALLERY = {
    "id": "ice-cream",
    "short": "Ice cream",
    "why": "The Lab's runoff surprise: the star leader loses the runoff.",
+   "status": {
+    "kind": "final",
+    "text": "Final · voting closed"
+   },
    "title": "BV2299 — STAR Voting Lab 2 of 9 — Ice cream · Runoff surprise",
    "source": "01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml",
    "derived": false,
@@ -164,6 +168,10 @@ window.STAR_GALLERY = {
    "id": "lunch",
    "short": "Team lunch",
    "why": "The Library's canonical story election.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
    "title": "BV2184 — The team lunch vote",
    "source": "01_STAR/02_Examples/cases/bv2184_fyy886_lunch_vote.yaml",
    "derived": false,
@@ -323,6 +331,10 @@ window.STAR_GALLERY = {
    "id": "two",
    "short": "Ice cream, final two (derived)",
    "why": "The ice-cream ballots with Mint removed: with two candidates both advance.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
    "title": "Ice cream, final two (derived from BV2299 without Mint)",
    "source": null,
    "derived": true,
@@ -447,6 +459,10 @@ window.STAR_GALLERY = {
    "id": "tennessee",
    "short": "Tennessee capital",
    "why": "The textbook four-city profile, 100 voters.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
    "title": "Tennessee Capital — classic STAR example",
    "source": "01_STAR/02_Examples/cases/09_c4_b100_tennessee-capital.yaml",
    "derived": false,
@@ -657,6 +673,10 @@ window.STAR_GALLERY = {
    "id": "alaska",
    "short": "Alaska 2022 general (model)",
    "why": "The Library's 200-voter model of a real race.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
    "title": "Alaska 2022 US House general (reduced model) — IRV got it right: all four counts elect the Condorcet winner, Peltola",
    "source": "method_comparisons/alaska_2022_general/cases/bv2214_m3hb6y_alaska_2022_general.yaml",
    "derived": false,
@@ -864,6 +884,10 @@ window.STAR_GALLERY = {
    "id": "large-field",
    "short": "Nine candidates, three voters",
    "why": "A large field with Equal Support in the runoff.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
    "title": "Large field (9 candidates) — STAR scales, and Equal Support decides",
    "source": "01_STAR/02_Examples/cases/06a_c9_b3_large-field-equal-support.yaml",
    "derived": false,
@@ -1425,6 +1449,10 @@ window.STAR_GALLERY = {
    "id": "florida",
    "short": "Florida 2026 Senate poll",
    "why": "A real BetterVoting poll: seven candidates, blanks, many equal finalists.",
+   "status": {
+    "kind": "open",
+    "text": "So far · counted 22 August 2026, while voting was still open"
+   },
    "title": "FL 2026 poll — 2026 U.S. Senate special election",
    "source": "01_STAR/04_Real_Elections/florida_2026_star_poll/cases/bxj8pxc_senate.yaml",
    "derived": false,
@@ -2016,6 +2044,10 @@ window.STAR_GALLERY = {
    "id": "pets",
    "short": "Best pet (real election)",
    "why": "A real BetterVoting election: seven pets, 461 ballots.",
+   "status": {
+    "kind": "open",
+    "text": "So far · counted 28 June 2026, while voting was still open"
+   },
    "title": "What Makes the Best Pet?",
    "source": "01_STAR/04_Real_Elections/pet_real_bv_election/cases/best_pet_c7_b461.yaml",
    "derived": false,
@@ -7523,6 +7555,10 @@ window.STAR_GALLERY = {
    "id": "fifteen",
    "short": "Fifteen candidates, three parties",
    "why": "BetterVoting's RRV sample counted as single-winner STAR.",
+   "status": {
+    "kind": "example",
+    "text": "Example · a fixed set of ballots"
+   },
    "title": "RRV sample as single-winner STAR — three parties (Purple/Orange/Yellow)",
    "source": "03_STAR_PR/02_Examples/cases/rrv_sample_c15_b13_three-parties.yaml",
    "derived": false,

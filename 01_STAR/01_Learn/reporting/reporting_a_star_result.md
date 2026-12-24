@@ -121,7 +121,7 @@ Two independent counts that agree are worth more than one long report. If their 
 
 **Leading with the star leader.** "Chocolate came first but lost" makes the count sound broken. Start with the winner, then explain: more voters preferred Strawberry when it came down to two.
 
-**Reporting an open poll as final.** Say "so far", with the time and the number of ballots. BetterVoting writes *Preliminary results* until voting closes.
+**Reporting an open poll as final.** Say "so far", with the time and the number of ballots. BetterVoting writes *Preliminary results* until voting closes, then *Official results*.
 
 **Hiding a tie.** Say that it was a tie and which rule broke it. If every voter scored the finalists equally, there is no percentage to give. BetterVoting then shows [`NaN%`](https://github.com/Equal-Vote/bettervoting/issues/1035), a computer's way of saying it can't divide zero by zero. Write "no voter preferred one finalist to the other". [How ties are reported](reporting_ties.md).
 

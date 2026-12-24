@@ -36,6 +36,8 @@ It names the decided count *against the total* with the Equal Support gap inline
 - **Condorcet check / [Divergence from STAR]** — whether the pairwise winner matches, and a flag when methods would disagree.
 - **Winner.**
 
+**What it can't show: whether the result is final.** The engine counts the ballots in the file and has no way to know if voting is still open. Add that yourself when you share the report ([Final, or so far?](../README.md#final-or-so-far)).
+
 ## On-screen vs the saved copy
 
 The on-screen report is the engine's **built-in default** render — the defaults *are* the house style, so case files carry no `options:` block (a file may still set one to override any default). The `_tabulated.txt` sibling is always the **maximal** render — every analysis on, the runoff line expanded into the funnel — so the saved audit copy is fully self-explanatory; the `--full` CLI flag puts that same everything-on render on screen. Which flag shows which section: [**LH reporting options**](options.md).
