@@ -146,6 +146,36 @@ test("score tables pasted from a spreadsheet use tabs or semicolons, never space
   assert.throws(()=>validate("Ann Bob\n5 4","scores"),/A space does not separate cells/);
   assert.throws(()=>validate("ballot_id\tA\tB\nx\t1\t2","scores"),/BetterVoting/);
 });
+test("real BetterVoting exports with blank scores match the published totals and winner",()=>{
+  const exports=[
+    "01_STAR/01_Learn/reporting/cases/bv2284_8q3xcg_weak_mandate",
+    "01_STAR/02_Examples/cases/bv2373_b7m6kv_three_flavors",
+    "01_STAR/03_Criteria/none_of_the_above/cases/bv215_26khr3_nota_wins",
+    "01_STAR/04_Real_Elections/pet_real_bv_election/cases/flat_scores_abstention_c3_b8",
+    "01_STAR/04_Real_Elections/pet_real_bv_election/cases/small_abstention_c2_b5",
+    "01_STAR/04_Real_Elections/pet_real_bv_election/cases/bv2283_hb4qvv_all_equal_recheck",
+    "01_STAR/04_Real_Elections/pet_real_bv_election/cases/best_pet_c7_b461",
+  ];
+  for (const name of exports) {
+    const text=read("../../"+name+"_bv_export.json"), archive=JSON.parse(text);
+    const result=[archive.Results].flat()[0], stats=result.summaryData;
+    const nulls=archive.Ballots.flatMap(b=>b.votes[0].scores).filter(s=>s.score===null).length;
+    assert(nulls>0,name);
+    const data=validate(text,"bv"), c=preview(data);
+    assert.equal(data.rows.length,stats.nTallyVotes,name);
+    assert.equal(data.excluded,stats.nAbstentions,name);
+    assert.match(data.note,new RegExp("\\b"+nulls+" blank scores? counted as 0"),name);
+    assert.equal(c.result.result.winners[0],result.elected[0].name,name);
+    for (const {candidate,value} of c.result.rounds.scoring)
+      assert.equal(value,stats.candidates.find(x=>x.name===candidate).score,name+" "+candidate);
+  }
+  const b=validate("ballot_id,voter_group,A,B\nx,,5,\ny,,,\nz,,2,4","bvcsv");
+  assert.deepEqual([b.received,b.excluded,b.rows.length],[3,1,2]);
+  assert.match(b.note,/3 blank scores counted as 0/);
+});
+test("a larger score scale is refused with its reason",()=>{
+  for (const mark of ["6","9","10"]) assert.throws(()=>validate("A,B\n5,4\n"+mark+",0","scores"),/row 2, column 1.*0 to 5.*Score Voting file/);
+});
 test("BetterVoting uses IDs, discards private metadata and reports excluded flat rows",()=>{
   const raw=JSON.parse(read(cases+"/bv2371_9wrtc2_lab_your_turn_bv_export.json"));
   raw.Ballots[0].votes[0].scores.reverse();

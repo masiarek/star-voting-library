@@ -85,11 +85,13 @@ Check a file before you count or [convert](#conversion) it. The **report gallery
 |---|---|
 | [Validate your own ballots](report_styles.html#upload=1&style=audit) | Report gallery. Practice files only. |
 | [What the gallery accepts](reporting_formats.md#import-checks) | Report gallery |
-| [Sample files that pass and fail](samples/README.md) | Report gallery. Each sample lists the expected result. |
+| [Files that pass](samples/README.md#files-that-pass) | Report gallery. Each sample lists the expected result. |
+| [Files that are rejected](samples/README.md#files-that-are-rejected) | Report gallery. Each sample lists the reason. |
 | [Practice file rules](../../../YAML_library/README.md#practice-files) | Lab and Room |
 | [Marking abstentions](../../../YAML_library/README.md#practice-abstentions) | Lab and Room |
 | [How the engine checks a file](../../../YAML_library/README.md#2-validate-the-engine-is-the-validator) | Library engine |
-| [Files that must be rejected](../../../YAML_library/README.md#2_negative-the-validation-safety-net) | Library engine. Lists the mistakes covered. |
+| [Elections that pass](../../../07_Concepts/YAML_test_case_index/README.md) | Library engine. Most name the expected winner. |
+| [YAML files that must be rejected](../../../YAML_library/README.md#2_negative-the-validation-safety-net) | Library engine. Lists the mistakes covered, with [the files on GitHub](https://github.com/masiarek/star-voting-library/tree/master/YAML_library/2_negative). |
 | [YAML template](../../../YAML_library/YAML_authoring_template.md) | Writing a Library file by hand |
 | [Eight lines of CSV, eight questions](../../../YAML_library/csv_ambiguity.md) | Any CSV. Shows why numbers alone are not enough. |
 
