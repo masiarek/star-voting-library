@@ -523,8 +523,8 @@ const el = id => document.getElementById(id);
 const inputHelp = {
   yaml:"Library YAML with voting_method: STAR, num_winners: 1 and a literal ballots block.",
   scores:"Names on row 1. One ballot per row, in that order. Separate cells with commas, tabs or semicolons. Spaces around a number are fine.",
-  bv:"One STAR race with Election and Ballots. Up to 2 MiB. Identifiers stay out of reports.",
-  bvcsv:"Confirm that this is one STAR race. The first columns must be ballot_id and voter_group. CSV cannot prove its voting method.",
+  bv:"One STAR race with Election and Ballots. Up to 2 MiB. A score left blank counts as 0, as in BetterVoting. Identifiers stay out of reports.",
+  bvcsv:"Confirm that this is one STAR race. The first columns must be ballot_id and voter_group. CSV cannot prove its voting method. A score left blank counts as 0, as in BetterVoting.",
   library:"A Library _tabulated.txt with the original YAML before TABULATION RESULTS.",
   lab:"A Lab live report with Tabulating … ballots and a complete score table.",
   ranks:"Model only. Use consecutive ranks starting at 1, ties allowed. Each row maps its best group to 5, last to 0, with even spacing and halves rounded up. This creates new scores."

@@ -14,7 +14,9 @@ const ReportTools = (() => {
     ranks:["Rank CSV · model stars",/\.csv$/i]
   };
 
+  // BetterVoting stores a score the voter left blank as null and counts it as 0.
   function betterVoting(input) {
+    let blanks = 0;
     let archive;
     try { archive = JSON.parse(input); } catch { throw new Error("Invalid JSON. Check the quotes and commas."); }
     const races = archive?.Election?.races, ballots = archive?.Ballots;
@@ -41,12 +43,13 @@ const ReportTools = (() => {
       const byId = new Map(marks.map(m => [m.candidate_id,m.score]));
       return ids.map((id,j) => {
         const n = byId.get(id);
+        if (n === null) { blanks++; return 0; }
         requireValue(Number.isInteger(n) && n >= 0 && n <= 5, where + "Candidate " + (j+1) + " needs an integer from 0 to 5.");
         return n;
       });
     });
     // Drop the archive's identifiers, metadata and any recorded winner.
-    return csv([list.map(c => c.candidate_name), ...rows]);
+    return {grid:csv([list.map(c => c.candidate_name), ...rows]), blanks};
   }
 
   function table(s, options = {}) {
@@ -65,6 +68,8 @@ const ReportTools = (() => {
     requireValue(delimiter, "Put the names on row 1 and separate the cells with commas, tabs or semicolons. A space does not separate cells, because a name can contain one.");
     const [names,...rows] = table(source, {delimiter, relax_column_count:true});
     const blank = x => x === "" || x === "-";
+    rows.forEach((row,i) => row.forEach((x,j) => requireValue(!/^\d+$/.test(x) || Number(x) <= 5, "Score row " + (i+1) + ", column " + (j+1) +
+      ". This cell is " + x.slice(0,6) + ". STAR uses whole numbers from 0 to 5. A file on a larger scale, such as 0–9, is a Score Voting file. Squeezing it into 0–5 can change the winner.")));
     const notes = delimiter === "," ? [] : ["Cells were separated by " + (delimiter === ";" ? "semicolons." : "tabs.")];
     if (blanks !== "zero") {
       rows.forEach((row,i) => row.forEach((x,j) => requireValue(!blank(x), "Score row " + (i+1) + ", column " + (j+1) +
@@ -105,7 +110,7 @@ const ReportTools = (() => {
     requireValue(text(input), "Choose a file or paste the complete ballot table.");
     const bytes = new TextEncoder().encode(input).length;
     requireValue(bytes <= (type === "bv" ? 2*1024*1024 : 32768), type === "bv" ? "Use a JSON file up to 2 MiB." : "Use a file up to 32 KiB.");
-    let grid = input.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"), note = "", skip = new Set();
+    let grid = input.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"), note = "", skip = new Set(), bvBlanks = 0;
     if (type === "library") {
       const data = /^=+\nSOURCE FILE:[^\n]+\nTABULATED FILE:[^\n]+\n=+\n([\s\S]+?)\n=+\nTABULATION RESULTS\n=+\n/.exec(grid);
       requireValue(data, "Use a Library full text report with the original YAML before TABULATION RESULTS.");
@@ -117,13 +122,17 @@ const ReportTools = (() => {
         "Use the Lab live text with the stated number of rows preceding [Scoring round].");
       grid = m[2];
       note = "Read only the Lab score rows. Custom tie settings do not transfer.";
-    } else if (type === "bv") grid = betterVoting(grid);
+    } else if (type === "bv") ({grid,blanks:bvBlanks} = betterVoting(grid));
     else if (type === "bvcsv") {
       const rows = table(grid);
       requireValue(rows[0]?.[0] === "ballot_id" && rows[0][1] === "voter_group" &&
         !rows[0].some(n => n.includes("!!") || ["overvote_rank","has_duplicate_rank"].includes(n)),
         "Expected one STAR race with ballot_id, voter_group, then candidate columns.");
-      grid = csv(rows.map(row => row.slice(2)));
+      grid = csv(rows.map((row,i) => row.slice(2).map(x => {
+        if (i === 0 || x !== "") return x;
+        bvBlanks++;
+        return "0";
+      })));
     } else if (type === "ranks") {
       ({grid,note} = modelRanks(grid));
     } else if (type === "scores") {
@@ -137,7 +146,8 @@ const ReportTools = (() => {
     const counted = bv ? rows.filter(row => !flat(row)) : rows.filter((_,i) => !skip.has(i));
     const excluded = rows.length - counted.length;
     requireValue(counted.length, bv ? "All BetterVoting rows were flat. No ballots remain to count." : "Every ballot is blank. No scores to count.");
-    if (bv) note = "BetterVoting practice rule. " + excluded + " flat rows set aside. No identifiers retained.";
+    if (bv) note = "BetterVoting practice rule. " + excluded + " flat rows set aside. " +
+      (bvBlanks ? bvBlanks + (bvBlanks === 1 ? " blank score" : " blank scores") + " counted as 0, as BetterVoting does. " : "") + "No identifiers retained.";
     else if (counted.some(flat)) note += " Complete equal-score rows retained under the Library rule.";
     return {names:choices, rows:counted, received:rows.length, excluded, format, note:note.trim()};
   }
