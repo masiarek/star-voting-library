@@ -9,6 +9,7 @@
 | See a result | [Seven views of an election](report_styles.html#case=lunch&style=story) · [Read a result step by step](reporting_a_star_result.md) |
 | Bring my own file | [Validate and preview](report_styles.html#upload=1&style=audit) · [Inputs, downloads and missing features](reporting_formats.md) |
 | Verify a count | [Audit the ice cream election](report_styles.html#case=ice-cream&style=audit) · [Try accepted and rejected files](samples/README.md) |
+| Find a page | [All the reporting, conversion and validation links](reporting_links.md) |
 
 **Start here: [Reporting a single-winner STAR result](reporting_a_star_result.md).** One small election shown eight ways, from one sentence to the full ballots. It says which view suits which audience and lists the traps.
 
