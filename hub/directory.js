@@ -27,7 +27,7 @@ function filterProjects() {
   }
   let count = 0;
   for (const { card, text } of projects) {
-    const inCategory = category === 'all' || category === card.dataset.category;
+    const inCategory = category === 'all' || card.dataset.category.split(' ').includes(category);
     card.hidden = !inCategory || !terms.every(term => text.includes(term));
     if (!card.hidden) count++;
   }

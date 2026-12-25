@@ -4,7 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STAR Voting Hub · STAR Voting Library</title>
-  <meta name="description" content="Try a STAR ballot, run a practice vote with friends, compare voting methods and explore the code behind the count.">
+  <meta name="description" content="Learn how STAR Voting works, try a ballot, teach it to a group and check the math behind the count.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="STAR Voting Library">
+  <meta property="og:title" content="STAR Voting Hub">
+  <meta property="og:description" content="Learn how STAR Voting works, try a ballot, teach it to a group and check the math behind the count.">
+  <meta property="og:url" content="https://masiarek.github.io/star-voting-library/hub/">
+  <meta property="og:image" content="https://masiarek.github.io/star-voting-library/hub/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="STAR Voting Hub, with a ballot going into a ballot box marked with a star">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://masiarek.github.io/star-voting-library/hub/">
   <link rel="icon" href="star.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -28,7 +38,13 @@
         <div class="intro">
           <p class="eyebrow">Score Then Automatic Runoff</p>
           <h1>STAR Voting <span>Hub<svg viewBox="0 0 150 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q56 -2 146 6Q152 8 145 10Q72 7 6 16Z"/></svg></span></h1>
-          <p class="summary">Give each choice 0 to 5 stars. The two with the most stars reach the runoff. Your vote goes to the finalist you scored higher. Equal scores give neither finalist a runoff vote.</p>
+          <p class="summary">Learn how STAR Voting works, try a ballot, teach it to a group and check the math behind the count.</p>
+          <ol class="rounds">
+            <li><strong>Score.</strong> Give each choice 0 to 5 stars.</li>
+            <li><strong>Find the finalists.</strong> The two with the most stars go on.</li>
+            <li><strong>Runoff.</strong> Your vote goes to the finalist you scored higher.</li>
+          </ol>
+          <p class="equal">Same score for both finalists? Both keep your stars. Neither gets your runoff vote.</p>
           <div class="actions">
             <a class="primary" href="https://masiarek.github.io/star-secure-spec/practice.html"><svg aria-hidden="true"><use href="icons.svg#edit"/></svg><span>Try a <span class="optional">practice </span>ballot</span></a>
             <a class="secondary" href="https://masiarek.github.io/star-secure-spec/phase1/play.html"><svg aria-hidden="true"><use href="icons.svg#flask"/></svg><span><span class="optional">Open </span>Voting Lab</span></a>
@@ -37,6 +53,33 @@
         <img class="illustration" src="ballot-box.svg" alt="" width="540" height="354" fetchpriority="high">
       </div>
     </div>
+    <section class="wrap paths" aria-label="Where to start">
+      <div>
+        <h2>New to STAR?</h2>
+        <ol>
+          <li><a href="https://masiarek.github.io/star-secure-spec/practice.html">Fill in one ballot</a></li>
+          <li><a href="https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&amp;report=steps">Add four friends in the Voting Lab</a></li>
+          <li><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/video_lessons.html">Watch seven short videos</a></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Teaching STAR?</h2>
+        <ul>
+          <li><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/hands_on/star_training.html">Follow a 10- or 30-minute script</a></li>
+          <li><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/hands_on/star_training_print.html">Print practice ballots</a></li>
+          <li><a href="https://star-voting-room.mobileoleander3.chatgpt.site/">Vote together in a practice room</a></li>
+          <li><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/hands_on/index.html">See more teaching guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Running a real poll?</h2>
+        <ul>
+          <li><a href="https://bettervoting.com/">Make one on BetterVoting</a></li>
+          <li><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/bettervoting_lessons.html">Watch how in four short videos</a></li>
+        </ul>
+        <p>The Lab, Room and Organizer are for practice only.</p>
+      </div>
+    </section>
     <section id="projects" class="wrap" aria-label="Project directory">
       <div class="tools" hidden>
         <div role="group" aria-label="Filter projects">
@@ -44,7 +87,7 @@
           <button type="button" data-category="practice" aria-pressed="false">Practice</button>
           <button type="button" data-category="learn" aria-pressed="false">Learn</button>
           <button type="button" data-category="compare" aria-pressed="false">Compare</button>
-          <button type="button" data-category="build" aria-pressed="false">Build &amp; test</button>
+          <button type="button" data-category="build" aria-pressed="false">Code &amp; security</button>
         </div>
         <label class="search">
           <svg aria-hidden="true"><use href="icons.svg#search"/></svg>
@@ -53,7 +96,7 @@
       </div>
       <p role="status" class="visually-hidden" id="status"></p>
       <div class="grid">
-        <article data-category="practice" data-keywords="tiebreaks reports single winner">
+        <article data-category="practice" data-keywords="tiebreaks reports single winner teach beginner">
           <svg class="art" aria-hidden="true"><use href="icons.svg#lab"/></svg>
           <h2><a href="https://masiarek.github.io/star-secure-spec/phase1/play.html">STAR Voting Lab</a></h2>
           <p>Change a score and follow the count in the charts or text report.</p>
@@ -63,12 +106,17 @@
           <h2><a href="https://masiarek.github.io/star-voting-library/">STAR Voting Library</a></h2>
           <p>Start with a lunch vote and explore examples you can count by hand.</p>
         </article>
-        <article data-category="learn" data-keywords="video youtube watch playlist beginner lessons training vote splitting equal support runoff">
+        <article data-category="learn" data-keywords="video youtube watch playlist beginner lessons teach training vote splitting equal support runoff">
           <svg class="art" aria-hidden="true"><use href="icons.svg#play"/></svg>
           <h2><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/video_lessons.html">STAR Voting Videos</a></h2>
           <p>Watch seven short lessons, from your first count to one you count yourself.</p>
         </article>
-        <article data-category="learn" data-keywords="video youtube watch playlist lessons approval instant runoff ranked robin arrow criteria simulation accurate honest equal simple weak spots catch limits compare">
+        <article data-category="learn" data-keywords="teach teacher teaching training presenter classroom class club workshop lesson paper hands-on demo">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#board"/></svg>
+          <h2><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/hands_on/star_training.html">STAR Training</a></h2>
+          <p>Teach STAR in 10 or 30 minutes with a script, printable ballots and the Lab.</p>
+        </article>
+        <article data-category="learn compare" data-keywords="video youtube watch playlist lessons approval instant runoff ranked robin arrow criteria simulation accurate honest equal simple weak spots catch limits compare">
           <svg class="art" aria-hidden="true"><use href="icons.svg#book"/></svg>
           <h2><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/voting_method_lessons.html">Choosing a Voting Method</a></h2>
           <p>Watch seven short videos on what makes a count good, with the case against STAR.</p>
@@ -118,17 +166,17 @@
           <h2><a href="https://masiarek.github.io/rcv-irv-library/">RCV-IRV Library</a></h2>
           <p>Follow ranked ballots through each round of <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">instant runoff voting</a>.</p>
         </article>
-        <article data-category="learn" data-keywords="homomorphic encryption cryptography math">
+        <article data-category="build" data-keywords="homomorphic encryption cryptography math">
           <svg class="art" aria-hidden="true"><use href="icons.svg#lock"/></svg>
           <h2><a href="https://masiarek.github.io/star-toy/">STAR Toy</a></h2>
           <p>Try adding two encrypted scores without seeing either number.</p>
         </article>
-        <article data-category="learn" data-keywords="crypto security">
+        <article data-category="build" data-keywords="crypto security">
           <svg class="art" aria-hidden="true"><use href="icons.svg#key"/></svg>
           <h2><a href="https://masiarek.github.io/cryptography-learning-library/">Cryptography Learning Library</a></h2>
           <p>Explore the math behind encryption through lessons and worked examples.</p>
         </article>
-        <article data-category="learn" data-keywords="engineering specification traceability workbook">
+        <article data-category="build" data-keywords="engineering specification traceability workbook">
           <svg class="art" aria-hidden="true"><use href="icons.svg#steps"/></svg>
           <h2><a href="https://masiarek.github.io/requirements-guide/">Requirements Lab</a></h2>
           <p>Follow a requirement from the first user request to the test that checks it.</p>
@@ -162,6 +210,7 @@
     </section>
   </main>
   <footer class="wrap">
+    <p><strong>About this Hub.</strong> Adam Masiarek maintains it as an independent educational project. The practice tools and research drafts are not for real elections. For STAR Voting’s own site, visit <a href="https://www.starvoting.org/">starvoting.org</a>. To run a real poll, use <a href="https://bettervoting.com/">BetterVoting</a>.</p>
     <a class="brand" href="../"><img src="star.svg" width="28" height="28" alt="">STAR Voting Library</a>
     <a href="https://github.com/masiarek/star-voting-library/tree/master/hub">Hub source on GitHub</a>
   </footer>
