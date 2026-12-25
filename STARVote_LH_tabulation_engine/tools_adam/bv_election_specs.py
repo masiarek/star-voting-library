@@ -7259,6 +7259,38 @@ VOTE_SPLIT_POLL_SPEC = {
     "expected": "No synthetic ballots. The result depends on who votes.",
 }
 
+# Two open polls linked from level 1 of the level-by-level page. Visitors cast every
+# ballot. One line of text, no instructions checkbox, repeat votes allowed for demos.
+# BV2377 replaces BV2186 (2wfth7) there, which has a long description and the checkbox.
+# Created 2026-12-25 in Adam's signed-in session. Do not mint them again.
+#   BV2376 -> 7pbvrg, BV2377 -> pvqmk9
+_LEVEL_ONE_LINK = (" [See how STAR Voting works](https://masiarek.github.io/star-secure-spec/"
+                   "phase1/levels.html?level=1)")
+WEEKEND_POLL_SPEC = {
+    "test_id": "BV2376",
+    "title": "What should we do this weekend?",
+    "description": "Give each idea 0 to 5 stars." + _LEVEL_ONE_LINK,
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "method": "STAR",
+    "num_winners": 1,
+    "candidates": ["Bowling", "Hike", "Karaoke", "Movie", "Picnic"],
+    "ballots": [],
+    "expected": "No synthetic ballots. The result depends on who votes.",
+}
+BEST_FLAVOR_POLL_SPEC = {
+    "test_id": "BV2377",
+    "title": "What's the best ice cream flavor?",
+    "description": "Give each flavor 0 to 5 stars." + _LEVEL_ONE_LINK,
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "method": "STAR",
+    "num_winners": 1,
+    "candidates": ["Banana", "Chocolate", "Coffee", "Lemon", "Mango", "Mint", "Strawberry", "Vanilla"],
+    "ballots": [],
+    "expected": "No synthetic ballots. The result depends on who votes.",
+}
+
 # Individual changes to the exercise 10 and flower ballots. Keep ELECTIONS empty.
 _TWO_TESTS_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
                    "07_Concepts/topics/favorite_betrayal_and_later_no_harm.html)")
