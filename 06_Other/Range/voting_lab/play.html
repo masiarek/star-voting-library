@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Range Voting Lab · STAR Voting Library</title>
-<link rel="stylesheet" href="../../../voting_lab/lab.css?v=6">
+<link rel="stylesheet" href="../../../voting_lab/lab.css?v=7">
 <link rel="stylesheet" href="../../../voting_lab/numbers.css?v=1">
-<script type="module" src="lab.mjs?v=4"></script>
+<script type="module" src="lab.mjs?v=5"></script>
 </head>
 <body>
 <header>
@@ -51,7 +51,10 @@
     <section id="practice">
       <div class="line">
         <h2>Practice ballots <span id="count"></span></h2>
-        <button id="undo">↶ Undo</button>
+        <div class="line">
+          <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
+          <button id="undo">↶ Undo</button>
+        </div>
       </div>
       <p id="directions"></p>
       <div class="grid">
@@ -59,10 +62,6 @@
           <thead><tr id="headings"></tr></thead>
           <tbody id="rows"></tbody>
         </table>
-      </div>
-      <div class="line bottom">
-        <button id="add">＋ Add ballot</button>
-        <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
       </div>
       <details id="sums"><summary>Show how the scores add up</summary><div id="equations"></div></details>
     </section>
@@ -110,7 +109,7 @@
   <form method="dialog" class="line"><h2 id="instructions-title">How to play</h2><button>Close</button></form>
   <p><strong>Range Voting</strong>, also called <strong>Score Voting</strong>, asks you to give every choice a score. Each column adds up independently. The highest total wins one seat.</p>
   <p>Each example sets its own scale. A 5 is the highest score in Club and halfway up the scale in Sullivan. An average divides a choice’s total by the number of ballots, including zeros.</p>
-  <p><strong>Add ballot</strong> starts at zero. <strong>Add random ballot</strong> picks a score independently for each choice. A tie for the lead uses column order, the Library’s practice rule for these examples. Select the tied result to see the order. With no ballots the Lab waits.</p>
+  <p><strong>Add random ballot</strong> picks a score independently for each choice. Then change any score to your own. A tie for the lead uses column order, the Library’s practice rule for these examples. Select the tied result to see the order. With no ballots the Lab waits.</p>
   <p><a href="../concepts/range_voting.html" target="_blank" rel="noopener">How the scale works ↗</a></p>
   <p>Your browser updates the text and charts as you edit. The <strong>Range report</strong> link opens the Library’s count of the starting ballots. It appears only for examples with a matching report.</p>
   <p>Use <strong>Undo</strong> for the last edit or <strong>Reset</strong> for the starting ballots. Edits last until you change lessons or reload. Download the report to keep a copy.</p>

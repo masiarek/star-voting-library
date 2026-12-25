@@ -87,7 +87,7 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
         rows.splice(i,1);
         voters.splice(i,1);
         render();
-        (el('remove-'+Math.min(i,rows.length-1)) ?? el('add')).focus({preventScroll:true});
+        (el('remove-'+Math.min(i,rows.length-1)) ?? el('add-random')).focus({preventScroll:true});
       };
     });
     if (focus) el(focus)?.focus({preventScroll:true});
@@ -185,7 +185,7 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
     scenario.selectedOptions[0].text = title;
     el('count').textContent = rows.length;
     el('undo').disabled = !undo.length;
-    el('add').disabled = el('add-random').disabled = rows.length >= 100;
+    el('add-random').disabled = rows.length >= 100;
     el('sums').hidden = !rows.length;
     el('references').hidden = !standard || !item.source;
     if (single) {
@@ -230,10 +230,6 @@ export function startMarks(method, lessons, {count, rate, transcript}) {
       render();
       el('undo').focus({preventScroll:true});
     } else append(item.append);
-  };
-  el('add').onclick = () => {
-    append(item.names.map(()=>0));
-    el('check-'+(rows.length-1)+'-0').focus();
   };
   el('add-random').onclick = () => append(single ? choice(Math.floor(Math.random()*item.names.length)) : item.names.map(()=>Math.floor(Math.random()*2)));
   el('undo').onclick = () => { ({rows,voters,seen} = undo.pop()); render(); };

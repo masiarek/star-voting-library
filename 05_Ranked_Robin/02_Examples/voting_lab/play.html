@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranked Robin Lab · STAR Voting Library</title>
-<link rel="stylesheet" href="../../../voting_lab/lab.css?v=6">
+<link rel="stylesheet" href="../../../voting_lab/lab.css?v=7">
 <link rel="stylesheet" href="../../../voting_lab/numbers.css?v=1">
 <style>
 #schulze{color:#17564c;font-weight:650;margin:10px 0}
@@ -12,7 +12,7 @@
 #method-notes{font-size:14px;margin:10px 0}
 .text #pet-source a,.text #method-notes summary,.text #method-notes a,.text #schulze:not(.different){color:#a7e8dc}
 </style>
-<script type="module" src="lab.mjs?v=6"></script>
+<script type="module" src="lab.mjs?v=7"></script>
 </head>
 <body>
 <header>
@@ -57,7 +57,10 @@
     <section id="practice">
       <div class="line">
         <h2>Practice ballots <span id="count"></span></h2>
-        <button id="undo">↶ Undo</button>
+        <div class="line">
+          <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
+          <button id="undo">↶ Undo</button>
+        </div>
       </div>
       <p id="directions">Rank each choice. <strong>1 is best.</strong> Equal ranks are allowed. A blank (–) ranks below every marked choice.</p>
       <label class="inspect">Compare <select id="pair" aria-label="Inspect a matchup"></select></label>
@@ -66,10 +69,6 @@
           <thead><tr id="headings"></tr></thead>
           <tbody id="rows"></tbody>
         </table>
-      </div>
-      <div class="line bottom">
-        <button id="add">＋ Add ballot</button>
-        <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
       </div>
       <div id="match" aria-live="polite"></div>
       <details id="sums"><summary>Show each voter’s ranking</summary><div id="equations"></div></details>
@@ -131,7 +130,7 @@
   <p>In each matchup the choice with more votes earns a win. A draw counts as half a win for each. The highest total, called the <strong>Copeland score</strong>, wins the seat. A choice that beats every rival is a <strong>Condorcet winner</strong>.</p>
   <p>When leaders tie, add each leader’s votes for minus votes against in matchups with the other leaders. If needed, compare those sums against everyone. Any remaining tie uses the example’s recorded order, or column order when the example has no draw. With no ballots the Lab waits. Select a tied result for the numbers.</p>
   <p><a href="../../01_Learn/rr_blank_means_last.html" target="_blank" rel="noopener">How blanks work ↗</a> · <a href="../../03_Criteria/rr_tiebreaks/degrees_of_ties.html" target="_blank" rel="noopener">Worked tiebreaks ↗</a></p>
-  <p><strong>Add ballot</strong> starts blank. <strong>Add random ballot</strong> shuffles a complete ranking. Open <strong>Charts</strong> to choose a matchup or compare these same rankings by instant runoff under the ballot table.</p>
+  <p><strong>Add random ballot</strong> shuffles a complete ranking. Then change any rank to your own. Open <strong>Charts</strong> to choose a matchup or compare these same rankings by instant runoff under the ballot table.</p>
   <p>Your browser updates the text and charts as you edit. The <strong>Ranked Robin report</strong> link opens the Library’s count of the starting ballots. It appears only for examples with a matching report.</p>
   <p>Use <strong>Undo</strong> for the last edit or <strong>Reset</strong> for the starting ballots. Edits last until you change lessons or reload. Download the report to keep a copy.</p>
 </dialog>

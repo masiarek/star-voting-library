@@ -1,5 +1,5 @@
 import {lessons} from './scenarios.mjs?v=1';
 import {count, rate, transcript} from './count.mjs?v=2';
-import {startMarks} from '../../../voting_lab/marks.mjs?v=5';
+import {startMarks} from '../../../voting_lab/marks.mjs?v=6';
 
 startMarks('plurality', lessons, {count, rate, transcript});

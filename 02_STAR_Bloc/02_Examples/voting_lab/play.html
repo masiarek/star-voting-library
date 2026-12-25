@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
-<link rel="stylesheet" href="bloc.css?v=9">
-<script type="module" src="lab.mjs?v=8"></script>
+<link rel="stylesheet" href="bloc.css?v=10">
+<script type="module" src="lab.mjs?v=9"></script>
 </head>
 <body>
 <header>
@@ -51,17 +51,16 @@
     <section id="practice">
       <div class="line">
         <h2>Practice ballots <span id="count"></span></h2>
-        <button id="undo">↶ Undo</button>
+        <div class="line">
+          <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
+          <button id="undo">↶ Undo</button>
+        </div>
       </div>
       <div class="grid">
         <table aria-label="Practice ballots">
           <thead><tr id="headings"></tr></thead>
           <tbody id="rows"></tbody>
         </table>
-      </div>
-      <div class="line bottom">
-        <button id="add">＋ Add ballot</button>
-        <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
       </div>
       <p>Give each choice 0 to 5 stars. After each runoff, remove the winner and count every ballot again.</p>
       <label id="compare"><strong>Prefers</strong> compares the finalists for <select id="seat" aria-label="Seat for ballot preferences"></select></label>

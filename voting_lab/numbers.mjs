@@ -68,7 +68,7 @@ export function startNumbers(method, lessons, {count, transcript, setup, update,
         snapshot();
         rows.splice(i,1);
         render(true);
-        (el('remove-'+Math.min(i,rows.length-1)) ?? el('add')).focus({preventScroll:true});
+        (el('remove-'+Math.min(i,rows.length-1)) ?? el('add-random')).focus({preventScroll:true});
       };
     });
     if (focus) el(focus)?.focus({preventScroll:true});
@@ -102,7 +102,7 @@ export function startNumbers(method, lessons, {count, transcript, setup, update,
     scenario.selectedOptions[0].text = title;
     el('count').textContent = rows.length;
     el('undo').disabled = !undo.length;
-    el('add').disabled = el('add-random').disabled = rows.length>=100;
+    el('add-random').disabled = rows.length>=100;
     el('sums').hidden = !rows.length;
     el('references').hidden = !standard || !item.source;
     el('tip').textContent = standard || tried ? item.question : 'Your practice ballots';
@@ -143,7 +143,6 @@ export function startNumbers(method, lessons, {count, transcript, setup, update,
     render(true);
     grid.scrollTop = grid.scrollHeight;
   }
-  el('add').onclick = () => append(item.names.map(()=>0));
   el('add-random').onclick = () => append(random(item));
   el('undo').onclick = () => {
     rows = undo.pop();

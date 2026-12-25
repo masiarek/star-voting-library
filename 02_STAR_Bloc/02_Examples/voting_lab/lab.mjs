@@ -60,7 +60,7 @@ function editor() {
   el('compare').hidden = el('sums').hidden = !rows.length;
   el('count').textContent = rows.length;
   el('undo').disabled = !undo.length;
-  el('add').disabled = el('add-random').disabled = rows.length >= 100;
+  el('add-random').disabled = rows.length >= 100;
   el('rows').replaceChildren();
   rows.forEach((row,i) => {
     const tr = el('rows').insertRow();
@@ -81,7 +81,12 @@ function editor() {
     const button = add(tr.insertCell(),'button','×');
     button.id = 'remove-'+i;
     button.setAttribute('aria-label','Remove ballot '+(i+1));
-    button.onclick = () => { snapshot(); rows.splice(i,1); render(); };
+    button.onclick = () => {
+      snapshot();
+      rows.splice(i,1);
+      render();
+      (el('remove-'+Math.min(i,rows.length-1)) ?? el('add-random')).focus({preventScroll:true});
+    };
   });
   preferences();
   el('equations').replaceChildren();
@@ -220,10 +225,6 @@ seat.onchange = preferences;
 el('try').onclick = () => {
   seats.value = seats.value==='2' ? '3' : '2';
   seats.onchange();
-};
-el('add').onclick = () => {
-  append(item.names.map(()=>0));
-  el('score-'+(rows.length-1)+'-0').focus();
 };
 el('add-random').onclick = () => append(item.names.map(()=>Math.floor(Math.random()*6)));
 el('undo').onclick = () => {
