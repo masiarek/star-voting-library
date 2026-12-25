@@ -48,9 +48,10 @@ export function startNumbers(method, lessons, {count, transcript, setup, update,
         const select = add(box,'select','');
         select.id = (ranking?'rank-':'score-')+i+'-'+j;
         select.setAttribute('aria-label','Ballot '+(i+1)+', '+item.names[j]+(ranking?' rank':' score'));
-        for (let k=0; k<=(item.max ?? item.names.length); k++) {
-          select.add(new Option(ranking && !k?'Blank':String(k),String(k)));
-        }
+        // Best comes first and worst last, as in the STAR labs. A blank ranks below every marked choice.
+        const top = item.max ?? item.names.length;
+        const scale = ranking ? [...Array(top).keys()].map(k=>k+1).concat(0) : [...Array(top+1).keys()].reverse();
+        scale.forEach((k,n)=>select.add(new Option((ranking && !k?'Blank':k)+(!n?'  Best':n===scale.length-1?'  Worst':''),k)));
         select.value = v;
         select.onchange = () => {
           snapshot();

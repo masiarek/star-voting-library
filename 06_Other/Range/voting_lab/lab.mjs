@@ -1,11 +1,11 @@
 import {add,el,scenario} from '../../../voting_lab/practice.mjs?v=5';
-import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=3';
+import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=4';
 import {lessons} from './scenarios.mjs?v=1';
 import {count,transcript} from './count.mjs?v=2';
 
 const totals = add(el('rows').closest('table').createTFoot(),'tr','');
 function setup(item) {
-  el('directions').textContent = 'Give each choice a score from 0 to '+item.max+'. You can give the same score to several choices. The highest column total wins.';
+  el('directions').textContent = 'Give each choice a score from 0 (worst) to '+item.max+' (best). You can give the same score to several choices. The highest column total wins.';
 }
 function update(item,rows,r,standard) {
   totals.replaceChildren();
