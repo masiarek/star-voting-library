@@ -14,11 +14,11 @@ Can a flavor get the most stars and still lose? Use these invented elections to 
 
 In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it rated higher. An equal score gives neither a vote. The finalist with more votes wins.
 
-**Try the examples in order.** Predict the winner, change one ballot and follow the **Text report** or **Charts**. Start here follows one ballot and adds four friends. Five friends shows the complete count. Snacks and Ice cream show why both rounds matter. Lunch and Dessert keep the totals fixed. The next three move a tie from one step to another. Finish by changing the finalists and building your own surprise.
+**Try the examples in order.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Snacks and Ice cream show why both rounds matter. Lunch and Dessert keep the totals fixed. The next three move a tie from one step to another. Finish by changing the finalists and building your own surprise.
 
 **What breaks a tie?** The Lab follows the [Library’s tiebreaks](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). A tie for a finalist spot starts with head-to-head comparisons. A runoff tie starts with total stars. If a tie remains, count five-star ratings, then use the recorded draw if needed. The Lab keeps each example’s original draw order when you edit scores. BetterVoting has its own [tie rules](https://docs.bettervoting.com/help/ties.html).
 
-**Comparing results.** Open **Original example** in the Lab to check the starting ballots. The BetterVoting results here come from closed examples. For Pets, use the saved Library count. **Full count** opens the step-by-step report from the Library’s version of Larry Hastings’ [starvote](https://github.com/larryhastings/starvote). **Text report** opens the same example in plain text, including its input and preference matrix. Edits in the Lab stay in your tab.
+**Comparing results.** In the Lab, open **More** and look under **This example** to check the starting ballots. The BetterVoting results here come from closed examples. For Pets, use the saved Library count. **Full count** opens the step-by-step report from the Library’s version of Larry Hastings’ [starvote](https://github.com/larryhastings/starvote). **Text report** opens the same example in plain text, including its input and preference matrix. Edits in the Lab stay in your tab.
 
 ## Start here
 

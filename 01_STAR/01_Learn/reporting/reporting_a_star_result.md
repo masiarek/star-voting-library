@@ -23,7 +23,7 @@ Start from the question people are asking.
 
 **Most people need views 1 and 2.** Put them first and link to the rest. Everyone gets the answer straight away, and nobody who wants the details is left out.
 
-**Where to find them.** In the [STAR Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&report=steps), **Charts** gives you view 2 and the **Text report** covers views 3 and 5. A BetterVoting results page shows views 2 and 5. The Library's full count pages have views 5 to 8.
+**Where to find them.** In the [STAR Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&report=steps), the bars give you view 2 and the text report covers views 3 and 5. A BetterVoting results page shows views 2 and 5. The Library's full count pages have views 5 to 8.
 
 ## The eight views
 

@@ -6,7 +6,7 @@
 
 Score each choice from **0 to 5**. Give 5 to a favorite, 0 to a choice you don’t support and a score in between to show how much you like the others. You can use a score more than once.
 
-**Open [Snacks in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks&report=steps).** On the first ballot, leave Popcorn at 5 and Chips at 1. Change only Pretzels. What happens in the **Prefers** column?
+**Open [Snacks in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks&report=steps).** On the first ballot, leave Popcorn at 5 and Chips at 1. Change only Pretzels. What happens in the **Runoff vote** column?
 
 | Pretzels on ballot 1 | Pretzels total | Ballot 1 prefers |
 |---|---:|---|
