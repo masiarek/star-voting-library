@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <symbol id="link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5m-4.3-3.1 2.3-2.3a5.2 5.2 0 0 1 7.4 7.4l-2.3 2.3m-3.8 3.8-2.3 2.3a5.2 5.2 0 0 1-7.4-7.4l2.3-2.3"/></symbol>
   <symbol id="edit" viewBox="0 0 24 24"><path d="M15.5 5.5 18 3q1-1 2 0l1 1q1 1 0 2l-2.5 2.5-12 12L2 22l1.5-4.5zm0 0 3 3M13 21h8"/></symbol>
-  <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8m-7 0v7L3.7 18.5Q2 21 5.5 21h13q3.5 0 1.8-2.5L15 10V3M7 14h10"/></symbol>
+  <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
   <symbol id="lab" viewBox="0 0 60 60">
     <rect width="60" height="60" rx="15" fill="#d8f1e9"/>
@@ -22,10 +22,6 @@
   <symbol id="people" viewBox="0 0 60 60">
     <rect width="60" height="60" rx="15" fill="#e4eaff"/>
     <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="24" r="5" fill="#fff"/><circle cx="43" cy="24" r="5" fill="#fff"/><path d="M7 41a10 10 0 0 1 20 0zm26 0a10 10 0 0 1 20 0Z" fill="#fff"/><circle cx="30" cy="19" r="7" fill="#92aaf7"/><path d="M16 45a14 14 0 0 1 28 0Z" fill="#92aaf7"/></g>
-  </symbol>
-  <symbol id="pencil" viewBox="0 0 60 60">
-    <rect width="60" height="60" rx="15" fill="#fff0d9"/>
-    <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="11" width="28" height="37" rx="3" fill="#fff"/><path d="M18 20h15m-15 7h9m-9 7h5"/><path d="m27 42 2-9 16-16q2-2 4 0l2 2q2 2 0 4L35 39Z" fill="#ffc44c"/><path d="m29 33 6 6m7-19 6 6"/></g>
   </symbol>
   <symbol id="clipboard" viewBox="0 0 60 60">
     <rect width="60" height="60" rx="15" fill="#ffe3d7"/>

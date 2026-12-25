@@ -160,7 +160,7 @@ dialog input { width: 100%; padding: .5rem; border: 1px solid #839b98; border-ra
   .actions { margin-top: 1.25rem; }
   .paths { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.45rem; }
   .paths li a { padding-block: .6rem; }
-  .illustration { display: block; width: min(70%, 17rem); margin: .35rem auto 0; padding-bottom: .75rem; }
+  .illustration { display: block; width: min(100%, 23rem); margin: 1.4rem auto 0; padding-bottom: 1.5rem; }
   #projects { padding: 1.75rem 0 2rem; }
   .tools { gap: .85rem; margin-bottom: 1.1rem; }
   .tools button { padding: .48rem .83rem; font-size: .9rem; min-height: 2.6rem; }

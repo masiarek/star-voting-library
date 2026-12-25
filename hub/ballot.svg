@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 354" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-weight="700" fill="#102f31">
+  <!-- A short version of the printed practice ballot, filled in with Abby's scores: 5, 2 and 0 -->
+  <defs>
+    <path id="star" d="M0-26 7.6-8.7 26-7 12 5.4 15.7 24 0 14 -16.2 23.3 -12.4 5.4 -26-7 -7.6-8.7Z"/>
+    <clipPath id="card"><rect x="12" y="12" width="504" height="318" rx="16"/></clipPath>
+  </defs>
+  <rect x="22" y="24" width="506" height="318" rx="16" fill="#c0dace"/>
+  <g clip-path="url(#card)">
+    <path fill="#fff" d="M12 12h504v318H12z"/>
+    <path fill="#e0f2ea" d="M12 126h504v68H12zm0 136h504v68H12z"/>
+    <path fill="none" stroke="#9cc5b8" stroke-width="2" d="M12 126h504M12 194h504M12 262h504"/>
+  </g>
+  <rect x="12" y="12" width="504" height="318" rx="16" fill="none" stroke="#103c3c" stroke-width="3.3"/>
+  <g font-size="22">
+    <text x="34" y="68">Which</text>
+    <text x="34" y="96">ice cream?</text>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#435c60">
+    <text x="205" y="43">Worst</text>
+    <text x="475" y="43">Best</text>
+  </g>
+  <g fill="#ffca47" stroke="#103c3c" stroke-width="2.4" stroke-linejoin="round">
+    <use href="#star" transform="translate(259 84) scale(.88)"/>
+    <use href="#star" transform="translate(313 84) scale(.88)"/>
+    <use href="#star" transform="translate(367 84) scale(.88)"/>
+    <use href="#star" transform="translate(421 84) scale(.88)"/>
+    <use href="#star" transform="translate(475 84) scale(.88)"/>
+  </g>
+  <g font-size="19" text-anchor="middle">
+    <text x="205" y="90">0</text>
+    <text x="259" y="90">1</text>
+    <text x="313" y="90">2</text>
+    <text x="367" y="90">3</text>
+    <text x="421" y="90">4</text>
+    <text x="475" y="90">5</text>
+  </g>
+  <text x="34" y="169" font-size="26">Chocolate</text>
+  <g font-size="18" text-anchor="middle">
+    <ellipse cx="205" cy="160" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="205" y="166.5">0</text>
+    <ellipse cx="259" cy="160" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="259" y="166.5">1</text>
+    <ellipse cx="313" cy="160" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="313" y="166.5">2</text>
+    <ellipse cx="367" cy="160" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="367" y="166.5">3</text>
+    <ellipse cx="421" cy="160" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="421" y="166.5">4</text>
+    <ellipse cx="475" cy="160" rx="21" ry="17" fill="#096357" stroke="#103c3c" stroke-width="2.2"/><text x="475" y="166.5" fill="#fff">5</text>
+  </g>
+  <text x="34" y="237" font-size="26">Vanilla</text>
+  <g font-size="18" text-anchor="middle">
+    <ellipse cx="205" cy="228" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="205" y="234.5">0</text>
+    <ellipse cx="259" cy="228" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="259" y="234.5">1</text>
+    <ellipse cx="313" cy="228" rx="21" ry="17" fill="#096357" stroke="#103c3c" stroke-width="2.2"/><text x="313" y="234.5" fill="#fff">2</text>
+    <ellipse cx="367" cy="228" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="367" y="234.5">3</text>
+    <ellipse cx="421" cy="228" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="421" y="234.5">4</text>
+    <ellipse cx="475" cy="228" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="475" y="234.5">5</text>
+  </g>
+  <text x="34" y="305" font-size="26">Mint</text>
+  <g font-size="18" text-anchor="middle">
+    <ellipse cx="205" cy="296" rx="21" ry="17" fill="#096357" stroke="#103c3c" stroke-width="2.2"/><text x="205" y="302.5" fill="#fff">0</text>
+    <ellipse cx="259" cy="296" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="259" y="302.5">1</text>
+    <ellipse cx="313" cy="296" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="313" y="302.5">2</text>
+    <ellipse cx="367" cy="296" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="367" y="302.5">3</text>
+    <ellipse cx="421" cy="296" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="421" y="302.5">4</text>
+    <ellipse cx="475" cy="296" rx="21" ry="17" fill="#fff" stroke="#103c3c" stroke-width="2.2"/><text x="475" y="302.5">5</text>
+  </g>
+</svg>
