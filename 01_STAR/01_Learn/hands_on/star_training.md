@@ -26,7 +26,7 @@ No printer? Write the three flavors on a card and leave room for a score.
 
 ## Training path
 
-You need four of the Lab's fourteen scenarios. The rest are practice for later.
+You need four of the Lab's scenarios, all in the first group of its menu. The rest are practice for later.
 
 | Scenario | The question it answers | 10 min | 30 min |
 |---|---|---|---|
