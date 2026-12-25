@@ -1,4 +1,4 @@
-import {lessons} from './scenarios.mjs?v=1';
+import {lessons} from './scenarios.mjs?v=2';
 import {count, finalistTie, share, unit, transcript} from './count.mjs?v=2';
 
 import {el, scenario, add, dialog, download, showView, startLab} from '../../../voting_lab/practice.mjs?v=5';
@@ -211,6 +211,8 @@ function render() {
   scenario.selectedOptions[0].text = title;
   el('references').hidden = !standard || !item.source;
   el('lesson').textContent = (standard?'':'Original example · ')+item.lesson;
+  // Three choices can fill two seats at most.
+  el('try').hidden = seats.length < 2;
   el('try').textContent = 'Try '+(report.seats===2 ? 3 : 2)+' winners';
   el('walk-title').textContent = rows.length ? 'Winners · '+report.rounds.map(r => item.names[r.winner]).join(', ') : 'No ballots';
   editor();

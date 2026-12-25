@@ -8,7 +8,7 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**741 election files** (618 single-winner, 123 multi-winner) across 18 method(s).
+**743 election files** (618 single-winner, 125 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
@@ -23,7 +23,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | Allocated Score (STAR-PR) | 31 |
 | 3-2-1 | 1 |
 | APPROVAL_MULTI_WINNER | 13 |
-| BLOC STAR | 41 |
+| BLOC STAR | 43 |
 | CAV | 1 |
 | IRV | 43 |
 | PLURALITY | 41 |
@@ -693,7 +693,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`resign_av_holds_after_kai_c6_b5`](../../04_Approval/03_Criteria/cases/cases_pages/resign_av_holds_after_kai_c6_b5.md) | `04_Approval/03_Criteria/cases/` | 5 | Resignation monotonicity — Kai resigns, and Approval keeps everyone else → _Lena, Nora, Omar, Pia, Quinn_ | [`.yaml`](../../04_Approval/03_Criteria/cases/resign_av_holds_after_kai_c6_b5.yaml) |
 | [`resign_av_holds_c7_b5`](../../04_Approval/03_Criteria/cases/cases_pages/resign_av_holds_c7_b5.md) | `04_Approval/03_Criteria/cases/` | 5 | Resignation monotonicity — plain Approval, before the resignation → _Kai, Nora, Omar, Pia, Quinn_ | [`.yaml`](../../04_Approval/03_Criteria/cases/resign_av_holds_c7_b5.yaml) |
 
-## BLOC STAR  (41)
+## BLOC STAR  (43)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -714,6 +714,8 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2105_r4dqvd_ice_cream_bloc`](../../02_STAR_Bloc/02_Examples/cases/cases_pages/bv2105_r4dqvd_ice_cream_bloc.md) | `02_STAR_Bloc/02_Examples/cases/` | 2 | BV2105 — Favorite ice cream (Bloc STAR, 2 seats): a partial ballot mis-filed as an abstention → _Chocolate, Strawberry_ | [`.yaml`](../../02_STAR_Bloc/02_Examples/cases/bv2105_r4dqvd_ice_cream_bloc.yaml) |
 | [`bv2105r2_w3vvff_ice_cream_recheck`](../../02_STAR_Bloc/02_Examples/cases/cases_pages/bv2105r2_w3vvff_ice_cream_recheck.md) | `02_STAR_Bloc/02_Examples/cases/` | 2 | BV2105-r2 — Favorite ice cream (Bloc STAR, 2 seats): the partial ballot, re-counted a year later → _Chocolate, Strawberry_ | [`.yaml`](../../02_STAR_Bloc/02_Examples/cases/bv2105r2_w3vvff_ice_cream_recheck.yaml) |
 | [`bv750_tie_breaking_bloc`](../../02_STAR_Bloc/02_Examples/cases/cases_pages/bv750_tie_breaking_bloc.md) | `02_STAR_Bloc/02_Examples/cases/` | 2 | BV750 — Bloc STAR tie-breaking, every ballot identical (#1052 family) → _c, a_ | [`.yaml`](../../02_STAR_Bloc/02_Examples/cases/bv750_tie_breaking_bloc.yaml) |
+| [`lab_chocolate_wins_both`](../../02_STAR_Bloc/02_Examples/cases/cases_pages/lab_chocolate_wins_both.md) | `02_STAR_Bloc/02_Examples/cases/` | 2 | Four chocolate fans, three vanilla fans and two ice creams → _Milk, Dark_ | [`.yaml`](../../02_STAR_Bloc/02_Examples/cases/lab_chocolate_wins_both.yaml) |
+| [`lab_five_friends_two_ice_creams`](../../02_STAR_Bloc/02_Examples/cases/cases_pages/lab_five_friends_two_ice_creams.md) | `02_STAR_Bloc/02_Examples/cases/` | 2 | Two ice creams for five friends → _Chocolate, Vanilla_ | [`.yaml`](../../02_STAR_Bloc/02_Examples/cases/lab_five_friends_two_ice_creams.yaml) |
 | [`race_nobody_can_lose_two_seat_control`](../../02_STAR_Bloc/02_Examples/cases/cases_pages/race_nobody_can_lose_two_seat_control.md) | `02_STAR_Bloc/02_Examples/cases/` | 2 | A race nobody can lose — the two-seat control → _Abby, Bruno_ | [`.yaml`](../../02_STAR_Bloc/02_Examples/cases/race_nobody_can_lose_two_seat_control.yaml) |
 | [`bv2267_my9jd9_council_before_dane`](../../02_STAR_Bloc/03_Criteria/committee_spoiler/cases/cases_pages/bv2267_my9jd9_council_before_dane.md) | `02_STAR_Bloc/03_Criteria/committee_spoiler/cases/` | 2 | BV2267 — Committee spoiler (1 of 2): three candidates, before a fourth runs → _Cyrus, Ari_ | [`.yaml`](../../02_STAR_Bloc/03_Criteria/committee_spoiler/cases/bv2267_my9jd9_council_before_dane.yaml) |
 | [`bv2268_6m3gxq_spoiler_changes_council`](../../02_STAR_Bloc/03_Criteria/committee_spoiler/cases/cases_pages/bv2268_6m3gxq_spoiler_changes_council.md) | `02_STAR_Bloc/03_Criteria/committee_spoiler/cases/` | 2 | BV2268 — Committee spoiler (2 of 2): a fourth candidate wins nothing and changes who does → _Cyrus, Bea_ | [`.yaml`](../../02_STAR_Bloc/03_Criteria/committee_spoiler/cases/bv2268_6m3gxq_spoiler_changes_council.yaml) |

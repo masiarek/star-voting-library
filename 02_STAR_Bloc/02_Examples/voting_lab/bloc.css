@@ -1,4 +1,6 @@
 @import url('../../../voting_lab/lab.css?v=7');
+#newer{margin:12px 0 0;padding:8px 14px;border-radius:9px;background:#fff1c9;color:#3f2f12}
+@media(max-width:700px){#newer{display:none}}
 #tie-rules{margin-top:10px}
 #tie-rules[open]{border-top:1px solid #d6e1df;padding-top:10px}
 #tie-rules a,#tie-cases button{display:block;margin-top:10px;font-weight:600}

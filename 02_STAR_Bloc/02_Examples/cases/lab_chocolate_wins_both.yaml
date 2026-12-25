@@ -1,0 +1,23 @@
+election_title: Four chocolate fans, three vanilla fans and two ice creams
+
+scenario_description: |-
+  Seven friends can buy two ice creams. The first four like Milk and Dark chocolate and give Vanilla 0. The last three give Vanilla 5.
+  Milk gets 20 stars, Dark 18 and Vanilla 15. Milk beats Dark 4–2, and one ballot rates them equally.
+  Take Milk off the list. All four chocolate fans prefer Dark to Vanilla, so Dark wins 4–3. The same four friends decide both choices.
+  Bloc STAR elects the most popular choice each time. A group that should get a share of the seats needs a proportional method such as STAR-PR.
+
+voting_method: Bloc STAR
+num_winners: 2
+ballots: |-
+  Milk,Dark,Vanilla
+  5,4,0
+  5,3,0
+  4,5,0
+  3,5,0
+  0,0,5
+  1,0,5
+  2,1,5
+
+expected_winners: [Milk, Dark]
+
+# file: lab_chocolate_wins_both.yaml

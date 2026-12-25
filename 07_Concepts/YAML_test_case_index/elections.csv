@@ -376,6 +376,8 @@ LH:homomorphic_tally_c3_b3,Counted without opening a ballot - the encrypted-tall
 LH:irv_combined,Summability demo — RCV-IRV combined A+B (B eliminated; not summable),1,single-race,26,IRV,LH-only
 LH:irv_district_A,Summability demo — RCV-IRV district A (B wins),1,single-race,13,IRV,LH-only
 LH:irv_district_B,Summability demo — RCV-IRV district B (B wins),1,single-race,13,IRV,LH-only
+LH:lab_chocolate_wins_both,"Four chocolate fans, three vanilla fans and two ice creams",1,single-race,7,STAR,LH-only
+LH:lab_five_friends_two_ice_creams,Two ice creams for five friends,1,single-race,5,STAR,LH-only
 LH:lackner_skowron_shadow_bloc_star_c7_b12,Shadow STAR (Bloc) — Lackner & Skowron's running example (k=4),1,single-race,12,STAR,LH-only
 LH:lackner_skowron_shadow_star_pr_c7_b12,Shadow STAR-PR (Allocated Score) — Lackner & Skowron's running example (k=4),1,single-race,12,STAR_PR,LH-only
 LH:lackner_skowron_shadow_star_pr_rrv_c7_b12,Shadow STAR-PR (RRV) — Lackner & Skowron's running example (k=4) — matches PAV,1,single-race,12,STAR_PR,LH-only

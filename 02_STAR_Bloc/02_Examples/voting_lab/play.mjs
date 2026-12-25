@@ -1,0 +1,202 @@
+import {lessons as examples, menu as groups} from './scenarios.mjs?v=2';
+import {count} from './count.mjs?v=2';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=1';
+import {bar, el, h, paper, plural, popup} from '../../../voting_lab/board.mjs?v=1';
+import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=1';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=1';
+
+const params = new URLSearchParams(location.search);
+const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
+  question:'How would your group vote?', lesson:'Ask each person for their scores and type them in. Or paste rows from Google Sheets or Excel. Then choose how many winners.'}};
+const group = (label,keys) => el('scenario').append(h('optgroup',{label},...keys.map(key => new Option(lessons[key].title,key))));
+for (const [label,keys] of Object.entries(groups)) group(label,keys);
+
+// Edits stay with their scenario while the page is open.
+const tables = new Map();
+let key, item, state, report, picked = null, message = null;
+const fresh = () => {
+  const voters = [];
+  for (const _ of item.rows) voters.push(nextVoter(voters,item.names));
+  return {ballots:item.rows.map(row => [...row]),voters,seats:item.seats};
+};
+function open(name, seats) {
+  key = Object.hasOwn(lessons,name) ? name : 'first';
+  item = lessons[key];
+  if (!tables.has(key)) tables.set(key,{names:item.names,...fresh(),past:[]});
+  state = tables.get(key);
+  el('seats').replaceChildren(...item.names.slice(2).map((_,i) => new Option(i+2,i+2)));
+  if (Number.isInteger(seats) && seats >= 2 && seats < item.names.length) state.seats = seats;
+  picked = message = null;
+  // An example that left the menu still opens from a link.
+  if (!el('scenario').querySelector('[value="'+key+'"]')) group('From a link',[key]);
+  el('scenario').value = key;
+  render();
+}
+const saved = () => structuredClone({ballots:state.ballots,voters:state.voters,seats:state.seats});
+function commit(change, removed) {
+  state.past.push(saved());
+  if (state.past.length > 200) state.past.shift();
+  message = null;
+  change(state);
+  if (removed !== undefined && picked !== null) picked = picked === removed ? null : picked-(picked > removed);
+  render();
+}
+function undo() {
+  if (!state.past.length) return;
+  Object.assign(state,state.past.pop());
+  picked = message = null;
+  render();
+}
+function tell(text, bad = false) {
+  message = {text,bad};
+  showNote();
+}
+function showNote() {
+  el('note').textContent = message?.text ?? '5 is best and 0 is worst. A blank counts as 0.';
+  el('note').classList.toggle('bad',!!message?.bad);
+}
+
+const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, onPick:row => { picked = picked === row ? null : row; render(); },
+  // An open ballot follows the cursor from row to row.
+  onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
+
+function render() {
+  const {at,ballots} = castBallots(state), {names} = item;
+  report = count(item,ballots,state.seats);
+  const original = JSON.stringify(ballots) === JSON.stringify(item.rows), same = original && state.seats === item.seats;
+  const title = original ? item.title : item.title.split(' · ')[0]+' · '+(key === 'blank' ? 'Your own group' : 'Edited ballots');
+  // One column per seat with each ballot's runoff vote. The bottom row adds them up.
+  const columns = Array.from({length:state.seats},(_,i) => {
+    const round = report.rounds[i], votes = [];
+    if (round) at.forEach((row,b) => { votes[row] = seatVote(report,round,ballots[b]); });
+    return {title:'Seat\u00a0'+(i+1)+' vote',votes,total:round ? [...round.votes].sort((a,b) => b-a).join('–') : ''};
+  });
+  grid.draw(state,{columns,totals:report.scores,picked});
+  el('seats').value = state.seats;
+  el('count').textContent = ballots.length;
+  el('undo').disabled = !state.past.length;
+  el('add-random').disabled = state.ballots.length >= maxBallots;
+  el('copy').disabled = !ballots.length;
+  showNote();
+  el('result').textContent = headline(report);
+  el('why').replaceChildren(...(ballots.length ? story(report) : ['Type a score to start.']).map(line => h('span',{},line)));
+  el('text').replaceChildren(...reportText(title,ballots,report).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
+  el('save').href = 'data:text/plain;charset=utf-8,'+encodeURIComponent(reportText(title,ballots,report,true));
+  el('save').download = 'bloc_'+key+'_'+state.seats+'_seats.txt';
+  // The public reports describe the starting ballots and seats, so they go away after an edit.
+  el('original').hidden = !same || !item.source;
+  el('bettervoting').hidden = !item.closed;
+  if (item.closed) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
+  if (item.source) el('hastings').href = '../'+item.source.replace('cases/','cases/cases_pages/')+'.html#what-the-engine-says';
+  const address = '?scenario='+key+'&seats='+state.seats;
+  if (location.search !== address) history.replaceState(null,'',address+location.hash);
+  el('earlier').href = 'play-classic.html'+address.replace('=blank&','=empty&');
+  const mine = picked === null ? -1 : at.indexOf(picked), row = mine < 0 ? null : ballots[mine];
+  bars(ballots.length,row);
+  const used = document.activeElement?.closest('#side') && document.activeElement.getAttribute('aria-label');
+  el('side').replaceChildren(picked === null ? lesson() : paper({title:nameAt(picked)+'’s ballot', names, color:choiceColor,
+    scores:state.ballots[picked] ?? names.map(() => null),
+    words:row ? seatWords(report,row) : 'Click a score, or type in the row above.',
+    onScore:(i,score) => grid.setScore(picked,i,score), onClose:() => { picked = null; render(); }}));
+  if (used) el('side').querySelector('[aria-label="'+CSS.escape(used)+'"]')?.focus();
+}
+const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
+
+function bars(ballots, row) {
+  const view = glance(report,ballots), {names} = item, color = name => choiceColor(names,name);
+  el('key').hidden = !row;
+  if (row) el('key').textContent = 'The yellow outline marks '+nameAt(picked)+'’s stars and runoff votes.';
+  if (!view) {
+    el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The bars appear with the first score.'));
+    return el('runoffs').replaceChildren();
+  }
+  const most = view.totals[0].most;
+  el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The same for every seat. Percent of '+most+' stars.'),
+    ...view.totals.map(line => bar({...line,color:color(line.name),badge:line.seat && 'Seat '+line.seat,
+      mark:row ? row[names.indexOf(line.name)]/most : 0,caption:plural(line.n,'star')+' · '+line.share})));
+  el('runoffs').replaceChildren(...view.seats.map(({seat,votes,equal,expressed,majority},i) => {
+    const vote = row && seatVote(report,report.rounds[i],row);
+    return h('div',{},h('h2',{},'Seat '+seat+' runoff'),
+      votes.map(line => bar({...line,color:color(line.name),half:!!expressed,mark:vote === line.name ? 1/expressed : 0,
+        caption:plural(line.n,'vote')+(line.share ? ' · '+line.share : '')})),
+      equal && h('p',{class:'equal-line'},h('strong',{},'Equal Support'),h('span',{},plural(equal.n,'ballot')+' · '+equal.share+' of '+ballots)),
+      h('p',{class:'tip'},expressed ? 'Of '+plural(expressed,'ballot')+' with a preference. Majority is '+majority+'.'
+        : 'Nobody prefers one finalist, so there are no percentages.'));
+  }));
+}
+
+function lesson() {
+  const {add,more} = item, full = state.ballots.length >= maxBallots, target = state.seats === item.seats ? item.try : item.seats;
+  const seats = n => h('button',{id:'try',onclick:() => commit(now => { now.seats = n; })},'Try '+n+' winners');
+  const action = add ? h('button',{id:'try',disabled:full,onclick:() => { commit(now => { now.voters.push(nextVoter(now.voters,item.names)); now.ballots.push([...add]); }); grid.end(); }},'＋ Add '+add.join(' · '))
+    : item.try ? seats(target) : null;
+  return h('div',{class:'lesson'},h('div',{class:'line'},h('h3',{},item.question),action),
+    h('p',{},item.lesson,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0])));
+}
+
+const start = () => {
+  if (JSON.stringify(state.ballots) === JSON.stringify(item.rows) && state.seats === item.seats) return false;
+  picked = null;
+  commit(now => Object.assign(now,fresh()));
+  return true;
+};
+// The title goes home, to the first example as it started. Other scenarios keep their edits.
+el('home').onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  open('first');
+  if (start()) tell('Back to the start. Undo brings your ballots back.');
+};
+const move = by => { const {options,selectedIndex:i} = el('scenario'); open(options[(i+by+options.length)%options.length].value); };
+el('scenario').onchange = () => open(el('scenario').value);
+el('previous').onclick = () => move(-1);
+el('next').onclick = () => move(1);
+el('reset').onclick = () => { if (start()) tell('Back to the starting ballots. Undo brings your scores back.'); };
+el('seats').onchange = () => commit(now => { now.seats = Number(el('seats').value); });
+el('undo').onclick = undo;
+el('help').onclick = () => el('how').showModal();
+el('guide').onclick = () => el('lessons').showModal();
+popup(el('more'));
+el('method').onchange = () => {
+  const {value,selectedOptions:[option]} = el('method'), target = option.dataset.url && new URL(option.dataset.url);
+  el('method').value = 'bloc';
+  if (!target) return;
+  // The same friends vote in these labs too.
+  if ({first:['star'],chocolate:['star','robin','plurality']}[key]?.includes(value)) target.searchParams.set('scenario',key);
+  location.assign(target);
+};
+el('add-random').onclick = () => {
+  const {ballots} = castBallots(state), isClear = scores =>
+    count(item,[...ballots,scores],state.seats).rounds.every(({scoring,runoff}) => !scoring.length && !runoff.length);
+  const scores = randomClearBallot(item.names,state.ballots.length,isClear);
+  commit(now => { now.voters.push(nextVoter(now.voters,item.names)); now.ballots.push(scores); });
+  grid.end();
+};
+el('copy').onclick = async () => {
+  const {at} = castBallots(state);
+  try {
+    await navigator.clipboard.writeText(copyTable(item.names,{ballots:at.map(i => state.ballots[i]),voters:at.map(i => state.voters[i])}));
+    tell('Copied '+plural(at.length,'ballot')+'. Paste into Google Sheets or Excel.');
+  } catch { tell('This browser did not allow copying.',true); }
+};
+addEventListener('keydown',event => {
+  if (document.querySelector('dialog[open]')) return;
+  if ((event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); undo(); }
+  if (event.key === 'Escape' && picked !== null) { picked = null; render(); }
+});
+addEventListener('paste',event => {
+  if (document.querySelector('dialog[open]')) return;
+  event.preventDefault();
+  grid.paste(event.clipboardData.getData('text/plain'));
+});
+for (const [label,keys] of Object.entries(groups)) {
+  el('sequence').append(h('h3',{},label),h('ul',{},keys.map(name => h('li',{},
+    h('a',{href:'?scenario='+name,target:'_blank',rel:'noopener'},lessons[name].title),' · '+lessons[name].question+' '+lessons[name].lesson))));
+}
+
+// This screen is laid out for a computer, so a phone gets the earlier page.
+if (matchMedia('(max-width:700px)').matches) {
+  if (params.get('scenario') === 'blank') params.set('scenario','empty');
+  location.replace('play-classic.html'+(params.size ? '?'+params : ''));
+}
+else open(params.get('scenario'),Number(params.get('seats')) || undefined);

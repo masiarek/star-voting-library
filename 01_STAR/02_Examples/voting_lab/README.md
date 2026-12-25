@@ -6,7 +6,7 @@
 
 **Practicing together?** [Start or join a STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/) to share one ice cream poll. Use the [Room guide](room.html) to close voting or check a saved count.
 
-**More than one winner?** Choose **Bloc STAR Voting** in the Lab or [start with the two-seat committee](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html). Remove the first winner and count all the ballots again for the next seat. The six Bloc lessons have their own starting scores and seat counts.
+**More than one winner?** Choose **Bloc STAR** in the Lab's Method menu or [open the Bloc STAR Lab](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html). It starts with the same five friends, who now buy two ice creams. Remove the first winner and count all the ballots again for the next seat.
 
 **Prefer a checklist?** [Try Approval Voting](../../../04_Approval/02_Examples/voting_lab/play.html). Each check gives that choice one vote, and the highest total wins.
 

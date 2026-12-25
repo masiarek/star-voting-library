@@ -4,137 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
-<link rel="stylesheet" href="bloc.css?v=10">
-<script type="module" src="lab.mjs?v=9"></script>
+<meta name="description" content="Type the scores, choose how many winners, and follow the count for every seat on one screen.">
+<link rel="stylesheet" href="../../../voting_lab/board.css?v=1">
+<link rel="stylesheet" href="play.css?v=1">
+<script type="module" src="play.mjs?v=1"></script>
 </head>
 <body>
 <header>
-  <div class="wrap line">
-    <button id="help" aria-haspopup="dialog" aria-controls="instructions">How to play</button>
-    <nav class="lab-links" aria-label="Voting labs">
-      <a id="lab-star" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Single Winner STAR (opens in a new tab)"><span>Single Winner </span>STAR</a>
-      <a id="lab-bloc" href="https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html?v=labs-5" aria-current="page" target="_blank" rel="noopener noreferrer" aria-label="Bloc STAR (opens in a new tab)">Bloc STAR</a>
-      <a id="lab-approval" href="https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Approval Voting (opens in a new tab)">Approval<span> Voting</span></a>
-      <a id="lab-robin" href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Ranked Robin (opens in a new tab)">Ranked Robin</a>
-    </nav>
-    <a class="create" href="https://bettervoting.com/" target="_blank" rel="noopener noreferrer" aria-label="Create on BetterVoting.com (opens in a new tab)"><span class="create-action">Create on </span>BetterVoting.com ↗</a>
-    <nav class="resources" aria-label="Learn more about STAR Voting">
-      <a href="https://www.equalvote.org/" target="_blank" rel="noopener">Equal Vote Coalition</a>
-      <a href="https://www.starvoting.org/" target="_blank" rel="noopener">STAR Voting</a>
-      <a href="https://masiarek.github.io/star-voting-library/" target="_blank" rel="noopener">STAR Voting Library</a>
-    </nav>
+  <h1><a id="home" href="play.html?scenario=first" title="Go to the start">STAR Voting Lab</a></h1>
+  <div class="pick">
+    <label for="method">Method</label>
+    <select id="method" autocomplete="off">
+      <option value="star" data-url="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-5">Single Winner STAR</option>
+      <option value="bloc" selected>Bloc STAR</option>
+      <option value="approval" data-url="https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?v=labs-5">Approval Voting</option>
+      <option value="robin" data-url="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?v=labs-5">Ranked Robin</option>
+      <option value="range" data-url="https://masiarek.github.io/star-voting-library/06_Other/Range/voting_lab/play.html?v=labs-5">Range (Score Voting)</option>
+      <option value="plurality" data-url="https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?v=labs-5">Plurality (Choose One)</option>
+    </select>
   </div>
-</header>
-<main class="wrap">
-  <div class="intro line">
-    <h1>STAR Voting Lab</h1>
-    <div class="actions">
-      <label>Voting method<select id="method" autocomplete="off">
-        <option value="star">Single Winner STAR Voting</option>
-        <option value="bloc" selected>Bloc STAR Voting</option>
-        <option value="approval">Approval Voting</option>
-        <option value="robin">Ranked Robin</option>
-        <option value="range" data-url="https://masiarek.github.io/star-voting-library/06_Other/Range/voting_lab/play.html?v=labs-5">Range (Score Voting)</option>
-        <option value="plurality" data-url="https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?v=labs-5">Plurality (Choose One)</option>
-      </select></label>
-      <label>Winners<select id="seats"></select></label>
-      <label>Scenario <span id="position" aria-live="polite"></span><select id="scenario"></select></label>
-      <button id="reset">↺ Reset</button>
-    </div>
-    <nav class="scenario-nav" aria-label="Scenario navigation">
-      <button id="previous" aria-label="Previous scenario">← Prev<span>ious</span></button>
-      <button id="next" aria-label="Next scenario">Next →</button>
-    </nav>
+  <div class="pick">
+    <label for="scenario">Scenario</label>
+    <select id="scenario" autocomplete="off"></select>
+    <button id="previous" title="Previous scenario" aria-label="Previous scenario">←</button>
+    <button id="next" title="Next scenario" aria-label="Next scenario">→</button>
+    <button id="reset">↺ Reset</button>
   </div>
-  <noscript>Enable JavaScript to edit practice ballots.</noscript>
-  <div id="lab" hidden>
-    <section id="practice">
-      <div class="line">
-        <h2>Practice ballots <span id="count"></span></h2>
-        <div class="line">
-          <button id="add-random"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="6" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg> Add random ballot</button>
-          <button id="undo">↶ Undo</button>
-        </div>
-      </div>
-      <div class="grid">
-        <table aria-label="Practice ballots">
-          <thead><tr id="headings"></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-      <p>Give each choice 0 to 5 stars. After each runoff, remove the winner and count every ballot again.</p>
-      <label id="compare"><strong>Prefers</strong> compares the finalists for <select id="seat" aria-label="Seat for ballot preferences"></select></label>
-      <details id="sums"><summary>Show how the stars add up</summary><div id="equations"></div></details>
-      <details id="tie-rules">
-        <summary>How ties are broken</summary>
-        <p><strong>For a place in the runoff</strong>, compare the tied candidates two at a time. The one rated higher on more ballots wins that matchup. Give priority to those with the most wins. If just two candidates tie for first, both advance.</p>
-        <p><strong>For the seat</strong>, a tied runoff goes to the finalist with more total stars.</p>
-        <p><strong>If still tied</strong> at either step, give priority to whoever has more five-star ratings. If those also tie, fill the open spots in the order below.</p>
-        <p id="order-source"></p>
-        <strong id="order-names"></strong>
-        <div id="tie-cases"></div>
-        <a href="../../01_Learn/bloc_tiebreaks.html" target="_blank" rel="noopener noreferrer">See worked examples ↗</a>
-      </details>
-    </section>
-    <section id="results" aria-labelledby="walk-title">
-      <div class="line">
-        <h2 id="walk-title" aria-live="polite" aria-atomic="true"></h2>
-        <div class="line tools">
-          <a id="save-text">Download .txt</a>
-          <div class="views" role="group" aria-label="Report view">
-            <button id="show-text" aria-controls="live-text" aria-label="Text report">Text<span> report</span></button>
-            <button id="show-charts" aria-controls="charts">Charts</button>
+  <div class="pick">
+    <label for="seats">Winners</label>
+    <select id="seats" autocomplete="off"></select>
+  </div>
+  <nav>
+    <button id="help">How to play</button>
+    <details id="more">
+      <summary>More</summary>
+      <div class="menu">
+        <div>
+          <div id="original">
+            <h2>This example</h2>
+            <a id="bettervoting" target="_blank" rel="noopener noreferrer">BetterVoting results ↗</a>
+            <a id="hastings" target="_blank" rel="noopener noreferrer">Larry Hastings report ↗</a>
           </div>
+          <h2>Teach</h2>
+          <button id="guide">Why these scenarios?</button>
+          <a href="../../index.html" target="_blank" rel="noopener">Learn Bloc STAR ↗</a>
+          <a href="../../01_Learn/bloc_tiebreaks.html" target="_blank" rel="noopener">How ties are broken ↗</a>
+          <a href="../../01_Learn/majority_sweep.html" target="_blank" rel="noopener">When one group wins every seat ↗</a>
+        </div>
+        <div>
+          <h2>Vote with a group</h2>
+          <a href="https://bettervoting.com/" target="_blank" rel="noopener noreferrer">BetterVoting.com ↗</a>
+          <h2>Learn more</h2>
+          <a href="https://masiarek.github.io/star-voting-library/" target="_blank" rel="noopener noreferrer">STAR Voting Library ↗</a>
+          <a href="https://www.starvoting.org/" target="_blank" rel="noopener noreferrer">STAR Voting ↗</a>
+          <a href="https://www.equalvote.org/" target="_blank" rel="noopener noreferrer">Equal Vote Coalition ↗</a>
+          <a href="https://www.equalvote.org/donate" target="_blank" rel="noopener noreferrer">Donate to Equal Vote ↗</a>
+          <h2>Before this design</h2>
+          <a id="earlier" href="play-classic.html">Earlier Bloc Lab</a>
         </div>
       </div>
-      <pre id="live-text" aria-label="Live tabulation" tabindex="0"></pre>
-      <div id="charts" hidden></div>
-    </section>
-    <div id="explore">
-      <aside>
-        <strong id="tip"></strong>
-        <p id="lesson"></p>
-        <button id="try"></button>
-      </aside>
-      <details id="references" hidden>
-        <summary>Original example</summary>
-        <nav aria-label="Starting example">
-          <a id="bettervoting" target="_blank" rel="noopener noreferrer">BetterVoting results ↗</a>
-          <a id="hastings" target="_blank" rel="noopener noreferrer">Larry Hastings report ↗</a>
-        </nav>
-        <p id="source-note"></p>
-      </details>
+    </details>
+  </nav>
+</header>
+<main id="board">
+  <section id="ballots" class="card" aria-labelledby="ballots-title">
+    <div class="line">
+      <h2 id="ballots-title">Ballots <span id="count"></span></h2>
+      <div class="line">
+        <button id="add-random" class="main" title="Pick random scores that avoid a tie if they can. Some ballots show Equal Support.">Add random ballot</button>
+        <button id="undo" title="Undo (Cmd or Ctrl and Z)">↶ Undo</button>
+      </div>
     </div>
-  </div>
-  <footer><button id="guide" aria-haspopup="dialog" aria-controls="lessons">Why these scenarios?</button>
-    <a href="../../index.html" target="_blank" rel="noopener">Learn Bloc STAR ↗</a>
-    <a id="other-lab" href="https://masiarek.github.io/star-secure-spec/phase1/play.html?v=labs-5" target="_blank" rel="noopener noreferrer" aria-label="Try Single Winner STAR (opens in a new tab)">Try Single Winner STAR ↗</a>
-    <a class="donate" href="https://www.equalvote.org/donate" target="_blank" rel="noopener noreferrer">Donate to Equal Vote ↗</a>
-  </footer>
+    <div class="line under"><p id="note" role="status"></p><button id="copy" class="small">Copy scores</button></div>
+    <div id="grid" class="scroll"></div>
+    <div id="side"></div>
+  </section>
+  <section id="report" aria-labelledby="result">
+    <div class="line">
+      <h2 id="result" aria-live="polite" aria-atomic="true">Loading…</h2>
+      <a id="save">Download .txt</a>
+    </div>
+    <p id="why"></p>
+    <pre id="text" tabindex="0" aria-label="Text report"></pre>
+  </section>
+  <section id="glance" class="card" aria-label="The same count as bars">
+    <div id="totals"></div>
+    <div id="runoffs"></div>
+    <p id="key" hidden></p>
+  </section>
 </main>
-<dialog id="instructions" aria-labelledby="instructions-title">
-  <form method="dialog" class="line"><h2 id="instructions-title">How to play</h2><button>Close</button></form>
-  <p>STAR means Score Then Automatic Runoff. Bloc STAR fills several seats, one at a time. For one seat, choose Single Winner STAR Voting in the method menu.</p>
+<noscript>This page needs JavaScript.</noscript>
+<dialog id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How to play</h2>
+  <p>Bloc STAR elects several winners. It fills one seat at a time, and every ballot counts in full for each seat.</p>
   <ol>
-    <li>Give each candidate 0 to 5 stars. Add the stars in each column. The two highest totals reach the runoff.</li>
-    <li>Each ballot gives one vote to the finalist it rated higher. Matching ratings show equal support. The finalist with more votes wins the seat.</li>
-    <li>Remove only that winner. Keep all ballots at full weight and repeat until every seat is filled. The same majority can win every seat.</li>
+    <li><strong>Score each choice.</strong> 5 is best and 0 is worst. You can give several choices the same score. A blank counts as 0.</li>
+    <li><strong>Fill the first seat.</strong> The two choices with the most stars advance. Each ballot is one vote for the finalist it scored higher. The finalist with more votes wins the seat.</li>
+    <li><strong>Count again without the winner.</strong> The star totals stay the same, and the next two choices go to a runoff. Repeat until every seat is filled.</li>
   </ol>
-  <p><strong>Winners</strong> changes the number of seats while keeping your ballots. Choose at least two and fewer than the number of candidates. <strong>Prefers</strong> lets you check each ballot for a particular seat.</p>
-  <p>Open <strong>How ties are broken</strong> below the ballots to see the rules and this example’s order. Select <strong>Scoring tiebreak</strong> or a tied runoff’s result to see how it affected that seat.</p>
-  <p>Choose <strong>Approval Voting</strong> to try a checklist ballot. The links at the top open a new tab so you can keep your edits here.</p>
-  <p><strong>Undo</strong> reverses edits. <strong>Reset</strong> restores the lesson’s ballots and seat count. Switching lessons, switching methods or reloading starts over. The address shares the lesson, number of seats and report view. Download the text to save your edits.</p>
-  <p>Thank you to <a href="https://github.com/larryhastings/starvote" target="_blank" rel="noopener">Larry Hastings</a> for the round-by-round report design. This educational simulation runs in your browser.</p>
+  <p>A <strong>seat column</strong> shows who gets each ballot’s runoff vote for that seat. <strong>Equal</strong> means Equal Support, the same score for both finalists. If there’s a tie, the text report lists each step that breaks it.</p>
+  <table>
+    <tr><th>0 to 5</th><td>Score this box and move to the next one</td></tr>
+    <tr><th>Tab, arrows, Enter</th><td>Move between boxes. Enter goes to the next voter</td></tr>
+    <tr><th>Delete</th><td>Clear a score. A row with no scores isn’t counted</td></tr>
+    <tr><th>Paste</th><td>Fill in rows copied from Google Sheets or Excel</td></tr>
+    <tr><th>B, or a voter’s name</th><td>Show that voter’s ballot and mark it in the bars</td></tr>
+    <tr><th>Cmd or Ctrl and Z</th><td>Undo</td></tr>
+  </table>
+  <p>Your scores stay in this open page. A reload clears them, so use <strong>Copy scores</strong> to keep them.</p>
+  <form method="dialog"><button class="main">Close</button></form>
 </dialog>
 <dialog id="lessons" aria-labelledby="guide-title">
-  <form method="dialog" class="line"><h2 id="guide-title">Why these scenarios?</h2><button>Close</button></form>
-  <p>First learn what changes between seats. Then follow the same ballots through different runoffs. Finally, see how a tie affects later seats and build your own example.</p>
-  <ol id="sequence"></ol>
-</dialog>
-<dialog id="tie-help" aria-labelledby="tie-title">
-  <form method="dialog" class="line"><h2 id="tie-title">What broke the tie?</h2><button>Close</button></form>
-  <div id="tie-steps"></div>
-  <a href="../../01_Learn/bloc_tiebreaks.html" target="_blank" rel="noopener">See the Library’s worked examples ↗</a>
+  <h2 id="guide-title">Why these scenarios?</h2>
+  <p>The basics show what changes between seats, and what doesn’t. After them, pick what your group asks about.</p>
+  <div id="sequence"></div>
+  <form method="dialog"><button class="main">Close</button></form>
 </dialog>
 </body>
 </html>

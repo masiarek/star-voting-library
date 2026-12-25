@@ -1,0 +1,15 @@
+/* The grid needs room for a column per seat, and the bars for a runoff per seat. */
+#board{grid-template-columns:minmax(0,1.32fr) minmax(0,1.12fr) minmax(0,.8fr)}
+#method{width:12.4rem}
+#scenario{width:17.8rem}
+#seats{width:3.9rem}
+.cell{max-width:3.3rem}
+#why span{display:block}
+#runoffs{display:grid;gap:.8rem}
+#runoffs .tip{margin-top:.55rem}
+#key{position:sticky;bottom:0}
+.bar{margin-top:.45rem}
+.track{height:.85rem}
+#lessons h3{margin-top:.9rem}
+#lessons ul{margin:.3rem 0;padding-left:1.2rem}
+#lessons li{margin:.35rem 0}

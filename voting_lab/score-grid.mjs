@@ -1,0 +1,155 @@
+// A table of scores to type in or paste into, with a total under each choice.
+// The extra columns show what each ballot does in the count, such as its runoff vote for a seat.
+import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=1';
+
+export const maxBallots = 100;
+const node = (tag,props = {},...children) => {
+  const made = Object.assign(document.createElement(tag),props);
+  made.append(...children);
+  return made;
+};
+
+// commit(change) saves the ballots for Undo, runs the change and draws the page again.
+export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
+  let names = [], titles = '', state, at = {row:0,col:0}, typed = false;
+  const head = node('tr'), body = node('tbody'), sums = node('tr');
+  box.append(node('table',{},node('thead',{},head),body,node('tfoot',{},sums)));
+  const rowsNow = () => state.ballots.length < maxBallots
+    ? {rows:[...state.ballots,names.map(() => null)],who:[...state.voters,nextVoter(state.voters,names)]} : {rows:state.ballots,who:state.voters};
+
+  // columns: [{title, votes:[one per row], total}]. A vote names a choice or says Equal.
+  function draw(next, {columns, totals, picked}) {
+    const inGrid = body.contains(document.activeElement);
+    state = next;
+    const fresh = names !== state.names, wanted = columns.map(({title}) => title).join();
+    if (fresh) {
+      names = state.names;
+      at = {row:0,col:0};
+      box.scrollTop = 0;
+    }
+    if (fresh || titles !== wanted) {
+      titles = wanted;
+      head.replaceChildren(node('th',{scope:'col'},'Voter'),
+        ...names.map(name => node('th',{scope:'col',className:color(names,name)},name)),
+        ...columns.map(({title}) => node('th',{scope:'col',className:'about'},title)),node('th',{},node('span',{className:'unseen'},'Remove')));
+    }
+    const {rows,who} = rowsNow(), counted = castBallots(state).at;
+    at.row = Math.min(at.row,rows.length-1);
+    body.replaceChildren(...rows.map((row,r) => {
+      const name = node('button',{className:'who',tabIndex:-1,title:'Show this ballot'},who[r]);
+      const line = node('tr',{className:(counted.includes(r) ? '' : 'waiting')+(picked === r ? ' picked' : '')},node('td',{},name));
+      name.dataset.pick = r;
+      name.setAttribute('aria-pressed',String(picked === r));
+      row.forEach((score,c) => {
+        const cell = node('input',{className:'cell',type:'text',inputMode:'numeric',autocomplete:'off',value:score ?? ''});
+        cell.setAttribute('aria-label',who[r]+', '+names[c]);
+        Object.assign(cell.dataset,{r,c});
+        line.append(node('td',{},cell));
+      });
+      for (const {votes} of columns) {
+        const vote = votes[r] ?? '';
+        line.append(node('td',{className:'vote '+(names.includes(vote) ? color(names,vote) : 'equal')},vote));
+      }
+      const remove = node('button',{className:'remove',tabIndex:-1,title:'Remove '+who[r]},'×');
+      remove.setAttribute('aria-label','Remove '+who[r]);
+      remove.dataset.remove = r;
+      line.append(node('td',{},...(r < state.ballots.length ? [remove] : [])));
+      return line;
+    }));
+    sums.replaceChildren(node('th',{scope:'row'},'Total'),...names.map((name,i) => node('td',{className:color(names,name)},String(totals[i]))),...columns.map(({total}) => node('td',{className:'about'},total ?? '')),node('td'));
+    fit();
+    if (inGrid) focus();
+  }
+  // Many seats or long names need a tighter table.
+  function fit() {
+    box.classList.remove('tight');
+    box.classList.toggle('tight',box.scrollWidth > box.clientWidth);
+  }
+  addEventListener('resize',fit);
+  function focus(row = at.row, col = at.col) {
+    const line = body.children[row], cell = line?.querySelectorAll('.cell')[col];
+    cell?.focus({preventScroll:true});
+    line?.scrollIntoView({block:'nearest'});
+  }
+
+  // The empty last row turns into a voter with its first score, and back again.
+  function setScore(row, col, score) {
+    if ((state.ballots[row]?.[col] ?? null) === score) return;
+    commit(next => {
+      if (row === next.ballots.length) {
+        next.voters.push(nextVoter(next.voters,names));
+        next.ballots.push(names.map(() => null));
+      }
+      next.ballots[row][col] = score;
+      if (row === next.ballots.length-1 && next.ballots[row].every(value => value === null)) { next.ballots.pop(); next.voters.pop(); }
+    });
+  }
+  function step(by) {
+    const last = rowsNow().rows.length*names.length-1, next = Math.min(Math.max(at.row*names.length+at.col+by,0),last);
+    at = {row:Math.floor(next/names.length),col:next%names.length};
+    focus();
+  }
+  function enter(score) {
+    setScore(at.row,at.col,score);
+    if (score !== null) step(1);
+    typed = score !== null;
+  }
+  function paste(text) {
+    const inGrid = body.contains(document.activeElement);
+    // With no box in use, new rows join at the end.
+    const from = inGrid ? at : {row:Math.min(state.ballots.length,maxBallots-1),col:0};
+    const pasted = readPaste(text,names,from.col);
+    if (pasted.error) return tell(pasted.error,true);
+    const {length} = pasted.rows;
+    if (from.row+length > maxBallots) return tell('That would be '+(from.row+length)+' ballots. The limit is '+maxBallots+'. Nothing was pasted.',true);
+    commit(next => Object.assign(next,pasteRows(next,pasted,from.row,names)));
+    if (inGrid && (length > 1 || pasted.rows[0].scores.length > 1)) focus(Math.min(from.row+length,rowsNow().rows.length-1),0);
+    else body.children[from.row+length-1]?.scrollIntoView({block:'nearest'});
+    tell('Pasted '+length+(length === 1 ? ' row' : ' rows')+'. Undo takes '+(length === 1 ? 'it' : 'them')+' back.');
+  }
+
+  box.addEventListener('focusin',({target}) => {
+    if (!target.matches('.cell')) return;
+    at = {row:Number(target.dataset.r),col:Number(target.dataset.c)};
+    target.select();
+    onRow(at.row);
+  });
+  // Keys are handled below. This is for dictation and other ways to fill a box.
+  box.addEventListener('input',({target}) => {
+    const last = target.value.trim().slice(-1);
+    if (last && !/[0-5]/.test(last)) { target.value = state.ballots[at.row]?.[at.col] ?? ''; tell('Scores go from 0 to 5.',true); }
+    else enter(last ? Number(last) : null);
+  });
+  box.addEventListener('click',({target}) => {
+    const {pick,remove} = target.dataset;
+    if (pick !== undefined) {
+      at = {row:Number(pick),col:0};
+      onPick(at.row);
+    }
+    if (remove !== undefined) {
+      const row = Number(remove), name = state.voters[row];
+      commit(next => { next.ballots.splice(row,1); next.voters.splice(row,1); },row);
+      tell(name+' is removed. Undo brings the ballot back.');
+    }
+  });
+  box.addEventListener('keydown',event => {
+    const {key} = event, after = typed;
+    if (event.ctrlKey || event.metaKey || event.altKey || !event.target.matches('.cell')) return;
+    if (key !== 'Shift') typed = false;
+    const last = rowsNow().rows.length-1;
+    if (/^[0-5]$/.test(key)) enter(Number(key));
+    // A digit has already moved on, so the Tab or Enter many people press next stays put.
+    else if (after && !event.shiftKey && (key === 'Tab' || key === 'Enter' && !at.col)) { /* already there */ }
+    else if (key === 'ArrowLeft' || key === 'ArrowRight') step(key === 'ArrowLeft' ? -1 : 1);
+    else if (key === 'ArrowUp') focus(Math.max(at.row-1,0));
+    else if (key === 'ArrowDown') focus(Math.min(at.row+1,last));
+    else if (key === 'Enter') focus(Math.min(at.row+1,last),0);
+    else if (key === 'Delete' || key === 'Backspace' && (state.ballots[at.row]?.[at.col] ?? null) !== null) enter(null);
+    else if (key === 'Backspace') step(-1);
+    else if (key.toLowerCase() === 'b') onPick(at.row);
+    else if (/^[6-9]$/.test(key)) tell('Scores go from 0 to 5.',true);
+    else if (key.length !== 1) return;
+    event.preventDefault();
+  });
+  return {draw, paste, setScore, end:() => { box.scrollTop = box.scrollHeight; }};
+}

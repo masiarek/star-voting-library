@@ -1,0 +1,114 @@
+======================================================================
+SOURCE FILE:     lab_five_friends_two_ice_creams.yaml
+TABULATED FILE:  lab_five_friends_two_ice_creams_tabulated.txt
+======================================================================
+
+election_title: Two ice creams for five friends
+
+scenario_description: |-
+  Abby, Ben, Cara, Dan and Ella give every flavor 0 to 5 stars. The ballots below are in that order. They can buy two ice creams.
+  Chocolate gets 17 stars, Vanilla 15 and Mint 8. Chocolate and Vanilla go to the first runoff and Chocolate wins 3–2.
+  Then take Chocolate off the list and count the same five ballots again. Nobody loses any voting power. Vanilla and Mint are left, and Vanilla wins 4–1. Dan is the only one who prefers Mint.
+  With one ice cream to buy, the same ballots elect Chocolate. See BV2370, the first count in the STAR Voting Lab.
+
+voting_method: Bloc STAR
+num_winners: 2
+ballots: |-
+  Chocolate,Vanilla,Mint
+  5,2,0
+  5,2,1
+  1,5,2
+  4,1,5
+  2,5,0
+
+expected_winners: [Chocolate, Vanilla]
+
+# file: lab_five_friends_two_ice_creams.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Two ice creams for five friends ===
+  Abby, Ben, Cara, Dan and Ella give every flavor 0 to 5 stars. The ballots below are in that order. They can buy two ice creams.
+  Chocolate gets 17 stars, Vanilla 15 and Mint 8. Chocolate and Vanilla go to the first runoff and Chocolate wins 3–2.
+  Then take Chocolate off the list and count the same five ballots again. Nobody loses any voting power. Vanilla and Mint are left, and Vanilla wins 4–1. Dan is the only one who prefers Mint.
+  With one ice cream to buy, the same ballots elect Chocolate. See BV2370, the first count in the STAR Voting Lab.
+
+--- Preference Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        Informational only — not part of the 2-winner count below,
+        so no Top-2 finalists are marked.
+                  |    Chocolate  |    Vanilla   |     Mint     |
+-----------------------------------------------------------------
+      Chocolate > |      ---      |  3 - 0 - 2   |  3 - 0 - 2   |
+        Vanilla > |   2 - 0 - 3   |     ---      |  4 - 0 - 1   |
+           Mint > |   2 - 0 - 3   |  1 - 0 - 4   |     ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Chocolate — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+--- Bloc STAR Voting Method (2 winners) ---
+[Bloc STAR]
+ Tabulating 5 ballots to fill 2 seats.
+Chocolate,Vanilla,Mint
+        5,      2,   0
+        5,      2,   1
+        1,      5,   2
+        4,      1,   5
+        2,      5,   0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  2  1  0  1  1  0  |    17   3.4
+Vanilla    2  0  0  2  1  0  |    15   3.0
+Mint       1  0  0  1  1  2  |     8   1.6
+
+[Bloc STAR: Round 1: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 17 -- First place
+   Vanilla       -- 15 -- Second place
+   Mint          --  8
+ Chocolate and Vanilla advance.
+
+[Bloc STAR: Round 1: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Chocolate     -- 3 -- First place
+   Vanilla       -- 2
+   Equal Support -- 0
+ Chocolate wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Chocolate 3 (60%)  ·  Vanilla 2 (40%)
+
+──────────────────────────────────────────────────
+[Bloc STAR: Round 2: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Vanilla       -- 15 -- First place
+   Mint          --  8 -- Second place
+ Vanilla and Mint advance.
+
+[Bloc STAR: Round 2: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 4 -- First place
+   Mint          -- 1
+   Equal Support -- 0
+ Vanilla wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Vanilla 4 (80%)  ·  Mint 1 (20%)
+
+[Bloc STAR: Winners — Bloc STAR Voting Method (2 winners)]
+ Chocolate
+ Vanilla

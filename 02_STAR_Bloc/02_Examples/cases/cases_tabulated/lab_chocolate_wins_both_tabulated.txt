@@ -1,0 +1,122 @@
+======================================================================
+SOURCE FILE:     lab_chocolate_wins_both.yaml
+TABULATED FILE:  lab_chocolate_wins_both_tabulated.txt
+======================================================================
+
+election_title: Four chocolate fans, three vanilla fans and two ice creams
+
+scenario_description: |-
+  Seven friends can buy two ice creams. The first four like Milk and Dark chocolate and give Vanilla 0. The last three give Vanilla 5.
+  Milk gets 20 stars, Dark 18 and Vanilla 15. Milk beats Dark 4–2, and one ballot rates them equally.
+  Take Milk off the list. All four chocolate fans prefer Dark to Vanilla, so Dark wins 4–3. The same four friends decide both choices.
+  Bloc STAR elects the most popular choice each time. A group that should get a share of the seats needs a proportional method such as STAR-PR.
+
+voting_method: Bloc STAR
+num_winners: 2
+ballots: |-
+  Milk,Dark,Vanilla
+  5,4,0
+  5,3,0
+  4,5,0
+  3,5,0
+  0,0,5
+  1,0,5
+  2,1,5
+
+expected_winners: [Milk, Dark]
+
+# file: lab_chocolate_wins_both.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Four chocolate fans, three vanilla fans and two ice creams ===
+  Seven friends can buy two ice creams. The first four like Milk and Dark chocolate and give Vanilla 0. The last three give Vanilla 5.
+  Milk gets 20 stars, Dark 18 and Vanilla 15. Milk beats Dark 4–2, and one ballot rates them equally.
+  Take Milk off the list. All four chocolate fans prefer Dark to Vanilla, so Dark wins 4–3. The same four friends decide both choices.
+  Bloc STAR elects the most popular choice each time. A group that should get a share of the seats needs a proportional method such as STAR-PR.
+
+--- Preference Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        Informational only — not part of the 2-winner count below,
+        so no Top-2 finalists are marked.
+                |     Milk    |    Dark    |   Vanilla  |
+---------------------------------------------------------
+         Milk > |     ---     | 4 - 1 - 2  | 4 - 0 - 3  |
+         Dark > |  2 - 1 - 4  |    ---     | 4 - 0 - 3  |
+      Vanilla > |  3 - 0 - 4  | 3 - 0 - 4  |    ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Milk — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Vanilla — loses every head-to-head matchup — elected by Choose-One (Plurality)!
+
+[Divergence from STAR]
+  STAR                   = Milk
+  Choose-One (Plurality) = Vanilla   (differs from STAR)
+
+--- Bloc STAR Voting Method (2 winners) ---
+[Bloc STAR]
+ Tabulating 7 ballots to fill 2 seats.
+Milk,Dark,Vanilla
+   5,   4,      0
+   5,   3,      0
+   4,   5,      0
+   3,   5,      0
+   0,   0,      5
+   1,   0,      5
+   2,   1,      5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Milk       2  1  1  1  1  1  |    20   2.9
+Dark       2  1  1  0  1  2  |    18   2.6
+Vanilla    3  0  0  0  0  4  |    15   2.1
+
+[Bloc STAR: Round 1: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Milk          -- 20 -- First place
+   Dark          -- 18 -- Second place
+   Vanilla       -- 15
+ Milk and Dark advance.
+
+[Bloc STAR: Round 1: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Milk          -- 4 -- First place
+   Dark          -- 2
+   Equal Support -- 1
+ Milk wins.
+   Runoff math:
+     7  ballots cast
+   − 1  Equal Support (no preference between the two finalists)
+     ─
+     6  voters with a preference  (majority = 4)
+           Milk 4 (67%)  ·  Dark 2 (33%)
+
+──────────────────────────────────────────────────
+[Bloc STAR: Round 2: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Dark          -- 18 -- First place
+   Vanilla       -- 15 -- Second place
+ Dark and Vanilla advance.
+
+[Bloc STAR: Round 2: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Dark          -- 4 -- First place
+   Vanilla       -- 3
+   Equal Support -- 0
+ Dark wins.
+   Runoff math:
+     7  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     7  voters with a preference  (majority = 4)
+           Dark 4 (57%)  ·  Vanilla 3 (43%)
+
+[Bloc STAR: Winners — Bloc STAR Voting Method (2 winners)]
+ Milk
+ Dark

@@ -1,0 +1,21 @@
+election_title: Two ice creams for five friends
+
+scenario_description: |-
+  Abby, Ben, Cara, Dan and Ella give every flavor 0 to 5 stars. The ballots below are in that order. They can buy two ice creams.
+  Chocolate gets 17 stars, Vanilla 15 and Mint 8. Chocolate and Vanilla go to the first runoff and Chocolate wins 3–2.
+  Then take Chocolate off the list and count the same five ballots again. Nobody loses any voting power. Vanilla and Mint are left, and Vanilla wins 4–1. Dan is the only one who prefers Mint.
+  With one ice cream to buy, the same ballots elect Chocolate. See BV2370, the first count in the STAR Voting Lab.
+
+voting_method: Bloc STAR
+num_winners: 2
+ballots: |-
+  Chocolate,Vanilla,Mint
+  5,2,0
+  5,2,1
+  1,5,2
+  4,1,5
+  2,5,0
+
+expected_winners: [Chocolate, Vanilla]
+
+# file: lab_five_friends_two_ice_creams.yaml

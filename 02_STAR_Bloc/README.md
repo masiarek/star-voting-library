@@ -2,7 +2,7 @@
 
 *Score every candidate 0–5, exactly as in single-winner STAR. Then run that entire count once per seat.*
 
-**[Try Bloc STAR in the Voting Lab](02_Examples/voting_lab/play.html)**. Start with two winners, change the number of seats and follow each runoff. The **Voting method** menu also opens [Single Winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html) and [Approval Voting](../04_Approval/02_Examples/voting_lab/play.html).
+**[Try Bloc STAR in the Voting Lab](02_Examples/voting_lab/play.html)**. Ballots, count and bars share one screen. Change **Winners** and each seat gets its own runoff column. The **Method** menu also opens [Single Winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html) and [Approval Voting](../04_Approval/02_Examples/voting_lab/play.html).
 
 <img src="01_Learn/img/ballot_bloc_star.png" width="460" alt="A Bloc STAR ballot. Heading: Bloc STAR Voting. Above the race: This election will elect 3 winners. Instructions: give your favorite candidate five stars; give your last choice zero stars or leave them blank; equal scores are allowed; score other candidates as desired. A 0-5 grid with one row per candidate, marked Andre 5, Blake 0, Carmen 1, David 4, Ella 4. Below the grid: This election will use Bloc STAR Voting to elect 3 winners. In Bloc STAR Voting, the two highest scoring candidates are finalists and your vote goes to the finalist you prefer. The finalist preferred by the most voters wins. This process repeats until all seats have been filled.">
 
@@ -63,6 +63,8 @@ Every YAML carries `expected_winners` and is auto-checked by the test suite; BV-
 | Case | Seats | What it shows | Read · run |
 |---|:--:|---|---|
 | `00` — pure baseline | 2 | The clean elect-remove-rerun loop, no tiebreak — read this first. | [page](02_Examples/cases/cases_pages/00_c3_b3_bloc-baseline-2-seats.md) · [yaml](02_Examples/cases/00_c3_b3_bloc-baseline-2-seats.yaml) |
+| Two ice creams, five friends | 2 | Chocolate wins seat 1, then Vanilla wins seat 2 on the same five ballots. The Lab opens with it. | [page](02_Examples/cases/cases_pages/lab_five_friends_two_ice_creams.md) · [yaml](02_Examples/cases/lab_five_friends_two_ice_creams.yaml) |
+| Two ice creams, two groups | 2 | Four chocolate fans and three vanilla fans. The larger group decides both seats. | [page](02_Examples/cases/cases_pages/lab_chocolate_wins_both.md) · [yaml](02_Examples/cases/lab_chocolate_wins_both.yaml) |
 | `01` — basic two-seat | 2 | 4 candidates, 2 seats — the CURRICULUM 201.5 intro file. | [page](02_Examples/cases/cases_pages/01_c4_b2_bloc-star-2-seats.md) · [yaml](02_Examples/cases/01_c4_b2_bloc-star-2-seats.yaml) |
 | Shadow STAR — Lackner & Skowron | 4 | Bloc STAR on the academic running example used across the multi-winner literature. | [page](02_Examples/cases/cases_pages/lackner_skowron_shadow_bloc_star_c7_b12.md) · [yaml](02_Examples/cases/lackner_skowron_shadow_bloc_star_c7_b12.yaml) |
 | Lot path-dependence — **A** | 2 | A matched pair, LH-only. Identical ballots; only the published lot differs. Seat 1 is a perfect tie (score 15–15, five-star 3–3 — the rung is *live* and still can't separate them), so the lot decides it — and that choice changes **who wins seat 2**, not just the order. Lot `[Nadia, Omar, Priya]` → **Nadia, Priya**. | [page](02_Examples/cases/cases_pages/bloc_lot_path_dependence_a_c3_b5.md) · [yaml](02_Examples/cases/bloc_lot_path_dependence_a_c3_b5.yaml) |

@@ -148,3 +148,48 @@ def test_bloc_counts(lessons):
             assert sum(r["votes"]) + r["equal"] == len(rows)
             for row in ballots:
                 del row[winner]
+
+
+def test_one_screen_report(lessons):
+    """The new page prints the same count as the engine: headline, seat lines, text and bars."""
+    javascript("""
+        import {lessons, menu} from './scenarios.mjs';
+        import {count} from './count.mjs';
+        import {glance, headline, reportText, seatVote, story} from './report.mjs';
+        import assert from 'node:assert/strict';
+        const of = (key,seats = lessons[key].seats,extra = []) => count(lessons[key],[...lessons[key].rows,...extra],seats);
+
+        // Every scenario on the menu exists. blank is the page's own empty grid.
+        for (const key of Object.values(menu).flat()) assert.ok(key === 'blank' || lessons[key],key);
+
+        const first = of('first');
+        assert.equal(headline(first),'Chocolate and Vanilla win');
+        assert.deepEqual(story(first),['Seat 1 · Chocolate beats Vanilla 3 to 2.','Seat 2 · Vanilla beats Mint 4 to 1.']);
+        // The lesson adds one Mint fan, then another. Mint wins the first seat, not the second.
+        const {add} = lessons.first;
+        assert.match(story(of('first',2,[add])).join(' '),/Seat 1 · Chocolate beats Vanilla 4 to 2. Seat 2 · Vanilla beats Mint 4 to 2/);
+        assert.match(story(of('first',2,[add,add]))[0],/Mint beats Chocolate 4 to 3/);
+
+        assert.deepEqual(story(of('chocolate')),['Seat 1 · Milk beats Dark 4 to 2.','Seat 2 · Dark beats Vanilla 4 to 3.']);
+        assert.equal(headline(of('chocolate',2,[lessons.chocolate.add])),'Milk and Vanilla win');
+        assert.equal(story(of('draw'))[0],'Seat 1 · Dan and Ada tie 1 to 1. Dan wins by lot.');
+
+        for (const [key,item] of Object.entries(lessons)) for (let seats=2; seats<item.names.length; seats++) {
+          const report = count(item,item.rows,seats), text = reportText(item.title,item.rows,report,true);
+          assert.equal(text.split('Bloc STAR Voting').length-1,1);
+          assert.doesNotMatch(text,/undefined|NaN|Infinity/);
+          const view = glance(report,item.rows.length);
+          if (!item.rows.length) { assert.equal(view,null); continue; }
+          assert.equal(view.seats.length,seats);
+          for (const [i,round] of report.rounds.entries()) {
+            assert.ok(text.includes(round.result));
+            for (const line of [...round.scoring,...round.runoff]) assert.ok(text.includes(line));
+            const votes = item.rows.map(row => seatVote(report,round,row));
+            round.pair.forEach((c,k) => assert.equal(votes.filter(vote => vote === item.names[c]).length,round.votes[k]));
+            assert.equal(votes.filter(vote => vote === 'Equal').length,round.equal);
+            assert.equal(view.seats[i].votes[0].name,item.names[round.winner]);
+          }
+          for (const line of view.totals) assert.equal(line.n,report.scores[item.names.indexOf(line.name)]);
+        }
+        console.log('true');
+    """)

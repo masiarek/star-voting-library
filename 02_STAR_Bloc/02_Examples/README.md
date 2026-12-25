@@ -8,4 +8,11 @@ One deliberate exception: [`bv2269_t488h9_race_nobody_can_lose.yaml`](cases/bv22
 
 **Index & status** — the BV id → scenario → tie type → issue → case table lives one level up, in the folder overview: [02_STAR_Bloc/README.md → Bloc test-case index](../README.md#the-reference-cases). That's the single source of truth; this page just makes the case folder discoverable on GitHub.
 
+## Start with ice cream
+
+Both examples open in the [Bloc STAR Lab](voting_lab/play.html) and keep their full count here.
+
+- **[Two ice creams for five friends](cases/cases_pages/lab_five_friends_two_ice_creams.md)** · Chocolate wins the first runoff 3–2. Take it off the list, count the same ballots again, and Vanilla wins the second 4–1. [Try it](https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html?scenario=first)
+- **[Four chocolate fans, three vanilla fans](cases/cases_pages/lab_chocolate_wins_both.md)** · Milk and Dark chocolate win both choices, and the three Vanilla fans get neither. [Try it](https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html?scenario=chocolate) and read [when one group wins every seat](../01_Learn/majority_sweep.md).
+
 # file: README.md
