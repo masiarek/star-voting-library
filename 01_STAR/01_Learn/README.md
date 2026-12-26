@@ -4,7 +4,7 @@
 
 Everything explaining **STAR** (Score Then Automatic Runoff). New here? Start with **[STAR — start here](STAR_start_here.md)**. Got a "wait, but isn't it…?" doubt? **[Common misunderstandings](getting_started/common_misunderstandings.md)**. Arms-crossed skeptic? **[STAR for skeptics](getting_started/star_for_skeptics.md)**. The case for it, in brief: **[The benefits of STAR Voting](getting_started/STAR_benefits.md)**. Have a specific question? The **[STAR Voting FAQ — mechanics, with worked examples](getting_started/STAR_FAQ.md)** answers the how-the-count-works questions (runoff, Equal Support, summability, preference matrix…) each with a runnable election.
 
-**Prefer to watch?** **[STAR Voting, step by step](video_lessons.md)** — seven short videos, each with a practice election to change yourself.
+**Prefer to watch?** **[STAR Voting, step by step](video_lessons.md)** — seven short videos, each with a practice election to change yourself. For a laugh, watch the [Ice Cream Elections](video_lessons.md#ice-cream-elections).
 
 **Comparing methods?** **[Choosing a voting method, step by step](voting_method_lessons.md)** — seven short videos on what makes a count good, with STAR's weak spots included.
 

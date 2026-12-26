@@ -2,7 +2,7 @@
 
 **Level: 101 · for voters**
 
-**[Watch the playlist](https://www.youtube.com/playlist?list=PLTdLq9UWxGho)** · [Start with lesson 1](https://youtu.be/uRbaVV84XVE) · [Open the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps)
+**[Watch the playlist](https://www.youtube.com/playlist?list=PLTdLq9UWxGho)** · [Start with lesson 1](https://youtu.be/uRbaVV84XVE) · [Just for fun: Ice Cream Elections](#ice-cream-elections) · [Open the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps)
 
 A few friends pick one ice cream to share. Each lesson takes one question, shows the count in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) and changes a ballot to see what happens. The videos run from 1 to 2 minutes and have English captions. Showing them to a group? The [training page](hands_on/star_training.md) lists where to pause and what to ask.
 
@@ -15,6 +15,24 @@ A few friends pick one ice cream to share. Each lesson takes one question, shows
 | 5 | [Can I give two choices the same score?](https://youtu.be/1IhxOR76O8A) | [Add a ballot with two equal scores](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps) |
 | 6 | [How to read the full count](https://youtu.be/no2Kq9dv7O4) | [Read the same report](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=text) |
 | 7 | [Your turn: count a STAR election](https://youtu.be/7GCf8bSUmQ0) | [Count the same six ballots](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&report=steps) |
+
+The seven lessons show an earlier look of the Lab. The ballots and the counts are the same.
+
+## Ice Cream Elections
+
+Three short comedies in which the ice cream does the talking. They show the Lab as it looks now.
+
+| Watch | What happens | Then try it yourself |
+|---|---|---|
+| [Can you guess the winner?](https://youtu.be/DZ4yhuEjYaY) | A game with six ballots. The winner changes after every one. | [Play Guess the winner](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=guess) |
+| [Nobody's favorite won. Why?](https://youtu.be/Kysz5xxQXJQ) | Eight friends buy one tub. Three ways to count give three winners. | [Open the Ice cream party](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=party) |
+| [Chocolate demands a recount](https://youtu.be/dHplANGoapM) | Five of nine friends love Chocolate, and Vanilla wins. | [Open Love or hate](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=love) |
+
+**Playing with a group?** Pause *Can you guess the winner?* before each new ballot is counted. Everyone holds up a card or calls out a flavor, and each right guess earns a star, five at most.
+
+**Question to discuss.** In the third video, which winner is fairer: the favorite of five friends, or the flavor all nine gave 4 or 5 stars?
+
+**Keep reading.** [All six ballots of the game](../02_Examples/voting_lab/README.md#guess-the-winner) · [Ice cream party](../02_Examples/voting_lab/README.md#ice-cream-party) · [Love or hate](../02_Examples/voting_lab/README.md#love-or-hate) · [Later-no-harm](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md)
 
 ## 1. How does STAR Voting work?
 
@@ -94,7 +112,7 @@ Play one lesson, stop before the count and ask everyone to predict the winner. T
 
 **From other people.** [How Does STAR Voting Work?](https://www.youtube.com/watch?v=fKg0fRL88zc) by the [Equal Vote Coalition](https://www.equalvote.org/) · [Videos and guides from other sources](reference/STAR_resources.md)
 
-The ballots are made-up practice ballots. The voice in the videos is synthetic.
+The ballots are made-up practice ballots. The voices in the videos are synthetic.
 
 ---
 

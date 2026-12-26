@@ -2,7 +2,7 @@
 
 **[Start with one ballot](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&report=steps)** · [See five friends counted](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) · [Open the teaching guide](https://masiarek.github.io/star-secure-spec/phase1/play.html?guide=scenarios) · [Learn the count](../../01_Learn/STAR_start_here.md)
 
-**Prefer to watch first?** [Seven short videos](../../01_Learn/video_lessons.md) use four of these elections, one question at a time.
+**Prefer to watch first?** [Seven short videos](../../01_Learn/video_lessons.md) use four of these elections, one question at a time. Three more, the [Ice Cream Elections](../../01_Learn/video_lessons.md#ice-cream-elections), are short comedies.
 
 **Practicing together?** [Start or join a STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/) to share one ice cream poll. Use the [Room guide](room.html) to close voting or check a saved count.
 
@@ -83,7 +83,7 @@ In Plurality, each person picks one favorite. Vanilla wins 3–2–2. The separa
 
 **Can one ballot change everything?**
 
-[Full count](cases/cases_pages/bv2381_y2qtch_lab_guess_the_winner.md) · [Try Guess the winner in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=guess) · **[BetterVoting results ↗](https://bettervoting.com/y2qtch/results)** · [Text report](cases/cases_tabulated/bv2381_y2qtch_lab_guess_the_winner_tabulated.txt)
+[Full count](cases/cases_pages/bv2381_y2qtch_lab_guess_the_winner.md) · [Try Guess the winner in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=guess) · [Watch the video](https://youtu.be/DZ4yhuEjYaY) · **[BetterVoting results ↗](https://bettervoting.com/y2qtch/results)** · [Text report](cases/cases_tabulated/bv2381_y2qtch_lab_guess_the_winner_tabulated.txt)
 
 Six friends vote one at a time. Read the new ballot, guess the winner out loud, then add it. In this example, every ballot changes the winner.
 
@@ -169,7 +169,7 @@ Ben, Cara, Dan and Ella each love a flavor that is out. Ben, Dan and Ella scored
 
 **What happens when many choices are alike?**
 
-[Full count](cases/cases_pages/bv2379_2j69cf_lab_ice_cream_party.md) · [Try Ice cream party in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=party) · **[BetterVoting results ↗](https://bettervoting.com/2j69cf/results)** · [Text report](cases/cases_tabulated/bv2379_2j69cf_lab_ice_cream_party_tabulated.txt)
+[Full count](cases/cases_pages/bv2379_2j69cf_lab_ice_cream_party.md) · [Try Ice cream party in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=party) · [Watch the video](https://youtu.be/Kysz5xxQXJQ) · **[BetterVoting results ↗](https://bettervoting.com/2j69cf/results)** · [Text report](cases/cases_tabulated/bv2379_2j69cf_lab_ice_cream_party_tabulated.txt)
 
 Eight friends share one tub of ice cream. Abby, Ben, Cara, Dan and Ella want chocolate, but they split between four favorites. Finn, Gwen and Hugo all want Vanilla.
 
@@ -199,7 +199,7 @@ Chocolate Chip is everyone's second choice, and it beats every other flavor one 
 
 **Can STAR miss the majority's favorite?**
 
-[Full count](cases/cases_pages/bv2380_2gv4by_lab_love_or_hate.md) · [Try Love or hate in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=love) · **[BetterVoting results ↗](https://bettervoting.com/2gv4by/results)** · [Text report](cases/cases_tabulated/bv2380_2gv4by_lab_love_or_hate_tabulated.txt)
+[Full count](cases/cases_pages/bv2380_2gv4by_lab_love_or_hate.md) · [Try Love or hate in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=love) · [Watch the video](https://youtu.be/dHplANGoapM) · **[BetterVoting results ↗](https://bettervoting.com/2gv4by/results)** · [Text report](cases/cases_tabulated/bv2380_2gv4by_lab_love_or_hate_tabulated.txt)
 
 Nine friends share one tub of ice cream. Five love Chocolate and four can't stand it. Everyone likes Vanilla.
 

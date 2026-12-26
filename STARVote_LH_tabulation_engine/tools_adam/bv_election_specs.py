@@ -7435,6 +7435,7 @@ LOVE_OR_HATE_SPEC = {
 }
 
 # The Lab's guessing game (video 1 of "Ice Cream Elections"). The winner changes after every ballot.
+# BV2381 -> y2qtch (2026-12-26). Six ballots cast, count checked, voting closed. Do not mint it again.
 GUESS_THE_WINNER_SPEC = {
     "test_id": "BV2381",
     "title": "Guess the winner — six ballots that keep changing the result",
