@@ -11,13 +11,24 @@ export function headline({names,rounds}) {
 
 // A short line per seat, such as "Seat 1 · Chocolate beats Vanilla 3 to 2." If a draw picked the
 // finalists, the line says that first, because another draw could have changed the winner.
-export function story({names,rounds,recordedDraw}) {
+// A winner with fewer stars than the other finalist gets a second sentence. The Library's reporting
+// checklist asks for one, because someone will notice.
+export function story({names,scores,rounds,recordedDraw}) {
   return rounds.map(round => {
     const {pair,votes,winner,seat} = round, other = pair.find(i => i !== winner), won = votes[pair.indexOf(winner)], lost = votes[pair.indexOf(other)];
-    const draw = round.scoringSteps[2], drawn = draw ? draw.group.filter(i => pair.includes(i)) : [];
+    const draw = round.scoringSteps.find(({rule}) => /order/.test(rule)), drawn = draw ? draw.group.filter(i => pair.includes(i)) : [];
     return 'Seat '+seat+' · '+(drawn.length ? list(drawn.map(i => names[i]))+' reached the runoff by '+(recordedDraw ? 'lot' : 'column order')+'. ' : '')+names[winner]+(won > lost ? ' beats '+names[other]+' '+won+' to '+lost
-      : ' and '+names[other]+' tie '+won+' to '+lost+'. '+names[winner]+' wins'+reason(round))+'.';
+      : ' and '+names[other]+' tie '+won+' to '+lost+'. '+names[winner]+' wins'+reason(round))+'.'+(scores[other] > scores[winner] ? ' '+names[other]+' has more stars.' : '');
   });
+}
+
+// The Library's report page counts the ballots in this link again and shows every number.
+// They follow the #, so they stay in the browser.
+export function fullReport(title, {names,lot,recordedDraw,seats}, ballots) {
+  const link = new URLSearchParams({title,seats,rows:ballots.map(row => row.join('')).join('.')});
+  for (const name of names) link.append('choice',name);
+  if (recordedDraw) link.set('draw',lot.map(name => names.indexOf(name)).join('.'));
+  return '../../../01_STAR/01_Learn/reporting/report_styles.html#'+link;
 }
 
 // What one ballot does for each seat.

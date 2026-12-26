@@ -13,8 +13,7 @@ export function count({names, lot}, ballots, seats) {
 
   // Keep candidates already above the cutoff. Apply each subsequent test
   // only to candidates still tied across the last available place.
-  function select(group, places, tests, steps) {
-    const chosen = [];
+  function select(group, places, tests, steps, chosen = []) {
     for (const [rule,metric] of tests) {
       const slots = places - chosen.length;
       const sorted = [...group].sort((a,b) => metric[b] - metric[a]);
@@ -38,16 +37,36 @@ export function count({names, lot}, ballots, seats) {
     let pair = remaining.slice(0,2);
     if (guaranteed.length + tied.length > 2) {
       scoring.push('Tie for '+(guaranteed.length?'one finalist spot':'two finalist spots')+' at '+unit(scores[remaining[1]],'star')+'.');
-      const wins = ids.map(i => tied.filter(j => over[i][j] > over[j][i]).length);
-      for (const [k,a] of tied.entries()) {
-        for (const b of tied.slice(k+1)) {
-          scoring.push(names[a]+' vs '+names[b]+' · '+over[a][b]+'–'+over[b][a]);
+      // The Library's rule. Whoever lost the most matchups drops out, and those
+      // still tied are compared again. A drawn matchup is a loss for neither.
+      // If too few would be left, the others advance and the rest are compared again.
+      const places = 2-guaranteed.length, through = [];
+      let group = tied;
+      while (through.length+group.length > places) {
+        for (const [k,a] of group.entries()) {
+          for (const b of group.slice(k+1)) scoring.push(names[a]+' vs '+names[b]+' · '+over[a][b]+'–'+over[b][a]);
         }
+        const lost = ids.map(i => group.filter(j => over[j][i] > over[i][j]).length);
+        const most = Math.max(...group.map(i => lost[i])), better = group.filter(i => lost[i] < most);
+        const step = {rule:'Matchups lost', group, values:summary(group,lost), out:[]};
+        scoringSteps.push(step);
+        scoring.push(describe(step));
+        if (!better.length) break;
+        if (through.length+better.length >= places) {
+          step.out = group.filter(i => lost[i] === most);
+          scoring.push('Eliminated · '+step.out.map(i => names[i]).join(', '));
+          group = better;
+        } else {
+          through.push(...better);
+          scoring.push(better.map(i => names[i]).join(', ')+' advances with fewer losses.');
+          group = group.filter(i => lost[i] === most);
+        }
+        if (through.length+group.length > places) scoring.push('Compare those still tied again.');
       }
-      pair = guaranteed.concat(select(tied,2-guaranteed.length,[
-        ['Matchups won',wins],['Five-star ratings',fives]
-      ],scoringSteps));
-      scoring.push(...scoringSteps.map(describe));
+      const after = scoringSteps.length;
+      pair = guaranteed.concat(through.length+group.length === places ? [...through,...group]
+        : select(group,places,[['Five-star ratings',fives]],scoringSteps,through));
+      scoring.push(...scoringSteps.slice(after).map(describe));
     }
     const [a,b] = pair;
     const x = over[a][b], y = over[b][a];
@@ -66,8 +85,8 @@ export function count({names, lot}, ballots, seats) {
 
 // Explain only the tests actually reached, using the same groups as the count.
 export function finalistTie({names,scores,over,recordedDraw}, round) {
-  const [matchups,fives,order] = round.scoringSteps;
-  const tied = matchups.group;
+  const matchups = round.scoringSteps.filter(step => step.rule === 'Matchups lost'), tied = matchups[0].group;
+  const [fives,order] = round.scoringSteps.slice(matchups.length);
   const list = ids => new Intl.ListFormat('en').format(ids.map(i => names[i]));
   const promoted = round.pair.filter(i => tied.includes(i));
   const other = round.pair.find(i => !tied.includes(i));
@@ -80,7 +99,8 @@ export function finalistTie({names,scores,over,recordedDraw}, round) {
   if (tied.length===2) {
     lines.push('Compare the two on each ballot. '+unit(over[a][b],'voter')+' preferred '+names[a]+' and '+unit(over[b][a],'voter')+' preferred '+names[b]+'. Equal ratings count for neither.');
   } else {
-    lines.push('Compare each pair in the tie. The candidate rated higher on more ballots wins that matchup. Wins by candidate · '+matchups.values+'.');
+    lines.push('Compare each pair in the tie. The candidate rated higher on more ballots wins that matchup. Whoever lost the most matchups is out.');
+    for (const [i,{values,out}] of matchups.entries()) lines.push((i ? 'Compare those still tied again. ' : '')+'Matchups lost · '+values+'.'+(out.length ? ' '+list(out)+(out.length === 1 ? ' is' : ' are')+' out.' : ''));
   }
   if (fives) lines.push('For those still tied, compare five-star ratings. '+fives.values+'.');
   if (order) lines.push((recordedDraw

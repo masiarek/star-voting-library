@@ -128,9 +128,9 @@ class Cat:
 TAXONOMY = OrderedDict([
     # ---- single-winner STAR: the scoring round ----------------------------
     ("STAR/scoring/head-to-head", Cat(
-        "S-F1", "Scoring tie → head-to-head (matchups won) picks the finalists",
+        "S-F1", "Scoring tie → head-to-head (most matchups lost is out) picks the finalists",
         "01_STAR/03_Criteria/tie_break_ladder/README.md",
-        "rung 1 of the finalists ladder; at 3+ tied it counts matchups WON, not preference votes")),
+        "rung 1 of the finalists ladder; at 3+ tied it eliminates whoever LOST the most matchups, and repeats")),
     ("STAR/scoring/five-star", Cat(
         "S-F2", "Scoring tie → five-star rung picks the finalists",
         "01_STAR/03_Criteria/tie_break_ladder/bv2180_fp62p2_ice_cream_ladder.md",

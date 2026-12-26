@@ -152,14 +152,75 @@ const ReportTools = (() => {
     return {names:choices, rows:counted, received:rows.length, excluded, format, note:note.trim()};
   }
 
-  // The practice preview stops before any tie rule. It never masquerades as
+  // The Library's two tie ladders. `order` lists every candidate, first in the draw first.
+  // See 01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md.
+  function ladders(names, rows, order, drawn) {
+    const ids = names.map((_,i) => i), and = group => new Intl.ListFormat("en").format(group.map(i => names[i]));
+    const values = (group,counts) => group.map(i => names[i]+" "+counts[i]).join(", ");
+    const stars = ids.map(i => rows.reduce((n,r) => n+r[i],0)), fives = ids.map(i => rows.filter(r => r[i]===5).length);
+    const over = (i,j) => rows.filter(r => r[i]>r[j]).length;
+    const steps = [], record = (stage,tied,at,rung,advanced,lines) => steps.push({stage,tied:tied.map(i => names[i]),at,rung,
+      advanced:advanced.map(i => names[i]),eliminated:tied.filter(i => !advanced.includes(i)).map(i => names[i]),lines});
+    const byDraw = group => [...group].sort((a,b) => order.indexOf(names[a])-order.indexOf(names[b]));
+    // Fill the open places from five-star ratings, then from the draw.
+    function further(group,places,lines) {
+      const cut = group.map(i => fives[i]).sort((a,b) => b-a)[places-1];
+      const up = group.filter(i => fives[i]>cut), level = group.filter(i => fives[i]===cut);
+      lines.push("Five-star ratings · "+values(group,fives)+".");
+      if (up.length+level.length===places) return ["five-star",[...up,...level]];
+      const list = byDraw(level);
+      lines.push("Still tied. "+(drawn ? "Draw order" : "Ballot column order")+" · "+list.map(i => names[i]).join(" → ")+".");
+      return ["lot",[...up,...list.slice(0,places-up.length)]];
+    }
+    const cutoff = [...stars].sort((a,b) => b-a)[1];
+    let pair = ids.filter(i => stars[i]>cutoff);
+    const tied = ids.filter(i => stars[i]===cutoff), places = 2-pair.length;
+    if (tied.length===places) pair = [...pair,...tied].sort((a,b) => stars[b]-stars[a]);
+    else {
+      const lines = [and(tied)+" tie at "+cutoff+(cutoff===1 ? " star" : " stars")+" for "+(places===1 ? "one place." : "two places.")], through = [];
+      let group = tied, rung = "head-to-head";
+      // Whoever lost the most matchups is out, then compare the rest again. A drawn matchup is a loss for neither.
+      while (through.length+group.length>places) {
+        const lost = ids.map(i => group.filter(j => over(j,i)>over(i,j)).length), most = Math.max(...group.map(i => lost[i]));
+        const better = group.filter(i => lost[i]<most), rest = group.filter(i => lost[i]===most);
+        if (group.length===2) lines.push("Head-to-head · "+names[group[0]]+" "+over(...group)+", "+names[group[1]]+" "+over(group[1],group[0])+".");
+        else lines.push("Matchups lost · "+values(group,lost)+".");
+        if (!better.length) {
+          const [by,chosen] = further(group,places-through.length,lines);
+          rung = by; group = chosen;
+          break;
+        }
+        if (through.length+better.length>=places) { lines.push(and(rest)+(rest.length===1 ? " is" : " are")+" out."); group = better; }
+        else { through.push(...better); lines.push(and(better)+" advances with fewer losses."); group = rest; }
+        if (through.length+group.length>places) lines.push("Compare "+and(group)+" again.");
+      }
+      const advanced = [...through,...group];
+      lines.push(and(advanced)+(advanced.length===1 ? " advances." : " advance."));
+      record("finalists",tied,cutoff,rung,advanced,lines);
+      pair = [...pair,...advanced];
+    }
+    const [a,b] = pair, x = over(a,b), y = over(b,a);
+    let winner = x>y ? a : b;
+    if (x===y) {
+      const lines = ["The runoff ties "+x+"–"+y+".","Total stars · "+values(pair,stars)+"."];
+      let rung = "score";
+      if (stars[a]!==stars[b]) winner = stars[a]>stars[b] ? a : b;
+      else [rung,[winner]] = further(pair,1,lines);
+      lines.push(names[winner]+" wins "+{score:"on total stars","five-star":"on five-star ratings",lot:drawn ? "by lot" : "by ballot column order"}[rung]+".");
+      record("winner",pair,x,rung,[winner],lines);
+    }
+    return {finalists:pair.map(i => names[i]),winner:names[winner],steps};
+  }
+
+  // Without `order`, the practice preview stops before any tie rule. It never masquerades as
   // the Library --json contract or silently applies candidate order.
-  function preview(data) {
+  // A Lab link says which order the Lab used, so the preview can finish the count.
+  function preview(data, {order,drawn = true} = {}) {
     const {names,rows,format,note,received,excluded} = data;
-    const n = rows.length;
+    const n = rows.length, settled = order && ladders(names,rows,order,drawn);
     const scoring = names.map((candidate,i) => ({candidate,value:rows.reduce((v,r) => v+r[i],0)}))
       .sort((a,b) => b.value-a.value);
-    if (scoring[2]?.value === scoring[1].value) {
+    if (!settled && scoring[2]?.value === scoring[1].value) {
       return {stop:"Tie at the finalist cutoff (" + scoring[1].value + " stars). No finalists selected. Check the election’s tiebreak rule.",scoring};
     }
     const prefer = Object.fromEntries(names.map((a,i) => [a,Object.fromEntries(names.flatMap((b,j) => {
@@ -167,9 +228,9 @@ const ReportTools = (() => {
       const x = rows.filter(r => r[i]>r[j]).length, y = rows.filter(r => r[j]>r[i]).length;
       return [[b,{for:x,against:y,equal_support:n-x-y}]];
     }))]));
-    const [a,b] = scoring.slice(0,2).map(s => s.candidate), pair = prefer[a][b];
+    const [a,b] = settled ? settled.finalists : scoring.slice(0,2).map(s => s.candidate), pair = prefer[a][b];
     const votes = [pair.for,pair.against], d = votes[0]+votes[1];
-    if (pair.for === pair.against) {
+    if (!settled && pair.for === pair.against) {
       return {stop:"Runoff tied. " + a + " " + pair.for + "–" + pair.against + " " + b +
         ". Equal Support " + pair.equal_support + ". " + (d ? "" : "No preference votes. Finalist percentages are undefined. ") +
         "No winner selected. Check the election’s tiebreak rule.",scoring};
@@ -180,14 +241,40 @@ const ReportTools = (() => {
       if (!groups.has(key)) groups.set(key,[0,row.map(String)]);
       groups.get(key)[0]++;
     }
-    const winner = pair.for > pair.against ? a : b;
+    const winner = settled ? settled.winner : pair.for > pair.against ? a : b;
     const runoff = {finalists:[a,b].map((candidate,i) => ({candidate,preferred_by:votes[i]})),
-      equal_support:pair.equal_support,decided_voters:d,ballots_cast:n,majority:Math.floor(d/2)+1,tied:false};
+      equal_support:pair.equal_support,decided_voters:d,ballots_cast:n,majority:d ? Math.floor(d/2)+1 : 0,tied:pair.for===pair.against};
     return {id:"practice", local:true, names, groups:[...groups.values()].sort((x,y) => y[0]-x[0]),
       originalRows:rows, received,excluded, short:"My practice ballots", title:format, source:format,
       why:note || "Single-winner preview from complete score rows.", status:{kind:"example",text:"Practice · local preview"},
       result:{election:{ballots_cast:n},rounds:{scoring,finalists:[a,b],runoff},result:{winners:[winner]},
-        pairwise:{prefer},tiebreaks:[]}};
+        pairwise:{prefer},tiebreaks:settled ? settled.steps : []}};
+  }
+
+  // Ballots sent by a Lab link, after the # so they stay in the browser. Several seats make one
+  // report each, because Bloc STAR repeats the same count without the winners so far.
+  //   rows=520.052.205  choice=Chocolate&choice=Vanilla&choice=Mint  draw=2.1.0  seats=2  title=…
+  function fromLab(params) {
+    const names = params.getAll("choice"), seats = Number(params.get("seats") ?? 1), draw = params.get("draw");
+    requireValue(/^[0-5]+(\.[0-5]+)*$/.test(params.get("rows") ?? ""),"The link has no complete ballots.");
+    const rows = params.get("rows").split(".").map(row => [...row].map(Number));
+    requireValue(rows.every(row => row.length===names.length),"The ballots and the choices in the link don’t match.");
+    requireValue(Number.isInteger(seats) && seats>=1 && (seats===1 || seats<names.length),"Check the number of winners in the link.");
+    const places = draw===null ? names.map((_,i) => i) : draw.split(".").map(Number);
+    requireValue(places.length===names.length && unique(places) && places.every(i => i in names),"Check the draw order in the link.");
+    const checked = validate(csv([names,...rows]),"scores"), title = (params.get("title") ?? "").trim().slice(0,120) || "Ballots from the Lab";
+    const reports = [], won = [];
+    for (let seat=1; seat<=seats; seat++) {
+      const left = checked.names.map((_,i) => i).filter(i => !won.includes(checked.names[i]));
+      const c = preview({...checked,names:left.map(i => checked.names[i]),rows:checked.rows.map(row => left.map(i => row[i]))},
+        {order:places.map(i => checked.names[i]).filter(name => !won.includes(name)),drawn:draw!==null});
+      reports.push({...c,id:"lab"+(seats>1 ? "-seat-"+seat : ""),lab:true,seat:seats>1 ? seat : null,seats,field:checked.names,without:[...won],
+        short:title+(seats>1 ? " · Seat "+seat : ""),title:title+(seats>1 ? " · Seat "+seat+" of "+seats : ""),source:"STAR Voting Lab",
+        why:seats===1 ? "" : seat===1 ? "Every ballot counts in full for each seat." : "The same ballots, without "+won.join(" and ")+".",
+        status:{kind:"example",text:"Practice ballots from the Lab"}});
+      won.push(c.result.result.winners[0]);
+    }
+    return reports;
   }
 
   const scores = c => c.originalRows || c.groups.flatMap(([n,row]) => Array.from({length:n},() => row.map(Number)));
@@ -330,5 +417,5 @@ const ReportTools = (() => {
     requireValue(["pairs","candidates","comparisons"].includes(kind),"Choose a report format.");
     return [kind+".csv",csv([Object.keys(data[0]),...data.map(r => Object.values(r).map(x => x ?? ""))])];
   }
-  return {validate,formats,preview,summary,rankExport,download,convert};
+  return {validate,formats,preview,fromLab,summary,rankExport,download,convert};
 })();

@@ -69,7 +69,7 @@ The deep page is [STAR tie-breaking — the full chain](../../01_STAR/01_Learn/T
 | Rung | LH scoring round | BV scoring round (`Star.ts`) | LH runoff | BV runoff |
 |---|---|---|---|---|
 | 0 | total score (two tied at the top **both advance** — not a tie) | same | head-to-head | same |
-| 1 | head-to-head matchups won, **among the tied group, any size** | head-to-head — **only if exactly 2 are tied**; 3+ skips the rung | total score | total score |
+| 1 | head-to-head **among the tied group, any size**: whoever lost the most matchups is eliminated, repeat | head-to-head — **only if exactly 2 are tied**; 3+ skips the rung | total score | total score |
 | 2 | most five-star votes | same | most five-star votes | same |
 | floor | published lot | seeded shuffle | published lot | seeded shuffle |
 

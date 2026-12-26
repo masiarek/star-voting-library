@@ -1079,11 +1079,17 @@ class Options:
         advance=False,
         averages=None,
         no_preference=None,
+        unit="",
+        eliminated=(),
     ):
         """
         averages is optional.  if specified, it must also be a sorted score dict.
 
         no_preference is optional.  if specified, it will be displayed as if it's a candidate.
+
+        unit is optional.  if specified, it follows every candidate's score.
+
+        eliminated is optional.  if specified, these candidates are marked as out.
         """
         print = self.print
 
@@ -1093,6 +1099,8 @@ class Options:
             scores["No Preference"] = no_preference
 
         def annotation(candidate):
+            if candidate in eliminated:
+                return " -- Eliminated"
             if candidate == first:
                 return " -- First place"
             if candidate == second:
@@ -1129,7 +1137,8 @@ class Options:
                 spacer = " " * delta
                 average = f" (average {stripped}){spacer}"
             a = annotation(candidate)
-            print(f"  {candidate:{candidate_width}} -- {score}{average}{a}".rstrip())
+            u = "" if candidate == "No Preference" else unit
+            print(f"  {candidate:{candidate_width}} -- {score}{average}{u}{a}".rstrip())
 
         self.print_result(first, second, tie, advance=advance)
 
@@ -1673,17 +1682,18 @@ def _maximum_score_count_round(ballots, maximum_score, candidates):
     return scores
 
 
-def _matchups_won_round(ballots, candidates):
+def _matchups_lost_round(ballots, candidates):
     """
-    Tabulates a "matchups won" round (a Copeland score over the tied group).
+    Tabulates a "matchups lost" round over a group of tied candidates.
 
     This function returns a 2-tuple:
-        (scores, no_preference)
+        (lost, no_preference)
 
-    "scores" is a dict mapping candidate to the number of head-to-head
-    matchups that candidate WON against the other candidates in the group.
-    A matchup is won by whichever candidate more BALLOTS preferred; a
-    matchup that both candidates tie is won by neither.
+    "lost" is a dict mapping candidate to the number of head-to-head
+    matchups that candidate LOST against the other candidates in the group,
+    fewest losses first, and then by candidate.
+    A matchup is lost by whichever candidate fewer BALLOTS preferred; a
+    matchup that both candidates tie is lost by neither.
 
     "no_preference" counts ballots that expressed no preference between
     any pair of candidates in the group, exactly as _preference_round does.
@@ -1693,18 +1703,20 @@ def _matchups_won_round(ballots, candidates):
     candidate was the preferred one -- it aggregates ballot-level pairwise
     wins.  This function first decides each matchup by counting ballots,
     then counts matchups.  With exactly two candidates the two agree, which
-    is why the Automatic Runoff still uses _preference_round.  With three or
-    more they differ, and it is this one that implements the published STAR
-    tiebreaker rung: "comparing the tied candidates head to head and
-    eliminating the candidate(s) who lost the most match-ups".
+    is why the Automatic Runoff still uses _preference_round.
+
+    It also isn't the mirror image of counting matchups WON.  The two agree
+    unless a matchup is itself tied: a candidate who wins one and loses one
+    has as many wins as a candidate who wins one and ties one, but the
+    published STAR rung is about who "lost the most match-ups".
 
     For example, given a group of four in which A, B and C form a cycle and
-    D loses to all three, this returns {'A': 2, 'B': 2, 'C': 2, 'D': 0} --
+    D loses to all three, this returns {'A': 1, 'B': 1, 'C': 1, 'D': 3} --
     so D is eliminated -- where _preference_round can score all four equally
     and let D survive to the next rung.
     """
     candidates = list(candidates)
-    wins = {candidate: 0 for candidate in candidates}
+    lost = {candidate: 0 for candidate in candidates}
     no_preference = 0
 
     # Count, per pair, how many ballots preferred each side.
@@ -1731,15 +1743,72 @@ def _matchups_won_round(ballots, candidates):
 
     for (candidate0, candidate1), (votes0, votes1) in pair_votes.items():
         if votes0 > votes1:
-            wins[candidate0] += 1
+            lost[candidate1] += 1
         elif votes1 > votes0:
-            wins[candidate1] += 1
-        # an exactly-drawn matchup is won by neither
+            lost[candidate0] += 1
+        # an exactly-drawn matchup is lost by neither
 
-    scores = list(wins.items())
-    _sort_score_list(scores)
+    return dict(sorted(lost.items(), key=lambda t: (t[1], t[0]))), no_preference
 
-    return (dict(scores), no_preference)
+
+def _head_to_head_passes(ballots, tie, first):
+    """
+    The first rung of the Scoring Round tiebreaker: compare the tied
+    candidates head to head, eliminate whoever lost the most matchups,
+    and repeat among those still tied.
+
+    "tie" is the tied group and "first" is the finalist already chosen, or
+    None, as in _compute_first_and_second_from_score.
+
+    Yields one dict per comparison, in order.  The last one holds the
+    outcome of the rung.  Its "tie" is None if the rung settled everything.
+        counts         what to print: matchups lost, or votes for a pair
+        lost           True if "counts" are matchups lost
+        no_preference  ballots with no preference inside the group
+        eliminated     candidates who are out
+        first, second, tie   where things stand after this comparison
+
+    If eliminating the most-beaten would leave too few finalists, everybody
+    else advances and the most-beaten are compared again for the last place.
+    A comparison in which everyone lost equally often ends the rung.
+    """
+    second = None
+    while tie:
+        if len(tie) == 2:
+            # One matchup.  Its vote counts say more than "0 lost, 1 lost".
+            counts, no_preference = _preference_round(ballots, tie)
+            before = tie
+            first, second, tie = _compute_first_and_second_from_score(counts, first)
+            eliminated = [] if tie else [c for c in before if c != second]
+            yield dict(counts=counts, lost=False, no_preference=no_preference,
+                       eliminated=eliminated, first=first, second=second, tie=tie)
+            return
+
+        counts, no_preference = _matchups_lost_round(ballots, tie)
+        needed = 1 if first else 2
+        worst = max(counts.values())
+        better = [c for c in counts if counts[c] < worst]
+        beaten = [c for c in counts if counts[c] == worst]
+        eliminated = []
+        if len(better) >= needed:
+            eliminated = beaten
+            tie = better
+            if len(better) == needed:
+                if first:
+                    second = better[0]
+                else:
+                    first, second = better
+                tie = None
+        elif better:
+            # needed == 2, and only one candidate did better than the rest
+            first = better[0]
+            tie = beaten
+        else:
+            tie = beaten
+        yield dict(counts=counts, lost=True, no_preference=no_preference,
+                   eliminated=eliminated, first=first, second=second, tie=tie)
+        if not better:
+            return
 
 
 def _preference_round(ballots, candidates):
@@ -1856,7 +1925,10 @@ def _star_round(options, ballots, candidates=None):
     def score_tiebreaker_1_heading():
         with options.subround_heading("First tiebreaker"):
             if verbosity:
-                if first:
+                if len(tie) > 2:
+                    print("Compare the tied candidates head to head.")
+                    print("Whoever lost the most matchups is eliminated.")
+                elif first:
                     print(
                         "The candidate preferred in the most head-to-head matchups advances."
                     )
@@ -1927,34 +1999,33 @@ def _star_round(options, ballots, candidates=None):
             with score_tiebreaker_1_heading():
                 # With three or more candidates tied, the published STAR
                 # protocol eliminates whoever lost the most head-to-head
-                # MATCHUPS -- which is not the same as who collected the most
-                # pairwise preference votes.  With exactly two tied the two
-                # measures agree, and _preference_round's output (vote counts
-                # plus Equal Support) is the more informative one to print.
-                if len(tie) > 2:
-                    scores, no_preference = _matchups_won_round(ballots, tie)
-                    all_drawn = scores and not any(scores.values())
-                else:
-                    scores, no_preference = _preference_round(ballots, tie)
-                    all_drawn = False
-                first, second, tie = _compute_first_and_second_from_score(scores, first)
-                if verbosity:
+                # MATCHUPS, and repeats among those still tied -- which is not
+                # the same as who collected the most pairwise preference votes.
+                # With exactly two tied there is one matchup, and its vote
+                # counts are the more informative thing to print.
+                for n, step in enumerate(_head_to_head_passes(ballots, tie, first)):
+                    first, second, tie = step["first"], step["second"], step["tie"]
+                    if not verbosity:
+                        continue
+                    if n:
+                        options.print("Compare those still tied again.")
                     options.print_scores(
-                        scores,
+                        step["counts"],
                         first,
                         second,
                         tie,
-                        no_preference=no_preference,
+                        no_preference=step["no_preference"],
                         advance=True,
+                        unit=" lost" if step["lost"] else "",
+                        eliminated=step["eliminated"] if step["lost"] else (),
                     )
-                    if all_drawn:
-                        # Nobody won a matchup <=> every matchup was drawn.
+                    if step["lost"] and not any(step["counts"].values()):
                         # Say so: an all-zero row here means something quite
                         # different from an all-zero row on the five-star rung
                         # below, where zero means the rung had nothing to count.
                         options.print(
                             "Every head-to-head among the tied candidates is a draw,"
-                            " so none of them won a matchup."
+                            " so none of them lost a matchup."
                         )
 
             if tie:

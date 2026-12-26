@@ -21,7 +21,7 @@ all three, so he is the Condorcet loser. But Doug also holds the most maximum-sc
 votes — two 5s to everyone else's one.
 The published Equal Vote protocol resolves a tie of three or more by "comparing the
 tied candidates head to head and eliminating the candidate(s) who lost the most
-match-ups", so Doug goes out on rung 1 with zero matchups won and never reaches the
+match-ups", so Doug goes out on rung 1 with three matchups lost and never reaches the
 five-star rung. Read the rung instead as a SUM of pairwise preference votes and all
 four tie at 6, Doug survives to rung 2, and his two 5s carry him into the runoff —
 a candidate no voter majority prefers over anyone.
@@ -33,7 +33,7 @@ a candidate who loses every matchup also loses the runoff he was wrongly advance
 into. What changes is the FINALIST PAIR — Ada vs Ben when the rung is read
 correctly, Doug vs Ada when it is not — so the guard here is the _tabulated mirror
 (checked by tests/test_tabulated_mirrors_current.py), not expected_winners. A
-regression shows up as "Doug -- 0" disappearing from the first tiebreaker.
+regression shows up as "Doug -- 3 lost -- Eliminated" disappearing from it.
 The lot order is published so nothing in the case depends on column order.
 See 07_Concepts/tabulation_engines/tiebreak_ladders.md and
 01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md.
@@ -80,12 +80,19 @@ Count × Ada,Ben,Cara,Doug
  There's a four-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   Ada           -- 2 -- Tied for first place
-   Ben           -- 2 -- Tied for first place
-   Cara          -- 2 -- Tied for first place
-   Doug          -- 0
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Ada           -- 1 lost -- Tied for first place
+   Ben           -- 1 lost -- Tied for first place
+   Cara          -- 1 lost -- Tied for first place
+   Doug          -- 3 lost -- Eliminated
    Equal Support -- 0
+ There's still a three-way tie for first.
+ Compare those still tied again.
+   Ada           -- 1 lost -- Tied for first place
+   Ben           -- 1 lost -- Tied for first place
+   Cara          -- 1 lost -- Tied for first place
+   Equal Support -- 2
  There's still a three-way tie for first.
 
 [STAR Voting: Scoring Round: Second tiebreaker]

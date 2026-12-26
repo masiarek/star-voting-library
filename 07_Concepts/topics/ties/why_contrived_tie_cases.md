@@ -36,7 +36,7 @@ flowchart TD
     A["Ballots (each candidate scored 0–5)"] --> B["Scoring Round: sum every candidate's scores"]
     B --> C{"Clear top two?"}
     C -->|yes| E["Two finalists advance"]
-    C -->|"tie for a finalist slot"| D1{"Matchups won separates?<br/>(losers of the most are eliminated,<br/>repeat with the survivors)"}
+    C -->|"tie for a finalist slot"| D1{"Head-to-head separates?<br/>(whoever lost the most is eliminated,<br/>repeat with the survivors)"}
     D1 -->|yes| E
     D1 -->|no| D2{"Five-star (most 5s) separates?"}
     D2 -->|yes| E

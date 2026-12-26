@@ -1546,18 +1546,13 @@ def resolve_finalists(ballots, order_map=None, maximum_score=5):
     tied = list(tie)
     tied_score = scores[tied[0]]
 
-    # Rung 1: of the tied candidates, whoever wins the most head-to-head
-    # matchups. This is the rung that most often decides a real election.
-    # Three or more tied: the rung is matchups WON (whoever loses the most is
-    # eliminated), not summed pairwise preference votes. Same guard as
-    # starvote._star_round, so this replay cannot disagree with the count.
-    if len(tie) > 2:
-        preferences, _no_preference = starvote._matchups_won_round(ballots, tie)
-    else:
-        preferences, _no_preference = starvote._preference_round(ballots, tie)
-    first, second, tie = starvote._compute_first_and_second_from_score(
-        preferences, first
-    )
+    # Rung 1: compare the tied candidates head to head, eliminate whoever lost
+    # the most matchups, and repeat among those still tied. This is the rung
+    # that most often decides a real election. The passes come from the same
+    # generator starvote._star_round prints, so this replay cannot disagree
+    # with the count.
+    for step in starvote._head_to_head_passes(ballots, tie, first):
+        first, second, tie = step["first"], step["second"], step["tie"]
     rung = "head-to-head"
 
     if tie:

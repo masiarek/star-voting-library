@@ -127,14 +127,15 @@ Elsa       0  0  0  0  0  3  |     0   0.0
  Ben advances, but there's a four-way tie for second.
 
 [Bloc STAR: Round 1: Scoring Round: First tiebreaker]
- The candidate preferred in the most head-to-head matchups advances.
-   Ada           -- 0 -- Tied for second place
-   Cleo          -- 0 -- Tied for second place
-   Dev           -- 0 -- Tied for second place
-   Elsa          -- 0 -- Tied for second place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Ada           -- 0 lost -- Tied for second place
+   Cleo          -- 0 lost -- Tied for second place
+   Dev           -- 0 lost -- Tied for second place
+   Elsa          -- 0 lost -- Tied for second place
    Equal Support -- 3
  There's still a four-way tie for second.
- Every head-to-head among the tied candidates is a draw, so none of them won a matchup.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
 
 [Bloc STAR: Round 1: Scoring Round: Second tiebreaker]
  The candidate with the most votes of score 5 advances.
@@ -182,14 +183,15 @@ Elsa       0  0  0  0  0  3  |     0   0.0
  There's a four-way tie for first.
 
 [Bloc STAR: Round 2: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   Ada           -- 0 -- Tied for first place
-   Cleo          -- 0 -- Tied for first place
-   Dev           -- 0 -- Tied for first place
-   Elsa          -- 0 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Ada           -- 0 lost -- Tied for first place
+   Cleo          -- 0 lost -- Tied for first place
+   Dev           -- 0 lost -- Tied for first place
+   Elsa          -- 0 lost -- Tied for first place
    Equal Support -- 3
  There's still a four-way tie for first.
- Every head-to-head among the tied candidates is a draw, so none of them won a matchup.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
 
 [Bloc STAR: Round 2: Scoring Round: Second tiebreaker]
  The two candidates with the most votes of score 5 advance.

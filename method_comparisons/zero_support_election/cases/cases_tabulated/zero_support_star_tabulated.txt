@@ -115,15 +115,16 @@ Elsa       0  0  0  0  0  3  |     0   0.0
  There's a five-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   Ada           -- 0 -- Tied for first place
-   Ben           -- 0 -- Tied for first place
-   Cleo          -- 0 -- Tied for first place
-   Dev           -- 0 -- Tied for first place
-   Elsa          -- 0 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Ada           -- 0 lost -- Tied for first place
+   Ben           -- 0 lost -- Tied for first place
+   Cleo          -- 0 lost -- Tied for first place
+   Dev           -- 0 lost -- Tied for first place
+   Elsa          -- 0 lost -- Tied for first place
    Equal Support -- 3
  There's still a five-way tie for first.
- Every head-to-head among the tied candidates is a draw, so none of them won a matchup.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
 
 [STAR Voting: Scoring Round: Second tiebreaker]
  The two candidates with the most votes of score 5 advance.

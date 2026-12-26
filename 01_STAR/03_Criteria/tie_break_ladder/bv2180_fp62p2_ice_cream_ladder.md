@@ -67,13 +67,14 @@ Chocolate,Chocolate Chip,Fudge Brownie,Vanilla,Strawberry,Mango
  Strawberry advances, but there's a three-way tie for second.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The candidate preferred in the most head-to-head matchups advances.
-   Chocolate      -- 0 -- Tied for second place
-   Chocolate Chip -- 0 -- Tied for second place
-   Vanilla        -- 0 -- Tied for second place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Chocolate      -- 0 lost -- Tied for second place
+   Chocolate Chip -- 0 lost -- Tied for second place
+   Vanilla        -- 0 lost -- Tied for second place
    Equal Support  -- 0
  There's still a three-way tie for second.
- Every head-to-head among the tied candidates is a draw, so none of them won a matchup.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
 
 [STAR Voting: Scoring Round: Second tiebreaker]
  The candidate with the most votes of score 5 advances.

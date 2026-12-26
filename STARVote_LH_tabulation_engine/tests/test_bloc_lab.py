@@ -168,7 +168,7 @@ def test_one_screen_report(lessons):
         // The lesson adds one Mint fan, then another. Mint wins the first seat, not the second.
         const {add} = lessons.first;
         assert.match(story(of('first',2,[add])).join(' '),/Seat 1 · Chocolate beats Vanilla 4 to 2. Seat 2 · Vanilla beats Mint 4 to 2/);
-        assert.match(story(of('first',2,[add,add]))[0],/Mint beats Chocolate 4 to 3/);
+        assert.equal(story(of('first',2,[add,add]))[0],'Seat 1 · Mint beats Chocolate 4 to 3. Chocolate has more stars.');
 
         assert.deepEqual(story(of('chocolate')),['Seat 1 · Milk beats Dark 4 to 2.','Seat 2 · Dark beats Vanilla 4 to 3.']);
         assert.equal(headline(of('chocolate',2,[lessons.chocolate.add])),'Milk and Vanilla win');
@@ -193,6 +193,8 @@ def test_one_screen_report(lessons):
           if (!item.rows.length) { assert.equal(view,null); continue; }
           assert.equal(view.seats.length,seats);
           for (const [i,round] of report.rounds.entries()) {
+            const other = round.pair.find(c => c !== round.winner);
+            assert.equal(story(report)[i].endsWith(item.names[other]+' has more stars.'),report.scores[other] > report.scores[round.winner]);
             assert.ok(text.includes(round.result));
             for (const line of [...round.scoring,...round.runoff]) assert.ok(text.includes(line));
             const votes = item.rows.map(row => seatVote(report,round,row));

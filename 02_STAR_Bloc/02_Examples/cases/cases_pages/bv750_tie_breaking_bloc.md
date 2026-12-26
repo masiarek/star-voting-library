@@ -65,13 +65,14 @@ Count × a,b,c
  There's a three-way tie for first.
 
 [Bloc STAR: Round 1: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   a             -- 0 -- Tied for first place
-   b             -- 0 -- Tied for first place
-   c             -- 0 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   a             -- 0 lost -- Tied for first place
+   b             -- 0 lost -- Tied for first place
+   c             -- 0 lost -- Tied for first place
    Equal Support -- 3
  There's still a three-way tie for first.
- Every head-to-head among the tied candidates is a draw, so none of them won a matchup.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
 
 [Bloc STAR: Round 1: Scoring Round: Second tiebreaker]
  The two candidates with the most votes of score 5 advance.

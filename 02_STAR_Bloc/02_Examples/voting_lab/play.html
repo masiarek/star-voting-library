@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
 <meta name="description" content="Type the scores, choose how many winners, and follow the count for every seat on one screen.">
-<link rel="stylesheet" href="../../../voting_lab/board.css?v=1">
+<link rel="stylesheet" href="../../../voting_lab/board.css?v=2">
 <link rel="stylesheet" href="play.css?v=1">
-<script type="module" src="play.mjs?v=4"></script>
+<script type="module" src="play.mjs?v=5"></script>
 </head>
 <body>
 <header>
@@ -82,7 +82,7 @@
   <section id="report" aria-labelledby="result">
     <div class="line">
       <h2 id="result" aria-live="polite" aria-atomic="true">Loading…</h2>
-      <a id="save">Download .txt</a>
+      <span class="files"><a id="full" target="_blank" rel="noopener" title="Ballots, head-to-head tables and ties for every seat">Full report ↗</a> <a id="save">Download .txt</a></span>
     </div>
     <p id="why"></p>
     <pre id="text" tabindex="0" aria-label="Text report"></pre>

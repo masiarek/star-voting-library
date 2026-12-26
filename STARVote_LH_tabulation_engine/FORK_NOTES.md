@@ -86,6 +86,13 @@ git diff --stat starvote-upstream-2.1.6 -- STARVote_LH_tabulation_engine/starvot
 - **Why upstream:** it is the tiebreak ladder inside `_star_round`, so it lives in `starvote/`. Not yet reported; the label upstream prints ("preferred in the most head-to-head matchups") describes the corrected statistic rather than the one the code computed.
 - **Regression guard:** [`01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml`](../01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml) plus its `_tabulated` mirror (`tests/test_tabulated_mirrors_current.py`). Note the answer key alone cannot catch a regression there — a candidate who loses every matchup also loses the runoff he was wrongly advanced into, so it is the finalist pair in the mirror that moves, not the winner.
 
+### Rule fix — scoring-round rung 1 eliminates by matchups lost, and repeats (2026-12)
+
+- **File/location:** `starvote/__init__.py`, new `_matchups_lost_round()` and `_head_to_head_passes()`, used by the rung-1 branch of `_star_round()` and by the wrapper's `resolve_finalists()`. They replace `_matchups_won_round()` from the entry above.
+- **What changed:** with three or more tied, rung 1 now eliminates whoever **lost** the most head-to-head matchups and compares the survivors again, until the places are filled or everyone still tied has lost equally often. If eliminating the most-beaten would leave too few finalists, the others advance and the most-beaten are compared again for the last place. A drawn matchup is a loss for neither. `print_scores()` gained `unit` and `eliminated`, so the report reads `Doug -- 3 lost -- Eliminated`.
+- **Effect:** this is the published protocol as written: "eliminating the candidate(s) who lost the most match-ups", repeated as needed. Counting wins once agrees with it unless a matchup is drawn or an elimination changes the comparison. No finalist and no winner changed in the corpus. Twenty committed `_tabulated` mirrors changed wording, and `cycle_C05_fewV28_bloc_1` settles on this rung instead of the five-star rung. The STAR Voting Lab's separate Rust counter already used this rule. On 12,000 random small elections it and the engine used to choose different finalists in 36; now in none.
+- **Regression guard:** `tests/test_head_to_head_rung.py`.
+
 ### Bug fix — Allocated Score fills the quota by ballot count, not weight (2026-08)
 
 - **File/location:** `starvote/__init__.py`, `allocated_score_voting()`, the "Ballot allocation round" loop.

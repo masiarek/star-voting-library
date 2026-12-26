@@ -49,14 +49,15 @@ Count × Ava,Ben,Cara,Dan,Eve
  There's a four-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   Ava           -- 0 -- Tied for first place
-   Ben           -- 0 -- Tied for first place
-   Cara          -- 0 -- Tied for first place
-   Dan           -- 0 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Ava           -- 0 lost -- Tied for first place
+   Ben           -- 0 lost -- Tied for first place
+   Cara          -- 0 lost -- Tied for first place
+   Dan           -- 0 lost -- Tied for first place
    Equal Support -- 2
  There's still a four-way tie for first.
- Every head-to-head among the tied candidates is a draw, so none of them won a matchup.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
 
 [STAR Voting: Scoring Round: Second tiebreaker]
  The two candidates with the most votes of score 5 advance.

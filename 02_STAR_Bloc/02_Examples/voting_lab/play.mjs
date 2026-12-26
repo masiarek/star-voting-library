@@ -1,6 +1,6 @@
 import {lessons as examples, menu as groups} from './scenarios.mjs?v=2';
-import {count} from './count.mjs?v=2';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=4';
+import {count} from './count.mjs?v=3';
+import {fullReport, glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=5';
 import {bar, el, h, paper, plural, popup} from '../../../voting_lab/board.mjs?v=1';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=1';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=1';
@@ -82,6 +82,8 @@ function render() {
   el('why').replaceChildren(...(ballots.length ? story(report) : ['Type a score to start.']).map(line => h('span',{},line)));
   el('text').replaceChildren(...reportText(title,ballots,report).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
   el('save').href = 'data:text/plain;charset=utf-8,'+encodeURIComponent(reportText(title,ballots,report,true));
+  el('full').hidden = !ballots.length;
+  el('full').href = fullReport(title,report,ballots);
   el('save').download = 'bloc_'+key+'_'+state.seats+'_seats.txt';
   // The public reports describe the starting ballots and seats, so they go away after an edit.
   el('original').hidden = !same || !item.source;

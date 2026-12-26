@@ -66,10 +66,11 @@ Count × Ada,Ben,Cara
  There's a three-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   Ada           -- 1 -- Tied for first place
-   Ben           -- 1 -- Tied for first place
-   Cara          -- 1 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Ada           -- 1 lost -- Tied for first place
+   Ben           -- 1 lost -- Tied for first place
+   Cara          -- 1 lost -- Tied for first place
    Equal Support -- 0
  There's still a three-way tie for first.
 

@@ -123,7 +123,7 @@ Note `tiebreaker = none`. That is the point of the file: it tells the engine **n
  There's a three-way tie for first.
 ```
 
-**First tiebreaker — the pairwise rung.** Read the number carefully: it is not matchups won, it is the count of **ballot-level preferences** each candidate collects across all its head-to-head matchups:
+**First tiebreaker — the pairwise rung.** This is what stock upstream prints. Read the number carefully: it is not matchups won, it is the count of **ballot-level preferences** each candidate collects across all its head-to-head matchups:
 
 ```text
 [Bloc STAR: Round 1: Scoring Round: First tiebreaker]
@@ -134,7 +134,7 @@ Note `tiebreaker = none`. That is the point of the file: it tells the engine **n
    No Preference -- 0
 ```
 
-Each candidate also wins exactly one matchup 2–1 (b beats a, c beats b, a beats c — the cycle), so the rung ties on either reading: 3 + 3 + 3 = 9, which is 3 matchups × 3 ballots. `No Preference` is 0 because no ballot ever scores two candidates equally. (The repo's wrapper renders that bucket as **Equal Support**; upstream's own report keeps the older label.)
+Each candidate also wins exactly one matchup 2–1 (b beats a, c beats b, a beats c — the cycle), so the rung ties on either reading: 3 + 3 + 3 = 9, which is 3 matchups × 3 ballots. `No Preference` is 0 because no ballot ever scores two candidates equally. (The repo's wrapper renders that bucket as **Equal Support**; upstream's own report keeps the older label.) This library's copy follows the published rule instead: [whoever lost the most matchups is eliminated](../../../01_STAR/01_Learn/Tie_Breaking_STAR/matchups_won_vs_preference_votes.md#matchups-lost-and-repeat), so it prints `1 lost` for each of the three. The tie stands either way.
 
 **Second tiebreaker — the five-star rung**, which counts votes equal to the scale maximum. One each:
 
@@ -179,10 +179,11 @@ Arden,Blythe,Corin
  There's a three-way tie for first.
 
 [Bloc STAR: Round 1: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   Arden         -- 1 -- Tied for first place
-   Blythe        -- 1 -- Tied for first place
-   Corin         -- 1 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Arden         -- 1 lost -- Tied for first place
+   Blythe        -- 1 lost -- Tied for first place
+   Corin         -- 1 lost -- Tied for first place
    Equal Support -- 0
  There's still a three-way tie for first.
 

@@ -37,7 +37,7 @@ Every tie the sweep produced landed in a category that already has a page. That 
 
 | ID | Tie category | Where the lesson lives |
 |----|--------------|------------------------|
-| **S-F1** | STAR scoring tie → head-to-head (matchups won) picks the finalists | [the ladder set](../../../01_STAR/03_Criteria/tie_break_ladder/README.md) · [matchups won vs. preference votes](../../../01_STAR/01_Learn/Tie_Breaking_STAR/matchups_won_vs_preference_votes.md) |
+| **S-F1** | STAR scoring tie → head-to-head (most matchups lost is out) picks the finalists | [the ladder set](../../../01_STAR/03_Criteria/tie_break_ladder/README.md) · [matchups won vs. preference votes](../../../01_STAR/01_Learn/Tie_Breaking_STAR/matchups_won_vs_preference_votes.md) |
 | **S-F2** | STAR scoring tie → five-star rung picks the finalists | [BV2180, the ice-cream ladder](../../../01_STAR/03_Criteria/tie_break_ladder/bv2180_fp62p2_ice_cream_ladder.md) |
 | **S-F3** | STAR scoring tie → dead rung → lot picks the finalists | [the dead rung](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
 | **S-R1** | STAR runoff tie → higher total score wins | [BV830](../../../01_STAR/03_Criteria/tie_break_ladder/bv830_vb3xv2_no_condorcet_tie_score.md) |

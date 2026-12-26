@@ -129,10 +129,11 @@ Scoring Round
  There's a three-way tie for first.
 
 Scoring Round: First tiebreaker
- The two candidates preferred in the most head-to-head matchups advance.
-   Azure         -- 1 -- Tied for first place
-   Beige         -- 1 -- Tied for first place
-   Coral         -- 1 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Azure         -- 1 lost -- Tied for first place
+   Beige         -- 1 lost -- Tied for first place
+   Coral         -- 1 lost -- Tied for first place
    Equal Support -- 5
  There's still a three-way tie for first.
 

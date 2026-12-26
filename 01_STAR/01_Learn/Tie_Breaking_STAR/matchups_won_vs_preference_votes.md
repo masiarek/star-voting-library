@@ -83,12 +83,19 @@ Count × Ada,Ben,Cara,Doug
  There's a four-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   Ada           -- 2 -- Tied for first place
-   Ben           -- 2 -- Tied for first place
-   Cara          -- 2 -- Tied for first place
-   Doug          -- 0
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Ada           -- 1 lost -- Tied for first place
+   Ben           -- 1 lost -- Tied for first place
+   Cara          -- 1 lost -- Tied for first place
+   Doug          -- 3 lost -- Eliminated
    Equal Support -- 0
+ There's still a three-way tie for first.
+ Compare those still tied again.
+   Ada           -- 1 lost -- Tied for first place
+   Ben           -- 1 lost -- Tied for first place
+   Cara          -- 1 lost -- Tied for first place
+   Equal Support -- 2
  There's still a three-way tie for first.
 
 [STAR Voting: Scoring Round: Second tiebreaker]
@@ -156,7 +163,8 @@ The lesson generalises past this rung: when a tally is reported as wrong because
 | | Rung 1 on a 3+-way scoring tie |
 |---|---|
 | **Equal Vote's published protocol** | compare head to head, eliminate whoever lost the most matchups, repeat as needed until two advance |
-| **This library's engine** (since 2026-08-21) | matchups won, over a tied group of any size — a drawn matchup goes to neither, matching this repo's [Ranked Robin](../../../05_Ranked_Robin/01_Learn/README.md) Copeland convention |
+| **This library's engine** (since 2026-12-25) | the published rule: eliminate whoever lost the most matchups, repeat. A drawn matchup is a loss for neither. From 2026-08-21 until then it counted matchups *won*, once ([the difference](#matchups-lost-and-repeat)) |
+| **The STAR Voting Lab** and the **Bloc STAR Lab** | the same rule as the engine |
 | **Vendored `starvote` before the fix** | summed pairwise preference votes, printed under a label naming matchups |
 | **BetterVoting** | skips the rung entirely when more than two are tied and goes straight to five-star ([#1379](https://github.com/Equal-Vote/bettervoting/issues/1379)) |
 
@@ -178,9 +186,28 @@ Across ~500 cases and 2,581 tests, **no winner changed** — not one, single-win
 
 The example the commit message singles out is `cycle_C05_fewV28_bloc_1`, which had shown a confident-looking `28 / 28 / 21` at rung 1 and separated the field on it; the corrected rung reads `1 / 0 / 0`, advances the one candidate who actually wins a matchup, and hands the second slot to the five-star rung. Same pair, different — and defensible — route.
 
-The report also gained a line it needed. Copeland makes an all-draws tie print `0 / 0 / 0`, which on the dead-rung pages sits directly above a five-star rung that also prints `0 / 0 / 0`, meaning something completely different: there, zero means the rung had nothing to count. The engine now says *"Every head-to-head among the tied candidates is a draw, so none of them won a matchup"* whenever nobody won a pair — which is exactly when all-zero Copeland occurs, so no second classifier was needed.
+The report also gained a line it needed. Copeland makes an all-draws tie print `0 / 0 / 0`, which on the dead-rung pages sits directly above a five-star rung that also prints `0 / 0 / 0`, meaning something completely different: there, zero means the rung had nothing to count. The engine now says *"Every head-to-head among the tied candidates is a draw, so none of them won a matchup"* whenever nobody won a pair — which is exactly when all-zero Copeland occurs, so no second classifier was needed. (Since December 2026 the line ends *"none of them lost a matchup"*, because the rung now counts losses.)
+
+## Matchups lost, and repeat
+
+The August fix got the unit right and one detail wrong. It counted matchups **won**, once. The published rule eliminates whoever **lost** the most, and repeats. The two agree unless a matchup is drawn, or an elimination changes the picture for those still tied.
+
+**A drawn matchup.** Read the scores in A, B, C, D order. The five ballots are `0,2,0,2`, `1,2,1,0`, `0,0,1,2`, `1,1,2,2` and `0,1,2,0`. B, C and D tie at 6 stars. C beats B 3–2, and the other two matchups are drawn 2–2.
+
+| | B | C | D | Finalists |
+|---|:-:|:-:|:-:|---|
+| Matchups won | 0 | **1** | 0 | C, then five-star and the lot choose between B and D |
+| **Matchups lost** (the rule) | **1** | 0 | 0 | B is out, so **C and D** advance |
+
+B is the only one of the three who lost to anybody. Counting wins let B draw lots for a place in the runoff.
+
+**Repeating.** The [five-candidate example](https://github.com/masiarek/star-secure-spec/blob/main/QUESTIONS.md#repeat-head-to-head) in the STAR Voting Lab's notes shows the other half. After two candidates are eliminated, the last two are compared directly. That comparison elects a different winner than going straight to five-star ratings.
+
+**How often it matters.** Rarely. The STAR Lab already used the published rule, so we counted 12,000 small random elections with the Lab and with the engine. Before the change they chose different finalists in 36, and different winners in 6. After it they agree on all 12,000. In this library's own case files, 20 saved reports are worded differently and none has a different finalist or winner. In one of them, `cycle_C05_fewV28_bloc_1`, the tie is now settled on this rung instead of the five-star rung, with the same pair.
 
 ## Appendix — all fourteen mirrors, before and after
+
+*These are the reports as they stood in August 2026. Today's print matchups lost.*
 
 Fourteen already-committed `_tabulated` mirrors moved in the fix commit ([`6d627e8`](https://github.com/masiarek/star-voting-library/commit/6d627e86f994a595267cbeb3cb3238b1873a039a)); a fifteenth is the new probe case's own mirror, which has no "before". Nothing here needs re-running to check — git holds both versions of every file:
 

@@ -504,10 +504,11 @@ class StarvoteTests(unittest.TestCase):
  There's a three-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   A             -- 1 -- Tied for first place
-   B             -- 1 -- Tied for first place
-   C             -- 1 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   A             -- 1 lost -- Tied for first place
+   B             -- 1 lost -- Tied for first place
+   C             -- 1 lost -- Tied for first place
    No Preference -- 0
  There's still a three-way tie for first.
 
@@ -568,10 +569,11 @@ class StarvoteTests(unittest.TestCase):
  There's a three-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   A             -- 1 -- Tied for first place
-   B             -- 1 -- Tied for first place
-   C             -- 1 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   A             -- 1 lost -- Tied for first place
+   B             -- 1 lost -- Tied for first place
+   C             -- 1 lost -- Tied for first place
    No Preference -- 0
  There's still a three-way tie for first.
 

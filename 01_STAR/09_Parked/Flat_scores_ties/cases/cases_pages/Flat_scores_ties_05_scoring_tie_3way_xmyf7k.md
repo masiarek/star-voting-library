@@ -58,12 +58,14 @@ Count × A,B,C,D,E
  There's a three-way tie for first.
 
 [STAR Voting: Scoring Round: First tiebreaker]
- The two candidates preferred in the most head-to-head matchups advance.
-   A             -- 0 -- Tied for first place
-   B             -- 0 -- Tied for first place
-   C             -- 0 -- Tied for first place
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   A             -- 0 lost -- Tied for first place
+   B             -- 0 lost -- Tied for first place
+   C             -- 0 lost -- Tied for first place
    Equal Support -- 2
  There's still a three-way tie for first.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
 
 [STAR Voting: Scoring Round: Second tiebreaker]
  The two candidates with the most votes of score 5 advance.
