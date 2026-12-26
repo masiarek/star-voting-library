@@ -188,6 +188,47 @@ def _irv_stable(candidates, ballots, order, samples=9):
     return rep, True, tb, tot
 
 
+def _irv_certain(candidates, ballots, limit=12):
+    """True when RCV-IRV has the same winner however tied scores are ordered on
+    each ballot and whichever last-place tie is dropped first.
+
+    Walks every set of candidates that could be left. A ballot whose top scores are
+    tied might count for any of them, so each candidate has a lowest and a highest
+    possible vote. That can only add winners that can't really happen, never miss
+    one, so a single winner here is proof."""
+    if len(candidates) > limit:
+        return False
+    known = {}
+
+    def possible(left):
+        if left not in known:
+            low, high, count = dict.fromkeys(left, 0), dict.fromkeys(left, 0), 0
+            for b in ballots:
+                best = max(b.get(c, 0) for c in left)
+                if best <= 0:
+                    continue
+                top = [c for c in left if b.get(c, 0) == best]
+                count += 1
+                for c in top:
+                    high[c] += 1
+                if len(top) == 1:
+                    low[top[0]] += 1
+            sure = [c for c in left if low[c] * 2 > count]
+            if len(left) == 1 or not count:
+                known[left] = left
+            elif sure:
+                known[left] = frozenset(sure)
+            else:
+                found = {c for c in left if high[c] * 2 > count}
+                for c in left:
+                    if all(low[c] <= high[d] for d in left if d != c):
+                        found |= possible(left - {c})
+                known[left] = frozenset(found)
+        return known[left]
+
+    return len(possible(frozenset(candidates))) == 1
+
+
 def _strict_pseudo_scores(score_ballots, order):
     """Convert each score ballot to a STRICT ranking (ties -> priority order),
     then re-express it as descending pseudo-scores so the pairwise matrix sees a
@@ -317,6 +358,7 @@ def analyze(path):
         "Condorcet_strict": cond_strict,
         "tie_ballots": tie_ballots,
         "irv_fragile": irv_fragile,
+        "irv_certain": not no_rankings and _irv_certain(candidates, ballots),
         "rr_conv_sensitive": rr_conv_sensitive,
         "no_rankings": no_rankings,
         "cycle": not no_rankings and (cyc_weak or cyc_strict or cond_weak is None),
@@ -355,7 +397,10 @@ def classify(r):
     # leaves STAR, the ranked family genuinely disagrees with STAR (a real STAR-outlier
     # or cycle case), NOT an IRV artifact; keeping such cases here made the page assert
     # "Ranked Robin and Condorcet agree with STAR" against its own winners table.
-    if irv_diff and (r["tie_ballots"] or r["irv_fragile"]) and not rr_diff:
+    # Tied scores alone prove nothing: if every way of ordering them gives the same
+    # winner, the disagreement is real.
+    if (irv_diff and not r["irv_certain"] and not rr_diff
+            and (r["tie_ballots"] or r["irv_fragile"])):
         return "IRV_DIFFERS_ARTIFACT"          # tie-break artifact, not a cycle
     if r["cycle"] and (irv_diff or rr_diff):
         return "CYCLE_OR_THREE_WAY"
@@ -543,7 +588,8 @@ def _explanation(r):
 def _flag_line(r):
     flags = []
     if r["tie_ballots"]:
-        flags.append(f"{r['tie_ballots']} tied-score ballot(s)")
+        flags.append(f"{r['tie_ballots']} tied-score ballot(s)"
+                     + (", same RCV-IRV winner in any order" if r["irv_certain"] else ""))
     if r["irv_fragile"]:
         flags.append("IRV winner flips under reversed priority (fragile tie)")
     if r["rr_conv_sensitive"]:
@@ -823,7 +869,8 @@ def main():
              "depends on how ties are read; treat with care.\n"
              "- RCV-IRV can't represent equal ranks, so there is no weak IRV. "
              "`tie_ballots` (ballots with tied non-zero scores) and `irv_fragile` "
-             "(winner flips under reversed priority) flag a tie-break artifact.\n")
+             "(winner flips under reversed priority) flag a tie-break artifact, unless "
+             "every way of ordering the tied scores gives the same winner.\n")
 
     def _row(r, dupes):
         flags = []

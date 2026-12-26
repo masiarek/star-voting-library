@@ -1,0 +1,34 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2380 — Love it or hate it — does the majority's favorite win?
+ Tabulating 9 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: Chocolate, Vanilla, Mint
+     4 ×   Chocolate > Vanilla > Mint      (5, 4, 3)
+     1 ×   Chocolate > Vanilla > Mint      (5, 4, 2)
+     3 ×   Vanilla > Mint      (0, 5, 4)
+     1 ×   Vanilla > Mint      (0, 5, 3)
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Chocolate          5  Elected
+Vanilla            4  Rejected
+Mint               0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Chocolate
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Chocolate
+   Outside (2):        Vanilla, Mint
+   One member ⇒ Chocolate is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Chocolate is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

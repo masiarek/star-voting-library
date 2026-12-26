@@ -21,7 +21,7 @@ RCV-IRV and Ranked Robin both elect **Ada**, the Condorcet (pairwise) winner. ST
 | Range / Score | Ben |
 | Condorcet | Ada |
 
-**Flags:** 1 tied-score ballot(s)
+**Flags:** 1 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`method_comparisons/weak_condorcet_loser/cases/wcl_c3_b5_star.yaml`](../../../../method_comparisons/weak_condorcet_loser/cases/wcl_c3_b5_star.yaml)  ·  **STAR tabulated mirror:** [`wcl_c3_b5_star_tabulated.txt`](../../../../method_comparisons/weak_condorcet_loser/cases/cases_tabulated/wcl_c3_b5_star_tabulated.txt)
 

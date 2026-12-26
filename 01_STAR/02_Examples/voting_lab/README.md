@@ -16,7 +16,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 **Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. Then count Your turn alone.
 
-**Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. Fruit, Breakfast and Gelato move a tie from one step to another. The last three, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
+**Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Ice cream party splits the chocolate fans between four favorites. In Love or hate, STAR misses the majority's favorite. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. Fruit, Breakfast and Gelato move a tie from one step to another. The last three, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
 
 **What breaks a tie?** The Lab follows the [Library’s tiebreaks](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). A tie for a finalist spot starts with head-to-head comparisons. A runoff tie starts with total stars. If a tie remains, count five-star ratings, then use the recorded draw if needed. The Lab keeps each example’s original draw order when you edit scores. BetterVoting has its own [tie rules](https://docs.bettervoting.com/help/ties.html).
 
@@ -139,6 +139,65 @@ Seven friends score six flavors. Only the two with the most stars reach the runo
 Ben, Cara, Dan and Ella each love a flavor that is out. Ben, Dan and Ella scored Vanilla higher than Chocolate, so they still help Vanilla win. Cara gave both finalists 3 stars, so neither gets Cara's vote.
 
 **Try it.** Add a friend who gives Mint 5 stars and everything else 0. Mint is still out. What does that ballot do in the runoff?
+
+## Ice cream party
+
+**What happens when many choices are alike?**
+
+[Full count](cases/cases_pages/bv2379_2j69cf_lab_ice_cream_party.md) · [Try Ice cream party in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=party) · **[BetterVoting results ↗](https://bettervoting.com/2j69cf/results)** · [Text report](cases/cases_tabulated/bv2379_2j69cf_lab_ice_cream_party_tabulated.txt)
+
+Eight friends share one tub of ice cream. Abby, Ben, Cara, Dan and Ella want chocolate, but they split between four favorites. Finn, Gwen and Hugo all want Vanilla.
+
+| Voter | Milk Chocolate | Dark Chocolate | Chocolate Fudge | Chocolate Mint | Chocolate Chip | Vanilla | Strawberry | Runoff vote |
+|---|---|---|---|---|---|---|---|---|
+| Abby | 5 | 3 | 2 | 1 | 4 | 0 | 0 | Chocolate Chip |
+| Ben | 2 | 5 | 3 | 1 | 4 | 0 | 1 | Dark Chocolate |
+| Cara | 1 | 3 | 5 | 2 | 4 | 1 | 0 | Chocolate Chip |
+| Dan | 3 | 5 | 2 | 0 | 4 | 1 | 0 | Dark Chocolate |
+| Ella | 0 | 3 | 2 | 5 | 4 | 1 | 0 | Chocolate Chip |
+| Finn | 1 | 0 | 0 | 1 | 3 | 5 | 2 | Chocolate Chip |
+| Gwen | 0 | 1 | 0 | 0 | 4 | 5 | 3 | Chocolate Chip |
+| Hugo | 1 | 0 | 0 | 2 | 4 | 5 | 3 | Chocolate Chip |
+| **Total stars** | **13** | **20** | **14** | **12** | **31** | **18** | **9** | **Chocolate Chip 6, Dark Chocolate 2** |
+
+**Three ways to count, three winners.**
+
+- **Choose one (Plurality)** counts only the favorites. Vanilla has three and no chocolate has more than two, so Vanilla wins with 3 of 8.
+- **RCV-IRV** drops Chocolate Chip early, because it is nobody's favorite. The chocolate votes then move to Dark Chocolate, which beats Vanilla 5–3.
+- **STAR** counts every star. Chocolate Chip has the most, 31 to Dark Chocolate's 20, and wins the runoff 6–2.
+
+Chocolate Chip is everyone's second choice, and it beats every other flavor one on one. See [vote splitting](../../../method_comparisons/split_voting/README.md) for more examples.
+
+**Try it.** Add a sixth chocolate fan. Vanilla still has the most first choices, three to two. What happens in STAR?
+
+## Love or hate
+
+**Can STAR miss the majority's favorite?**
+
+[Full count](cases/cases_pages/bv2380_2gv4by_lab_love_or_hate.md) · [Try Love or hate in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=love) · **[BetterVoting results ↗](https://bettervoting.com/2gv4by/results)** · [Text report](cases/cases_tabulated/bv2380_2gv4by_lab_love_or_hate_tabulated.txt)
+
+Nine friends share one tub of ice cream. Five love Chocolate and four can't stand it. Everyone likes Vanilla.
+
+| Voter | Chocolate | Vanilla | Mint | Runoff vote |
+|---|---|---|---|---|
+| Abby | 5 | 4 | 3 | Vanilla |
+| Ben | 5 | 4 | 2 | Vanilla |
+| Cara | 5 | 4 | 3 | Vanilla |
+| Dan | 5 | 4 | 3 | Vanilla |
+| Ella | 5 | 4 | 3 | Vanilla |
+| Finn | 0 | 5 | 4 | Vanilla |
+| Gwen | 0 | 5 | 4 | Vanilla |
+| Hugo | 0 | 5 | 3 | Vanilla |
+| Iris | 0 | 5 | 4 | Vanilla |
+| **Total stars** | **25** | **40** | **29** | **Vanilla 9, Mint 0** |
+
+In Ice cream party, STAR picks the flavor that beats every other one on one, and RCV-IRV misses it. Here it is the other way around. Chocolate beats both Vanilla and Mint 5–4 one on one, and RCV-IRV and Plurality elect it. In STAR it has the fewest stars, so it misses the runoff.
+
+**Which winner is fairer?** One side can say that five of nine is a majority, and the majority should decide. The other can say that everyone gave Vanilla 4 or 5 stars, while four friends can't stand Chocolate. See [the majority criterion](../../03_Criteria/majority_criterion/README.md).
+
+**What is later-no-harm?** It means that support for a lower choice can never hurt your favorite. RCV-IRV has it and STAR doesn't. Here, the Chocolate fans also gave Mint 2 or 3 stars, and that put Mint in the runoff instead of Chocolate. If two of the fans who gave Mint 3 had given it 0, Chocolate would reach the runoff and win 5–4. [Learn more about later-no-harm](../../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md).
+
+**Try it.** Add a friend who gives Chocolate 5 stars and everything else 0. Chocolate now has 30 stars to Mint's 29. Who wins the runoff?
 
 ## Lunch
 

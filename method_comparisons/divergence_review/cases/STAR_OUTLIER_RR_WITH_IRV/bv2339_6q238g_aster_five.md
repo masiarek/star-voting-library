@@ -21,7 +21,7 @@ RCV-IRV and Ranked Robin both elect **Bluebell**, the Condorcet (pairwise) winne
 | Range / Score | Clover |
 | Condorcet | Bluebell |
 
-**Flags:** 4 tied-score ballot(s)
+**Flags:** 4 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/03_Criteria/favorite_betrayal/cases/bv2339_6q238g_aster_five.yaml`](../../../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2339_6q238g_aster_five.yaml)  ·  **STAR tabulated mirror:** [`bv2339_6q238g_aster_five_tabulated.txt`](../../../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_tabulated/bv2339_6q238g_aster_five_tabulated.txt)
 

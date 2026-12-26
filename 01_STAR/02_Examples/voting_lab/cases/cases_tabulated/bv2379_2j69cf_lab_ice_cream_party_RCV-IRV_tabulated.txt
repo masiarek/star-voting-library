@@ -1,0 +1,66 @@
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2379 — Ice cream party — vote splitting with seven flavors
+ Tabulating 8 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
+
+Ballots:
+   the ranking RCV-IRV reads (0 = unranked, equal scores broken by priority);
+   the source score ballot follows in () per column: Milk Chocolate, Dark Chocolate, Chocolate Fudge, Chocolate Mint, Chocolate Chip, Vanilla, Strawberry
+     1 ×   Milk Chocolate > Chocolate Chip > Dark Chocolate > Chocolate Fudge > Chocolate Mint      (5, 3, 2, 1, 4, 0, 0)
+     1 ×   Dark Chocolate > Chocolate Chip > Chocolate Fudge > Milk Chocolate > Chocolate Mint > Strawberry      (2, 5, 3, 1, 4, 0, 1)
+     1 ×   Chocolate Fudge > Chocolate Chip > Dark Chocolate > Chocolate Mint > Milk Chocolate > Vanilla      (1, 3, 5, 2, 4, 1, 0)
+     1 ×   Dark Chocolate > Chocolate Chip > Milk Chocolate > Chocolate Fudge > Vanilla      (3, 5, 2, 0, 4, 1, 0)
+     1 ×   Chocolate Mint > Chocolate Chip > Dark Chocolate > Chocolate Fudge > Vanilla      (0, 3, 2, 5, 4, 1, 0)
+     1 ×   Vanilla > Chocolate Chip > Strawberry > Milk Chocolate > Chocolate Mint      (1, 0, 0, 1, 3, 5, 2)
+     1 ×   Vanilla > Chocolate Chip > Strawberry > Dark Chocolate      (0, 1, 0, 0, 4, 5, 3)
+     1 ×   Vanilla > Chocolate Chip > Strawberry > Chocolate Mint > Milk Chocolate      (1, 0, 0, 2, 4, 5, 3)
+
+ROUND 1
+Candidate          Votes  Status
+---------------  -------  --------
+Vanilla                3  Hopeful
+Dark Chocolate         2  Hopeful
+Chocolate Fudge        1  Hopeful
+Milk Chocolate         1  Hopeful
+Chocolate Mint         1  Rejected
+Chocolate Chip         0  Rejected
+Strawberry             0  Rejected
+
+ROUND 2
+Candidate          Votes  Status
+---------------  -------  --------
+Dark Chocolate         3  Hopeful
+Vanilla                3  Hopeful
+Milk Chocolate         1  Rejected
+Chocolate Fudge        1  Rejected
+Chocolate Mint         0  Rejected
+Chocolate Chip         0  Rejected
+Strawberry             0  Rejected
+
+FINAL RESULT
+Candidate          Votes  Status
+---------------  -------  --------
+Dark Chocolate         5  Elected
+Vanilla                3  Rejected
+Milk Chocolate         0  Rejected
+Chocolate Fudge        0  Rejected
+Chocolate Mint         0  Rejected
+Chocolate Chip         0  Rejected
+Strawberry             0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Dark Chocolate
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 7): Chocolate Chip
+   Outside (6):        Milk Chocolate, Dark Chocolate, Chocolate Fudge, Chocolate Mint, Vanilla, Strawberry
+   One member ⇒ Chocolate Chip is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Dark Chocolate is OUTSIDE the Smith set. ✗
+      Every member of the set (Chocolate Chip) beats Dark Chocolate head-to-head, yet
+      RCV-IRV elected Dark Chocolate anyway. RCV-IRV is not Smith-efficient (nor
+      Condorcet-efficient) — this is the shape a center squeeze leaves behind.
+   More: 07_Concepts/topics/smith_set.md
+
+NOTE: a generated cross-method view of the STAR ballots, for comparison only — not the official STAR result.

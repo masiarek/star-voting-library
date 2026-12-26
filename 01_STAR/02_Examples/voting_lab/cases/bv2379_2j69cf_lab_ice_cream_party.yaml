@@ -1,0 +1,27 @@
+election_title: BV2379 — Ice cream party — vote splitting with seven flavors
+
+bv_test_id: BV2379
+bv_election_id: 2j69cf
+bv_results_url: https://bettervoting.com/2j69cf/results
+
+scenario_description: |-
+  What happens when many choices are alike?
+  Abby, Ben, Cara, Dan, Ella, Finn, Gwen and Hugo share one tub of ice cream. The ballots below are in that order. The first five want chocolate, but they split between four favorites, so Vanilla has the most first choices, 3 of 8.
+  Chocolate Chip is nobody's favorite and everyone's second choice. It gets 31 stars, Dark Chocolate 20, Vanilla 18, Chocolate Fudge 14, Milk Chocolate 13, Chocolate Mint 12 and Strawberry 9. Chocolate Chip and Dark Chocolate go to the runoff, and Chocolate Chip wins 6–2.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Milk Chocolate,Dark Chocolate,Chocolate Fudge,Chocolate Mint,Chocolate Chip,Vanilla,Strawberry
+  5,3,2,1,4,0,0
+  2,5,3,1,4,0,1
+  1,3,5,2,4,1,0
+  3,5,2,0,4,1,0
+  0,3,2,5,4,1,0
+  1,0,0,1,3,5,2
+  0,1,0,0,4,5,3
+  1,0,0,2,4,5,3
+
+expected_winners: [Chocolate Chip]
+
+# file: bv2379_2j69cf_lab_ice_cream_party.yaml

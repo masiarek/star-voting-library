@@ -153,7 +153,7 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 01_STAR/03_Crite
 
 ## See also
 
-- [Methods disagree on this election](../../../../../method_comparisons/divergence_review/cases/IRV_DIFFERS_ARTIFACT/majority_vs_consensus_51_49.md) — its entry in the divergence review ledger
+- [Methods disagree on this election](../../../../../method_comparisons/divergence_review/cases/IRV_OUTLIER_RR_WITH_STAR/majority_vs_consensus_51_49.md) — its entry in the divergence review ledger
 - [Condorcet efficiency (topic hub)](../../../../../07_Concepts/topics/condorcet/README.md)
 - [Ties & tie-breaking (topic hub)](../../../../../07_Concepts/topics/ties/README.md)
 - [Runoff reversal (worked set)](../../../../02_Examples/runoff_overturns_leader/README.md)

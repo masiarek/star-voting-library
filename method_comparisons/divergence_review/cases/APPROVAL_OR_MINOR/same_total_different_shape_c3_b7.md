@@ -19,7 +19,7 @@ STAR, RCV-IRV and Ranked Robin all agree on **Avocado**. Only **Approval** diffe
 | Range / Score | Avocado |
 | Condorcet | Avocado |
 
-**Flags:** 1 tied-score ballot(s)
+**Flags:** 1 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/01_Learn/reporting/cases/same_total_different_shape_c3_b7.yaml`](../../../../01_STAR/01_Learn/reporting/cases/same_total_different_shape_c3_b7.yaml)  ·  **STAR tabulated mirror:** [`same_total_different_shape_c3_b7_tabulated.txt`](../../../../01_STAR/01_Learn/reporting/cases/cases_tabulated/same_total_different_shape_c3_b7_tabulated.txt)
 

@@ -21,7 +21,7 @@ STAR, RCV-IRV and Ranked Robin all agree on **Bluebell**. Only **Approval** diff
 | Range / Score | Clover |
 | Condorcet | Bluebell |
 
-**Flags:** 3 tied-score ballot(s)
+**Flags:** 3 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/03_Criteria/favorite_betrayal/cases/bv2339_6q238g_aster_three.yaml`](../../../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2339_6q238g_aster_three.yaml)  ·  **STAR tabulated mirror:** [`bv2339_6q238g_aster_three_tabulated.txt`](../../../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_tabulated/bv2339_6q238g_aster_three_tabulated.txt)
 

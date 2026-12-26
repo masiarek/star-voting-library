@@ -19,7 +19,7 @@ STAR, RCV-IRV and Ranked Robin all agree on **B**. Only **Approval** differs, el
 | Range / Score | B |
 | Condorcet | B |
 
-**Flags:** 1 tied-score ballot(s)
+**Flags:** 1 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/02_Examples/cases/csv_ambiguity_ex1_c4_b8.yaml`](../../../../01_STAR/02_Examples/cases/csv_ambiguity_ex1_c4_b8.yaml)  ·  **STAR tabulated mirror:** [`csv_ambiguity_ex1_c4_b8_tabulated.txt`](../../../../01_STAR/02_Examples/cases/cases_tabulated/csv_ambiguity_ex1_c4_b8_tabulated.txt)
 

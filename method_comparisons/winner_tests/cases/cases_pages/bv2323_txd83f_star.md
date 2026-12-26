@@ -123,7 +123,7 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py method_compariso
 
 ## See also
 
-- [Methods disagree on this election](../../../divergence_review/cases/IRV_DIFFERS_ARTIFACT/bv2323_txd83f_star.md) — its entry in the divergence review ledger
+- [Methods disagree on this election](../../../divergence_review/cases/CYCLE_OR_THREE_WAY/bv2323_txd83f_star.md) — its entry in the divergence review ledger
 - [Ties & tie-breaking (topic hub)](../../../../07_Concepts/topics/ties/README.md)
 - [Glossary](../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../07_Concepts/YAML_test_case_index/README.md)
 

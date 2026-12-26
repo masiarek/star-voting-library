@@ -7398,6 +7398,42 @@ SIX_FLAVORS_SPEC = {
     "expected": "Vanilla 24, Chocolate 19, Strawberry 14, Coffee 12, Mint 11, Peach 10. Vanilla wins 4-2 with 1 equal.",
 }
 
+# The Lab's vote-splitting story, with seven choices.
+# BV2379 -> 2j69cf (2026-12-26). Eight ballots cast, count checked, voting closed. Do not mint it again.
+ICE_CREAM_PARTY_SPEC = {
+    "test_id": "BV2379",
+    "title": "Ice cream party — vote splitting with seven flavors",
+    "description": ("Eight friends share one tub. Which flavor should it be? Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/02_Examples/voting_lab/index.html#ice-cream-party)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "One tub for the party", "method": "STAR", "num_winners": 1,
+               "candidates": ["Milk Chocolate", "Dark Chocolate", "Chocolate Fudge", "Chocolate Mint",
+                              "Chocolate Chip", "Vanilla", "Strawberry"],
+               "ballots": [[5, 3, 2, 1, 4, 0, 0], [2, 5, 3, 1, 4, 0, 1], [1, 3, 5, 2, 4, 1, 0],
+                           [3, 5, 2, 0, 4, 1, 0], [0, 3, 2, 5, 4, 1, 0], [1, 0, 0, 1, 3, 5, 2],
+                           [0, 1, 0, 0, 4, 5, 3], [1, 0, 0, 2, 4, 5, 3]]}],
+    "expected": "Chocolate Chip 31, Dark 20, Vanilla 18, Fudge 14, Milk 13, Mint 12, Strawberry 9. Chocolate Chip wins 6-2.",
+}
+
+# The Lab's opposite case. RCV-IRV and the one-on-one comparisons pick Chocolate, STAR picks Vanilla.
+# BV2380 -> 2gv4by (2026-12-26). Nine ballots cast, count checked, voting closed. Do not mint it again.
+LOVE_OR_HATE_SPEC = {
+    "test_id": "BV2380",
+    "title": "Love it or hate it — does the majority's favorite win?",
+    "description": ("Nine friends share one tub. Five love Chocolate and four can't stand it. Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/02_Examples/voting_lab/index.html#love-or-hate)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "One tub for nine friends", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[5, 4, 3], [5, 4, 2], [5, 4, 3], [5, 4, 3], [5, 4, 3],
+                           [0, 5, 4], [0, 5, 4], [0, 5, 3], [0, 5, 4]]}],
+    "expected": "Vanilla 40, Mint 29, Chocolate 25. Vanilla beats Mint 9-0 in the runoff.",
+}
+
 # Three friends go in a circle (video 3 of "Choosing a voting method, step by step").
 _CIRCLE_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
                 "01_STAR/01_Learn/voting_method_lessons.html)")

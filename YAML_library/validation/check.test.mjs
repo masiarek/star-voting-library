@@ -10,7 +10,7 @@ const cases = "../../01_STAR/02_Examples/voting_lab/cases";
 const negatives = fixtures("../2_negative");
 const examples = fixtures(cases);
 // Practice files hold two to five choices. A bigger Lab example gets a clear message instead.
-const tooBig = new Set(["bv2378_8wbwxg_lab_six_flavors.yaml"]);
+const tooBig = new Set(["bv2378_8wbwxg_lab_six_flavors.yaml","bv2379_2j69cf_lab_ice_cream_party.yaml"]);
 const sample = read(cases+"/bv2298_xwr4m3_lab_snacks.yaml");
 test("fixture discovery",()=>{
   assert.ok(negatives.length>=36);
@@ -34,7 +34,7 @@ for (const folder of [cases,"../1_positive"]) {
     else assert.deepEqual(parse(source,file,"room"),data);
   });
 }
-for (const file of tooBig) test("reject six choices in "+file,()=>{
+for (const file of tooBig) test("reject too many choices in "+file,()=>{
   const source=read(cases+"/"+file);
   for (const target of ["lab","room"]) for (const fn of [parse,bundled]) assert.throws(()=>fn(source,file,target),/2–5 choice names/);
 });

@@ -21,7 +21,7 @@ STAR, RCV-IRV and Ranked Robin all agree on **Ada**. Only **Approval** differs, 
 | Range / Score | Bruno |
 | Condorcet | Ada |
 
-**Flags:** 2 tied-score ballot(s)
+**Flags:** 2 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/03_Criteria/majority_criterion/cases/bv95a_9m6rxr_favorite_survives_one_rival.yaml`](../../../../01_STAR/03_Criteria/majority_criterion/cases/bv95a_9m6rxr_favorite_survives_one_rival.yaml)  ·  **STAR tabulated mirror:** [`bv95a_9m6rxr_favorite_survives_one_rival_tabulated.txt`](../../../../01_STAR/03_Criteria/majority_criterion/cases/cases_tabulated/bv95a_9m6rxr_favorite_survives_one_rival_tabulated.txt)
 

@@ -21,7 +21,7 @@ RCV-IRV and Ranked Robin both elect **Elena**, the Condorcet (pairwise) winner. 
 | Range / Score | Avery |
 | Condorcet | Elena |
 
-**Flags:** 9 tied-score ballot(s)
+**Flags:** 9 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/05_Practice/cases/ex01_district_east.yaml`](../../../../01_STAR/05_Practice/cases/ex01_district_east.yaml)  ·  **STAR tabulated mirror:** [`ex01_district_east_tabulated.txt`](../../../../01_STAR/05_Practice/cases/cases_tabulated/ex01_district_east_tabulated.txt)
 

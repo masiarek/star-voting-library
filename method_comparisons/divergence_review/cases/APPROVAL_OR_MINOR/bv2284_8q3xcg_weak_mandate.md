@@ -21,7 +21,7 @@ STAR, RCV-IRV and Ranked Robin all agree on **Beth**. Only **Approval** differs,
 | Range / Score | Beth |
 | Condorcet | Beth |
 
-**Flags:** 17 tied-score ballot(s)
+**Flags:** 17 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/01_Learn/reporting/cases/bv2284_8q3xcg_weak_mandate.yaml`](../../../../01_STAR/01_Learn/reporting/cases/bv2284_8q3xcg_weak_mandate.yaml)  ·  **STAR tabulated mirror:** [`bv2284_8q3xcg_weak_mandate_tabulated.txt`](../../../../01_STAR/01_Learn/reporting/cases/cases_tabulated/bv2284_8q3xcg_weak_mandate_tabulated.txt)
 

@@ -21,7 +21,7 @@ STAR, RCV-IRV and Ranked Robin all agree on **Almond**. Only **Approval** differ
 | Range / Score | Berry |
 | Condorcet | Almond |
 
-**Flags:** 1 tied-score ballot(s)
+**Flags:** 1 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/02_Examples/cases/bv2182_tg4779_faq_runoff_reversal.yaml`](../../../../01_STAR/02_Examples/cases/bv2182_tg4779_faq_runoff_reversal.yaml)  ·  **STAR tabulated mirror:** [`bv2182_tg4779_faq_runoff_reversal_tabulated.txt`](../../../../01_STAR/02_Examples/cases/cases_tabulated/bv2182_tg4779_faq_runoff_reversal_tabulated.txt)
 

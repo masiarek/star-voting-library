@@ -19,7 +19,7 @@ STAR, RCV-IRV and Ranked Robin all agree on **A**. Only **Approval** differs, el
 | Range / Score | C |
 | Condorcet | A |
 
-**Flags:** 1 tied-score ballot(s)
+**Flags:** 1 tied-score ballot(s), same RCV-IRV winner in any order
 
 **Source election:** [`01_STAR/02_Examples/runoff_overturns_leader/cases/05_c3_b5_low-scores-bv1265.yaml`](../../../../01_STAR/02_Examples/runoff_overturns_leader/cases/05_c3_b5_low-scores-bv1265.yaml)  ·  **STAR tabulated mirror:** [`05_c3_b5_low-scores-bv1265_tabulated.txt`](../../../../01_STAR/02_Examples/runoff_overturns_leader/cases/cases_tabulated/05_c3_b5_low-scores-bv1265_tabulated.txt)
 

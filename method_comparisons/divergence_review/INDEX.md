@@ -6,17 +6,17 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **305** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **304** elections with at least one ranked choice, **180** (59%) have a different winner under at least one method. The remaining **124** agree.
+- Scanned **307** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **306** elections with at least one ranked choice, **182** (59%) have a different winner under at least one method. The remaining **124** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
 | Bucket | Count |
 |---|---:|
-| IRV_OUTLIER_RR_WITH_STAR | 36 |
-| STAR_OUTLIER_RR_WITH_IRV | 14 |
-| IRV_DIFFERS_ARTIFACT | 26 |
-| CYCLE_OR_THREE_WAY | 44 |
+| IRV_OUTLIER_RR_WITH_STAR | 40 |
+| STAR_OUTLIER_RR_WITH_IRV | 15 |
+| IRV_DIFFERS_ARTIFACT | 21 |
+| CYCLE_OR_THREE_WAY | 46 |
 | APPROVAL_OR_MINOR | 60 |
 
 ## Score→rank conversion (recorded both ways)
@@ -24,15 +24,15 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 - **STRICT** — equal non-zero scores broken by lot/priority order (`score_ballot_to_ranking`). Feeds RCV-IRV and the `RR_strict` / `Condorcet_strict` columns.
 - **WEAK** — equal scores stay equal (no preference). Feeds `RR_weak` / `Condorcet_weak` (the natural reading of a score ballot).
 - **`rr_conv_sensitive`** = RR_weak ≠ RR_strict → the RR result depends on how ties are read; treat with care.
-- RCV-IRV can't represent equal ranks, so there is no weak IRV. `tie_ballots` (ballots with tied non-zero scores) and `irv_fragile` (winner flips under reversed priority) flag a tie-break artifact.
+- RCV-IRV can't represent equal ranks, so there is no weak IRV. `tie_ballots` (ballots with tied non-zero scores) and `irv_fragile` (winner flips under reversed priority) flag a tie-break artifact, unless every way of ordering the tied scores gives the same winner.
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (176 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (178 cases; identical library copies merged).
 
-**114 of these 176 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**116 of these 178 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
-### IRV_OUTLIER_RR_WITH_STAR — 35
+### IRV_OUTLIER_RR_WITH_STAR — 39
 
 _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: the center-squeeze story, two methods against one)_
 
@@ -42,6 +42,12 @@ _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: 
     STAR=**Pizza** · IRV=Sushi · RR=Pizza · Approval=Pizza · Score=Pizza · Condorcet=Pizza
 - **[bv2305_rrt23b_lab_sorbet](cases/IRV_OUTLIER_RR_WITH_STAR/bv2305_rrt23b_lab_sorbet.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2305_rrt23b_lab_sorbet.yaml` (4c/5b)  ·  [BV ↗](https://bettervoting.com/rrt23b/results)  
     STAR=**Berry** · IRV=Lime · RR=Berry · Approval=Berry · Score=Berry · Condorcet=Berry
+- **[bv2379_2j69cf_lab_ice_cream_party](cases/IRV_OUTLIER_RR_WITH_STAR/bv2379_2j69cf_lab_ice_cream_party.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2379_2j69cf_lab_ice_cream_party.yaml` (7c/8b)  ·  [BV ↗](https://bettervoting.com/2j69cf/results)  
+    STAR=**Chocolate Chip** · IRV=Dark Chocolate · RR=Chocolate Chip · Approval=Chocolate Chip · Score=Chocolate Chip · Condorcet=Chocolate Chip  
+    _flags: 3 tied-score ballot(s)_
+- **[majority_vs_consensus_51_49](cases/IRV_OUTLIER_RR_WITH_STAR/majority_vs_consensus_51_49.md)** — `01_STAR/03_Criteria/majority_criterion/cases/majority_vs_consensus_51_49.yaml` (3c/100b)  
+    STAR=**Celia** · IRV=Alma · RR=Celia · Approval=Celia · Score=Celia · Condorcet=Celia  
+    _flags: 3 tied-score ballot(s); RR conv-sensitive (weak=Celia, strict=Alma)_
 - **[ex03_five_verdicts](cases/IRV_OUTLIER_RR_WITH_STAR/ex03_five_verdicts.md)** — `01_STAR/05_Practice/cases/ex03_five_verdicts.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/ywqhq4/results)  
     STAR=**Cherry** · IRV=Banana · RR=Cherry · Approval=Cherry · Score=Cherry · Condorcet=Cherry
 - **[ex05_center_squeeze](cases/IRV_OUTLIER_RR_WITH_STAR/ex05_center_squeeze.md)** — `01_STAR/05_Practice/cases/ex05_center_squeeze.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/6bry7c/results)  
@@ -50,6 +56,9 @@ _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: 
     STAR=**Bree** · IRV=Cash · RR=Bree · Approval=Bree · Score=Bree · Condorcet=Bree
 - **[ex10_generous](cases/IRV_OUTLIER_RR_WITH_STAR/ex10_generous.md)** — `01_STAR/05_Practice/cases/ex10_generous.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/yyhj9x/results)  
     STAR=**Bess** · IRV=Amir · RR=Bess · Approval=Bess · Score=Bess · Condorcet=Bess
+- **[05_c3_b38_squeeze-survives](cases/IRV_OUTLIER_RR_WITH_STAR/05_c3_b38_squeeze-survives.md)** — `06_Other/ballot_style_lab/cases/05_c3_b38_squeeze-survives.yaml` (3c/38b)  ·  [BV ↗](https://bettervoting.com/td7jfy/results)  
+    STAR=**Ben** · IRV=Cora · RR=Ben · Approval=Cora · Score=Cora · Condorcet=Ben  
+    _flags: 2 tied-score ballot(s)_
 - **[bv2213_k3fmwv_alaska_2022](cases/IRV_OUTLIER_RR_WITH_STAR/bv2213_k3fmwv_alaska_2022.md)** — `method_comparisons/alaska_2022/cases/bv2213_k3fmwv_alaska_2022.yaml` (3c/200b)  ·  [BV ↗](https://bettervoting.com/k3fmwv/results)  
     STAR=**Begich** · IRV=Peltola · RR=Begich · Approval=Begich · Score=Begich · Condorcet=Begich
 - **[bv2337_7223mh_center_squeeze_ice_cream](cases/IRV_OUTLIER_RR_WITH_STAR/bv2337_7223mh_center_squeeze_ice_cream.md)** — `method_comparisons/center_squeeze/cases/bv2337_7223mh_center_squeeze_ice_cream.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/7223mh/results)  
@@ -84,6 +93,9 @@ _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: 
     STAR=**Cheese** · IRV=Pineapple · RR=Cheese · Approval=Cheese · Score=Cheese · Condorcet=Cheese
 - **[bv2155_cphxpt_tennessee_four_ways](cases/IRV_OUTLIER_RR_WITH_STAR/bv2155_cphxpt_tennessee_four_ways.md)** — `method_comparisons/paradoxes_and_whoops/cases/bv2155_cphxpt_tennessee_four_ways.yaml` (4c/100b)  ·  [BV ↗](https://bettervoting.com/cphxpt/results)  
     STAR=**Nashville** · IRV=Knoxville · RR=Nashville · Approval=Nashville · Score=Nashville · Condorcet=Nashville
+- **[bv2286_p2wggg_b4_three_dogs_star](cases/IRV_OUTLIER_RR_WITH_STAR/bv2286_p2wggg_b4_three_dogs_star.md)** — `method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_b4_three_dogs_star.yaml` (5c/60b)  ·  [BV ↗](https://bettervoting.com/p2wggg/results)  
+    STAR=**Labrador** · IRV=Golden Retriever · RR=Labrador · Approval=Labrador · Score=Labrador · Condorcet=Labrador  
+    _flags: 26 tied-score ballot(s)_
 - **[bv2132_ykjjhy_pet_star](cases/IRV_OUTLIER_RR_WITH_STAR/bv2132_ykjjhy_pet_star.md)** — `method_comparisons/pet_poll_four_methods/cases/bv2132_ykjjhy_pet_star.yaml` (3c/22b)  ·  [BV ↗](https://bettervoting.com/ykjjhy/results)  
     STAR=**Cat** · IRV=Fish · RR=Cat · Approval=Cat · Score=Cat · Condorcet=Cat
 - **[bv2133_dyxrbr_pet2_star](cases/IRV_OUTLIER_RR_WITH_STAR/bv2133_dyxrbr_pet2_star.md)** — `method_comparisons/pet_poll_four_winners/cases/bv2133_dyxrbr_pet2_star.yaml` (4c/32b)  ·  [BV ↗](https://bettervoting.com/dyxrbr/results)  
@@ -108,12 +120,14 @@ _RCV-IRV is the outlier — Ranked Robin AGREES with STAR (strongest teachable: 
 - **[bv2334_jrxdwf_star](cases/IRV_OUTLIER_RR_WITH_STAR/bv2334_jrxdwf_star.md)** — `method_comparisons/winner_tests/cases/bv2334_jrxdwf_star.yaml` (5c/11b)  ·  [BV ↗](https://bettervoting.com/jrxdwf/results)  
     STAR=**D** · IRV=C · RR=D · Approval=C · Score=C · Condorcet=D
 
-### STAR_OUTLIER_RR_WITH_IRV — 14
+### STAR_OUTLIER_RR_WITH_IRV — 15
 
 _STAR is the outlier — Ranked Robin sides with RCV-IRV (show it anyway, for evenhandedness: STAR isn't always the Condorcet pick)_
 
 - **[three_winners_cw_score_runoff](cases/STAR_OUTLIER_RR_WITH_IRV/three_winners_cw_score_runoff.md)** — `01_STAR/02_Examples/cases/three_winners_cw_score_runoff.yaml` (3c/5b)  
     STAR=**Bob** · IRV=Ann · RR=Ann · Approval=Bob · Score=Carl · Condorcet=Ann
+- **[bv2380_2gv4by_lab_love_or_hate](cases/STAR_OUTLIER_RR_WITH_IRV/bv2380_2gv4by_lab_love_or_hate.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2380_2gv4by_lab_love_or_hate.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/2gv4by/results)  
+    STAR=**Vanilla** · IRV=Chocolate · RR=Chocolate · Approval=Vanilla · Score=Vanilla · Condorcet=Chocolate
 - **[bv2206_7mckyg_fbc_honest_tepid_consensus](cases/STAR_OUTLIER_RR_WITH_IRV/bv2206_7mckyg_fbc_honest_tepid_consensus.md)** — `01_STAR/03_Criteria/favorite_betrayal/cases/bv2206_7mckyg_fbc_honest_tepid_consensus.yaml` (3c/57b)  ·  [BV ↗](https://bettervoting.com/7mckyg/results)  
     STAR=**Clover** · IRV=Bluebell · RR=Bluebell · Approval=Clover · Score=Aster · Condorcet=Bluebell  
     _flags: 9 tied-score ballot(s)_
@@ -148,7 +162,7 @@ _STAR is the outlier — Ranked Robin sides with RCV-IRV (show it anyway, for ev
 - **[bv2332_g6hjr9_star](cases/STAR_OUTLIER_RR_WITH_IRV/bv2332_g6hjr9_star.md)** — `method_comparisons/winner_tests/cases/bv2332_g6hjr9_star.yaml` (6c/5b)  ·  [BV ↗](https://bettervoting.com/g6hjr9/results)  
     STAR=**B** · IRV=D · RR=D · Approval=E · Score=B · Condorcet=D
 
-### IRV_DIFFERS_ARTIFACT — 26
+### IRV_DIFFERS_ARTIFACT — 21
 
 _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or flips under reversed priority) — log, do NOT bark on IRV_
 
@@ -167,9 +181,6 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
 - **[bv2371_9wrtc2_lab_your_turn](cases/IRV_DIFFERS_ARTIFACT/bv2371_9wrtc2_lab_your_turn.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2371_9wrtc2_lab_your_turn.yaml` (4c/6b)  ·  [BV ↗](https://bettervoting.com/9wrtc2/results)  
     STAR=**Strawberry** · IRV=Chocolate · RR=Strawberry · Approval=Chocolate · Score=Chocolate · Condorcet=Strawberry  
     _flags: 1 tied-score ballot(s); IRV flips on reversed priority_
-- **[majority_vs_consensus_51_49](cases/IRV_DIFFERS_ARTIFACT/majority_vs_consensus_51_49.md)** — `01_STAR/03_Criteria/majority_criterion/cases/majority_vs_consensus_51_49.yaml` (3c/100b)  
-    STAR=**Celia** · IRV=Alma · RR=Celia · Approval=Celia · Score=Celia · Condorcet=Celia  
-    _flags: 3 tied-score ballot(s); RR conv-sensitive (weak=Celia, strict=Alma)_
 - **[tactical_max_c3_b9_hedged](cases/IRV_DIFFERS_ARTIFACT/tactical_max_c3_b9_hedged.md)** — `01_STAR/03_Criteria/tactical_maximization/cases/tactical_max_c3_b9_hedged.yaml` (3c/9b)  
     STAR=**Bruno** · IRV=Alma · RR=Bruno · Approval=Bruno · Score=Bruno · Condorcet=Bruno  
     _flags: 4 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Bruno, strict=Alma)_
@@ -179,15 +190,9 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
 - **[bxj8pxc_attorney_general](cases/IRV_DIFFERS_ARTIFACT/bxj8pxc_attorney_general.md)** — `01_STAR/04_Real_Elections/florida_2026_star_poll/cases/bxj8pxc_attorney_general.yaml` (4c/25b)  ·  [BV ↗](https://bettervoting.com/xj8pxc/results)  
     STAR=**Rodriguez (DEM)** · IRV=Lewis (DEM) · RR=Rodriguez (DEM) · Approval=Lewis (DEM) · Score=Rodriguez (DEM) · Condorcet=Rodriguez (DEM)  
     _flags: 6 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Rodriguez (DEM), strict=Lewis (DEM))_
-- **[01_c3_b31_graders-divide](cases/IRV_DIFFERS_ARTIFACT/01_c3_b31_graders-divide.md)** — `06_Other/ballot_style_lab/cases/01_c3_b31_graders-divide.yaml` (3c/31b)  ·  [BV ↗](https://bettervoting.com/4jmgrd/results)  
-    STAR=**Clara** · IRV=Bruno · RR=Clara · Approval=Abby · Score=Bruno · Condorcet=none  
-    _flags: 9 tied-score ballot(s); RR conv-sensitive (weak=Clara, strict=Bruno)_
 - **[02_c4_b40_cliff-city](cases/IRV_DIFFERS_ARTIFACT/02_c4_b40_cliff-city.md)** — `06_Other/ballot_style_lab/cases/02_c4_b40_cliff-city.yaml` (4c/40b)  ·  [BV ↗](https://bettervoting.com/fm8cbv/results)  
     STAR=**Churro** · IRV=Bao · RR=Churro · Approval=Churro · Score=Bao · Condorcet=Churro  
     _flags: 10 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Churro, strict=Bao)_
-- **[05_c3_b38_squeeze-survives](cases/IRV_DIFFERS_ARTIFACT/05_c3_b38_squeeze-survives.md)** — `06_Other/ballot_style_lab/cases/05_c3_b38_squeeze-survives.yaml` (3c/38b)  ·  [BV ↗](https://bettervoting.com/td7jfy/results)  
-    STAR=**Ben** · IRV=Cora · RR=Ben · Approval=Cora · Score=Cora · Condorcet=Ben  
-    _flags: 2 tied-score ballot(s)_
 - **[hh41_03_marks_read_pairwise](cases/IRV_DIFFERS_ARTIFACT/hh41_03_marks_read_pairwise.md)** — `method_comparisons/approval_majority_criterion/cases/hh41_03_marks_read_pairwise.yaml` (3c/100b)  
     STAR=**B** · IRV=A · RR=B · Approval=B · Score=B · Condorcet=B  
     _flags: 100 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=B, strict=A)_
@@ -212,12 +217,6 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
 - **[bv2275_6mcgkq_a1_negative](cases/IRV_DIFFERS_ARTIFACT/bv2275_6mcgkq_a1_negative.md)** — `method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_a1_negative.yaml` (3c/36b)  ·  [BV ↗](https://bettervoting.com/6mcgkq/results)  
     STAR=**Berry** · IRV=Almond · RR=Berry · Approval=Berry · Score=Berry · Condorcet=Berry  
     _flags: 36 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Berry, strict=Almond)_
-- **[bv2286_p2wggg_b4_three_dogs_star](cases/IRV_DIFFERS_ARTIFACT/bv2286_p2wggg_b4_three_dogs_star.md)** — `method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_b4_three_dogs_star.yaml` (5c/60b)  ·  [BV ↗](https://bettervoting.com/p2wggg/results)  
-    STAR=**Labrador** · IRV=Golden Retriever · RR=Labrador · Approval=Labrador · Score=Labrador · Condorcet=Labrador  
-    _flags: 26 tied-score ballot(s)_
-- **[bv2323_txd83f_star](cases/IRV_DIFFERS_ARTIFACT/bv2323_txd83f_star.md)** — `method_comparisons/winner_tests/cases/bv2323_txd83f_star.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/txd83f/results)  
-    STAR=**C** · IRV=A · RR=C · Approval=C · Score=A · Condorcet=none  
-    _flags: 1 tied-score ballot(s); RR conv-sensitive (weak=C, strict=A)_
 - **[bv2326_vtbtpv_star](cases/IRV_DIFFERS_ARTIFACT/bv2326_vtbtpv_star.md)** — `method_comparisons/winner_tests/cases/bv2326_vtbtpv_star.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/vtbtpv/results)  
     STAR=**C** · IRV=A · RR=C · Approval=C · Score=C · Condorcet=C  
     _flags: 3 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=C, strict=A)_
@@ -231,7 +230,7 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
     STAR=**F** · IRV=A · RR=F · Approval=B · Score=A · Condorcet=F  
     _flags: 5 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=F, strict=A)_
 
-### CYCLE_OR_THREE_WAY — 42
+### CYCLE_OR_THREE_WAY — 44
 
 _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
 
@@ -262,6 +261,9 @@ _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
     STAR=**Chris** · IRV=Bella · RR=Chris · Approval=Alex · Score=Alex · Condorcet=none
 - **[ex13_opinions](cases/CYCLE_OR_THREE_WAY/ex13_opinions.md)** — `01_STAR/05_Practice/cases/ex13_opinions.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/qdtqf2/results)  
     STAR=**Cora** · IRV=Cora · RR=Ash · Approval=Ash · Score=Ash · Condorcet=none
+- **[01_c3_b31_graders-divide](cases/CYCLE_OR_THREE_WAY/01_c3_b31_graders-divide.md)** — `06_Other/ballot_style_lab/cases/01_c3_b31_graders-divide.yaml` (3c/31b)  ·  [BV ↗](https://bettervoting.com/4jmgrd/results)  
+    STAR=**Clara** · IRV=Bruno · RR=Clara · Approval=Abby · Score=Bruno · Condorcet=none  
+    _flags: 9 tied-score ballot(s); RR conv-sensitive (weak=Clara, strict=Bruno)_
 - **[03_c4_b33_bullet-storm](cases/CYCLE_OR_THREE_WAY/03_c4_b33_bullet-storm.md)** — `06_Other/ballot_style_lab/cases/03_c4_b33_bullet-storm.yaml` (4c/33b)  ·  [BV ↗](https://bettervoting.com/w9f4vd/results)  
     STAR=**Carla** · IRV=Astrid · RR=Carla · Approval=Carla · Score=Carla · Condorcet=none
 - **[04_c4_b47_noise-soup](cases/CYCLE_OR_THREE_WAY/04_c4_b47_noise-soup.md)** — `06_Other/ballot_style_lab/cases/04_c4_b47_noise-soup.yaml` (4c/47b)  ·  [BV ↗](https://bettervoting.com/74pbyg/results)  
@@ -318,6 +320,9 @@ _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
     STAR=**Denver** · IRV=Chicago · RR=Chicago · Approval=Austin · Score=Austin · Condorcet=none
 - **[bv2321_8w38g2_star](cases/CYCLE_OR_THREE_WAY/bv2321_8w38g2_star.md)** — `method_comparisons/winner_tests/cases/bv2321_8w38g2_star.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/8w38g2/results)  
     STAR=**B** · IRV=C · RR=A · Approval=A · Score=B · Condorcet=none
+- **[bv2323_txd83f_star](cases/CYCLE_OR_THREE_WAY/bv2323_txd83f_star.md)** — `method_comparisons/winner_tests/cases/bv2323_txd83f_star.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/txd83f/results)  
+    STAR=**C** · IRV=A · RR=C · Approval=C · Score=A · Condorcet=none  
+    _flags: 1 tied-score ballot(s); RR conv-sensitive (weak=C, strict=A)_
 - **[bv2325_kw384x_star](cases/CYCLE_OR_THREE_WAY/bv2325_kw384x_star.md)** — `method_comparisons/winner_tests/cases/bv2325_kw384x_star.yaml` (3c/5b)  ·  [BV ↗](https://bettervoting.com/kw384x/results)  
     STAR=**C** · IRV=A · RR=A · Approval=A · Score=A · Condorcet=none
 - **[bv2328_t3md6d_star](cases/CYCLE_OR_THREE_WAY/bv2328_t3md6d_star.md)** — `method_comparisons/winner_tests/cases/bv2328_t3md6d_star.yaml` (10c/5b)  ·  [BV ↗](https://bettervoting.com/t3md6d/results)  
