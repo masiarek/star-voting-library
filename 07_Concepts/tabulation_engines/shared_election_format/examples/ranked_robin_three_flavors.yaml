@@ -1,0 +1,30 @@
+format_version: 1
+
+election_title: "Three friends, three flavors"
+race_title: "All three flavors"
+election_status: open
+scenario_description: |-
+  Three friends each rank three flavors.
+  Chocolate beats Vanilla 2–1, Vanilla beats Mint 2–1 and Mint beats Chocolate 2–1. That is a three-way tie.
+
+voting_method: RankedRobin
+num_winners: 1
+candidates:
+  - "Chocolate"
+  - "Vanilla"
+  - "Mint"
+lot_numbers: ["Chocolate", "Vanilla", "Mint"]
+
+ballots: |-
+  Chocolate>Vanilla>Mint   # Abby
+  Vanilla>Mint>Chocolate   # Ben
+  Mint>Chocolate>Vanilla   # Cara
+
+expected_winners: ["Chocolate"]
+
+notes: |-
+  Only the lot order breaks this tie. BetterVoting drew it at random, so do not read anything into who won.
+
+bv_results_url: "https://bettervoting.com/2cyyxj/results"
+
+# file: ranked_robin_three_flavors.yaml

@@ -8,13 +8,13 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**743 election files** (618 single-winner, 125 multi-winner) across 18 method(s).
+**746 election files** (620 single-winner, 126 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 329 |
+| STAR | 330 |
 | RCV-IRV (Hare) | 62 |
-| Ranked Robin (RCV-RR / Copeland) | 109 |
+| Ranked Robin (RCV-RR / Copeland) | 110 |
 | Approval | 33 |
 | STV (proportional RCV) | 11 |
 | Bloc STAR | 2 |
@@ -23,7 +23,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | Allocated Score (STAR-PR) | 31 |
 | 3-2-1 | 1 |
 | APPROVAL_MULTI_WINNER | 13 |
-| BLOC STAR | 43 |
+| BLOC STAR | 44 |
 | CAV | 1 |
 | IRV | 43 |
 | PLURALITY | 41 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (329)
+## STAR  (330)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -212,6 +212,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`04_c4_b47_noise-soup`](../../06_Other/ballot_style_lab/cases/cases_pages/04_c4_b47_noise-soup.md) | `06_Other/ballot_style_lab/cases/` | 1 | Noise Soup — weak factions, cross-winds, flat-liners and static → _Caleb_ | [`.yaml`](../../06_Other/ballot_style_lab/cases/04_c4_b47_noise-soup.yaml) |
 | [`05_c3_b38_squeeze-survives`](../../06_Other/ballot_style_lab/cases/cases_pages/05_c3_b38_squeeze-survives.md) | `06_Other/ballot_style_lab/cases/` | 1 | Does the squeeze survive noise? Two poles, one consensus middle → _Ben_ | [`.yaml`](../../06_Other/ballot_style_lab/cases/05_c3_b38_squeeze-survives.yaml) |
 | [`06_c4_b24_narrow-bands`](../../06_Other/ballot_style_lab/cases/cases_pages/06_c4_b24_narrow-bands.md) | `06_Other/ballot_style_lab/cases/` | 1 | Narrow Bands — a paint-swatch election scored in slivers of the scale → _Beige_ | [`.yaml`](../../06_Other/ballot_style_lab/cases/06_c4_b24_narrow-bands.yaml) |
+| [`star_which_ice_cream.yaml`](../../07_Concepts/tabulation_engines/shared_election_format/examples/star_which_ice_cream.yaml) | `07_Concepts/tabulation_engines/shared_election_format/examples/` | 1 | Which ice cream should we share? → _Chocolate_ | — |
 | [`lot_tiebreak_bv_order.yaml`](../../YAML_library/1_positive/lot_tiebreak_bv_order.yaml) | `YAML_library/1_positive/` | 1 | Lot tiebreak — following BetterVoting's drawn order → _Ben_ | — |
 | [`lot_tiebreak_published_order.yaml`](../../YAML_library/1_positive/lot_tiebreak_published_order.yaml) | `YAML_library/1_positive/` | 1 | Lot tiebreak — following the new published-lot approach → _Ada_ | — |
 | [`BV_Library_star_condorcet_winner`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_star_condorcet_winner.md) | `method_comparisons/BV_Library/cases/` | 1 | BV2343 — STAR — Condorcet winner (BV code test case) → _Allison_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_star_condorcet_winner.yaml) |
@@ -432,7 +433,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`irv_district_A`](../../method_comparisons/summability_demo/cases/cases_pages/irv_district_A.md) | `method_comparisons/summability_demo/cases/` | 1 | Summability demo — RCV-IRV district A (B wins) → _B_ | [`.yaml`](../../method_comparisons/summability_demo/cases/irv_district_A.yaml) |
 | [`irv_district_B`](../../method_comparisons/summability_demo/cases/cases_pages/irv_district_B.md) | `method_comparisons/summability_demo/cases/` | 1 | Summability demo — RCV-IRV district B (B wins) → _B_ | [`.yaml`](../../method_comparisons/summability_demo/cases/irv_district_B.yaml) |
 
-## Ranked Robin (RCV-RR / Copeland)  (109)
+## Ranked Robin (RCV-RR / Copeland)  (110)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -465,6 +466,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`rr_degrees_finalists_vs_field`](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_finalists_vs_field.md) | `05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/` | 1 | The 1st Degree counts the finalists only — and it elects someone else → _Alma_ | [`.yaml`](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_finalists_vs_field.yaml) |
 | [`rr_degrees_three_way_cycle`](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_three_way_cycle.md) | `05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/` | 1 | A three-way cycle has a deterministic answer — and BetterVoting draws lots for it → _Frank_ | [`.yaml`](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_three_way_cycle.yaml) |
 | [`rr_degrees_what_counts_as_a_win`](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_what_counts_as_a_win.md) | `05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/` | 1 | What counts as a win — the rung before the 1st Degree → _Bella_ | [`.yaml`](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_what_counts_as_a_win.yaml) |
+| [`ranked_robin_three_flavors.yaml`](../../07_Concepts/tabulation_engines/shared_election_format/examples/ranked_robin_three_flavors.yaml) | `07_Concepts/tabulation_engines/shared_election_format/examples/` | 1 | Three friends, three flavors → _Chocolate_ | — |
 | [`BV_Library_ranked_robin_single_winner`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_ranked_robin_single_winner.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — Ranked Robin: Condorcet winner (equal ranks allowed) → _Alice_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_ranked_robin_single_winner.yaml) |
 | [`BV_Library_ranked_robin_ties`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_ranked_robin_ties.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — Ranked Robin: Copeland tie broken by tiebreak order → _Alice_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_ranked_robin_ties.yaml) |
 | [`hh41_02_preferences_ranked_robin`](../../method_comparisons/approval_majority_criterion/cases/cases_pages/hh41_02_preferences_ranked_robin.md) | `method_comparisons/approval_majority_criterion/cases/` | 1 | Hamlin & Hua §4.1 — the assumed preferences, counted pairwise: A is the Condorcet winner → _A_ | [`.yaml`](../../method_comparisons/approval_majority_criterion/cases/hh41_02_preferences_ranked_robin.yaml) |
@@ -693,7 +695,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`resign_av_holds_after_kai_c6_b5`](../../04_Approval/03_Criteria/cases/cases_pages/resign_av_holds_after_kai_c6_b5.md) | `04_Approval/03_Criteria/cases/` | 5 | Resignation monotonicity — Kai resigns, and Approval keeps everyone else → _Lena, Nora, Omar, Pia, Quinn_ | [`.yaml`](../../04_Approval/03_Criteria/cases/resign_av_holds_after_kai_c6_b5.yaml) |
 | [`resign_av_holds_c7_b5`](../../04_Approval/03_Criteria/cases/cases_pages/resign_av_holds_c7_b5.md) | `04_Approval/03_Criteria/cases/` | 5 | Resignation monotonicity — plain Approval, before the resignation → _Kai, Nora, Omar, Pia, Quinn_ | [`.yaml`](../../04_Approval/03_Criteria/cases/resign_av_holds_c7_b5.yaml) |
 
-## BLOC STAR  (43)
+## BLOC STAR  (44)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -722,6 +724,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2264_j3hqvb_council_before_joiner`](../../02_STAR_Bloc/03_Criteria/participation/cases/cases_pages/bv2264_j3hqvb_council_before_joiner.md) | `02_STAR_Bloc/03_Criteria/participation/cases/` | 2 | BV2264 — Participation (1 of 2): the council six voters elect → _Ada, Bruno_ | [`.yaml`](../../02_STAR_Bloc/03_Criteria/participation/cases/bv2264_j3hqvb_council_before_joiner.yaml) |
 | [`bv2265_th3pbp_joiner_council_worse`](../../02_STAR_Bloc/03_Criteria/participation/cases/cases_pages/bv2265_th3pbp_joiner_council_worse.md) | `02_STAR_Bloc/03_Criteria/participation/cases/` | 2 | BV2265 — Participation (2 of 2): one more honest voter, and the council gets worse for them → _Ada, Dov_ | [`.yaml`](../../02_STAR_Bloc/03_Criteria/participation/cases/bv2265_th3pbp_joiner_council_worse.yaml) |
 | [`bv2266_k7pfqt_condorcet_winner_seated_second`](../../02_STAR_Bloc/03_Criteria/seat_order/cases/cases_pages/bv2266_k7pfqt_condorcet_winner_seated_second.md) | `02_STAR_Bloc/03_Criteria/seat_order/cases/` | 2 | BV2266 — Seat order: the candidate who beats every rival is seated second → _Dev, Anika_ | [`.yaml`](../../02_STAR_Bloc/03_Criteria/seat_order/cases/bv2266_k7pfqt_condorcet_winner_seated_second.yaml) |
+| [`bloc_star_two_ice_creams.yaml`](../../07_Concepts/tabulation_engines/shared_election_format/examples/bloc_star_two_ice_creams.yaml) | `07_Concepts/tabulation_engines/shared_election_format/examples/` | 2 | Two ice creams for five friends → _Chocolate, Vanilla_ | — |
 | [`bv2210_fvg8y8_bloc_star_sweep`](../../method_comparisons/food_truck_row/cases/cases_pages/bv2210_fvg8y8_bloc_star_sweep.md) | `method_comparisons/food_truck_row/cases/` | 2 | Food-Truck Row — Bloc STAR: the same majority sweeps both seats → _Arepa, Bao_ | [`.yaml`](../../method_comparisons/food_truck_row/cases/bv2210_fvg8y8_bloc_star_sweep.yaml) |
 | [`one_point_bloc_star`](../../method_comparisons/zero_support_election/cases/cases_pages/one_point_bloc_star.md) | `method_comparisons/zero_support_election/cases/` | 2 | One point — a single mark fills one seat and the lot fills the other (Bloc STAR) → _Ben, Ada_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/one_point_bloc_star.yaml) |
 | [`zero_support_bloc_star`](../../method_comparisons/zero_support_election/cases/cases_pages/zero_support_bloc_star.md) | `method_comparisons/zero_support_election/cases/` | 2 | Zero support — nobody scored anybody (Bloc STAR) → _Ada, Ben_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/zero_support_bloc_star.yaml) |

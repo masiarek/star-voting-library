@@ -254,6 +254,7 @@ LH:bloc_finalist_wins_nothing,Bloc STAR — making the first runoff buys you not
 LH:bloc_lot_path_dependence_a_c3_b5,Bloc STAR — a seat-1 lot decides who wins seat 2 (lot A: Nadia first),1,single-race,5,STAR,LH-only
 LH:bloc_lot_path_dependence_b_c3_b5,Bloc STAR — a seat-1 lot decides who wins seat 2 (lot B: Omar first),1,single-race,5,STAR,LH-only
 LH:bloc_one_voter_council,Bloc STAR — one voter fills a two-seat council,1,single-race,1,STAR,LH-only
+LH:bloc_star_two_ice_creams,Two ice creams for five friends,1,single-race,5,STAR,LH-only
 LH:blocs_bloc_c9_b10,"Left, Centre, Right — Bloc STAR fills the council",1,single-race,10,bloc,LH-only
 LH:blocs_pr_c9_b10,"Left, Centre, Right — Proportional STAR fills the council",1,single-race,10,STAR_PR,LH-only
 LH:bpv_bakery_block_plurality_c4_b12,The same electorate under plurality block voting — the ranked ballot changed nothing,1,single-race,12,Plurality,LH-only
@@ -429,6 +430,7 @@ LH:range_101_c3_b5,Range / Score Voting 101 — highest total score wins,1,singl
 LH:range_sullivan_score_c4_b10,Range / Score Voting — Sullivan's Example 5.2 (0–10 scale),1,single-race,10,Range,LH-only
 LH:ranked_robin_consensus_center,Ranked Robin (RCV-RR) — the consensus center wins the round-robin,1,single-race,13,RankedRobin,LH-only
 LH:ranked_robin_intro_c3_b7,Ranked Robin (RCV-RR) — the smallest round-robin that shows the report,1,single-race,7,RankedRobin,LH-only
+LH:ranked_robin_three_flavors,"Three friends, three flavors",1,single-race,3,RankedRobin,LH-only
 LH:reinf_combined_ben_c3_b9_rr,"Reinforcement — Combined, Ben branch (9 voters; both halves say Ben, the whole says Ada)",1,single-race,9,RankedRobin,LH-only
 LH:reinf_combined_cara_c3_b9_rr,"Reinforcement — Combined, Cara branch (9 voters; both halves say Cara, the whole says Ben)",1,single-race,9,RankedRobin,LH-only
 LH:reinf_north_c3_b6_rr,"Reinforcement — North district alone (6 voters, a perfect cycle)",1,single-race,6,RankedRobin,LH-only
@@ -474,6 +476,7 @@ LH:star_combined,Summability demo — STAR combined A+B (Oak; precinct subtotals
 LH:star_district_A,Summability demo — STAR district A (Maple wins outright),1,single-race,3,STAR,LH-only
 LH:star_district_B,Summability demo — STAR district B (Oak wins — a runoff reversal),1,single-race,3,STAR,LH-only
 LH:star_elects_a_covered_candidate_c4_b5,"STAR elects a covered candidate — five ballots, four cities",1,single-race,5,STAR,LH-only
+LH:star_which_ice_cream,Which ice cream should we share?,1,single-race,5,STAR,LH-only
 LH:street_trees_five_rounds_c6_b100,"Street trees — five rounds, and the bar keeps dropping",1,single-race,100,IRV,LH-only
 LH:succ_elim_ex10_amalgamated,"Successive elimination Ex.10 — amalgamated: every round ties, and the tie-break picks the winner",1,single-race,4,RankedRobin,LH-only
 LH:succ_elim_ex10_district1,"Successive elimination Ex.10 — District I: three voters, the agenda elects C",1,single-race,3,RankedRobin,LH-only

@@ -1,0 +1,30 @@
+format_version: 1
+
+election_title: "Two ice creams for five friends"
+election_status: example
+scenario_description: |-
+  Five friends give every flavor 0 to 5 stars. They can buy two ice creams.
+  Chocolate gets 17 stars, Vanilla 15 and Mint 8. Chocolate wins the first runoff 3–2.
+  Then Chocolate leaves the list and the same five ballots are counted again. Vanilla beats Mint 4–1.
+
+voting_method: Bloc STAR
+num_winners: 2
+candidates:
+  - "Chocolate"
+  - "Vanilla"
+  - "Mint"
+
+ballots: |-
+  Chocolate,Vanilla,Mint
+  5,2,0   # Abby
+  5,2,1   # Ben
+  1,5,2   # Cara
+  4,1,5   # Dan. The only one who prefers Mint to Vanilla.
+  2,5,0   # Ella
+
+expected_winners: ["Chocolate", "Vanilla"]
+
+notes: |-
+  With one ice cream to buy, the same ballots elect Chocolate.
+
+# file: bloc_star_two_ice_creams.yaml
