@@ -1,6 +1,6 @@
 import {lessons as examples, menu as groups} from './scenarios.mjs?v=2';
 import {count} from './count.mjs?v=2';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=1';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=2';
 import {bar, el, h, paper, plural, popup} from '../../../voting_lab/board.mjs?v=1';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=1';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=1';
@@ -121,7 +121,7 @@ function bars(ballots, row) {
         caption:plural(line.n,'vote')+(line.share ? ' · '+line.share : '')})),
       equal && h('p',{class:'equal-line'},h('strong',{},'Equal Support'),h('span',{},plural(equal.n,'ballot')+' · '+equal.share+' of '+ballots)),
       h('p',{class:'tip'},expressed ? 'Of '+plural(expressed,'ballot')+' with a preference. Majority is '+majority+'.'
-        : 'Nobody prefers one finalist, so there are no percentages.'));
+        : 'Every ballot shows Equal Support, so neither finalist gets a vote.'));
   }));
 }
 
