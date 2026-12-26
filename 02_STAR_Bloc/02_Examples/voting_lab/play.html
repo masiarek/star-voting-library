@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../../voting_lab/board.css?v=3">
 <link rel="stylesheet" href="play.css?v=2">
 <script src="../../../voting_lab/fresh.js?v=1"></script>
-<script type="module" src="play.mjs?v=8"></script>
+<script type="module" src="play.mjs?v=9"></script>
 </head>
 <body>
 <header>
@@ -73,7 +73,7 @@
       <h2 id="ballots-title">Ballots <span id="count"></span></h2>
       <div class="line">
         <button id="add-random" title="Pick random scores that avoid a tie if they can. Some ballots show Equal Support.">Add random ballot</button>
-        <button id="undo" title="Undo (Cmd or Ctrl and Z)">↶ Undo</button>
+        <button id="undo" title="Undo (up arrow key, or Cmd or Ctrl and Z)" aria-keyshortcuts="ArrowUp Meta+Z Control+Z">↶ Undo</button>
       </div>
     </div>
     <div class="line under"><p id="note" role="status"></p><button id="copy" class="small">Copy scores</button></div>
@@ -109,13 +109,15 @@
     <p>Your scores stay in this open page. A reload clears them. To keep them, use <strong>Copy scores</strong>, or open the <strong>Full report</strong> and download it.</p>
   </div>
   <table>
-    <tr><th>← and →</th><td>Previous or next scenario. In the scores, they move between boxes, and Esc gets you out</td></tr>
+    <tr><th>← and →</th><td>Previous or next scenario</td></tr>
+    <tr><th>↓</th><td>Add the yellow box’s next ballot, or bring back what you undid</td></tr>
+    <tr><th>↑</th><td>Undo</td></tr>
     <tr><th>0 to 5</th><td>Score this box and move to the next one</td></tr>
-    <tr><th>Tab, arrows, Enter</th><td>Move between boxes. Enter goes to the next voter</td></tr>
+    <tr><th>Tab, arrows, Enter</th><td>In the scores, move between boxes. Enter goes to the next voter, and Esc gets you out</td></tr>
     <tr><th>Delete</th><td>Clear a score. A row with no scores isn’t counted</td></tr>
     <tr><th>Paste</th><td>Fill in rows copied from Google Sheets or Excel</td></tr>
     <tr><th>B, or a voter’s name</th><td>Show that voter’s ballot and mark it in the bars</td></tr>
-    <tr><th>Cmd or Ctrl and Z</th><td>Undo</td></tr>
+    <tr><th>Cmd or Ctrl and Z</th><td>Undo, also in the scores. With Shift, bring it back</td></tr>
   </table>
   </div>
 </dialog>

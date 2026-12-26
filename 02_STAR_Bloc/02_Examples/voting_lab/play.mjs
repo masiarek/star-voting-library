@@ -23,7 +23,7 @@ const fresh = () => {
 function open(name, seats) {
   key = Object.hasOwn(lessons,name) ? name : 'first';
   item = lessons[key];
-  if (!tables.has(key)) tables.set(key,{names:item.names,...fresh(),past:[]});
+  if (!tables.has(key)) tables.set(key,{names:item.names,...fresh(),past:[],undone:[]});
   state = tables.get(key);
   el('seats').replaceChildren(...item.names.slice(2).map((_,i) => new Option(i+2,i+2)));
   if (Number.isInteger(seats) && seats >= 2 && seats < item.names.length) state.seats = seats;
@@ -37,16 +37,30 @@ const saved = () => structuredClone({ballots:state.ballots,voters:state.voters,s
 function commit(change, removed) {
   state.past.push(saved());
   if (state.past.length > 200) state.past.shift();
+  state.undone = [];
   message = null;
   change(state);
   if (removed !== undefined && picked !== null) picked = picked === removed ? null : picked-(picked > removed);
   render();
 }
-function undo() {
-  if (!state.past.length) return;
-  Object.assign(state,state.past.pop());
-  picked = message = null;
+// Undo and redo take a state from one list and leave the present one in the other.
+function step(from, to, text) {
+  if (!from.length) return false;
+  to.push(saved());
+  Object.assign(state,from.pop());
+  picked = null;
+  message = text ? {text} : null;
   render();
+  return true;
+}
+const undo = () => step(state.past,state.undone,'Undone. The down arrow brings it back.');
+const redo = () => step(state.undone,state.past);
+// With nothing to bring back, the down arrow adds the yellow box's next ballot.
+function forward() {
+  const add = document.querySelector('#try.adds:enabled');
+  if (redo()) return true;
+  add?.click();
+  return !!add;
 }
 function tell(text, bad = false) {
   message = {text,bad};
@@ -139,7 +153,7 @@ function lesson(ballots) {
   const stack = (part,make) => h('div',{class:'stack'},make({},story[part]),stories.map(other => make({class:'spare','aria-hidden':'true'},other[part])));
   const {add,more} = item, full = state.ballots.length >= maxBallots, target = state.seats === item.seats ? item.try : item.seats;
   const seats = n => h('button',{id:'try',onclick:() => commit(now => { now.seats = n; })},'Try '+n+' winners');
-  const action = add ? h('button',{id:'try',disabled:full,onclick:() => { commit(now => { now.voters.push(nextVoter(now.voters,item.names)); now.ballots.push([...add]); }); grid.end(); }},'＋ Add '+add.join(' · '))
+  const action = add ? h('button',{id:'try',class:'adds',title:'Add this ballot (down arrow key)','aria-keyshortcuts':'ArrowDown',disabled:full,onclick:() => { commit(now => { now.voters.push(nextVoter(now.voters,item.names)); now.ballots.push([...add]); }); grid.end(); }},'＋ Add '+add.join(' · '))
     : item.try ? seats(target) : null;
   return h('div',{class:'lesson'},h('div',{class:'line'},stack(0,(props,text) => h('h3',props,text)),action),
     stack(1,(props,text) => h('p',props,text,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
@@ -207,16 +221,21 @@ el('copy').onclick = async () => {
 };
 addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
-  if ((event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); undo(); }
+  if (state && (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); (event.shiftKey ? redo : undo)(); }
   if (event.key === 'Escape') {
     if (picked !== null) { picked = null; render(); }
     else if (document.activeElement.matches('.cell')) document.activeElement.blur();
   }
   // The grid has already used the arrows that move between score boxes.
-  const by = {ArrowLeft:-1,ArrowRight:1}[event.key];
-  if (!by || !state || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.target.closest('input,select:not(#scenario)')) return;
-  event.preventDefault();
-  if (!event.repeat) move(by);
+  if (!state || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const by = {ArrowLeft:-1,ArrowRight:1}[event.key], back = {ArrowUp:undo,ArrowDown:forward}[event.key], {target} = event, text = el('text');
+  if (by && !target.closest('input,select:not(#scenario)')) {
+    event.preventDefault();
+    if (!event.repeat) move(by);
+  }
+  // Up and down keep scrolling the text report after a click in it, and the page in a window too small for the whole Lab.
+  const long = box => box.scrollHeight > box.clientHeight+1, scrolls = long(document.documentElement) || target === text && long(text);
+  if (back && !event.repeat && !scrolls && !target.closest('input,select,#more') && back()) event.preventDefault();
 });
 addEventListener('paste',event => {
   if (document.querySelector('dialog[open]')) return;
