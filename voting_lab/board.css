@@ -127,6 +127,8 @@ dialog ol{padding-left:1.4rem}
 dialog li{margin:.3rem 0}
 dialog th,dialog td{padding:.3rem .8rem .3rem 0;text-align:left;border-bottom:1px solid #e1e8e7;font-weight:500}
 dialog th{color:#132f39;font-weight:700;white-space:nowrap}
+dialog .part{padding-top:.8rem;color:#176452;font-size:1.15rem}
+dialog tr:first-child .part{padding-top:0}
 @media (max-width:1100px),(max-height:560px){
  html{font-size:15px}
  body{height:auto}

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
 <meta name="description" content="Type the scores, choose how many winners, and follow the count for every seat on one screen.">
-<link rel="stylesheet" href="../../../voting_lab/board.css?v=3">
+<link rel="stylesheet" href="../../../voting_lab/board.css?v=4">
 <link rel="stylesheet" href="play.css?v=2">
 <script src="../../../voting_lab/fresh.js?v=1"></script>
-<script type="module" src="play.mjs?v=9"></script>
+<script type="module" src="play.mjs?v=10"></script>
 </head>
 <body>
 <header>
@@ -36,7 +36,7 @@
     <select id="seats" autocomplete="off"></select>
   </div>
   <nav>
-    <button id="help">How to play</button>
+    <button id="help" title="The rules and all the keys (? key)">How to play</button>
     <details id="more">
       <summary>More</summary>
       <div class="menu">
@@ -72,18 +72,18 @@
     <div class="line">
       <h2 id="ballots-title">Ballots <span id="count"></span></h2>
       <div class="line">
-        <button id="add-random" title="Pick random scores that avoid a tie if they can. Some ballots show Equal Support.">Add random ballot</button>
+        <button id="add-random" title="Pick random scores that avoid a tie if they can. Some ballots show Equal Support. (R key)">Add random ballot</button>
         <button id="undo" title="Undo (up arrow key, or Cmd or Ctrl and Z)" aria-keyshortcuts="ArrowUp Meta+Z Control+Z">↶ Undo</button>
       </div>
     </div>
-    <div class="line under"><p id="note" role="status"></p><button id="copy" class="small">Copy scores</button></div>
+    <div class="line under"><p id="note" role="status"></p><button id="copy" class="small" title="Copy the table for a spreadsheet (C key)">Copy scores</button></div>
     <div id="grid" class="scroll"></div>
     <div id="side"></div>
   </section>
   <section id="report" aria-labelledby="result">
     <div class="line">
       <h2 id="result" aria-live="polite" aria-atomic="true">Loading…</h2>
-      <span class="files"><a id="full" target="_blank" rel="noopener" title="Every number as a YAML file, with the ballots, all pairs and the ties for every seat">Full report ↗</a></span>
+      <span class="files"><a id="full" target="_blank" rel="noopener" title="Every number as a YAML file, with the ballots, all pairs and the ties for every seat (F key)">Full report ↗</a></span>
     </div>
     <p id="why"></p>
     <pre id="text" tabindex="0" aria-label="Text report"></pre>
@@ -109,15 +109,22 @@
     <p>Your scores stay in this open page. A reload clears them. To keep them, use <strong>Copy scores</strong>, or open the <strong>Full report</strong> and download it.</p>
   </div>
   <table>
+    <tr><th colspan="2" class="part">Anywhere</th></tr>
     <tr><th>← and →</th><td>Previous or next scenario</td></tr>
     <tr><th>↓</th><td>Add the yellow box’s next ballot, or bring back what you undid</td></tr>
     <tr><th>↑</th><td>Undo</td></tr>
+    <tr><th>N</th><td>Go to the next blank ballot</td></tr>
+    <tr><th>R</th><td>Add a random ballot</td></tr>
+    <tr><th>C</th><td>Copy the scores</td></tr>
+    <tr><th>F</th><td>Open the Full report</td></tr>
+    <tr><th>?</th><td>Open this help. Esc closes it</td></tr>
+    <tr><th colspan="2" class="part">In the scores</th></tr>
     <tr><th>0 to 5</th><td>Score this box and move to the next one</td></tr>
-    <tr><th>Tab, arrows, Enter</th><td>In the scores, move between boxes. Enter goes to the next voter, and Esc gets you out</td></tr>
+    <tr><th>Tab, arrows, Enter</th><td>Move between boxes. Enter goes to the next voter, and Esc gets you out</td></tr>
     <tr><th>Delete</th><td>Clear a score. A row with no scores isn’t counted</td></tr>
-    <tr><th>Paste</th><td>Fill in rows copied from Google Sheets or Excel</td></tr>
     <tr><th>B, or a voter’s name</th><td>Show that voter’s ballot and mark it in the bars</td></tr>
-    <tr><th>Cmd or Ctrl and Z</th><td>Undo, also in the scores. With Shift, bring it back</td></tr>
+    <tr><th>Paste</th><td>Fill in rows copied from Google Sheets or Excel</td></tr>
+    <tr><th>Cmd or Ctrl and Z</th><td>Undo. With Shift, bring it back</td></tr>
   </table>
   </div>
 </dialog>

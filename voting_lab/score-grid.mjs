@@ -72,6 +72,13 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
     line?.scrollIntoView({block:'nearest'});
   }
 
+  // The next row without a score. After the last one, start again at the top.
+  function nextBlank() {
+    const blank = rowsNow().rows.map((row,r) => row.every(score => score === null) ? r : -1).filter(r => r >= 0);
+    const inGrid = body.contains(document.activeElement), next = (inGrid && blank.find(r => r > at.row)) || blank[0];
+    if (next !== undefined) focus(next,0);
+  }
+
   // The empty last row turns into a voter with its first score, and back again.
   function setScore(row, col, score) {
     if ((state.ballots[row]?.[col] ?? null) === score) return;
@@ -148,8 +155,8 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
     else if (key === 'Backspace') step(-1);
     else if (key.toLowerCase() === 'b') onPick(at.row);
     else if (/^[6-9]$/.test(key)) tell('Scores go from 0 to 5.',true);
-    else if (key.length !== 1) return;
+    else if (key.length !== 1 || /[ncrf?]/i.test(key)) return; // The page's own shortcuts.
     event.preventDefault();
   });
-  return {draw, paste, setScore, end:() => { box.scrollTop = box.scrollHeight; }};
+  return {draw, paste, setScore, nextBlank, end:() => { box.scrollTop = box.scrollHeight; }};
 }
