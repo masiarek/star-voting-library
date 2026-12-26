@@ -4,7 +4,7 @@
 
 **One line:** the Library's own case file, plus a version number and four small fields, is enough for the Library, the STAR Voting Lab and [BetterVoting](../BV/README.md) to swap elections without losing the setup, the blanks or the notes.
 
-> **Status: a proposal.** No tool writes this format yet. The public discussion is [bettervoting#1896](https://github.com/Equal-Vote/bettervoting/issues/1896).
+> **Status: a proposal.** No tool writes this format yet. The public discussion is [bettervoting#1896](https://github.com/Equal-Vote/bettervoting/issues/1896), which builds on [bettervoting#778](https://github.com/Equal-Vote/bettervoting/issues/778).
 
 ## What it looks like
 
@@ -39,6 +39,17 @@ Three complete files, and the Library's engine already counts all three:
 - [a race with two seats](examples/bloc_star_two_ice_creams.yaml), counted with [Bloc STAR](../../../02_STAR_Bloc/README.md)
 - [a ranked race](examples/ranked_robin_three_flavors.yaml) that only the draw order can settle
 
+## Answers to the questions in #1896
+
+| Question | Answer |
+|---|---|
+| Blank or zero? | `0` is a score. `-` is a blank. `~` means the voter skipped the race on purpose. |
+| Comments? | A `notes` field and the note on a ballot row [survive a load and save](#comments-or-a-notes-field). Other comments may be lost. |
+| Privacy? | Anonymous ballots only: no names, emails or voter IDs. |
+| Imports? | Into a draft or test election only. |
+| Several races? | One file per race. |
+| Versions? | `format_version: 1`. A tool stops at a version it does not know. |
+
 ## What each tool keeps today
 
 | | Library case file | Library [JSON contract](../input_schema.md) | BetterVoting JSON download | BetterVoting CSV download | Lab, **Copy scores** |
@@ -70,17 +81,19 @@ The misread is real: the engine takes a ranked row holding only `-` as a vote fo
 | `lot_numbers` | the [draw order](../tiebreak_ladders.md); the first name wins a tie | |
 | `eligible_voters`, `quorum` | for a race that needs a [minimum turnout](../../topics/quorum.md) | |
 | `ballots` | the grid below | |
-| `expected_winners` | the known winners, so a reader can check its own count | |
+| `expected_winners`, `expected_outcome` | the known winners, or that nobody won, so a reader can check its own count | |
 | `notes` | anything worth keeping about the election | **new** |
 
 A reader needs `voting_method`, `num_winners` and `ballots`. A tool that exports a file also writes `format_version` and `candidates`.
+
+The format in [bettervoting#778](https://github.com/Equal-Vote/bettervoting/issues/778) dropped `candidates`, so the names could not drift away from the columns. It is back because a ranked grid has no row of names, and because long names need short codes. If the list and the first row of the grid disagree, a tool must stop.
 
 ### Ballot rows
 
 | Row | Means |
 |---|---|
 | `5,0,-` | 5, then a real 0, then a blank |
-| `12:5,3,0` | twelve ballots like this |
+| `12 × 5,3,0` | twelve ballots like this. A count is always 6 or more, so nobody takes it for a score |
 | `Mint>Chocolate=Vanilla` | Mint first, the other two equal second |
 | `Mint>>Vanilla` | Mint first, second place skipped, Vanilla third |
 | `-` in a ranked race | a blank ballot |
@@ -107,7 +120,7 @@ A choice can also have a `note` and a `url`.
 5. **Something the tool cannot keep:** say what was left out in `notes`.
 6. **Put quotes around names and titles.** Without them, some YAML readers turn a choice called `No` into "false".
 7. **One race per file.**
-8. **Never export a real voter's name.** The names in our examples are invented.
+8. **Never export a real voter's name, email or ID.** The names in our examples are invented.
 
 ## Comments or a `notes` field?
 
@@ -149,7 +162,7 @@ The JSON contract stays as the strict form for programs. It is made from the cas
 **Teach the Library to read version 1.** It needs no other project and fixes a real misreading:
 
 - read `candidates`, with or without codes
-- read `-` as a blank ranked ballot
+- read `-` alone on a ranked row as a blank ballot, and `~` as a skipped race
 - stop on `format_version: 2`
 - pass the description and the notes on to the JSON contract
 

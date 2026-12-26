@@ -12,7 +12,7 @@ The format itself is in [One election file for every voting tool](README.md).
 |---|---|
 | Title, method, seats | the same |
 | Choices | the same names in the same order |
-| Ballots | the same ballots, each the same number of times. The order may change, and `2:5,0` equals two rows of `5,0` |
+| Ballots | the same ballots, each the same number of times. The order may change, and `12 × 5,0` equals twelve rows of `5,0` |
 | Blanks | a blank stays a blank and a 0 stays a 0 |
 | Draw order | the same, or the file says in `notes` that the tool made its own |
 | Notes and unknown fields | the same text |
