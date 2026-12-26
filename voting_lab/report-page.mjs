@@ -1,5 +1,5 @@
 // The page with a Full report. read turns the link into ballots, and write turns them into YAML.
-import {parts} from './yaml.mjs?v=2';
+import {parts} from './yaml.mjs?v=3';
 
 const el = id => document.getElementById(id);
 export function reportPage({lab, file, read, write}) {

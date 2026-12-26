@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full report · Ranked Robin Lab</title>
+<meta name="description" content="The Lab’s rankings, every matchup and the winner, as a YAML file.">
+<link rel="stylesheet" href="../../../voting_lab/yaml.css?v=1">
+<script src="../../../voting_lab/fresh.js?v=1"></script>
+<script type="module">
+import {fits, yamlReport} from './full-report.mjs?v=1';
+import {readReport} from '../../../voting_lab/report-link.mjs?v=1';
+import {reportPage} from '../../../voting_lab/report-page.mjs?v=2';
+reportPage({lab:'Ranked Robin Lab',file:'ranked-robin',read:hash => readReport(hash,fits),write:yamlReport});
+</script>
+</head>
+<body>
+<header>
+  <a href="play.html">Ranked Robin Lab</a>
+  <h1>Full report</h1>
+  <p id="note" role="status"></p>
+  <button id="copy">Copy</button>
+  <a id="save" class="button">Download .yaml</a>
+</header>
+<p id="empty" hidden>This link has no ballots to show. <a href="play.html">Open the Lab</a> to count some.</p>
+<pre id="text" tabindex="0" aria-label="Full report as YAML"></pre>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>

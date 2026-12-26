@@ -1,0 +1,48 @@
+import {lessons, menu} from './lessons.mjs?v=1';
+import {lessons as earlier} from './scenarios.mjs?v=3';
+import {count, preference} from './count.mjs?v=3';
+import {duel, half, headline, reportText, story, words} from './report.mjs?v=1';
+import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=1';
+import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=2';
+
+// The ballots show one matchup at a time. A click on a matchup, or the M key, shows another.
+let shown = 0;
+const show = n => { shown = n; lab.render(); };
+const next = () => show((shown+1)%lab.view().report.pairs.length);
+const compare = new URLSearchParams(location.search).get('compare') === 'irv';
+
+function matchup({item:{names},report,ballots,row,color}, i) {
+  const {a,b,x,y,equal} = duel(report.pairs[i]), vote = row && preference(row,a,b);
+  const side = (choice,votes,style) => {
+    const fill = h('b',{class:color(names[choice])+' '+style}), mine = h('i');
+    fill.style.width = 100*votes/ballots.length+'%';
+    if (vote === choice) { mine.style.width = 100/votes+'%'; fill.append(mine); }
+    return fill;
+  };
+  return h('button',{class:'duel','aria-pressed':String(i === shown),title:'Show these votes in the ballots',onclick:() => show(i)},
+    h('span',{class:'names'},h('strong',{class:color(names[a])},names[a]+' '+x),equal > 0 && h('span',{},equal+' equal'),h('strong',{class:color(names[b])},y+' '+names[b])),
+    h('span',{class:'track','aria-hidden':'true'},side(a,x,'left'),side(b,y,'right')));
+}
+
+const lab = startLab({
+  method:'robin', lessons, menu, old:{empty:'blank'}, earlier:Object.keys(earlier),
+  kind:({names}) => ranks(names.length), count, headline, story, reportText, words,
+  foot:{title:'Wins',values:({scores = []}) => scores.map(half)},
+  start:'Type a rank to start. 1 is best.',
+  opened:({pair = 0}) => { shown = pair; },
+  columns:({item:{names},report:{pairs},ballots}) => {
+    const {a,b,left,right} = pairs[shown];
+    return [{title:names[a]+' or '+names[b]+'?',votes:ballots.map(row => names[preference(row,a,b)] ?? 'Equal'),total:left+'–'+right}];
+  },
+  keys:{m:{say:'Show the next matchup in the ballots',run:() => { if (lab.view().ballots.length) next(); }}},
+  bars:view => {
+    const {item:{names},report:{ranked,scores,winner},color} = view, most = names.length-1;
+    return {key:'votes',totals:[h('h2',{},'Matchup wins'),...ranked.map(i => bar({name:names[i],color:color(names[i]),size:scores[i]/most,badge:i === winner && 'Wins',caption:half(scores[i])+' of '+most}))],
+      runoffs:[h('h2',{},'Matchups'),h('p',{class:'tip'},'Click one to see its votes in the ballots.'),...view.report.pairs.map((_,i) => matchup(view,i))]};
+  }
+});
+// Links from the RCV-IRV pages open the report at that count.
+if (compare) {
+  const title = [...el('text').querySelectorAll('b')].find(({textContent}) => textContent.startsWith('[RCV-IRV'));
+  if (title) el('text').scrollTop = title.offsetTop-el('text').offsetTop;
+}

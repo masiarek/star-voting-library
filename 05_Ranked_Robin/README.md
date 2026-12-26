@@ -2,7 +2,7 @@
 
 *Rank the candidates. Compare every pair head-to-head. Each win counts as one and each draw counts as half for both sides. The highest score wins.*
 
-[**Try the Ranked Robin Lab**](02_Examples/voting_lab/play.html). Change a ranking and follow one matchup down the ballot table. The Council exercises let you count the same rankings by [instant runoff](../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md) and see when the two methods agree.
+[**Try the Ranked Robin Lab**](02_Examples/voting_lab/play.html). Five friends rank ice cream, and every pair of flavors meets. Click a matchup to see its votes in the ballots. The [Council scenario](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=nine) counts the same rankings by [instant runoff](../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md) too, and two more ballots change only that winner.
 
 <img src="img/ranked_robin_ballot_example.png" width="460" alt="A Ranked Robin ballot: five candidates — Andre, Blake, Carmen, David, Erin — each with columns 1st through 5th. Instructions at top: rank candidates in order of preference, equal ranks are allowed, candidates left blank are ranked last. This voter marks Andre 1st, Carmen and David both 2nd (an equal rank), Blake 3rd and Erin 4th. Footer: candidates are compared head-to-head in round robin matchups, and the candidate preferred over all others wins.">
 

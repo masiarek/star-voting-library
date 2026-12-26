@@ -1,5 +1,5 @@
 // One Approval count as a headline, a text report and bars.
-import {lines, list, plural} from '../../../voting_lab/words.mjs?v=1';
+import {lines, list, plural} from '../../../voting_lab/words.mjs?v=2';
 
 const marks = n => plural(n,'check mark'), top = ({totals,ranked}) => ranked.filter(i => totals[i] === totals[ranked[0]]);
 

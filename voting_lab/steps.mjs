@@ -1,11 +1,13 @@
 // The yellow box tells one story for the starting ballots and one for each step after them.
-// A step adds a ballot or changes some boxes: {add:[…]} or {change:[[row,column,value],…]}, with a title and a text.
+// A step adds ballots or changes some boxes: {add:[[…],…]} or {change:[[row,column,value],…]}, with a title and a text.
+// A single ballot doesn't need the outer list.
+export const added = (add = []) => (Array.isArray(add[0]) ? add : add.length ? [add] : []).map(row => [...row]);
 export function tables({rows,steps = []}) {
   const all = [rows.map(row => [...row])];
   for (const {add,change = []} of steps) {
     const next = all.at(-1).map(row => [...row]);
     for (const [r,c,value] of change) next[r][c] = value;
-    if (add) next.push([...add]);
+    next.push(...added(add));
     all.push(next);
   }
   return all;

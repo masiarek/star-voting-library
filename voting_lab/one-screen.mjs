@@ -2,11 +2,11 @@
 // Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
-import {bar, el, h, paper, plural, popup} from './board.mjs?v=2';
+import {bar, el, h, paper, plural, popup} from './board.mjs?v=3';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=2';
 import {clearBallot} from './ballot-kinds.mjs?v=1';
 import {maxBallots, scoreGrid} from './score-grid.mjs?v=3';
-import {stepOf, stories, tables} from './steps.mjs?v=1';
+import {added, stepOf, stories} from './steps.mjs?v=2';
 import {reportLink} from './report-link.mjs?v=1';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
@@ -49,6 +49,8 @@ export function startLab(lab) {
   // Edits stay with their scenario while the page is open.
   const saves = new Map();
   let key, item, kind, state, report, view, picked = null, message = null;
+  // A result such as 3–2 stays on one line.
+  const whole = text => text.replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2');
   const cells = rows => rows.map(row => row.map(kind.cell));
   const fresh = () => {
     const voters = [];
@@ -129,7 +131,7 @@ export function startLab(lab) {
     el('copy').disabled = !ballots.length;
     showNote();
     el('result').textContent = ballots.length ? lab.headline(report,item) : 'No ballots yet';
-    el('why').replaceChildren(...(ballots.length ? lab.story(report,item) : [lab.start]).map(line => h('span',{},line)));
+    el('why').replaceChildren(...(ballots.length ? lab.story(report,item) : [lab.start]).map(line => h('span',{},whole(line))));
     el('text').replaceChildren(...lab.reportText(view).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
     el('full').hidden = !ballots.length;
     el('full').href = reportLink({title,names,lot:item.lot,max:item.max,cells:at.map(row => state.ballots[row]),voters:view.voters,bv:original && item.bv});
@@ -166,10 +168,10 @@ export function startLab(lab) {
   }
   // Every step has its own story. The box is as tall as its longest one, so the button stays in place.
   function lesson(ballots) {
-    const all = stories(item), n = item.rows.length ? stepOf(item,ballots) : 0, story = all[n] ?? ['You changed the ballots',changed(ballots)];
+    const all = stories(item), n = item.rows.length ? stepOf(item,ballots) : 0, story = (all[n] ?? ['You changed the ballots',changed(ballots)]).map(whole);
     const {steps = [],more} = item, now = steps[n];
     const stack = (part,make) => h('div',{class:'stack'},make({},story[part]),all.map(other => make({class:'spare','aria-hidden':'true'},other[part])));
-    const newcomer = s => { const voters = [...fresh().voters]; for (const {add} of steps.slice(0,s)) if (add) voters.push(nextVoter(voters,item.names)); return nextVoter(voters,item.names); };
+    const newcomer = s => { const voters = [...fresh().voters]; for (const {add} of steps.slice(0,s)) for (const _ of added(add)) voters.push(nextVoter(voters,item.names)); return nextVoter(voters,item.names); };
     const label = (one,s) => one.label ?? '＋ Add '+newcomer(s)+' · '+kind.tell(one.add,item.names);
     const labels = [...steps.map(label),'Next scenario →'], text = labels[n < 0 ? 0 : n];
     const inside = h('span',{class:'stack'},h('span',{},text),labels.map(other => h('span',{class:'spare','aria-hidden':'true'},other)));
@@ -177,12 +179,12 @@ export function startLab(lab) {
       commit(state => {
         const {at} = castBallots(state);
         for (const [r,c,value] of now.change ?? []) state.ballots[at[r]][c] = kind.cell(value);
-        if (now.add) { state.voters.push(nextVoter(state.voters,item.names)); state.ballots.push(now.add.map(kind.cell)); }
+        for (const row of added(now.add)) { state.voters.push(nextVoter(state.voters,item.names)); state.ballots.push(row.map(kind.cell)); }
       });
       if (now.add) grid.end();
     };
     const button = !steps.length || n < 0 ? null
-      : now ? h('button',{id:'try',class:'adds',title:'Take this step (down arrow key)','aria-label':text,'aria-keyshortcuts':'ArrowDown',disabled:!!now.add && state.ballots.length >= maxBallots,onclick:take},inside)
+      : now ? h('button',{id:'try',class:'adds',title:'Take this step (down arrow key)','aria-label':text,'aria-keyshortcuts':'ArrowDown',disabled:state.ballots.length+added(now.add).length > maxBallots,onclick:take},inside)
       : h('button',{id:'try',title:'Next scenario (right arrow key)','aria-label':'Next scenario',onclick:() => move(1)},inside);
     return h('div',{class:'lesson'},h('div',{class:'line'},stack(0,(props,text) => h('h3',props,text)),button),
       stack(1,(props,text) => h('p',props,text,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));

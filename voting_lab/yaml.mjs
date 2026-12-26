@@ -106,11 +106,11 @@ export function most(choices, values, seats = 1) {
   if (sure.length+tied.length === seats) return list(order.slice(0,seats).map(i => choices[i]));
   return (sure.length ? list(sure.map(i => choices[i]))+', then a' : 'a')+' tie between '+list(tied.map(i => choices[i]));
 }
-export const sameBallots = (depth, cells) => {
+export const sameBallots = (depth, cells, what = 'scores') => {
   const groups = new Map();
   for (const row of cells) { const key = row.map(score => score ?? '-').join(','); groups.set(key,(groups.get(key) ?? 0)+1); }
   const repeated = [...groups].filter(([,n]) => n > 1).sort((a,b) => b[1]-a[1]);
-  return repeated.length ? [indent(depth)+'same_scores:   # ballots with exactly the same scores',...repeated.map(([row,n]) => indent(depth+1)+'- {ballots: '+n+', scores: "'+row+'"}')].join('\n') : null;
+  return repeated.length ? [indent(depth)+'same_'+what+':   # ballots with exactly the same '+what,...repeated.map(([row,n]) => indent(depth+1)+'- {ballots: '+n+', '+what+': "'+row+'"}')].join('\n') : null;
 };
 
 // Sections and notes get their own color. Everything else is plain text.

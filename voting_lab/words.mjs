@@ -11,5 +11,5 @@ export function lines(rows) {
     const wide = Math.max(...shown.map(cell => cell.length));
     return shown.map(cell => c ? cell.padEnd(wide) : cell.padStart(wide));
   });
-  return rows.map((_,r) => ('  '+columns.map(cells => cells[r]).join('  —  ')).trimEnd());
+  return rows.map((_,r) => ('  '+columns.map(cells => cells[r]).join('  —  ')).replace(/[ —]+$/,''));
 }

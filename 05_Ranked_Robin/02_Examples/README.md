@@ -2,7 +2,16 @@
 
 **This folder holds the starting cases — the intro election, taught on the [Ranked Robin front door](../README.md), and the tiny ballot-reading case behind [a blank is ranked last](../01_Learn/rr_blank_means_last.md).** In the intro election the consensus candidate that **plurality** overlooks wins the round-robin outright, because RR compares every pair head-to-head instead of counting only first choices. Its walkthrough lives on the front door (ballots, every matchup, the Copeland record, and the honest RCV-IRV footnote); here are the runnable files and their full reports.
 
-[Open the Ranked Robin Lab](voting_lab/play.html) to edit practice rankings and see which ballots count in each matchup. Start with Fruit. Give Banana and Orange equal ranks on one ballot, then compare each with Apple.
+**[Start the Ranked Robin Lab](voting_lab/play.html)**. 1 is best, equal ranks are fine, and a blank ranks last.
+
+1. [Five friends](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=friends) rank ice cream, and Vanilla wins every matchup. Add a Chocolate fan to see what a draw is worth.
+2. [Chocolate](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=chocolate) has two chocolates against Vanilla. They don't split the vote. Then see what happens when the Dark fans leave Milk blank.
+3. [Council](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=nine) adds two ballots. The RCV-IRV winner changes, the Ranked Robin winner doesn't.
+4. [Cycle](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=schulze) has 100 ballots where every choice beats another one. Ranked Robin and Schulze pick different winners.
+5. [Circle](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=circle) and [Trees](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=trees) show how ties are broken.
+6. The [blank grid](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html?scenario=blank) is for your own group. Type or paste the ranks.
+
+The yellow box takes you through each example. Press the down arrow for its next step, the up arrow to undo, and M for the next matchup. **Full report** has every number as a YAML file.
 
 | Case (page) | What it shows | src |
 |---|---|:--:|

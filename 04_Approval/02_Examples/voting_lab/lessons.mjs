@@ -1,7 +1,7 @@
 // The scenarios of the one-screen Lab, in teaching order. The ballots come from the linked Library cases, and
 // test_approval_lab.py counts every step again. scenarios.mjs has the earlier Lab's words for the same ballots.
 import {lessons as earlier} from './scenarios.mjs?v=1';
-import {pageOf} from '../../../voting_lab/steps.mjs?v=1';
+import {pageOf} from '../../../voting_lab/steps.mjs?v=2';
 
 // Pets, Strict and Favorites left the menu. Links to them still open.
 export const menu = {

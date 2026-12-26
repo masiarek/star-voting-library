@@ -35,7 +35,7 @@ Each lab opens with its own invented ballots. Changing methods can change what v
 - [Single-winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks) · Give stars to each snack. See how a one-star difference can decide a full runoff vote.
 - [Bloc STAR](https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html) · Fill two seats. After the first winner leaves, see who reaches the next runoff.
 - [Approval Voting](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html) · Check every choice you approve. Each check adds one vote.
-- [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html) · Rank the choices and follow one pair at a time. Try giving two choices the same rank.
+- [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/02_Examples/voting_lab/play.html) · Rank the choices, with 1 for the best, and see who wins each matchup.
 - [Range or Score Voting](https://masiarek.github.io/star-voting-library/06_Other/Range/voting_lab/play.html) · Rate each choice. The highest total wins in a single round.
 - [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html) · Pick one choice per ballot. See how the leader can win with less than half the votes.
 

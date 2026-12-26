@@ -2,7 +2,7 @@
 import {scores as scale} from './ballot-kinds.mjs?v=1';
 
 export const el = id => document.getElementById(id);
-export {plural, share} from './words.mjs?v=1';
+export {plural, share} from './words.mjs?v=2';
 
 export function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);

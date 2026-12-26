@@ -1,0 +1,15 @@
+/* A column for one matchup in the ballots, and the matchups beside the report. */
+#board{grid-template-columns:minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,.85fr)}
+#grid .about{max-width:8.5rem}
+.duel{display:block;width:100%;margin-top:.45rem;padding:.35rem .5rem .5rem;border:2px solid transparent;border-radius:.5rem;background:none;font-weight:400;white-space:normal}
+.duel:hover{background:#eff9f9;border-color:#aebfc1}
+.duel[aria-pressed=true]{background:#e9f5f2;border-color:#096c61}
+.duel .names{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;font-variant-numeric:tabular-nums}
+.duel .names strong{color:currentColor}
+.duel .names span{font-size:.88rem;color:#50616b}
+.duel .track{display:block;border-radius:.25rem}
+.duel .track b{position:absolute;top:0}
+.duel .left{left:0;border-radius:.25rem 0 0 .25rem}
+.duel .right{right:0;border-radius:0 .25rem .25rem 0}
+.duel .right i{left:0;right:auto}
+.duel .track i{border-radius:0}

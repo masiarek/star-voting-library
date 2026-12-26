@@ -1,7 +1,7 @@
 // The Full report. One Approval count as a YAML file, with every number the Lab has.
 import {count} from './count.mjs?v=2';
-import {headline, perBallot, story} from './report.mjs?v=1';
-import {election, headToHead, names as list, numbers, percent, sameBallots, say, steps, table} from '../../../voting_lab/yaml.mjs?v=2';
+import {headline, perBallot, story} from './report.mjs?v=2';
+import {election, headToHead, names as list, numbers, percent, sameBallots, say, steps, table} from '../../../voting_lab/yaml.mjs?v=3';
 
 export const fits = cells => cells.includes(1) && cells.every(value => value === null || value === 0 || value === 1);
 
@@ -19,7 +19,7 @@ export function yamlReport({title,names,lot,cells,voters,bv}) {
     [say(1,'winner',winner),say(1,'decided_by',first.length > 1 ? lot ? 'lot' : 'column order, because there is no draw order' : 'check marks')].join('\n'),
     ['  check_marks_per_ballot:   # check marks, and how many ballots have that many',...perBallot(rows).map(([boxes,ballots]) => '    '+boxes+': '+ballots)].join('\n'),
     ['  checked_together:   # voters who checked both',...names.map((name,i) => numbers(2,JSON.stringify(name),names.map((other,j) => [other,i === j ? null : rows.filter(row => row[i] && row[j]).length]).filter(([,both]) => both !== null)))].join('\n'),
-    sameBallots(1,rows),
+    sameBallots(1,rows,'marks'),
     headToHead(1,names,rows),
     ['  checks:   # this page counts again and compares',
       '    check_marks: '+(totals.every((total,i) => total === who(i).length) && marks === rows.flat().filter(Boolean).length ? 'same' : 'DIFFERENT')].join('\n')

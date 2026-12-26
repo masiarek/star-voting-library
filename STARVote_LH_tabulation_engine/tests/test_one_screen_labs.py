@@ -15,6 +15,7 @@ import starvote_larry_hastings as lh
 ROOT = Path(__file__).resolve().parents[2]
 LABS = {
     "approval": ROOT / "04_Approval/02_Examples/voting_lab",
+    "robin": ROOT / "05_Ranked_Robin/02_Examples/voting_lab",
 }
 pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="Lab checks need Node.js")
 
@@ -154,6 +155,10 @@ APPROVAL = {
 }
 
 
+def half(n):
+    return (str(int(n)) if n >= 1 or not n else "")+("½" if n % 1 else "")
+
+
 def check(lab, facts, engine, others):
     played = play(lab, list(others))
     assert set(facts) == set(played["told"])
@@ -163,7 +168,8 @@ def check(lab, facts, engine, others):
             won, totals = engine(step, scenario["item"])
             assert won == winner, (key, step["story"])
             for name, n in numbers.items():
-                assert totals[name] == n and re.search(rf"\b{n}\b", step["story"][1]), (key, name, n, totals, step["story"])
+                said = n if isinstance(n, str) else half(n)
+                assert totals[name] == n and re.search(rf"(?<![\d–]){said}(?![\d–½])", step["story"][1]), (key, name, n, totals, step["story"])
     for result in played["others"]:
         engine(result, result["item"])
     return played["told"]
@@ -182,6 +188,121 @@ def test_approval():
     # The steps of the panel are the nine ratings with a higher line each time.
     strict, favorites = (told[k]["item"]["rows"] for k in ("strict", "favorites"))
     assert [step["rows"] for step in told["broad"]["steps"]][1:] == [strict, favorites]
+
+
+def check_robin(result, item):
+    names, rows = item["names"], result["rows"]
+    n = len(names)
+    ballots = [{c: n+1-rank if rank else 0 for c, rank in zip(names, row)} for row in rows]
+    winner = lh.copeland_winner(names, ballots, item.get("lot"))
+    matrix = lh.calculate_preference_matrix(names, ballots)
+    beats = {(a, b): matrix[a][b][0]-matrix[a][b][1] for a in names for b in names if a != b}
+    record = {a: [sum(beats[a, b] > 0 for b in names if b != a), sum(beats[a, b] == 0 for b in names if b != a), sum(beats[a, b] < 0 for b in names if b != a)] for a in names}
+    score = {a: w+d/2 for a, (w, d, _) in record.items()}
+    first = [a for a in names if score[a] == max(score.values())]
+    assert result["said"][0].startswith(winner+" wins") and (result["said"][0] == winner+" wins") == (len(first) == 1)
+    assert result["tie"] == (len(first) > 1) == ("[Tiebreak]" in result["text"])
+    assert ("Condorcet winner" in result["text"]) == (record[winner][0] == n-1)
+    for a in names:
+        assert re.search(rf"{re.escape(a)}  —  +{half(score[a])}  —  ", result["text"])
+
+    case, grid, code = case_of(result, item)
+    assert case["voting_method"] == "RankedRobin" and [code[c] for c in case["expected_winners"]] == [winner]
+    back = {name: c for c, name in code.items()}
+    for line, row in zip(grid, rows, strict=True):
+        levels = [[c for c in level.split("=") if c] for level in line.split(">")]
+        assert [next((i for i, level in enumerate(levels, 1) if back[c] in level), 0) for c in names] == row
+
+    report = case["lab_report"]
+    assert report["winner"] == winner and (report["decided_by"] == "wins") == (len(first) == 1)
+    for a, line in report["standings"]["choices"].items():
+        assert [line[k] for k in ("wins", "draws", "losses")] == record[a] and line["score"] == score[a]
+        assert int(line["margin"]) == sum(v for (x, _), v in beats.items() if x == a)
+    pairs = report["matchups"]["pairs"]
+    assert len(pairs) == n*(n-1)//2
+    for pair in pairs:
+        (a, x), (b, y), (_, equal) = pair["votes"].items()
+        assert (x, y) == tuple(matrix[a][b][:2]) and x+y+equal == len(rows)
+        assert pair.get("winner") == (a if x > y else None) and [len(v) for v in pair["voters"].values()] == [x, y, equal]
+    assert report["matchups"]["beats_every_other"] == (winner if record[winner][0] == n-1 else "nobody")
+
+    irv = report["other_methods"]["RCV-IRV"]
+    if (left := rcv_irv(names, rows)) is None:
+        assert irv["winner"] == "not counted"
+    else:
+        assert irv["winner"] == left
+    # Schulze's strongest paths, with the votes of a won matchup as its strength.
+    path = {(a, b): matrix[a][b][0] if beats[a, b] > 0 else 0 for a, b in beats}
+    for via in names:
+        for a, b in path:
+            if via not in (a, b):
+                path[a, b] = max(path[a, b], min(path[a, via], path[via, b]))
+    best = [a for a in names if all(path[a, b] >= path[b, a] for b in names if b != a)]
+    schulze = report["other_methods"]["Schulze"]
+    assert schulze["tied" if len(best) > 1 else "winner"] == best
+    assert {(a, b): v for a, row in schulze["strongest_paths"].items() for b, v in row.items()} == path
+    return winner, {f"{a} {b}": f"{matrix[a][b][0]}–{matrix[b][a][0]}" for a, b in beats} | {a: v for a, v in score.items()}
+
+
+def rcv_irv(names, rows):
+    """The RCV-IRV winner, "not decided" for a tie, or None where a ballot has equal ranks."""
+    if any(len({r for r in row if r}) < sum(map(bool, row)) for row in rows):
+        return None
+    left = set(names)
+    while True:
+        firsts = [min((r, c) for c, r in zip(names, row) if r and c in left)[1] for row in rows if any(r and c in left for c, r in zip(names, row))]
+        votes = {c: firsts.count(c) for c in left}
+        top = max(votes, key=votes.get)
+        if votes[top]*2 > len(firsts):
+            return top
+        low = [c for c in left if votes[c] == min(votes.values())]
+        if len(low) > 1:
+            return "not decided"
+        left.remove(low[0])
+
+
+def ranked(rng, item):
+    n = len(item["names"])
+    row = rng.sample(range(1, n+1), n) if rng.random() < .5 else [rng.randrange(n+1) for _ in range(n)]
+    return row if any(row) else [1]*n
+
+
+ROBIN = {
+    "friends": [("Vanilla", {"Vanilla Chocolate": "3–2", "Vanilla Mint": "3–2"}),
+                ("Chocolate", {"Vanilla Chocolate": "3–3", "Chocolate Mint": "5–0", "Chocolate": 1.5, "Vanilla": 1}),
+                ("Chocolate", {"Chocolate Vanilla": "4–3", "Chocolate Mint": "6–0"})],
+    "chocolate": [("Milk", {"Milk Vanilla": "4–3", "Milk Dark": "5–2"}), ("Vanilla", {"Vanilla Milk": "5–2"})],
+    "nine": [("Beth", {"Beth Andy": "6–3", "Beth Carl": "5–4"}), ("Beth", {"Beth Andy": "6–5", "Beth Carl": "7–4"})],
+    "schulze": [("Adèle", {"Camille Adèle": "65–35", "Adèle Sophie": "75–25", "Sophie Camille": "60–40"}), ("Adèle", {"Adèle Camille": "60–40", "Adèle Sophie": "75–25"})],
+    "circle": [("Chocolate", {"Mint Chocolate": "2–1"}), ("Mint", {"Mint Chocolate": "3–1", "Mint Vanilla": "2–2", "Mint": 1.5, "Chocolate": 1, "Vanilla": .5})],
+    "trees": [("Alder", {"Alder Birch": "5–4"}), ("Birch", {"Birch Alder": "5–4"})],
+    "fruit": [("Banana", {"Banana Orange": "2–1", "Banana Apple": "2–1"}), ("Orange", {"Orange Banana": "1–1", "Orange": 1.5, "Banana": 1.5})],
+    "eleven": [("Beth", {"Beth Andy": "6–5", "Beth Carl": "7–4"})],
+    "colors": [("Green", {"Green Blue": "7–4"}), ("Green", {"Green Blue": "7–5"})],
+    "draws": [("Anika", {"Anika Beto": "3–3"})],
+    "cycle": [("Anika", {"Anika Beto": "4–2"}), ("Cleo", {})],
+    "pets": [("Cat", {"Cat Dog": "13–9", "Cat Fish": "15–7"}), ("Cat", {"Cat Dog": "13–9", "Cat Fish": "15–7"})],
+    "blank": [],
+}
+
+
+def test_robin():
+    told = check("robin", ROBIN, check_robin, made_up(ranked, 22))
+    # The friends are the voters of the STAR Lab's first ice cream story, with stars turned into ranks.
+    case = yaml.safe_load((ROOT / "01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream.yaml").read_text(encoding="utf8"))
+    header, *rows = case["ballots"].splitlines()
+    stars = [list(map(int, r.split(","))) for r in rows]
+    friends = told["friends"]["item"]
+    assert header.split(",") == friends["names"] and [[1+sum(x > v for x in row) for v in row] for row in stars] == friends["rows"]
+    # Margins in the stories, and the RCV-IRV and Schulze winners they name.
+    margin = lambda key, step, name: yaml.safe_load(told[key]["steps"][step]["yaml"])["lab_report"]["standings"]["choices"][name]["margin"]
+    assert [margin("chocolate", 1, "Vanilla"), margin("schulze", 0, "Adèle"), margin("cycle", 1, "Cleo"), margin("cycle", 1, "Beto")] == [2, 20, 2, -2]
+    assert [margin("fruit", 1, "Orange"), margin("fruit", 1, "Banana")] == [3, 1]
+    other = lambda key, step, method: yaml.safe_load(told[key]["steps"][step]["yaml"])["lab_report"]["other_methods"][method]["winner"]
+    assert [other("nine", s, "RCV-IRV") for s in (0, 1)] == ["Beth", "Carl"] and [other("pets", s, "RCV-IRV") for s in (0, 1)] == ["Fish", "Dog"]
+    assert [other("schulze", s, "Schulze") for s in (0, 1)] == [["Camille"], ["Adèle"]]
+    circle = yaml.safe_load(next((LABS["robin"].parent / "cases").glob("bv2375_2cyyxj_1_*.yaml")).read_text(encoding="utf8"))
+    assert circle["lot_numbers"] == told["circle"]["item"]["lot"]
 
 
 def test_linked_pages_exist():
