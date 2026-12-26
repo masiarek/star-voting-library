@@ -2,8 +2,8 @@ import {lessons, menu} from './lessons.mjs?v=2';
 import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=2';
 import {headline, reportText, story, words} from './report.mjs?v=2';
-import {marks} from '../../../voting_lab/ballot-kinds.mjs?v=1';
-import {bar, h, plural, startLab} from '../../../voting_lab/one-screen.mjs?v=2';
+import {marks} from '../../../voting_lab/ballot-kinds.mjs?v=2';
+import {bar, h, plural, startLab} from '../../../voting_lab/one-screen.mjs?v=3';
 
 const boxes = marks();
 startLab({

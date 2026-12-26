@@ -1,5 +1,6 @@
 """Check the one-screen Labs that share voting_lab/one-screen.mjs: every scenario, every step of its
 story, the words and the YAML report, all counted again by the Library's engines."""
+import itertools
 import json
 import random
 import re
@@ -16,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LABS = {
     "approval": ROOT / "04_Approval/02_Examples/voting_lab",
     "robin": ROOT / "05_Ranked_Robin/02_Examples/voting_lab",
+    "range": ROOT / "06_Other/Range/voting_lab",
+    "plurality": ROOT / "06_Other/Plurality/voting_lab",
 }
 pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="Lab checks need Node.js")
 
@@ -45,8 +48,9 @@ SCRIPT = """
       return {rows,said,text,yaml:written,tie:result.tie.length > 0};
     }
     // Every scenario on the menu exists, and links to the earlier scenarios still work. blank took the place of empty.
+    // The one with scores up to 10 stayed on the earlier page.
     for (const key of Object.values(menu).flat()) assert.ok(lessons[key]?.shows,key);
-    for (const key of Object.keys(earlier)) assert.ok(key === 'empty' || lessons[key],key);
+    for (const key of Object.keys(earlier)) assert.ok(['empty','sullivan'].includes(key) || lessons[key],key);
     const told = {};
     for (const [key,item] of Object.entries(lessons)) {
       const all = tables(item), says = stories(item);
@@ -303,6 +307,123 @@ def test_robin():
     assert [other("schulze", s, "Schulze") for s in (0, 1)] == [["Camille"], ["Adèle"]]
     circle = yaml.safe_load(next((LABS["robin"].parent / "cases").glob("bv2375_2cyyxj_1_*.yaml")).read_text(encoding="utf8"))
     assert circle["lot_numbers"] == told["circle"]["item"]["lot"]
+
+
+def check_range(result, item):
+    names, rows = item["names"], result["rows"]
+    totals = {c: sum(row[i] for row in rows) for i, c in enumerate(names)}
+    first = [c for c in item.get("lot") or names if totals[c] == max(totals.values())]
+    winner = first[0]
+    assert result["said"][0] == winner+" wins"+((" by lot" if item.get("lot") else " by column order") if len(first) > 1 else "")
+    assert result["tie"] == (len(first) > 1) == ("[Tiebreak]" in result["text"])
+    for c, n in totals.items():
+        assert re.search(rf"{re.escape(c)}  —  +{n}  —  average {n/len(rows):.2f}\n", result["text"])
+    case, (header, *grid), code = case_of(result, item)
+    assert case["voting_method"] == "Range" and [code[c] for c in header.split(",")] == names
+    assert [[int(v) for v in row.split(",")] for row in grid] == rows
+    assert [code[c] for c in case["expected_winners"]] == [winner]
+
+    report, ballots = case["lab_report"], [dict(zip(names, row)) for row in rows]
+    assert report["winner"] == winner and (report["decided_by"] == "points") == (len(first) == 1) == ("tiebreak" not in report)
+    assert report["scale"]["highest"] == item["max"]
+    for c, n in totals.items():
+        line, spread = report["count"]["totals"][c], report["scores"][c]
+        assert line["points"] == spread["points"] == n
+        assert float(line["of_the_most_possible"].strip("%")) == pytest.approx(100*n/len(rows)/item["max"], abs=.0501)
+        assert [spread[v] for v in range(item["max"]+1)] == [sum(b[c] == v for b in ballots) for v in range(item["max"]+1)]
+    check_pairs(report, ballots, names, lambda b, x, y: (b[x] > b[y])-(b[x] < b[y]))
+
+    star = report["other_methods"]["STAR"]
+    if item["max"] != 5 or len(names) < 3:
+        assert star["winner"] == "not counted"
+    else:
+        # Without a draw order, a STAR tie can stay open. A winner that is named is the same in any order.
+        won = {star_winner(ballots, order) for order in ([item["lot"]] if item.get("lot") else map(list, itertools.permutations(names)))}
+        assert won == {star["winner"]} or star["winner"] == "not decided" and not item.get("lot")
+    return winner, totals
+
+
+def star_winner(ballots, order):
+    priority = {name: i for i, name in enumerate(order)}
+    finalists, _ = lh.resolve_finalists(ballots, priority)
+    return lh.resolve_runoff(ballots, finalists, priority)[0]
+
+
+def points(rng, item):
+    return [rng.choice([0, item["max"], rng.randrange(item["max"]+1)]) for _ in item["names"]]
+
+
+RANGE = {
+    "friends": [("Chocolate", {"Chocolate": 18, "Vanilla": 15}), ("Vanilla", {"Chocolate": 10, "Vanilla": 15})],
+    "trees": [("Birch", {"Birch": 39}), ("Birch", {"Birch": 26, "Cedar": 25})],
+    "lunch": [("Tacos", {"Tacos": 11, "Pizza": 10}), ("Pizza", {"Pizza": 10, "Tacos": 9})],
+    "dessert": [("Pie", {"Pie": 11, "Cake": 10}), ("Cake", {"Cake": 10, "Pie": 10})],
+    "club": [("Beth", {"Beth": 21, "Cole": 15}), ("Beth", {"Beth": 16, "Cole": 15})],
+    "blank": [],
+}
+
+
+def test_range():
+    told = check("range", RANGE, check_range, made_up(points, 23, max=lambda rng: rng.choice([5, 5, 9])))
+    # Three of the scenarios have the ballots of the STAR Lab, and the STAR winner is another one in the first two.
+    cases = ROOT / "01_STAR/02_Examples/voting_lab/cases"
+    for key, stem, winner in (("friends", "bv2299_77qq74_lab_ice_cream", "Vanilla"), ("lunch", "bv2300_qdpg77_lab_lunch", "Pizza"), ("dessert", "bv2301_w4jf67_lab_dessert", "Pie")):
+        case = yaml.safe_load((cases / (stem+".yaml")).read_text(encoding="utf8"))
+        header, *rows = [line.split("#")[0].strip() for line in case["ballots"].splitlines()]
+        assert header.split(",") == told[key]["item"]["names"] and [list(map(int, r.split(","))) for r in rows] == told[key]["item"]["rows"]
+        assert case["expected_winners"] == [winner] and winner+" wins" in told[key]["steps"][0]["text"].partition("[STAR on the same ballots]")[2]
+
+
+def check_plurality(result, item):
+    names, rows = item["names"], result["rows"]
+    grid = "\n".join([",".join(f"C{i}" for i in range(len(names))), *(",".join(map(str, row)) for row in rows)])
+    code = {f"C{i}": c for i, c in enumerate(names)}
+    tally = lh.plurality_single_tally(grid, [f"C{names.index(c)}" for c in item.get("lot") or names])
+    winner, totals = code[tally["winner"]], {c: sum(row[i] for row in rows) for i, c in enumerate(names)}
+    most, need = max(totals.values()), len(rows)//2+1
+    tied = list(totals.values()).count(most) > 1
+    assert result["said"][0] == winner+" wins"+((" by lot" if item.get("lot") else " by column order") if tied else "")
+    assert result["tie"] == tied == ("[Tiebreak]" in result["text"])
+    assert (winner+" has a majority." in result["text"]) == (most >= need) != ("Nobody has a majority." in result["text"])
+    for c, n in totals.items():
+        share = float(re.search(rf"{re.escape(c)}  —  +{n}  —  +([\d.]+)%\n", result["text"])[1])
+        assert share == pytest.approx(100*n/len(rows), abs=.0501)
+
+    case, (header, *lines), code = case_of(result, item)
+    assert case["voting_method"] == "Plurality" and [code[c] for c in header.split(",")] == names
+    assert [[int(v) for v in row.split(",")] for row in lines] == rows
+    assert [code[c] for c in case["expected_winners"]] == [winner]
+    report = case["lab_report"]
+    assert report["winner"] == winner and (report["decided_by"] == "votes") == (not tied) == ("tiebreak" not in report)
+    assert {c: v["votes"] for c, v in report["count"]["votes"].items()} == totals == {c: len(v) for c, v in report["count"]["voters"].items()}
+    assert report["majority"] == {"votes_needed": need, "reached_by": winner if most >= need else "nobody", "voted_for_someone_else": len(rows)-most}
+    return winner, totals
+
+
+def one_vote(rng, item):
+    vote = rng.randrange(len(item["names"]))
+    return [int(i == vote) for i in range(len(item["names"]))]
+
+
+PLURALITY = {
+    "friends": [("Vanilla", {"Vanilla": 3}), ("Vanilla", {"Vanilla": 3, "Chocolate": 3}), ("Chocolate", {"Chocolate": 4, "Vanilla": 3})],
+    "chocolate": [("Vanilla", {"Vanilla": 3, "Milk": 2, "Dark": 2}), ("Milk", {"Milk": 4, "Vanilla": 3})],
+    "lunch": [("Sushi", {"Sushi": 2, "Tacos": 2}), ("Tacos", {"Tacos": 3})],
+    "pets": [("Dog", {"Dog": 9}), ("Fish", {"Fish": 9, "Dog": 7})],
+    "blank": [],
+}
+
+
+def test_plurality():
+    told = check("plurality", PLURALITY, check_plurality, made_up(one_vote, 24))
+    case = yaml.safe_load((ROOT / "method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_plurality.yaml").read_text(encoding="utf8"))
+    header, *rows = [line.split("#")[0].strip() for line in case["ballots"].splitlines()]
+    friends = told["friends"]["item"]
+    assert header.split(",") == friends["names"] and [list(map(int, r.split(","))) for r in rows] == friends["rows"]
+    export = json.loads((ROOT / "method_comparisons/ice_cream/cases/bv2307_qfd68v_bv_export.json").read_text(encoding="utf8"))
+    race = export["Election"]["races"][friends["race"]-1]
+    labels = {c["candidate_id"]: c["candidate_name"] for c in race["candidates"]}
+    assert race["voting_method"] == "Plurality" and friends["lot"] == [labels[k] for k in export["Results"][friends["race"]-1]["perm"]]
 
 
 def test_linked_pages_exist():

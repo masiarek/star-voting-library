@@ -2,12 +2,12 @@
 // Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
-import {bar, el, h, paper, plural, popup} from './board.mjs?v=3';
-import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=2';
-import {clearBallot} from './ballot-kinds.mjs?v=1';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=3';
+import {bar, el, h, paper, plural, popup} from './board.mjs?v=4';
+import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=3';
+import {clearBallot} from './ballot-kinds.mjs?v=2';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=4';
 import {added, stepOf, stories} from './steps.mjs?v=2';
-import {reportLink} from './report-link.mjs?v=1';
+import {reportLink} from './report-link.mjs?v=2';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
 const methods = [
@@ -139,7 +139,7 @@ export function startLab(lab) {
     el('original').hidden = !original || !item.page;
     el('bettervoting').hidden = !item.closed;
     if (item.closed) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
-    if (item.page) el('library').href = item.page;
+    if (item.page) { el('library').href = item.page; el('library').textContent = (item.star ? 'The same voters with STAR' : 'The Library’s own count')+' ↗'; }
     const address = '?scenario='+key;
     if (location.search !== address) history.replaceState(null,'',address+location.hash);
     if (el('earlier')) el('earlier').href = 'play-classic.html'+address.replace('=blank','=empty');
@@ -287,7 +287,9 @@ export function startLab(lab) {
 
   // This screen is laid out for a computer, so a phone gets the earlier page.
   const wanted = params.get('scenario');
-  if (matchMedia('(max-width:700px)').matches) {
+  // A few examples stayed on the earlier page, such as one with scores up to 10.
+  const stayed = wanted && !lessons[old[wanted] ?? wanted] && lab.earlier.includes(wanted);
+  if (stayed || matchMedia('(max-width:700px)').matches) {
     // The earlier page has only the scenarios from before.
     if (wanted && !lab.earlier.includes(wanted)) params.delete('scenario');
     location.replace('play-classic.html'+(params.size ? '?'+params : ''));

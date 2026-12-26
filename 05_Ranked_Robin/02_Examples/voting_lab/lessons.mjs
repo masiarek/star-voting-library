@@ -22,7 +22,7 @@ export const lessons = {
   friends:{
     title:'Five friends · Ice cream', names:['Vanilla','Chocolate','Mint'],
     rows:[[1,2,2],[1,2,3],[1,2,3],[3,1,2],[3,1,2]],
-    page:pageOf('../../01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream'),
+    page:pageOf('../../01_STAR/02_Examples/voting_lab/cases/bv2299_77qq74_lab_ice_cream'), star:true,
     shows:'See how every pair of choices meets, and what a draw is worth.',
     question:'Which flavor wins every matchup?',
     lesson:'Each friend ranks the flavors, and 1 is best. Then every pair of flavors meets. Vanilla beats Chocolate 3–2 and Mint 3–2, so Vanilla wins. Now add a friend who likes Chocolate best.',

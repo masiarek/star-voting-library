@@ -1,5 +1,5 @@
 // Small helpers the one-screen labs share.
-import {scores as scale} from './ballot-kinds.mjs?v=1';
+import {scores as scale} from './ballot-kinds.mjs?v=2';
 
 export const el = id => document.getElementById(id);
 export {plural, share} from './words.mjs?v=2';

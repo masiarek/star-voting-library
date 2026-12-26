@@ -51,7 +51,7 @@ export const ranks = choices => ({
 const yes = new Set(['1','x','✓','✔','yes','true']), no = new Set(['','0','no','false']);
 export const marks = (one = false) => ({
   max:1, name:'ballots', marks:true, one,
-  note:one ? 'Check one choice. Checking another one moves the mark.' : 'Check every choice you like. Empty means no.',
+  note:one ? 'Check one choice for each voter.' : 'Check every choice you like. Empty means no.',
   wrong:'Type 1 or X to check a box.',
   use:'Use 1 for a check mark, or leave it blank.',
   cell:n => n ? 1 : null,

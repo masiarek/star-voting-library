@@ -1,22 +1,23 @@
-// Same sum and fallback order as Range_tabulation_engine/range_tabulation.py.
+// Same sum and fallback order as Range_tabulation_engine/range_tabulation.py. A recorded draw order comes first, if there is one.
 // Keep the example's scale fixed even if its highest score is edited away.
-export function count({names, max}, rows) {
+export function count({names, max, lot}, rows) {
+  const order = names.map(name=>(lot ?? names).indexOf(name));
   const totals = names.map(()=>0);
   for (const row of rows) {
     if (row.length !== names.length || row.some(v=>!Number.isInteger(v) || v<0 || v>max)) throw new RangeError('Invalid score');
     row.forEach((v,i)=>totals[i]+=v);
   }
-  const ranked = names.map((_,i)=>i).sort((a,b)=>totals[b]-totals[a]);
+  const ranked = names.map((_,i)=>i).sort((a,b)=>totals[b]-totals[a] || order[a]-order[b]);
   const winner = ranked[0];
   if (!rows.length) return {totals,tie:[],result:'No ballots',note:'Add a ballot to start the count.'};
   const leaders = ranked.filter(i=>totals[i]===totals[winner]);
   const tie = leaders.length>1 ? [
     leaders.map(i=>names[i]).join(' and ')+' share the highest total of '+totals[winner]+'.',
-    'Practice column order · '+leaders.map(i=>names[i]).join(' → ')+'.'
+    (lot ? 'Recorded draw order · ' : 'Practice column order · ')+leaders.map(i=>names[i]).join(' → ')+'.'
   ] : [];
-  const note = tie.length ? 'This example uses the first tied column as its tiebreak.' :
+  const note = tie.length ? lot ? 'The first tied choice in the draw order wins.' : 'This example uses the first tied column as its tiebreak.' :
     names[winner]+' leads '+names[ranked[1]]+' by '+(totals[winner]-totals[ranked[1]])+'.';
-  const result = names[winner]+(tie.length?' wins by column order':' wins');
+  const result = names[winner]+(tie.length ? lot ? ' wins by lot' : ' wins by column order' : ' wins');
   return {totals,ranked,leaders,winner,tie,note,result};
 }
 

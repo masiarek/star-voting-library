@@ -1,5 +1,5 @@
 // The link to a Full report. The ballots follow the # in it, so they stay in the browser.
-import {nextVoter} from './ballots.mjs?v=2';
+import {nextVoter} from './ballots.mjs?v=3';
 
 const usualVoters = (names, ballots) => {
   const voters = [];
