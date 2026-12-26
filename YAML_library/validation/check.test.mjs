@@ -9,6 +9,8 @@ const fixtures = path => readdirSync(path).filter(f=>f.endsWith(".yaml"));
 const cases = "../../01_STAR/02_Examples/voting_lab/cases";
 const negatives = fixtures("../2_negative");
 const examples = fixtures(cases);
+// Practice files hold two to five choices. A bigger Lab example gets a clear message instead.
+const tooBig = new Set(["bv2378_8wbwxg_lab_six_flavors.yaml"]);
 const sample = read(cases+"/bv2298_xwr4m3_lab_snacks.yaml");
 test("fixture discovery",()=>{
   assert.ok(negatives.length>=36);
@@ -23,7 +25,7 @@ for (const file of negatives) {
   });
 }
 for (const folder of [cases,"../1_positive"]) {
-  for (const file of fixtures(folder)) test("admit Lab example "+file,()=>{
+  for (const file of fixtures(folder).filter(file=>!tooBig.has(file))) test("admit Lab example "+file,()=>{
     const source=read(folder+"/"+file);
     const data=parse(source,file,"lab");
     assert.ok(data.rows.length);
@@ -32,6 +34,10 @@ for (const folder of [cases,"../1_positive"]) {
     else assert.deepEqual(parse(source,file,"room"),data);
   });
 }
+for (const file of tooBig) test("reject six choices in "+file,()=>{
+  const source=read(cases+"/"+file);
+  for (const target of ["lab","room"]) for (const fn of [parse,bundled]) assert.throws(()=>fn(source,file,target),/2–5 choice names/);
+});
 test("BV11 uses the three equal ballots and ignores the issue link and expected winner",()=>{
   const file="01_STAR/04_Real_Elections/abstain_bugs/cases/bv11_6xhfp8_full_equal_support.yaml";
   const example=read("../../"+file);
