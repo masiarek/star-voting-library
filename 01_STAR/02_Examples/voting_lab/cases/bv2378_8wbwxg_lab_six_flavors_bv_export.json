@@ -1,0 +1,705 @@
+{
+  "Election": {
+    "election_id": "8wbwxg",
+    "title": "BV2378 — Six flavors, seven friends — whose favorite is out?",
+    "description": "Abby, Ben, Cara, Dan, Ella, Finn and Gwen each give six flavors 0 to 5 stars. Only the two flavors with the most stars reach the runoff, and four friends' favorites miss it. Which of those four ballots still help pick the winner? Made-up ballots. [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/index.html#six-flavors)",
+    "frontend_url": "",
+    "start_time": null,
+    "end_time": null,
+    "owner_id": "ea09e7c7-b00d-427a-bef8-32ade437d49d",
+    "audit_ids": null,
+    "admin_ids": null,
+    "credential_ids": null,
+    "state": "open",
+    "races": [
+      {
+        "title": "BV2378 — Which ice cream should we buy?",
+        "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+        "num_winners": 1,
+        "voting_method": "STAR",
+        "candidates": [
+          {
+            "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+            "candidate_name": "Chocolate"
+          },
+          {
+            "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+            "candidate_name": "Vanilla"
+          },
+          {
+            "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+            "candidate_name": "Mint"
+          },
+          {
+            "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+            "candidate_name": "Strawberry"
+          },
+          {
+            "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+            "candidate_name": "Coffee"
+          },
+          {
+            "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+            "candidate_name": "Peach"
+          }
+        ],
+        "description": "",
+        "enable_write_in": false
+      }
+    ],
+    "settings": {
+      "voter_access": "open",
+      "voter_authentication": {
+        "ip_address": false,
+        "voter_id": false,
+        "email": false
+      },
+      "ballot_updates": false,
+      "public_results": true,
+      "time_zone": "America/Los_Angeles",
+      "random_candidate_order": false,
+      "require_instruction_confirmation": false
+    },
+    "claim_key_hash": null,
+    "is_public": null,
+    "create_date": "2026-12-26T03:18:27.488Z",
+    "update_date": "1798255107488",
+    "head": true,
+    "ballot_source": "live_election",
+    "public_archive_id": null,
+    "audit_note": null
+  },
+  "Ballots": [
+    {
+      "ballot_id": "b-f73ghky6",
+      "election_id": "8wbwxg",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+          "scores": [
+            {
+              "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "score": 5
+            },
+            {
+              "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "score": 2
+            },
+            {
+              "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+              "score": 0
+            },
+            {
+              "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+              "score": 1
+            },
+            {
+              "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+              "score": 3
+            },
+            {
+              "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-mct9gtht",
+      "election_id": "8wbwxg",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+          "scores": [
+            {
+              "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "score": 2
+            },
+            {
+              "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "score": 3
+            },
+            {
+              "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+              "score": 0
+            },
+            {
+              "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+              "score": 1
+            },
+            {
+              "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+              "score": 5
+            },
+            {
+              "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-c6cx3tgp",
+      "election_id": "8wbwxg",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+          "scores": [
+            {
+              "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "score": 3
+            },
+            {
+              "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "score": 3
+            },
+            {
+              "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+              "score": 0
+            },
+            {
+              "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+              "score": 5
+            },
+            {
+              "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+              "score": 1
+            },
+            {
+              "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+              "score": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-9wx7wqwr",
+      "election_id": "8wbwxg",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+          "scores": [
+            {
+              "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "score": 1
+            },
+            {
+              "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "score": 4
+            },
+            {
+              "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+              "score": 5
+            },
+            {
+              "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+              "score": 0
+            },
+            {
+              "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+              "score": 2
+            },
+            {
+              "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-g72jphct",
+      "election_id": "8wbwxg",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+          "scores": [
+            {
+              "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "score": 2
+            },
+            {
+              "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "score": 5
+            },
+            {
+              "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+              "score": 3
+            },
+            {
+              "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+              "score": 0
+            },
+            {
+              "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+              "score": 1
+            },
+            {
+              "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-9fdkck2j",
+      "election_id": "8wbwxg",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+          "scores": [
+            {
+              "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "score": 5
+            },
+            {
+              "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "score": 3
+            },
+            {
+              "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+              "score": 1
+            },
+            {
+              "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+              "score": 4
+            },
+            {
+              "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+              "score": 0
+            },
+            {
+              "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ballot_id": "b-8bdcxtqh",
+      "election_id": "8wbwxg",
+      "precinct": null,
+      "votes": [
+        {
+          "race_id": "b54250de-6238-444c-b947-e9e159e42201",
+          "scores": [
+            {
+              "candidate_id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "score": 1
+            },
+            {
+              "candidate_id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "score": 4
+            },
+            {
+              "candidate_id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+              "score": 2
+            },
+            {
+              "candidate_id": "96c01806-02d4-4099-8233-e71adfe6b239",
+              "score": 3
+            },
+            {
+              "candidate_id": "212fa081-8140-469e-9859-84bc7f047fc8",
+              "score": 0
+            },
+            {
+              "candidate_id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+              "score": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Results": [
+    {
+      "votingMethod": "STAR",
+      "elected": [
+        {
+          "id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+          "name": "Vanilla",
+          "tieBreakOrder": 4,
+          "votesPreferredOver": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": 6,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": 4,
+            "212fa081-8140-469e-9859-84bc7f047fc8": 5,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 6,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": 0,
+            "96c01806-02d4-4099-8233-e71adfe6b239": 5
+          },
+          "winsAgainst": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": true,
+            "212fa081-8140-469e-9859-84bc7f047fc8": true,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+            "96c01806-02d4-4099-8233-e71adfe6b239": true
+          },
+          "score": 24,
+          "fiveStarCount": 1
+        }
+      ],
+      "tied": [],
+      "other": [
+        {
+          "id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+          "name": "Chocolate",
+          "tieBreakOrder": 1,
+          "votesPreferredOver": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": 5,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": 0,
+            "212fa081-8140-469e-9859-84bc7f047fc8": 5,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 4,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": 2,
+            "96c01806-02d4-4099-8233-e71adfe6b239": 5
+          },
+          "winsAgainst": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+            "212fa081-8140-469e-9859-84bc7f047fc8": true,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+            "96c01806-02d4-4099-8233-e71adfe6b239": true
+          },
+          "score": 19,
+          "fiveStarCount": 2
+        },
+        {
+          "id": "96c01806-02d4-4099-8233-e71adfe6b239",
+          "name": "Strawberry",
+          "tieBreakOrder": 5,
+          "votesPreferredOver": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": 4,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": 2,
+            "212fa081-8140-469e-9859-84bc7f047fc8": 3,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 5,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": 2,
+            "96c01806-02d4-4099-8233-e71adfe6b239": 0
+          },
+          "winsAgainst": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+            "212fa081-8140-469e-9859-84bc7f047fc8": false,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+            "96c01806-02d4-4099-8233-e71adfe6b239": false
+          },
+          "score": 14,
+          "fiveStarCount": 1
+        },
+        {
+          "id": "212fa081-8140-469e-9859-84bc7f047fc8",
+          "name": "Coffee",
+          "tieBreakOrder": 2,
+          "votesPreferredOver": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": 3,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": 2,
+            "212fa081-8140-469e-9859-84bc7f047fc8": 0,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 3,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": 2,
+            "96c01806-02d4-4099-8233-e71adfe6b239": 4
+          },
+          "winsAgainst": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": false,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+            "212fa081-8140-469e-9859-84bc7f047fc8": false,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": false,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+            "96c01806-02d4-4099-8233-e71adfe6b239": true
+          },
+          "score": 12,
+          "fiveStarCount": 1
+        },
+        {
+          "id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+          "name": "Mint",
+          "tieBreakOrder": 3,
+          "votesPreferredOver": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": 3,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": 3,
+            "212fa081-8140-469e-9859-84bc7f047fc8": 4,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 0,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": 1,
+            "96c01806-02d4-4099-8233-e71adfe6b239": 2
+          },
+          "winsAgainst": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+            "212fa081-8140-469e-9859-84bc7f047fc8": true,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": false,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+            "96c01806-02d4-4099-8233-e71adfe6b239": false
+          },
+          "score": 11,
+          "fiveStarCount": 1
+        },
+        {
+          "id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+          "name": "Peach",
+          "tieBreakOrder": 0,
+          "votesPreferredOver": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": 0,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": 2,
+            "212fa081-8140-469e-9859-84bc7f047fc8": 3,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 2,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": 1,
+            "96c01806-02d4-4099-8233-e71adfe6b239": 2
+          },
+          "winsAgainst": {
+            "44b3010a-4656-4234-b8e7-0f2f5752d256": false,
+            "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+            "212fa081-8140-469e-9859-84bc7f047fc8": false,
+            "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": false,
+            "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+            "96c01806-02d4-4099-8233-e71adfe6b239": false
+          },
+          "score": 10,
+          "fiveStarCount": 1
+        }
+      ],
+      "roundResults": [
+        {
+          "winners": [
+            {
+              "id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+              "name": "Vanilla",
+              "tieBreakOrder": 4,
+              "votesPreferredOver": {
+                "44b3010a-4656-4234-b8e7-0f2f5752d256": 6,
+                "6f5b698b-5bf0-4948-a760-a1c58bb79638": 4,
+                "212fa081-8140-469e-9859-84bc7f047fc8": 5,
+                "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 6,
+                "214ec30c-b2da-4823-b6fa-483b0453421e": 0,
+                "96c01806-02d4-4099-8233-e71adfe6b239": 5
+              },
+              "winsAgainst": {
+                "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+                "6f5b698b-5bf0-4948-a760-a1c58bb79638": true,
+                "212fa081-8140-469e-9859-84bc7f047fc8": true,
+                "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+                "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+                "96c01806-02d4-4099-8233-e71adfe6b239": true
+              },
+              "score": 24,
+              "fiveStarCount": 1
+            }
+          ],
+          "runner_up": [
+            {
+              "id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+              "name": "Chocolate",
+              "tieBreakOrder": 1,
+              "votesPreferredOver": {
+                "44b3010a-4656-4234-b8e7-0f2f5752d256": 5,
+                "6f5b698b-5bf0-4948-a760-a1c58bb79638": 0,
+                "212fa081-8140-469e-9859-84bc7f047fc8": 5,
+                "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 4,
+                "214ec30c-b2da-4823-b6fa-483b0453421e": 2,
+                "96c01806-02d4-4099-8233-e71adfe6b239": 5
+              },
+              "winsAgainst": {
+                "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+                "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+                "212fa081-8140-469e-9859-84bc7f047fc8": true,
+                "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+                "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+                "96c01806-02d4-4099-8233-e71adfe6b239": true
+              },
+              "score": 19,
+              "fiveStarCount": 2
+            }
+          ],
+          "tied": [],
+          "tieBreakType": "none",
+          "logs": [
+            {
+              "key": "tabulation_logs.star.advance_to_runoff_basic",
+              "names": [
+                "Vanilla",
+                "Chocolate"
+              ],
+              "stars": [
+                "24",
+                "19"
+              ]
+            },
+            {
+              "key": "tabulation_logs.star.runoff_win",
+              "winner": "Vanilla",
+              "runner_up": "Chocolate",
+              "winner_votes": 4,
+              "runner_up_votes": 2,
+              "equal_votes": 1
+            }
+          ]
+        }
+      ],
+      "summaryData": {
+        "candidates": [
+          {
+            "id": "214ec30c-b2da-4823-b6fa-483b0453421e",
+            "name": "Vanilla",
+            "tieBreakOrder": 4,
+            "votesPreferredOver": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": 6,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": 4,
+              "212fa081-8140-469e-9859-84bc7f047fc8": 5,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 6,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": 0,
+              "96c01806-02d4-4099-8233-e71adfe6b239": 5
+            },
+            "winsAgainst": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": true,
+              "212fa081-8140-469e-9859-84bc7f047fc8": true,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+              "96c01806-02d4-4099-8233-e71adfe6b239": true
+            },
+            "score": 24,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+            "name": "Chocolate",
+            "tieBreakOrder": 1,
+            "votesPreferredOver": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": 5,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": 0,
+              "212fa081-8140-469e-9859-84bc7f047fc8": 5,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 4,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": 2,
+              "96c01806-02d4-4099-8233-e71adfe6b239": 5
+            },
+            "winsAgainst": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+              "212fa081-8140-469e-9859-84bc7f047fc8": true,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+              "96c01806-02d4-4099-8233-e71adfe6b239": true
+            },
+            "score": 19,
+            "fiveStarCount": 2
+          },
+          {
+            "id": "96c01806-02d4-4099-8233-e71adfe6b239",
+            "name": "Strawberry",
+            "tieBreakOrder": 5,
+            "votesPreferredOver": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": 4,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": 2,
+              "212fa081-8140-469e-9859-84bc7f047fc8": 3,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 5,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": 2,
+              "96c01806-02d4-4099-8233-e71adfe6b239": 0
+            },
+            "winsAgainst": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+              "212fa081-8140-469e-9859-84bc7f047fc8": false,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": true,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+              "96c01806-02d4-4099-8233-e71adfe6b239": false
+            },
+            "score": 14,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "212fa081-8140-469e-9859-84bc7f047fc8",
+            "name": "Coffee",
+            "tieBreakOrder": 2,
+            "votesPreferredOver": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": 3,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": 2,
+              "212fa081-8140-469e-9859-84bc7f047fc8": 0,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 3,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": 2,
+              "96c01806-02d4-4099-8233-e71adfe6b239": 4
+            },
+            "winsAgainst": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": false,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+              "212fa081-8140-469e-9859-84bc7f047fc8": false,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": false,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+              "96c01806-02d4-4099-8233-e71adfe6b239": true
+            },
+            "score": 12,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+            "name": "Mint",
+            "tieBreakOrder": 3,
+            "votesPreferredOver": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": 3,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": 3,
+              "212fa081-8140-469e-9859-84bc7f047fc8": 4,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 0,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": 1,
+              "96c01806-02d4-4099-8233-e71adfe6b239": 2
+            },
+            "winsAgainst": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": true,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+              "212fa081-8140-469e-9859-84bc7f047fc8": true,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": false,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+              "96c01806-02d4-4099-8233-e71adfe6b239": false
+            },
+            "score": 11,
+            "fiveStarCount": 1
+          },
+          {
+            "id": "44b3010a-4656-4234-b8e7-0f2f5752d256",
+            "name": "Peach",
+            "tieBreakOrder": 0,
+            "votesPreferredOver": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": 0,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": 2,
+              "212fa081-8140-469e-9859-84bc7f047fc8": 3,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": 2,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": 1,
+              "96c01806-02d4-4099-8233-e71adfe6b239": 2
+            },
+            "winsAgainst": {
+              "44b3010a-4656-4234-b8e7-0f2f5752d256": false,
+              "6f5b698b-5bf0-4948-a760-a1c58bb79638": false,
+              "212fa081-8140-469e-9859-84bc7f047fc8": false,
+              "4fbfb8ea-4285-4b28-adcb-37dd53cfad11": false,
+              "214ec30c-b2da-4823-b6fa-483b0453421e": false,
+              "96c01806-02d4-4099-8233-e71adfe6b239": false
+            },
+            "score": 10,
+            "fiveStarCount": 1
+          }
+        ],
+        "nOutOfBoundsVotes": 0,
+        "nAbstentions": 0,
+        "nTallyVotes": 7
+      },
+      "tieBreakType": "none",
+      "perm": [
+        "44b3010a-4656-4234-b8e7-0f2f5752d256",
+        "6f5b698b-5bf0-4948-a760-a1c58bb79638",
+        "212fa081-8140-469e-9859-84bc7f047fc8",
+        "4fbfb8ea-4285-4b28-adcb-37dd53cfad11",
+        "214ec30c-b2da-4823-b6fa-483b0453421e",
+        "96c01806-02d4-4099-8233-e71adfe6b239"
+      ]
+    }
+  ]
+}

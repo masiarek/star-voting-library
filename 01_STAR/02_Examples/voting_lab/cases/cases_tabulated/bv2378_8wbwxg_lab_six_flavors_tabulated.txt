@@ -1,0 +1,111 @@
+======================================================================
+SOURCE FILE:     bv2378_8wbwxg_lab_six_flavors.yaml
+TABULATED FILE:  bv2378_8wbwxg_lab_six_flavors_tabulated.txt
+======================================================================
+
+election_title: BV2378 — Six flavors, seven friends — whose favorite is out?
+
+bv_test_id: BV2378
+bv_election_id: 8wbwxg
+bv_results_url: https://bettervoting.com/8wbwxg/results
+
+scenario_description: |-
+  Does a ballot still count when its favorite is out?
+  Abby, Ben, Cara, Dan, Ella, Finn and Gwen give six flavors 0 to 5 stars. The ballots below are in that order. Vanilla gets 24 stars, Chocolate 19, Strawberry 14, Coffee 12, Mint 11 and Peach 10, so Vanilla and Chocolate go to the runoff.
+  Ben, Cara, Dan and Ella each love a flavor that is out. Ben, Dan and Ella scored Vanilla higher than Chocolate, so Vanilla gets their votes. Cara gave both 3 stars, which shows equal support. Vanilla wins 4–2.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry,Coffee,Peach
+  5,2,0,1,3,0
+  1,4,5,0,2,3
+  3,3,0,5,1,2
+  2,3,0,1,5,0
+  1,4,2,3,0,5
+  5,3,1,4,0,0
+  2,5,3,0,1,0
+
+expected_winners: [Vanilla]
+
+# file: bv2378_8wbwxg_lab_six_flavors.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2378 — Six flavors, seven friends — whose favorite is out? ===
+  Does a ballot still count when its favorite is out?
+  Abby, Ben, Cara, Dan, Ella, Finn and Gwen give six flavors 0 to 5 stars. The ballots below are in that order. Vanilla gets 24 stars, Chocolate 19, Strawberry 14, Coffee 12, Mint 11 and Peach 10, so Vanilla and Chocolate go to the runoff.
+  Ben, Cara, Dan and Ella each love a flavor that is out. Ben, Dan and Ella scored Vanilla higher than Chocolate, so Vanilla gets their votes. Cara gave both 3 stars, which shows equal support. Vanilla wins 4–2.
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                   |  * Chocolate   |  * Vanilla    |      Mint     |   Strawberry  |     Coffee    |     Peach     |
+---------------------------------------------------------------------------------------------------------------------
+     * Chocolate > |      ---       |  2 - 1 - 4    |  4 - 0 - 3    |  5 - 0 - 2    |  5 - 0 - 2    |  5 - 0 - 2    |
+       * Vanilla > |   4 - 1 - 2    |     ---       |  6 - 0 - 1    |  5 - 0 - 2    |  5 - 0 - 2    |  6 - 0 - 1    |
+            Mint > |   3 - 0 - 4    |  1 - 0 - 6    |     ---       |  2 - 0 - 5    |  4 - 0 - 3    |  3 - 2 - 2    |
+      Strawberry > |   2 - 0 - 5    |  2 - 0 - 5    |  5 - 0 - 2    |     ---       |  3 - 0 - 4    |  4 - 1 - 2    |
+          Coffee > |   2 - 0 - 5    |  2 - 0 - 5    |  3 - 0 - 4    |  4 - 0 - 3    |     ---       |  3 - 1 - 3    |
+           Peach > |   2 - 0 - 5    |  1 - 0 - 6    |  2 - 2 - 3    |  2 - 1 - 4    |  3 - 1 - 3    |     ---       |
+
+[Condorcet Winner]
+  Condorcet Winner: Vanilla — matches the STAR winner
+
+[Condorcet Loser]
+  No strict Condorcet loser; weak Condorcet loser: Peach (never wins a matchup)
+
+[Divergence from STAR]
+  STAR                   = Vanilla
+  Choose-One (Plurality) = Chocolate   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 7 ballots.
+Chocolate,Vanilla,Mint,Strawberry,Coffee,Peach
+        5,      2,   0,         1,     3,    0
+        1,      4,   5,         0,     2,    3
+        3,      3,   0,         5,     1,    2
+        2,      3,   0,         1,     5,    0
+        1,      4,   2,         3,     0,    5
+        5,      3,   1,         4,     0,    0
+        2,      5,   3,         0,     1,    0
+
+[Score Distribution] (how many ballots gave each star rating)
+                 Score
+Candidate   5  4  3  2  1  0  | Total   Avg
+Chocolate   2  0  1  2  2  0  |    19   2.7
+Vanilla     1  2  3  1  0  0  |    24   3.4
+Mint        1  0  1  1  1  3  |    11   1.6
+Strawberry  1  1  1  0  2  2  |    14   2.0
+Coffee      1  0  1  1  2  2  |    12   1.7
+Peach       1  0  1  1  0  4  |    10   1.4
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Vanilla       -- 24 -- First place
+   Chocolate     -- 19 -- Second place
+   Strawberry    -- 14
+   Coffee        -- 12
+   Mint          -- 11
+   Peach         -- 10
+ Vanilla and Chocolate advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 4 -- First place
+   Chocolate     -- 2
+   Equal Support -- 1
+ Vanilla wins.
+   Runoff math:
+     7  ballots cast
+   − 1  Equal Support (no preference between the two finalists)
+     ─
+     6  voters with a preference  (majority = 4)
+           Vanilla 4 (67%)  ·  Chocolate 2 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

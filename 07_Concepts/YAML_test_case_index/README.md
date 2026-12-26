@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**746 election files** (620 single-winner, 126 multi-winner) across 18 method(s).
+**747 election files** (621 single-winner, 126 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 330 |
+| STAR | 331 |
 | RCV-IRV (Hare) | 62 |
 | Ranked Robin (RCV-RR / Copeland) | 110 |
 | Approval | 33 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (330)
+## STAR  (331)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -91,6 +91,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2305_rrt23b_lab_sorbet`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2305_rrt23b_lab_sorbet.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2305 — STAR Voting Lab 8 of 9 — Sorbet · Four flavors → _Berry_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2305_rrt23b_lab_sorbet.yaml) |
 | [`bv2370_37w3yf_lab_first_count`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2370_37w3yf_lab_first_count.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2370 — Five friends pick an ice cream — how STAR Voting works → _Chocolate_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2370_37w3yf_lab_first_count.yaml) |
 | [`bv2371_9wrtc2_lab_your_turn`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2371_9wrtc2_lab_your_turn.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2371 — Six friends and four flavors — count a STAR election yourself → _Strawberry_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2371_9wrtc2_lab_your_turn.yaml) |
+| [`bv2378_8wbwxg_lab_six_flavors`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2378_8wbwxg_lab_six_flavors.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2378 — Six flavors, seven friends — whose favorite is out? → _Vanilla_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2378_8wbwxg_lab_six_flavors.yaml) |
 | [`bv2219_36f4v2_equal_opposite_base`](../../01_STAR/03_Criteria/equal_and_opposite/cases/cases_pages/bv2219_36f4v2_equal_opposite_base.md) | `01_STAR/03_Criteria/equal_and_opposite/cases/` | 1 | Equal & opposite — the base election (Comet wins) → _Comet_ | [`.yaml`](../../01_STAR/03_Criteria/equal_and_opposite/cases/bv2219_36f4v2_equal_opposite_base.yaml) |
 | [`bv2220_q8q9m7_equal_opposite_plus_cancel`](../../01_STAR/03_Criteria/equal_and_opposite/cases/cases_pages/bv2220_q8q9m7_equal_opposite_plus_cancel.md) | `01_STAR/03_Criteria/equal_and_opposite/cases/` | 1 | Equal & opposite — add two mirror ballots, Comet still wins → _Comet_ | [`.yaml`](../../01_STAR/03_Criteria/equal_and_opposite/cases/bv2220_q8q9m7_equal_opposite_plus_cancel.yaml) |
 | [`bv2206_7mckyg_fbc_honest_tepid_consensus`](../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_pages/bv2206_7mckyg_fbc_honest_tepid_consensus.md) | `01_STAR/03_Criteria/favorite_betrayal/cases/` | 1 | Favorite betrayal in STAR (1 of 2) — honest ballots: the tepid consensus misses the runoff → _Clover_ | [`.yaml`](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2206_7mckyg_fbc_honest_tepid_consensus.yaml) |

@@ -7379,6 +7379,25 @@ _TWO_TESTS = [
 #   so the label alone never tells you; here the tie is real.)
 #   Backs 02_STAR_Bloc/02_Examples/bloc_shapes/README.md.
 
+# The Lab's example with more than four choices.
+# BV2378 -> 8wbwxg (2026-12-25). Seven ballots cast, count checked, voting closed. Do not mint it again.
+SIX_FLAVORS_SPEC = {
+    "test_id": "BV2378",
+    "title": "Six flavors, seven friends — whose favorite is out?",
+    "description": ("Abby, Ben, Cara, Dan, Ella, Finn and Gwen each give six flavors 0 to 5 stars. Only the "
+                    "two flavors with the most stars reach the runoff, and four friends' favorites miss it. "
+                    "Which of those four ballots still help pick the winner? Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/02_Examples/voting_lab/index.html#six-flavors)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Which ice cream should we buy?", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint", "Strawberry", "Coffee", "Peach"],
+               "ballots": [[5, 2, 0, 1, 3, 0], [1, 4, 5, 0, 2, 3], [3, 3, 0, 5, 1, 2], [2, 3, 0, 1, 5, 0],
+                           [1, 4, 2, 3, 0, 5], [5, 3, 1, 4, 0, 0], [2, 5, 3, 0, 1, 0]]}],
+    "expected": "Vanilla 24, Chocolate 19, Strawberry 14, Coffee 12, Mint 11, Peach 10. Vanilla wins 4-2 with 1 equal.",
+}
+
 # Three friends go in a circle (video 3 of "Choosing a voting method, step by step").
 _CIRCLE_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
                 "01_STAR/01_Learn/voting_method_lessons.html)")

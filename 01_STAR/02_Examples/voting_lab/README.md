@@ -16,7 +16,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 **Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. Then count Your turn alone.
 
-**Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. Fruit, Breakfast and Gelato move a tie from one step to another. The last three, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
+**Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. Fruit, Breakfast and Gelato move a tie from one step to another. The last three, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
 
 **What breaks a tie?** The Lab follows the [Library’s tiebreaks](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). A tie for a finalist spot starts with head-to-head comparisons. A runoff tie starts with total stars. If a tie remains, count five-star ratings, then use the recorded draw if needed. The Lab keeps each example’s original draw order when you edit scores. BetterVoting has its own [tie rules](https://docs.bettervoting.com/help/ties.html).
 
@@ -116,6 +116,29 @@ Four friends like Chocolate best, three like Mint and only two like Vanilla. But
 Plurality counts only the favorites, so Chocolate wins it 4–3–2. RCV-IRV drops Vanilla first and elects Chocolate 6–3. See [the center squeeze](../../../method_comparisons/center_squeeze/README.md) for why.
 
 **Try it.** Add one more Chocolate fan who gives Chocolate 5, Vanilla 3 and Mint 0. The runoff ties 5–5. Vanilla has 34 stars to Chocolate's 31, so Vanilla still wins.
+
+## Six flavors
+
+**Does a ballot still count when its favorite is out?**
+
+[Full count](cases/cases_pages/bv2378_8wbwxg_lab_six_flavors.md) · [Try Six flavors in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=six) · **[BetterVoting results ↗](https://bettervoting.com/8wbwxg/results)** · [Text report](cases/cases_tabulated/bv2378_8wbwxg_lab_six_flavors_tabulated.txt)
+
+Seven friends score six flavors. Only the two with the most stars reach the runoff, so more favorites miss it.
+
+| Voter | Chocolate | Vanilla | Mint | Strawberry | Coffee | Peach | Runoff vote |
+|---|---|---|---|---|---|---|---|
+| Abby | 5 | 2 | 0 | 1 | 3 | 0 | Chocolate |
+| Ben | 1 | 4 | 5 | 0 | 2 | 3 | Vanilla |
+| Cara | 3 | 3 | 0 | 5 | 1 | 2 | Equal Support |
+| Dan | 2 | 3 | 0 | 1 | 5 | 0 | Vanilla |
+| Ella | 1 | 4 | 2 | 3 | 0 | 5 | Vanilla |
+| Finn | 5 | 3 | 1 | 4 | 0 | 0 | Chocolate |
+| Gwen | 2 | 5 | 3 | 0 | 1 | 0 | Vanilla |
+| **Total stars** | **19** | **24** | **11** | **14** | **12** | **10** | **Vanilla 4, Chocolate 2** |
+
+Ben, Cara, Dan and Ella each love a flavor that is out. Ben, Dan and Ella scored Vanilla higher than Chocolate, so they still help Vanilla win. Cara gave both finalists 3 stars, so neither gets Cara's vote.
+
+**Try it.** Add a friend who gives Mint 5 stars and everything else 0. Mint is still out. What does that ballot do in the runoff?
 
 ## Lunch
 
