@@ -22,15 +22,6 @@ export function story({names,scores,rounds,recordedDraw}) {
   });
 }
 
-// The Library's report page counts the ballots in this link again and shows every number.
-// They follow the #, so they stay in the browser.
-export function fullReport(title, {names,lot,recordedDraw,seats}, ballots) {
-  const link = new URLSearchParams({title,seats,rows:ballots.map(row => row.join('')).join('.')});
-  for (const name of names) link.append('choice',name);
-  if (recordedDraw) link.set('draw',lot.map(name => names.indexOf(name)).join('.'));
-  return '../../../01_STAR/01_Learn/reporting/report_styles.html#'+link;
-}
-
 // What one ballot does for each seat.
 export const seatVote = ({names},{pair:[a,b]},row) => row[a] === row[b] ? 'Equal' : names[row[a] > row[b] ? a : b];
 export function seatWords(report, row) {
@@ -53,12 +44,10 @@ function table(rows) {
 
 // Each runoff vote count comes with its percentage. Star totals don't, because shares of the stars possible
 // don't add up to 100 and look like a mistake. The screen already shows the method, the scenario and the
-// ballots, so only the saved file repeats them.
-export function reportText(title, ballots, report, toSave = false) {
-  const {names,scores,rounds,seats} = report, blocks = !toSave ? [] : [['[Bloc STAR Voting · '+seats+' winners]',title+' · Practice']];
-  if (!rounds.length) return [...blocks,['No ballots yet, so nobody is elected.\n']].map(block => block.join('\n')).join('\n\n');
-  const line = values => values.map((value,i) => String(value).padStart(names[i].length)).join(', ');
-  if (toSave) blocks.push(['Tabulating '+plural(ballots.length,'ballot')+'. Each counts for every seat.',line(names),...ballots.map(line)]);
+// ballots, so the text leaves them out.
+export function reportText(ballots, report) {
+  const {names,scores,rounds} = report, blocks = [];
+  if (!rounds.length) return 'No ballots yet, so nobody is elected.\n';
   for (const r of rounds) {
     const expressed = ballots.length-r.equal;
     const order = [0,1].sort((a,b) => r.votes[b]-r.votes[a] || (r.pair[b] === r.winner)-(r.pair[a] === r.winner));

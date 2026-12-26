@@ -1,4 +1,4 @@
-import {lessons} from './scenarios.mjs?v=2';
+import {lessons} from './scenarios.mjs?v=3';
 import {count, finalistTie, share, unit, transcript} from './count.mjs?v=3';
 
 import {el, scenario, add, dialog, download, showView, startLab} from '../../../voting_lab/practice.mjs?v=5';

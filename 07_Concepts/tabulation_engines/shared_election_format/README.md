@@ -4,7 +4,7 @@
 
 **One line:** the Library's own case file, plus a version number and four small fields, is enough for the Library, the STAR Voting Lab and [BetterVoting](../BV/README.md) to swap elections without losing the setup, the blanks or the notes.
 
-> **Status: a proposal.** No tool writes this format yet. The public discussion is [bettervoting#1896](https://github.com/Equal-Vote/bettervoting/issues/1896), which builds on [bettervoting#778](https://github.com/Equal-Vote/bettervoting/issues/778).
+> **Status: a proposal, with a first tool.** The **Full report** in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) and the [Bloc STAR Lab](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html) writes version 1. No tool reads every field yet. The public discussion is [bettervoting#1896](https://github.com/Equal-Vote/bettervoting/issues/1896), which builds on [bettervoting#778](https://github.com/Equal-Vote/bettervoting/issues/778).
 
 ## What it looks like
 
@@ -115,7 +115,7 @@ A choice can also have a `note` and a `url`.
 
 1. **No version number** means version 1. The Library's flat case files, more than 700 of them, stay valid. About 30 older files nest their races, and those are not version 1.
 2. **A higher version number** than the tool knows: stop and say so.
-3. **A field the tool does not know:** keep it and write it out again. It must not change the count. A tool's own fields start with its name, like `bv_results_url`.
+3. **A field the tool does not know:** keep it and write it out again. It must not change the count. A tool's own fields start with its name, like `bv_results_url` or the Labs' `lab_report`, which holds their count.
 4. **A new field that can change the count** needs a new version number.
 5. **Something the tool cannot keep:** say what was left out in `notes`.
 6. **Put quotes around names and titles.** Without them, some YAML readers turn a choice called `No` into "false".
@@ -171,7 +171,7 @@ Done means the three examples and one hard file (a comma in a name, a blank rank
 Then, each on its own:
 
 1. **Library:** make the [existing converter](../../../YAML_library/1_positive/01_convert_json_yaml.py) write version 1 from a BetterVoting download.
-2. **Lab:** a **Save election** button, then an **Open election** button.
+2. **Lab:** the **Full report** already saves an election. Next comes a button that opens one.
 3. **BetterVoting:** a YAML download next to JSON and CSV. That is their code and their decision.
 
 ## Open decisions

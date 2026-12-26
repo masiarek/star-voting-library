@@ -1,0 +1,27 @@
+import {readReport, yamlReport} from './full-report.mjs?v=1';
+import {parts} from '../../../voting_lab/yaml.mjs?v=1';
+
+const el = id => document.getElementById(id);
+function render() {
+  const given = readReport(location.hash), report = given && yamlReport(given);
+  for (const id of ['text','copy','save']) el(id).hidden = !report;
+  el('empty').hidden = !!report;
+  el('note').textContent = '';
+  if (!report) return;
+  document.title = 'Full report · '+(given.title || 'Bloc STAR Lab');
+  el('text').replaceChildren(...parts(report).map(([text,kind]) => {
+    if (!kind) return text;
+    const node = document.createElement(kind === 'note' ? 'i' : 'b');
+    node.textContent = text;
+    return node;
+  }));
+  el('save').href = 'data:application/yaml;charset=utf-8,'+encodeURIComponent(report);
+  el('save').download = 'bloc-star-'+(given.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'') || 'report')+'.yaml';
+  el('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(report); el('note').textContent = 'Copied.'; }
+    catch { el('note').textContent = 'This browser did not allow copying.'; }
+  };
+}
+render();
+addEventListener('hashchange',render);
+window.started = true;

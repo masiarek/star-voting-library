@@ -1,13 +1,14 @@
-import {lessons as examples, menu as groups} from './scenarios.mjs?v=2';
+import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=3';
 import {count} from './count.mjs?v=3';
-import {fullReport, glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=6';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=7';
+import {reportLink} from './full-report.mjs?v=1';
 import {bar, el, h, paper, plural, popup} from '../../../voting_lab/board.mjs?v=1';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=1';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=1';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
-  question:'How would your group vote?', lesson:'Ask each person for their scores and type them in. Or paste rows from Google Sheets or Excel. Then choose how many winners.'}};
+  shows:'Score with your own group and choose how many winners.', question:'How would your group vote?', lesson:'Ask each person for their scores and type them in. Or paste rows from Google Sheets or Excel. Then choose how many winners.'}};
 const group = (label,keys) => el('scenario').append(h('optgroup',{label},...keys.map(key => new Option(lessons[key].title,key))));
 for (const [label,keys] of Object.entries(groups)) group(label,keys);
 
@@ -80,11 +81,9 @@ function render() {
   showNote();
   el('result').textContent = headline(report);
   el('why').replaceChildren(...(ballots.length ? story(report) : ['Type a score to start.']).map(line => h('span',{},line)));
-  el('text').replaceChildren(...reportText(title,ballots,report).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
-  el('save').href = 'data:text/plain;charset=utf-8,'+encodeURIComponent(reportText(title,ballots,report,true));
+  el('text').replaceChildren(...reportText(ballots,report).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
   el('full').hidden = !ballots.length;
-  el('full').href = fullReport(title,report,ballots);
-  el('save').download = 'bloc_'+key+'_'+state.seats+'_seats.txt';
+  el('full').href = reportLink({title,names,lot:item.lot,seats:state.seats,cells:at.map(row => state.ballots[row]),voters:at.map(nameAt),bv:same && item.bv});
   // The public reports describe the starting ballots and seats, so they go away after an edit.
   el('original').hidden = !same || !item.source;
   el('bettervoting').hidden = !item.closed;
@@ -96,7 +95,7 @@ function render() {
   const mine = picked === null ? -1 : at.indexOf(picked), row = mine < 0 ? null : ballots[mine];
   bars(ballots.length,row);
   const used = document.activeElement?.closest('#side') && document.activeElement.getAttribute('aria-label');
-  el('side').replaceChildren(picked === null ? lesson() : paper({title:nameAt(picked)+'’s ballot', names, color:choiceColor,
+  el('side').replaceChildren(picked === null ? lesson(ballots) : paper({title:nameAt(picked)+'’s ballot', names, color:choiceColor,
     scores:state.ballots[picked] ?? names.map(() => null),
     words:row ? seatWords(report,row) : 'Click a score, or type in the row above.',
     onScore:(i,score) => grid.setScore(picked,i,score), onClose:() => { picked = null; render(); }}));
@@ -127,13 +126,23 @@ function bars(ballots, row) {
   }));
 }
 
-function lesson() {
+// Every added ballot gets its own story. After other changes, compare the count with the one before them.
+function changed(ballots) {
+  if (!ballots.length) return 'Type a score to start, or choose Reset to bring the example back.';
+  const before = headline(count(item,item.rows,item.seats)), now = headline(report);
+  return (before === now ? 'The result is the same with your changes. '+now+'.' : 'Before your changes, '+before.replace(/ win$/,' won')+'. Now '+now+'.')+' Reset brings the example back.';
+}
+function lesson(ballots) {
+  const {question,lesson:text,then = [],tried} = item, stories = [[question,text],...then,...tried ? [tried] : []];
+  const story = !item.rows.length ? stories[0] : storyOf(item,ballots,state.seats) ?? ['You changed the '+(JSON.stringify(ballots) === JSON.stringify(item.rows) ? 'number of winners' : 'ballots'),changed(ballots)];
+  // The box is as tall as its longest story, so the button stays in place.
+  const stack = (part,make) => h('div',{class:'stack'},make({},story[part]),stories.map(other => make({class:'spare','aria-hidden':'true'},other[part])));
   const {add,more} = item, full = state.ballots.length >= maxBallots, target = state.seats === item.seats ? item.try : item.seats;
   const seats = n => h('button',{id:'try',onclick:() => commit(now => { now.seats = n; })},'Try '+n+' winners');
   const action = add ? h('button',{id:'try',disabled:full,onclick:() => { commit(now => { now.voters.push(nextVoter(now.voters,item.names)); now.ballots.push([...add]); }); grid.end(); }},'＋ Add '+add.join(' · '))
     : item.try ? seats(target) : null;
-  return h('div',{class:'lesson'},h('div',{class:'line'},h('h3',{},item.question),action),
-    h('p',{},item.lesson,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0])));
+  return h('div',{class:'lesson'},h('div',{class:'line'},stack(0,(props,text) => h('h3',props,text)),action),
+    stack(1,(props,text) => h('p',props,text,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
 }
 
 const start = () => {
@@ -157,7 +166,22 @@ el('reset').onclick = () => { if (start()) tell('Back to the starting ballots. U
 el('seats').onchange = () => commit(now => { now.seats = Number(el('seats').value); });
 el('undo').onclick = undo;
 el('help').onclick = () => el('how').showModal();
-el('guide').onclick = () => el('lessons').showModal();
+// Every scenario with what it shows. A choice opens here, and the ballots of the others stay as they are.
+el('guide').onclick = () => {
+  const go = name => event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    open(name);
+    el('lessons').close();
+  };
+  el('sequence').replaceChildren(h('tr',{},['Scenario','What it shows','Choices','Ballots','Winners'].map(text => h('th',{scope:'col'},text))),
+    ...Object.entries(groups).flatMap(([label,keys]) => [h('tr',{},h('th',{class:'group',colspan:5,scope:'colgroup'},label)),...keys.map(name => {
+      const {title,shows,names,rows,seats} = lessons[name];
+      return h('tr',{'aria-current':name === key && 'true'},h('td',{},h('a',{href:'?scenario='+name,onclick:go(name)},title)),h('td',{},shows),
+        ...[names.length,name === 'blank' ? 'Yours' : rows.length,seats].map(n => h('td',{},String(n))));
+    })]));
+  el('lessons').showModal();
+};
 popup(el('more'));
 el('method').onchange = () => {
   const {value,selectedOptions:[option]} = el('method'), target = option.dataset.url && new URL(option.dataset.url);
@@ -184,17 +208,21 @@ el('copy').onclick = async () => {
 addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
   if ((event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); undo(); }
-  if (event.key === 'Escape' && picked !== null) { picked = null; render(); }
+  if (event.key === 'Escape') {
+    if (picked !== null) { picked = null; render(); }
+    else if (document.activeElement.matches('.cell')) document.activeElement.blur();
+  }
+  // The grid has already used the arrows that move between score boxes.
+  const by = {ArrowLeft:-1,ArrowRight:1}[event.key];
+  if (!by || !state || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.target.closest('input,select:not(#scenario)')) return;
+  event.preventDefault();
+  if (!event.repeat) move(by);
 });
 addEventListener('paste',event => {
   if (document.querySelector('dialog[open]')) return;
   event.preventDefault();
   grid.paste(event.clipboardData.getData('text/plain'));
 });
-for (const [label,keys] of Object.entries(groups)) {
-  el('sequence').append(h('h3',{},label),h('ul',{},keys.map(name => h('li',{},
-    h('a',{href:'?scenario='+name,target:'_blank',rel:'noopener'},lessons[name].title),' · '+lessons[name].question+' '+lessons[name].lesson))));
-}
 
 // This screen is laid out for a computer, so a phone gets the earlier page.
 if (matchMedia('(max-width:700px)').matches) {

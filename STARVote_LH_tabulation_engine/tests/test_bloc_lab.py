@@ -181,16 +181,11 @@ def test_one_screen_report(lessons):
         assert.equal(story(of('committee'))[1],'Seat 2 · Ann reached the runoff by column order. Cal beats Ann 2 to 0.');
 
         for (const [key,item] of Object.entries(lessons)) for (let seats=2; seats<item.names.length; seats++) {
-          const report = count(item,item.rows,seats), text = reportText(item.title,item.rows,report,true);
-          assert.equal(text.split('Bloc STAR Voting').length-1,1);
+          const report = count(item,item.rows,seats), text = reportText(item.rows,report);
           assert.doesNotMatch(text,/undefined|NaN|Infinity/);
-          // The screen starts with the count. The saved file also says what was counted.
-          assert.ok(text.startsWith('[Bloc STAR Voting · '+seats+' winners]\\n'+item.title+' · Practice\\n\\n'));
-          const shown = reportText(item.title,item.rows,report);
-          assert.ok(shown.startsWith(item.rows.length ? '[Seat 1 · Scoring round]' : 'No ballots yet'));
-          assert.ok(text.endsWith(shown));
+          assert.ok(text.startsWith(item.rows.length ? '[Seat 1 · Scoring round]' : 'No ballots yet'));
           // Shares of the stars possible don't add up to 100, so only the runoffs have percentages.
-          for (const block of shown.split('\\n\\n')) assert.ok(!block.includes('%') || block.includes('Automatic runoff]'),block);
+          for (const block of text.split('\\n\\n')) assert.ok(!block.includes('%') || block.includes('Automatic runoff]'),block);
           const view = glance(report,item.rows.length);
           if (!item.rows.length) { assert.equal(view,null); continue; }
           assert.equal(view.seats.length,seats);
@@ -208,3 +203,136 @@ def test_one_screen_report(lessons):
         }
         console.log('true');
     """)
+
+
+def test_stories_follow_the_ballots():
+    """Each ballot the button adds has a story, and every number in it matches the count."""
+    javascript("""
+        import {lessons, storyOf} from './scenarios.mjs';
+        import {count} from './count.mjs';
+        import {story} from './report.mjs';
+        import assert from 'node:assert/strict';
+        const told = [
+          ['first',1,'Mint is close',['Vanilla 15','Mint 13'],[['Chocolate','Vanilla',4,2],['Vanilla','Mint',4,2]]],
+          ['first',2,'Mint wins seat 1, not seat 2',['Mint 18','Vanilla 15'],[['Mint','Chocolate',4,3],['Chocolate','Vanilla',5,2]]],
+          ['chocolate',1,'Each group gets a seat',['Milk 21','Vanilla 20','Dark 18'],[['Milk','Vanilla',4,4],['Vanilla','Dark',4,4]]],
+          ['chocolate',2,'Vanilla wins seat 1',[],[['Vanilla','Milk',5,4],['Milk','Dark',6,2]]]
+        ];
+        for (const [key,n,title,stars,seats] of told) {
+          const item = lessons[key], ballots = [...item.rows,...Array(n).fill(item.add)], report = count(item,ballots,item.seats);
+          const [tip,text] = storyOf(item,ballots,item.seats);
+          assert.equal(tip,title);
+          for (const line of stars) {
+            const [name,total] = line.split(' ');
+            assert.equal(report.scores[item.names.indexOf(name)],Number(total),line);
+            assert.ok(text.includes(total),line);
+          }
+          report.rounds.forEach(({pair,votes,winner},i) => {
+            const [won,lost,x,y] = seats[i], at = pair.indexOf(winner);
+            assert.deepEqual([item.names[winner],item.names[pair[1-at]],votes[at],votes[1-at]],[won,lost,x,y],title);
+            assert.ok(text.includes(x+'–'+y),title+' '+x+'–'+y);
+          });
+        }
+        for (const [key,item] of Object.entries(lessons)) {
+          assert.equal((item.then ?? []).length,told.filter(([name]) => name === key).length,key);
+          assert.equal(!!item.then,!!item.add,key);
+          assert.equal(!!item.tried,!!item.try,key);
+          assert.deepEqual(storyOf(item,item.rows,item.seats),[item.question,item.lesson],key);
+          if (!item.rows.length) continue;
+          // No story fits another ballot, a ballot too many or another number of winners.
+          assert.equal(storyOf(item,item.rows.slice(1),item.seats),null,key);
+          if (item.add) assert.equal(storyOf(item,[...item.rows,...Array(item.then.length+1).fill(item.add)],item.seats),null,key);
+          if (item.tried) assert.deepEqual(storyOf(item,item.rows,item.try),item.tried,key);
+        }
+        const third = key => story(count(lessons[key],lessons[key].rows,3))[2], {scores} = count(lessons.council,lessons.council.rows,3);
+        assert.equal(third('committee'),'Seat 3 · Ann and Bob tie 1 to 1. Ann wins by column order.');
+        assert.equal(third('council'),'Seat 3 · Bex beats Dov 3 to 2. Dov has more stars.');
+        assert.deepEqual([scores[3],scores[1]],[10,9]);
+        console.log('true');
+    """)
+
+
+def test_full_report(lessons):
+    """The Full report is valid YAML, and every number in it matches the ballots and the engine."""
+    rng = random.Random(11)
+    pool = ["Chocolate", "Vanilla", "Mint", "No", "on", "2 scoops", "A, B", "x: y", "Côte d’Or"]
+    inputs = [{"title": item["title"], "names": item["names"], "lot": item.get("lot"), "seats": seats, "cells": item["rows"], "bv": item.get("bv")}
+              for item in lessons.values() if item["rows"] for seats in range(2, len(item["names"]))]
+    for i in range(150):
+        names = rng.sample(pool, rng.randrange(3, 8))
+        rows = [[rng.choice([None, *range(6 if i % 3 else 3)]) for _ in names] for _ in range(rng.randrange(1, 12))]
+        inputs.append({"title": f"Random: {i}", "names": names, "lot": rng.sample(names, len(names)) if i % 4 else None,
+                       "seats": rng.randrange(2, len(names)), "cells": [row for row in rows if any(v is not None for v in row)] or [[1]*len(names)],
+                       "voters": i % 5 == 0})
+    texts = javascript("""
+        import {readReport, reportLink, yamlReport} from './full-report.mjs';
+        import {parts} from '../../../voting_lab/yaml.mjs';
+        import {nextVoter} from '../../../voting_lab/ballots.mjs';
+        import {readFileSync} from 'node:fs';
+        import assert from 'node:assert/strict';
+        const texts = JSON.parse(readFileSync(0,'utf8')).map(item => {
+          const voters = [];
+          item.cells.forEach((_,i) => voters.push(item.voters ? 'J. Lee: "'+i+'" #1' : nextVoter(voters,item.names)));
+          const link = reportLink({...item,voters}), given = readReport(link.slice(link.indexOf('#')));
+          assert.deepEqual([given.names,given.lot ?? null,given.seats,given.cells,given.voters,given.bv],[item.names,item.lot ?? null,item.seats,item.cells,voters,item.bv ?? null]);
+          assert.equal(link.includes('voter='),!!item.voters);
+          const text = yamlReport(given);
+          assert.equal(parts(text).map(([part]) => part).join(''),text);
+          assert.doesNotMatch(text,/undefined|NaN|DIFFERENT|\\t| \\n/);
+          return text;
+        });
+        const good = '#seats=2&rows=5-0&choice=A&choice=B&choice=C';
+        assert.deepEqual(readReport(good).cells,[[5,null,0]]);
+        for (const bad of ['','#seats=3&rows=500&choice=A&choice=B&choice=C','#seats=2&rows=506&choice=A&choice=B&choice=C','#seats=2&rows=---&choice=A&choice=B&choice=C',
+          '#seats=2&rows=500&choice=A&choice=B&choice=B','#seats=2&rows=50&choice=A&choice=B&choice=C',good+'&draw=0.1.1']) assert.equal(readReport(bad),null,bad);
+        console.log(JSON.stringify(texts));
+    """, inputs)
+    for item, text in zip(inputs, texts, strict=True):
+        names, rows = item["names"], [[v or 0 for v in row] for row in item["cells"]]
+        ballots = [dict(zip(names, row)) for row in rows]
+        case = yaml.safe_load(text)
+        listed = case["candidates"]
+        coded = isinstance(listed[0], dict)
+        assert [c["name"] for c in listed] == names if coded else listed == names
+        code = dict(zip(names, [c["code"] for c in listed] if coded else names))
+        header, *grid = [line.split("#")[0].strip().split(",") for line in case["ballots"].splitlines()]
+        assert header == list(code.values())
+        assert [[None if v == "-" else int(v) for v in row] for row in grid] == item["cells"]
+        assert (case["voting_method"], case["num_winners"], case["format_version"]) == ("Bloc STAR", item["seats"], 1)
+        assert case.get("lot_numbers") == ([code[n] for n in item["lot"]] if item["lot"] else None)
+        winners = starvote.election(starvote.bloc, [dict(b) for b in ballots], seats=item["seats"],
+                                    tiebreaker=LotNumberTiebreaker(item["lot"] or names, silent=True))
+        assert case["expected_winners"] == [code[n] for n in winners]
+
+        report = case["lab_report"]
+        totals = {n: sum(b[n] for b in ballots) for n in names}
+        priority = {n: i for i, n in enumerate(item["lot"] or names)}
+        left = [dict(b) for b in ballots]
+        for seat, winner in enumerate(winners, 1):
+            scoring, runoff = report[f"seat_{seat}"]["scoring_round"], report[f"seat_{seat}"]["automatic_runoff"]
+            assert scoring["stars"] == {n: totals[n] for n in left[0]}
+            assert set(scoring["finalists"]) == set(resolve_finalists(left, priority)[0])
+            assert runoff["winner"] == winner
+            a, b = scoring["finalists"]
+            votes = {a: sum(x[a] > x[b] for x in ballots), b: sum(x[b] > x[a] for x in ballots)}
+            votes["Equal Support"] = len(ballots) - sum(votes.values())
+            expressed = votes[a] + votes[b]
+            assert {n: v["votes"] for n, v in runoff["votes"].items()} == votes
+            assert {n: len(v) for n, v in runoff["voters"].items()} == votes
+            for n, line in runoff["votes"].items():
+                assert float(line["of_all_ballots"].strip("%")) == pytest.approx(100*votes[n]/len(ballots), abs=.0501)
+                if n != "Equal Support" and expressed:
+                    assert float(line["of_ballots_with_a_preference"].strip("%")) == pytest.approx(100*votes[n]/expressed, abs=.0501)
+            assert (runoff["decided_by"] == "runoff votes") == (votes[a] != votes[b])
+            for row in left:
+                del row[winner]
+        for i, n in enumerate(names):
+            line, given = report["scores"][n], [row[i] for row in item["cells"]]
+            assert [line[k] for k in range(6)] + [line["blank"]] == [given.count(k) for k in range(6)] + [given.count(None)]
+            assert line["stars"] == totals[n]
+        pairs = report["head_to_head"]["pairs"]
+        assert len(pairs) == len(names)*(len(names)-1)//2
+        for pair in pairs:
+            (a, x), (b, y), (_, equal) = pair.items()
+            assert (x, y, equal) == (sum(z[a] > z[b] for z in ballots), sum(z[b] > z[a] for z in ballots), sum(z[a] == z[b] for z in ballots))
+        assert report["checks"] == {"stars": "same", "runoff_votes": "same"}

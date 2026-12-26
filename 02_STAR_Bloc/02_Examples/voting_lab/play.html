@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
 <meta name="description" content="Type the scores, choose how many winners, and follow the count for every seat on one screen.">
-<link rel="stylesheet" href="../../../voting_lab/board.css?v=2">
-<link rel="stylesheet" href="play.css?v=1">
+<link rel="stylesheet" href="../../../voting_lab/board.css?v=3">
+<link rel="stylesheet" href="play.css?v=2">
 <script src="../../../voting_lab/fresh.js?v=1"></script>
-<script type="module" src="play.mjs?v=7"></script>
+<script type="module" src="play.mjs?v=8"></script>
 </head>
 <body>
 <header>
@@ -27,8 +27,8 @@
   <div class="pick">
     <label for="scenario">Scenario</label>
     <select id="scenario" autocomplete="off"></select>
-    <button id="previous" title="Previous scenario" aria-label="Previous scenario">←</button>
-    <button id="next" title="Next scenario" aria-label="Next scenario">→</button>
+    <button id="previous" title="Previous scenario (left arrow key)" aria-label="Previous scenario" aria-keyshortcuts="ArrowLeft">←</button>
+    <button id="next" title="Next scenario (right arrow key)" aria-label="Next scenario" aria-keyshortcuts="ArrowRight">→</button>
     <button id="reset">↺ Reset</button>
   </div>
   <div class="pick">
@@ -47,7 +47,7 @@
             <a id="hastings" target="_blank" rel="noopener noreferrer">Larry Hastings report ↗</a>
           </div>
           <h2>Teach</h2>
-          <button id="guide">Why these scenarios?</button>
+          <button id="guide">All scenarios</button>
           <a href="../../index.html" target="_blank" rel="noopener">Learn Bloc STAR ↗</a>
           <a href="../../01_Learn/bloc_tiebreaks.html" target="_blank" rel="noopener">How ties are broken ↗</a>
           <a href="../../01_Learn/majority_sweep.html" target="_blank" rel="noopener">When one group wins every seat ↗</a>
@@ -57,11 +57,11 @@
           <a href="https://bettervoting.com/" target="_blank" rel="noopener noreferrer">BetterVoting.com ↗</a>
           <h2>Learn more</h2>
           <a href="https://masiarek.github.io/star-voting-library/" target="_blank" rel="noopener noreferrer">STAR Voting Library ↗</a>
-          <a href="https://www.starvoting.org/" target="_blank" rel="noopener noreferrer">STAR Voting ↗</a>
-          <a href="https://www.equalvote.org/" target="_blank" rel="noopener noreferrer">Equal Vote Coalition ↗</a>
+          <a href="https://www.starvoting.org/" target="_blank" rel="noopener noreferrer">StarVoting.org ↗</a>
+          <a href="https://www.equalvote.org/" target="_blank" rel="noopener noreferrer">EqualVote.org ↗</a>
           <a href="https://www.equalvote.org/donate" target="_blank" rel="noopener noreferrer">Donate to Equal Vote ↗</a>
           <h2>Before this design</h2>
-          <a id="earlier" href="play-classic.html">Earlier Bloc Lab</a>
+          <a id="earlier" href="play-classic.html" target="_blank" rel="noopener">Earlier Bloc Lab ↗</a>
         </div>
       </div>
     </details>
@@ -83,7 +83,7 @@
   <section id="report" aria-labelledby="result">
     <div class="line">
       <h2 id="result" aria-live="polite" aria-atomic="true">Loading…</h2>
-      <span class="files"><a id="full" target="_blank" rel="noopener" title="Ballots, head-to-head tables and ties for every seat">Full report ↗</a> <a id="save">Download .txt</a></span>
+      <span class="files"><a id="full" target="_blank" rel="noopener" title="Every number as a YAML file, with the ballots, all pairs and the ties for every seat">Full report ↗</a></span>
     </div>
     <p id="why"></p>
     <pre id="text" tabindex="0" aria-label="Text report"></pre>
@@ -96,7 +96,9 @@
 </main>
 <noscript>This page needs JavaScript.</noscript>
 <dialog id="how" aria-labelledby="how-title">
-  <h2 id="how-title">How to play</h2>
+  <div class="line"><h2 id="how-title" tabindex="-1" autofocus>How to play</h2><form method="dialog"><button class="main">Close</button></form></div>
+  <div class="halves">
+  <div>
   <p>Bloc STAR elects several winners. It fills one seat at a time, and every ballot counts in full for each seat.</p>
   <ol>
     <li><strong>Score each choice.</strong> 5 is best and 0 is worst. You can give several choices the same score. A blank counts as 0.</li>
@@ -104,7 +106,10 @@
     <li><strong>Count again without the winner.</strong> The star totals stay the same, and the next two choices go to a runoff. Repeat until every seat is filled.</li>
   </ol>
   <p>A <strong>seat column</strong> shows who gets each ballot’s runoff vote for that seat. <strong>Equal</strong> means Equal Support, the same score for both finalists. If there’s a tie, the text report lists each step that breaks it.</p>
+    <p>Your scores stay in this open page. A reload clears them. To keep them, use <strong>Copy scores</strong>, or open the <strong>Full report</strong> and download it.</p>
+  </div>
   <table>
+    <tr><th>← and →</th><td>Previous or next scenario. In the scores, they move between boxes, and Esc gets you out</td></tr>
     <tr><th>0 to 5</th><td>Score this box and move to the next one</td></tr>
     <tr><th>Tab, arrows, Enter</th><td>Move between boxes. Enter goes to the next voter</td></tr>
     <tr><th>Delete</th><td>Clear a score. A row with no scores isn’t counted</td></tr>
@@ -112,14 +117,11 @@
     <tr><th>B, or a voter’s name</th><td>Show that voter’s ballot and mark it in the bars</td></tr>
     <tr><th>Cmd or Ctrl and Z</th><td>Undo</td></tr>
   </table>
-  <p>Your scores stay in this open page. A reload clears them, so use <strong>Copy scores</strong> to keep them.</p>
-  <form method="dialog"><button class="main">Close</button></form>
+  </div>
 </dialog>
 <dialog id="lessons" aria-labelledby="guide-title">
-  <h2 id="guide-title">Why these scenarios?</h2>
-  <p>The basics show what changes between seats, and what doesn’t. After them, pick what your group asks about.</p>
-  <div id="sequence"></div>
-  <form method="dialog"><button class="main">Close</button></form>
+  <div class="line"><h2 id="guide-title" tabindex="-1" autofocus>All scenarios</h2><form method="dialog"><button class="main">Close</button></form></div>
+  <table id="sequence"></table>
 </dialog>
 </body>
 </html>

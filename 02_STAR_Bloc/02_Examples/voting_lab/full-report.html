@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full report · Bloc STAR Lab</title>
+<meta name="description" content="The Lab’s ballots and the count for every seat, as a YAML file.">
+<link rel="stylesheet" href="../../../voting_lab/yaml.css?v=1">
+<script src="../../../voting_lab/fresh.js?v=1"></script>
+<script type="module" src="full-report-page.mjs?v=1"></script>
+</head>
+<body>
+<header>
+  <a href="play.html">Bloc STAR Lab</a>
+  <h1>Full report</h1>
+  <p id="note" role="status"></p>
+  <button id="copy">Copy</button>
+  <a id="save" class="button">Download .yaml</a>
+</header>
+<p id="empty" hidden>This link has no ballots to show. <a href="play.html">Open the Lab</a> to count some.</p>
+<pre id="text" tabindex="0" aria-label="Full report as YAML"></pre>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>
