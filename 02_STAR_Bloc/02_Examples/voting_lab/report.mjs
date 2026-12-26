@@ -38,13 +38,13 @@ function table(rows) {
   return rows.map(row => '  '+row.map((cell,c) => c < 2 ? String(cell).padStart(widths[c]) : String(cell).padEnd(widths[c])).join('  —  ').trimEnd());
 }
 
-// Every count comes with its percentage. The ballots stand beside the text on screen, so only
-// the saved file repeats them.
+// Every count comes with its percentage. The screen already shows the method, the scenario and the
+// ballots, so only the saved file repeats them.
 export function reportText(title, ballots, report, toSave = false) {
-  const {names,scores,rounds,seats} = report, blocks = [['[Bloc STAR Voting · '+seats+' winners]',title+' · Practice']];
-  if (!rounds.length) return [...blocks[0],'','No ballots yet, so nobody is elected.',''].join('\n');
+  const {names,scores,rounds,seats} = report, blocks = !toSave ? [] : [['[Bloc STAR Voting · '+seats+' winners]',title+' · Practice']];
+  if (!rounds.length) return [...blocks,['No ballots yet, so nobody is elected.\n']].map(block => block.join('\n')).join('\n\n');
   const line = values => values.map((value,i) => String(value).padStart(names[i].length)).join(', ');
-  blocks.push(['Tabulating '+plural(ballots.length,'ballot')+'. Each counts for every seat.',...(toSave ? [line(names),...ballots.map(line)] : [])]);
+  if (toSave) blocks.push(['Tabulating '+plural(ballots.length,'ballot')+'. Each counts for every seat.',line(names),...ballots.map(line)]);
   for (const r of rounds) {
     const expressed = ballots.length-r.equal, most = 5*ballots.length;
     const order = [0,1].sort((a,b) => r.votes[b]-r.votes[a] || (r.pair[b] === r.winner)-(r.pair[a] === r.winner));

@@ -178,6 +178,11 @@ def test_one_screen_report(lessons):
           const report = count(item,item.rows,seats), text = reportText(item.title,item.rows,report,true);
           assert.equal(text.split('Bloc STAR Voting').length-1,1);
           assert.doesNotMatch(text,/undefined|NaN|Infinity/);
+          // The screen starts with the count. The saved file also says what was counted.
+          assert.ok(text.startsWith('[Bloc STAR Voting · '+seats+' winners]\\n'+item.title+' · Practice\\n\\n'));
+          const shown = reportText(item.title,item.rows,report);
+          assert.ok(shown.startsWith(item.rows.length ? '[Seat 1 · Scoring round]' : 'No ballots yet'));
+          assert.ok(text.endsWith(shown));
           const view = glance(report,item.rows.length);
           if (!item.rows.length) { assert.equal(view,null); continue; }
           assert.equal(view.seats.length,seats);
