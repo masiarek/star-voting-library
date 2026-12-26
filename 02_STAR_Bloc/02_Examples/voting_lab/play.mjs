@@ -1,6 +1,6 @@
 import {lessons as examples, menu as groups} from './scenarios.mjs?v=2';
 import {count} from './count.mjs?v=3';
-import {fullReport, glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=5';
+import {fullReport, glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=6';
 import {bar, el, h, paper, plural, popup} from '../../../voting_lab/board.mjs?v=1';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=1';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=1';
@@ -113,9 +113,9 @@ function bars(ballots, row) {
     return el('runoffs').replaceChildren();
   }
   const most = view.totals[0].most;
-  el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The same for every seat. Percent of '+most+' stars.'),
+  el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The same for every seat.'),
     ...view.totals.map(line => bar({...line,color:color(line.name),badge:line.seat && 'Seat '+line.seat,
-      mark:row ? row[names.indexOf(line.name)]/most : 0,caption:plural(line.n,'star')+' · '+line.share})));
+      mark:row ? row[names.indexOf(line.name)]/most : 0,caption:plural(line.n,'star')})));
   el('runoffs').replaceChildren(...view.seats.map(({seat,votes,equal,expressed,majority},i) => {
     const vote = row && seatVote(report,report.rounds[i],row);
     return h('div',{},h('h2',{},'Seat '+seat+' runoff'),

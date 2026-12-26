@@ -51,7 +51,8 @@ function table(rows) {
   return rows.map(row => '  '+row.map((cell,c) => c < 2 ? String(cell).padStart(widths[c]) : String(cell).padEnd(widths[c])).join('  —  ').trimEnd());
 }
 
-// Every count comes with its percentage. The screen already shows the method, the scenario and the
+// Each runoff vote count comes with its percentage. Star totals don't, because shares of the stars possible
+// don't add up to 100 and look like a mistake. The screen already shows the method, the scenario and the
 // ballots, so only the saved file repeats them.
 export function reportText(title, ballots, report, toSave = false) {
   const {names,scores,rounds,seats} = report, blocks = !toSave ? [] : [['[Bloc STAR Voting · '+seats+' winners]',title+' · Practice']];
@@ -59,18 +60,18 @@ export function reportText(title, ballots, report, toSave = false) {
   const line = values => values.map((value,i) => String(value).padStart(names[i].length)).join(', ');
   if (toSave) blocks.push(['Tabulating '+plural(ballots.length,'ballot')+'. Each counts for every seat.',line(names),...ballots.map(line)]);
   for (const r of rounds) {
-    const expressed = ballots.length-r.equal, most = 5*ballots.length;
+    const expressed = ballots.length-r.equal;
     const order = [0,1].sort((a,b) => r.votes[b]-r.votes[a] || (r.pair[b] === r.winner)-(r.pair[a] === r.winner));
     blocks.push(['[Seat '+r.seat+' · Scoring round]',
-      ...(r.seat === 1 ? ['The two choices with the most stars advance.','Percent of the '+most+' stars possible.']
+      ...(r.seat === 1 ? ['The two choices with the most stars advance.']
         : ['Count the same ballots again without '+names[rounds[r.seat-2].winner]+'.']),
-      ...table(r.remaining.map(i => [names[i],scores[i],place(scores,r.remaining,i),share(scores[i],most)]))]);
+      ...table(r.remaining.map(i => [names[i],scores[i],place(scores,r.remaining,i)]))]);
     if (r.scoring.length) blocks.push(['[Seat '+r.seat+' · Scoring tiebreak]',...r.scoring]);
     blocks.push([list(r.pair.map(i => names[i]))+' advance.']);
     blocks.push(['[Seat '+r.seat+' · Automatic runoff]',
       ...(expressed ? [(r.seat === 1 ? 'Each ballot votes for the finalist it rated higher.\n' : '')+'Percent of the '+plural(expressed,'ballot')+' with a preference.'] : []),
       ...table(order.map(k => [names[r.pair[k]],r.votes[k],...(expressed ? [share(r.votes[k],expressed)] : [])])),
-      'Equal Support  —  '+r.equal+(r.equal ? '  —  '+share(r.equal,ballots.length)+' of '+(ballots.length === 1 ? '' : 'all ')+ballots.length : ''),
+      'Equal Support  —  '+r.equal,
       ...(expressed ? ['Majority needed = '+(Math.floor(expressed/2)+1)] : []),
       ...(r.runoff.length ? [] : [r.result])]);
     if (r.runoff.length) blocks.push(['[Seat '+r.seat+' · Runoff tiebreak]',...r.runoff,r.result]);
@@ -85,7 +86,7 @@ export function glance({names,scores,rounds}, ballots) {
   if (!rounds.length) return null;
   const most = 5*ballots, seatOf = i => rounds.find(({winner}) => winner === i)?.seat ?? null;
   const totals = names.map((_,i) => i).sort((a,b) => scores[b]-scores[a])
-    .map(i => ({name:names[i],n:scores[i],most,share:share(scores[i],most),size:scores[i]/most,seat:seatOf(i)}));
+    .map(i => ({name:names[i],n:scores[i],most,size:scores[i]/most,seat:seatOf(i)}));
   return {totals,seats:rounds.map(({seat,pair,votes,equal,winner}) => {
     const expressed = ballots-equal;
     return {seat,expressed,majority:Math.floor(expressed/2)+1,

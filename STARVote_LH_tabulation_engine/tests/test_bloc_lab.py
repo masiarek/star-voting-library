@@ -189,6 +189,8 @@ def test_one_screen_report(lessons):
           const shown = reportText(item.title,item.rows,report);
           assert.ok(shown.startsWith(item.rows.length ? '[Seat 1 · Scoring round]' : 'No ballots yet'));
           assert.ok(text.endsWith(shown));
+          // Shares of the stars possible don't add up to 100, so only the runoffs have percentages.
+          for (const block of shown.split('\\n\\n')) assert.ok(!block.includes('%') || block.includes('Automatic runoff]'),block);
           const view = glance(report,item.rows.length);
           if (!item.rows.length) { assert.equal(view,null); continue; }
           assert.equal(view.seats.length,seats);
