@@ -202,3 +202,5 @@ if (matchMedia('(max-width:700px)').matches) {
   location.replace('play-classic.html'+(params.size ? '?'+params : ''));
 }
 else open(params.get('scenario'),Number(params.get('seats')) || undefined);
+// Until here, an error makes the page get a new copy of itself. See voting_lab/fresh.js.
+window.started = true;
