@@ -2,7 +2,9 @@
 
 **Level: 201 · deep dive**
 
-**One line:** BetterVoting and the LH engine **agree on the winner and the runoff margin** on every election. They can differ in one bookkeeping detail — **how a "no preference" ballot is classified** — which shifts the abstention count, the tally total, and the score totals, but never the result.
+**One line:** BetterVoting and the LH engine **agree on the winner and the runoff margin** unless a tie sends them different ways. The everyday difference is one bookkeeping detail — **how a "no preference" ballot is classified** — which shifts the abstention count, the tally total, and the score totals, but not the result.
+
+**Ties are the exception.** When three or more candidates tie for the runoff, the LH engine compares them head to head first and BetterVoting goes straight to five-star votes. When a tie goes all the way to a draw, each uses its own draw. Either way the two can pick different finalists, and then different winners. [Compare the two sets of tie rules](../../../07_Concepts/tabulation_engines/tiebreak_ladders.md).
 
 → Hub: [STAR Reporting](README.md) · canonical write-up: [BetterVoting and the LH engine — when the reports differ](../../../07_Concepts/tabulation_engines/bettervoting_and_the_engine.md#when-the-two-reports-differ-abstentions-vs-equal-support).
 
@@ -38,7 +40,7 @@ The cleanest proof is the 3-candidate case shown both ways:
 
 ## Same numbers, different words
 
-The two reports never disagree on the runoff numbers — they just **name and format** them differently, because one is a visual table and the other is a text audit report.
+With the same two finalists, the two reports never disagree on the runoff numbers — they just **name and format** them differently, because one is a visual table and the other is a text audit report.
 
 | BetterVoting (Race Details column) | LH engine (the runoff line) | What it is |
 |---|---|---|
