@@ -174,6 +174,12 @@ def test_one_screen_report(lessons):
         assert.equal(headline(of('chocolate',2,[lessons.chocolate.add])),'Milk and Vanilla win');
         assert.equal(story(of('draw'))[0],'Seat 1 · Dan and Ada tie 1 to 1. Dan wins by lot.');
 
+        // Each flavor beats one and loses to one, so the draw picks the finalists of seat 1.
+        const cycle = [[5,2,0],[0,5,2],[2,0,5]], flavors = {names:['Chocolate','Vanilla','Mint'],lot:['Mint','Vanilla','Chocolate']};
+        assert.equal(story(count(flavors,cycle,2))[0],'Seat 1 · Mint and Vanilla reached the runoff by lot. Vanilla beats Mint 2 to 1.');
+        assert.equal(story(count({names:flavors.names},cycle,2))[0],'Seat 1 · Chocolate and Vanilla reached the runoff by column order. Chocolate beats Vanilla 2 to 1.');
+        assert.equal(story(of('committee'))[1],'Seat 2 · Ann reached the runoff by column order. Cal beats Ann 2 to 0.');
+
         for (const [key,item] of Object.entries(lessons)) for (let seats=2; seats<item.names.length; seats++) {
           const report = count(item,item.rows,seats), text = reportText(item.title,item.rows,report,true);
           assert.equal(text.split('Bloc STAR Voting').length-1,1);
