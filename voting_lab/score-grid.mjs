@@ -1,6 +1,7 @@
-// A table of scores to type in or paste into, with a total under each choice.
+// A table of ballots to type in or paste into, with a total under each choice. ballot-kinds.mjs says what a box can hold.
 // The extra columns show what each ballot does in the count, such as its runoff vote for a seat.
-import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=1';
+import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=2';
+import {scores as scale} from './ballot-kinds.mjs?v=1';
 
 export const maxBallots = 100;
 const node = (tag,props = {},...children) => {
@@ -10,17 +11,19 @@ const node = (tag,props = {},...children) => {
 };
 
 // commit(change) saves the ballots for Undo, runs the change and draws the page again.
-export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
-  let names = [], titles = '', state, at = {row:0,col:0}, typed = false;
+// letters are the keys this grid leaves to the page.
+export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncrf?'}) {
+  let names = [], titles = '', state, kind = scale(), at = {row:0,col:0}, typed = false;
   const head = node('tr'), body = node('tbody'), sums = node('tr');
   box.append(node('table',{},node('thead',{},head),body,node('tfoot',{},sums)));
   const rowsNow = () => state.ballots.length < maxBallots
     ? {rows:[...state.ballots,names.map(() => null)],who:[...state.voters,nextVoter(state.voters,names)]} : {rows:state.ballots,who:state.voters};
 
   // columns: [{title, votes:[one per row], total}]. A vote names a choice or says Equal.
-  function draw(next, {columns, totals, picked}) {
+  function draw(next, {columns = [], totals, picked, foot = 'Total', kind:holds = kind}) {
     const inGrid = body.contains(document.activeElement);
     state = next;
+    kind = holds;
     const fresh = names !== state.names, wanted = columns.map(({title}) => title).join();
     if (fresh) {
       names = state.names;
@@ -41,7 +44,9 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
       name.dataset.pick = r;
       name.setAttribute('aria-pressed',String(picked === r));
       row.forEach((score,c) => {
-        const cell = node('input',{className:'cell',type:'text',inputMode:'numeric',autocomplete:'off',value:score ?? ''});
+        const cell = kind.marks ? node('button',{className:'cell',type:'button'},kind.show(score))
+          : node('input',{className:'cell',type:'text',inputMode:'numeric',autocomplete:'off',value:score ?? ''});
+        if (kind.marks) { cell.setAttribute('role','checkbox'); cell.setAttribute('aria-checked',String(!!score)); }
         cell.setAttribute('aria-label',who[r]+', '+names[c]);
         Object.assign(cell.dataset,{r,c});
         line.append(node('td',{},cell));
@@ -56,7 +61,7 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
       line.append(node('td',{},...(r < state.ballots.length ? [remove] : [])));
       return line;
     }));
-    sums.replaceChildren(node('th',{scope:'row'},'Total'),...names.map((name,i) => node('td',{className:color(names,name)},String(totals[i]))),...columns.map(({total}) => node('td',{className:'about'},total ?? '')),node('td'));
+    sums.replaceChildren(node('th',{scope:'row'},foot),...names.map((name,i) => node('td',{className:color(names,name)},String(totals[i]))),...columns.map(({total}) => node('td',{className:'about'},total ?? '')),node('td'));
     fit();
     if (inGrid) focus();
   }
@@ -87,6 +92,7 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
         next.voters.push(nextVoter(next.voters,names));
         next.ballots.push(names.map(() => null));
       }
+      if (kind.one) next.ballots[row].fill(null);
       next.ballots[row][col] = score;
       if (row === next.ballots.length-1 && next.ballots[row].every(value => value === null)) { next.ballots.pop(); next.voters.pop(); }
     });
@@ -96,20 +102,26 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
     at = {row:Math.floor(next/names.length),col:next%names.length};
     focus();
   }
+  // A typed value moves on to the next box. Someone with one check mark is done, so that goes to the next voter.
   function enter(score) {
     setScore(at.row,at.col,score);
-    if (score !== null) step(1);
-    typed = score !== null;
+    if (kind.one && score) focus(Math.min(at.row+1,rowsNow().rows.length-1),0);
+    else step(1);
+    typed = true;
+  }
+  function toggle() {
+    setScore(at.row,at.col,state.ballots[at.row]?.[at.col] ? null : 1);
+    focus();
   }
   function paste(text) {
     const inGrid = body.contains(document.activeElement);
     // With no box in use, new rows join at the end.
     const from = inGrid ? at : {row:Math.min(state.ballots.length,maxBallots-1),col:0};
-    const pasted = readPaste(text,names,from.col);
+    const pasted = readPaste(text,names,from.col,kind);
     if (pasted.error) return tell(pasted.error,true);
     const {length} = pasted.rows;
     if (from.row+length > maxBallots) return tell('That would be '+(from.row+length)+' ballots. The limit is '+maxBallots+'. Nothing was pasted.',true);
-    commit(next => Object.assign(next,pasteRows(next,pasted,from.row,names)));
+    commit(next => Object.assign(next,pasteRows(next,pasted,from.row,names,kind.one)));
     if (inGrid && (length > 1 || pasted.rows[0].scores.length > 1)) focus(Math.min(from.row+length,rowsNow().rows.length-1),0);
     else body.children[from.row+length-1]?.scrollIntoView({block:'nearest'});
     tell('Pasted '+length+(length === 1 ? ' row' : ' rows')+'. Undo takes '+(length === 1 ? 'it' : 'them')+' back.');
@@ -118,17 +130,24 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
   box.addEventListener('focusin',({target}) => {
     if (!target.matches('.cell')) return;
     at = {row:Number(target.dataset.r),col:Number(target.dataset.c)};
-    target.select();
+    target.select?.();
     onRow(at.row);
   });
   // Keys are handled below. This is for dictation and other ways to fill a box.
   box.addEventListener('input',({target}) => {
     const last = target.value.trim().slice(-1);
-    if (last && !/[0-5]/.test(last)) { target.value = state.ballots[at.row]?.[at.col] ?? ''; tell('Scores go from 0 to 5.',true); }
-    else enter(last ? Number(last) : null);
+    const value = last ? kind.key(last) : null;
+    if (value === undefined) { target.value = state.ballots[at.row]?.[at.col] ?? ''; tell(kind.wrong,true); }
+    else if (last) enter(value);
+    else setScore(at.row,at.col,null);
   });
   box.addEventListener('click',({target}) => {
     const {pick,remove} = target.dataset;
+    if (kind.marks && target.matches('.cell')) {
+      at = {row:Number(target.dataset.r),col:Number(target.dataset.c)};
+      typed = false;
+      toggle();
+    }
     if (pick !== undefined) {
       at = {row:Number(pick),col:0};
       onPick(at.row);
@@ -143,19 +162,22 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color}) {
     const {key} = event, after = typed;
     if (event.ctrlKey || event.metaKey || event.altKey || !event.target.matches('.cell')) return;
     if (key !== 'Shift') typed = false;
-    const last = rowsNow().rows.length-1;
-    if (/^[0-5]$/.test(key)) enter(Number(key));
+    const last = rowsNow().rows.length-1, value = kind.key(key), end = event.shiftKey ? !at.row && !at.col : at.row === last && at.col === names.length-1;
+    if (kind.marks && key === ' ') return; // The browser turns Space into a click.
+    if (value !== undefined) enter(value);
     // A digit has already moved on, so the Tab or Enter many people press next stays put.
     else if (after && !event.shiftKey && (key === 'Tab' || key === 'Enter' && !at.col)) { /* already there */ }
+    // Safari skips buttons on Tab, and check boxes are buttons here.
+    else if (key === 'Tab' && kind.marks && !end) step(event.shiftKey ? -1 : 1);
     else if (key === 'ArrowLeft' || key === 'ArrowRight') step(key === 'ArrowLeft' ? -1 : 1);
     else if (key === 'ArrowUp') focus(Math.max(at.row-1,0));
     else if (key === 'ArrowDown') focus(Math.min(at.row+1,last));
     else if (key === 'Enter') focus(Math.min(at.row+1,last),0);
-    else if (key === 'Delete' || key === 'Backspace' && (state.ballots[at.row]?.[at.col] ?? null) !== null) enter(null);
+    else if (key === 'Delete' || key === 'Backspace' && (state.ballots[at.row]?.[at.col] ?? null) !== null) setScore(at.row,at.col,null);
     else if (key === 'Backspace') step(-1);
     else if (key.toLowerCase() === 'b') onPick(at.row);
-    else if (/^[6-9]$/.test(key)) tell('Scores go from 0 to 5.',true);
-    else if (key.length !== 1 || /[ncrf?]/i.test(key)) return; // The page's own shortcuts.
+    else if (/^\d$/.test(key)) tell(kind.wrong,true);
+    else if (key.length !== 1 || letters.includes(key.toLowerCase())) return; // The page's own shortcuts.
     event.preventDefault();
   });
   return {draw, paste, setScore, nextBlank, end:() => { box.scrollTop = box.scrollHeight; }};

@@ -1,8 +1,8 @@
 // The Full report. One Bloc STAR count as a YAML file, with every number the Lab has.
 import {count} from './count.mjs?v=3';
-import {headline, story} from './report.mjs?v=7';
-import {nextVoter} from '../../../voting_lab/ballots.mjs?v=1';
-import {election, headToHead, most, names as list, numbers, runoff, sameBallots, say, scores, steps, totals} from '../../../voting_lab/yaml.mjs?v=1';
+import {headline, story} from './report.mjs?v=8';
+import {nextVoter} from '../../../voting_lab/ballots.mjs?v=2';
+import {election, headToHead, most, names as list, numbers, runoff, sameBallots, say, scores, steps, totals} from '../../../voting_lab/yaml.mjs?v=2';
 
 const usualVoters = (names, ballots) => {
   const voters = [];

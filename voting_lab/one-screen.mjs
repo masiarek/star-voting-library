@@ -1,0 +1,297 @@
+// The one-screen Lab for the methods with a single winner and a single round: ballots, text report and bars.
+// Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
+// the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
+// because it also has a number of winners.
+import {bar, el, h, paper, plural, popup} from './board.mjs?v=2';
+import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=2';
+import {clearBallot} from './ballot-kinds.mjs?v=1';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=3';
+import {stepOf, stories, tables} from './steps.mjs?v=1';
+import {reportLink} from './report-link.mjs?v=1';
+
+const library = path => new URL('../'+path+'play.html',import.meta.url).href;
+const methods = [
+  ['star','Single Winner STAR','https://masiarek.github.io/star-secure-spec/phase1/play.html'],
+  ['bloc','Bloc STAR',library('02_STAR_Bloc/02_Examples/voting_lab/')],
+  ['approval','Approval Voting',library('04_Approval/02_Examples/voting_lab/')],
+  ['robin','Ranked Robin',library('05_Ranked_Robin/02_Examples/voting_lab/')],
+  ['range','Range (Score Voting)',library('06_Other/Range/voting_lab/')],
+  ['plurality','Plurality (Choose One)',library('06_Other/Plurality/voting_lab/')]
+];
+// The same voters in other Labs. The STAR Lab calls the five friends surprise.
+const together = {
+  friends:{star:'surprise',approval:'friends',robin:'friends',range:'friends',plurality:'friends'},
+  chocolate:{star:'chocolate',bloc:'chocolate',robin:'chocolate',plurality:'chocolate'},
+  lunch:{star:'lunch',range:'lunch'}, dessert:{star:'dessert',range:'dessert'}
+};
+
+/* lab = {
+  method            the Lab's value in the Method menu
+  lessons, menu     the scenarios, and the groups of the menu with their keys. blank is the empty grid
+  old               scenarios with another name now, such as {empty:'blank'}
+  kind(item)        what a box can hold, from ballot-kinds.mjs
+  count(item,rows)  the report. It has a list called tie, which is empty for a clear result
+  headline, story, reportText, words   the report in words
+  foot              {title, values(report)} for the bottom row of the ballots
+  columns           extra columns of the ballots, if any
+  bars              {totals, runoffs} for the panel on the right
+  start, sample     what to do with an empty grid, and the word for a starting ballot
+  keys              the Lab's own keys, as {m:{say,run}}
+  opened            runs after another scenario opens
+} */
+export function startLab(lab) {
+  const params = new URLSearchParams(location.search), {lessons, menu, old = {}, keys = {}} = lab, first = menu.Basics[0];
+  el('method').replaceChildren(...methods.map(([value,label,url]) => { const option = new Option(label,value); option.dataset.url = url; return option; }));
+  el('method').value = lab.method;
+  const group = (label,names) => el('scenario').append(h('optgroup',{label},names.map(name => new Option(lessons[name].title,name))));
+  for (const [label,names] of Object.entries(menu)) group(label,names);
+
+  // Edits stay with their scenario while the page is open.
+  const saves = new Map();
+  let key, item, kind, state, report, view, picked = null, message = null;
+  const cells = rows => rows.map(row => row.map(kind.cell));
+  const fresh = () => {
+    const voters = [];
+    for (const _ of item.rows) voters.push(nextVoter(voters,item.names));
+    return {ballots:cells(item.rows),voters};
+  };
+  function open(name) {
+    name = old[name] ?? name;
+    key = Object.hasOwn(lessons,name) ? name : first;
+    item = lessons[key];
+    kind = lab.kind(item);
+    if (!saves.has(key)) saves.set(key,{names:item.names,...fresh(),past:[],undone:[]});
+    state = saves.get(key);
+    picked = message = null;
+    // An example that left the menu still opens from a link.
+    if (!el('scenario').querySelector('[value="'+key+'"]')) group('From a link',[key]);
+    el('scenario').value = key;
+    lab.opened?.(item);
+    render();
+  }
+  const saved = () => structuredClone({ballots:state.ballots,voters:state.voters});
+  function commit(change, removed) {
+    state.past.push(saved());
+    if (state.past.length > 200) state.past.shift();
+    state.undone = [];
+    message = null;
+    change(state);
+    if (removed !== undefined && picked !== null) picked = picked === removed ? null : picked-(picked > removed);
+    render();
+  }
+  // Undo and redo take a state from one list and leave the present one in the other.
+  function step(from, to, text) {
+    if (!from.length) return false;
+    to.push(saved());
+    Object.assign(state,from.pop());
+    picked = null;
+    message = text ? {text} : null;
+    render();
+    return true;
+  }
+  const undo = () => step(state.past,state.undone,'Undone. The down arrow brings it back.');
+  const redo = () => step(state.undone,state.past);
+  // With nothing to bring back, the down arrow takes the yellow box's next step.
+  function forward() {
+    const next = document.querySelector('#try.adds:enabled');
+    if (redo()) return true;
+    next?.click();
+    return !!next;
+  }
+  function tell(text, bad = false) {
+    message = {text,bad};
+    showNote();
+  }
+  function showNote() {
+    el('note').textContent = message?.text ?? kind.note;
+    el('note').classList.toggle('bad',!!message?.bad);
+  }
+
+  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'ncrf?'+Object.keys(keys).join(''),
+    onPick:row => { picked = picked === row ? null : row; render(); },
+    // An open ballot follows the cursor from row to row.
+    onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
+  const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
+
+  function render() {
+    const {at,ballots} = castBallots(state), {names} = item;
+    report = lab.count(item,ballots);
+    const original = JSON.stringify(ballots) === JSON.stringify(item.rows);
+    const title = original ? item.title : item.title.split(' · ')[0]+' · '+(key === 'blank' ? 'Your own group' : 'Edited ballots');
+    view = {item,report,ballots,at,voters:at.map(nameAt)};
+    // One vote per ballot in each extra column. Rows that aren't ballots yet stay empty.
+    const columns = (ballots.length ? lab.columns?.(view) : null) ?? [];
+    grid.draw(state,{columns:columns.map(({title:head,votes,total}) => ({title:head,total,votes:at.reduce((all,row,b) => { all[row] = votes[b]; return all; },[])})),
+      totals:lab.foot.values(report),foot:lab.foot.title,picked,kind});
+    el('count').textContent = ballots.length;
+    el('undo').disabled = !state.past.length;
+    el('add-random').disabled = state.ballots.length >= maxBallots;
+    el('copy').disabled = !ballots.length;
+    showNote();
+    el('result').textContent = ballots.length ? lab.headline(report,item) : 'No ballots yet';
+    el('why').replaceChildren(...(ballots.length ? lab.story(report,item) : [lab.start]).map(line => h('span',{},line)));
+    el('text').replaceChildren(...lab.reportText(view).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
+    el('full').hidden = !ballots.length;
+    el('full').href = reportLink({title,names,lot:item.lot,max:item.max,cells:at.map(row => state.ballots[row]),voters:view.voters,bv:original && item.bv});
+    // The public reports describe the starting ballots, so they go away after an edit.
+    el('original').hidden = !original || !item.page;
+    el('bettervoting').hidden = !item.closed;
+    if (item.closed) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
+    if (item.page) el('library').href = item.page;
+    const address = '?scenario='+key;
+    if (location.search !== address) history.replaceState(null,'',address+location.hash);
+    if (el('earlier')) el('earlier').href = 'play-classic.html'+address.replace('=blank','=empty');
+    const mine = picked === null ? -1 : at.indexOf(picked), row = mine < 0 ? null : ballots[mine];
+    bars(row);
+    const used = document.activeElement?.closest('#side') && document.activeElement.getAttribute('aria-label');
+    el('side').replaceChildren(picked === null ? lesson(ballots) : paper({title:nameAt(picked)+'’s ballot', names, kind, color:choiceColor,
+      scores:state.ballots[picked] ?? names.map(() => null),
+      words:row ? lab.words(report,row,item) : kind.words,
+      onScore:(i,value) => grid.setScore(picked,i,value), onClose:() => { picked = null; render(); }}));
+    if (used) el('side').querySelector('[aria-label="'+CSS.escape(used)+'"]')?.focus();
+  }
+  function bars(row) {
+    const {ballots} = view, shown = ballots.length ? lab.bars({...view,row,color:name => choiceColor(item.names,name)}) : null;
+    el('key').hidden = !row || !shown?.key;
+    if (row && shown?.key) el('key').textContent = 'The yellow outline marks '+nameAt(picked)+'’s '+shown.key+'.';
+    el('totals').replaceChildren(...shown?.totals ?? [h('p',{class:'tip'},'The bars appear with the first ballot.')]);
+    el('runoffs').replaceChildren(...shown?.runoffs ?? []);
+  }
+
+  // After other changes, compare the count with the one before them.
+  function changed(ballots) {
+    if (!ballots.length) return lab.start+' Reset brings the example back.';
+    const before = lab.headline(lab.count(item,item.rows),item), now = lab.headline(report,item);
+    return (before === now ? 'The result is the same with your changes. '+now+'.' : 'Before your changes, '+before.replace(/\bwins?\b/,'won')+'. Now '+now+'.')+' Reset brings the example back.';
+  }
+  // Every step has its own story. The box is as tall as its longest one, so the button stays in place.
+  function lesson(ballots) {
+    const all = stories(item), n = item.rows.length ? stepOf(item,ballots) : 0, story = all[n] ?? ['You changed the ballots',changed(ballots)];
+    const {steps = [],more} = item, now = steps[n];
+    const stack = (part,make) => h('div',{class:'stack'},make({},story[part]),all.map(other => make({class:'spare','aria-hidden':'true'},other[part])));
+    const newcomer = s => { const voters = [...fresh().voters]; for (const {add} of steps.slice(0,s)) if (add) voters.push(nextVoter(voters,item.names)); return nextVoter(voters,item.names); };
+    const label = (one,s) => one.label ?? '＋ Add '+newcomer(s)+' · '+kind.tell(one.add,item.names);
+    const labels = [...steps.map(label),'Next scenario →'], text = labels[n < 0 ? 0 : n];
+    const inside = h('span',{class:'stack'},h('span',{},text),labels.map(other => h('span',{class:'spare','aria-hidden':'true'},other)));
+    const take = () => {
+      commit(state => {
+        const {at} = castBallots(state);
+        for (const [r,c,value] of now.change ?? []) state.ballots[at[r]][c] = kind.cell(value);
+        if (now.add) { state.voters.push(nextVoter(state.voters,item.names)); state.ballots.push(now.add.map(kind.cell)); }
+      });
+      if (now.add) grid.end();
+    };
+    const button = !steps.length || n < 0 ? null
+      : now ? h('button',{id:'try',class:'adds',title:'Take this step (down arrow key)','aria-label':text,'aria-keyshortcuts':'ArrowDown',disabled:!!now.add && state.ballots.length >= maxBallots,onclick:take},inside)
+      : h('button',{id:'try',title:'Next scenario (right arrow key)','aria-label':'Next scenario',onclick:() => move(1)},inside);
+    return h('div',{class:'lesson'},h('div',{class:'line'},stack(0,(props,text) => h('h3',props,text)),button),
+      stack(1,(props,text) => h('p',props,text,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
+  }
+
+  const start = () => {
+    if (JSON.stringify(state.ballots) === JSON.stringify(cells(item.rows))) return false;
+    picked = null;
+    commit(now => Object.assign(now,fresh()));
+    return true;
+  };
+  // The title goes home, to the first example as it started. Other scenarios keep their edits.
+  el('home').onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    open(first);
+    if (start()) tell('Back to the start. Undo brings your ballots back.');
+  };
+  const move = by => { const {options,selectedIndex:i} = el('scenario'); open(options[(i+by+options.length)%options.length].value); };
+  el('scenario').onchange = () => open(el('scenario').value);
+  el('previous').onclick = () => move(-1);
+  el('next').onclick = () => move(1);
+  el('reset').onclick = () => { if (start()) tell('Back to the starting ballots. Undo brings yours back.'); };
+  el('undo').onclick = undo;
+  el('help').onclick = () => el('how').showModal();
+  // Every scenario with what it shows. A choice opens here, and the ballots of the others stay as they are.
+  el('guide').onclick = () => {
+    const go = name => event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      open(name);
+      el('lessons').close();
+    };
+    el('sequence').replaceChildren(h('tr',{},['Scenario','What it shows','Choices','Ballots'].map(text => h('th',{scope:'col'},text))),
+      ...Object.entries(menu).flatMap(([label,names]) => [h('tr',{},h('th',{class:'group',colspan:4,scope:'colgroup'},label)),...names.map(name => {
+        const {title,shows,names:choices,rows} = lessons[name];
+        return h('tr',{'aria-current':name === key && 'true'},h('td',{},h('a',{href:'?scenario='+name,onclick:go(name)},title)),h('td',{},shows),
+          ...[choices.length,name === 'blank' ? 'Yours' : rows.length].map(n => h('td',{},String(n))));
+      })]));
+    el('lessons').showModal();
+  };
+  popup(el('more'));
+  el('method').onchange = () => {
+    const {value,selectedOptions:[option]} = el('method'), target = new URL(option.dataset.url), same = together[key]?.[value];
+    el('method').value = lab.method;
+    if (value === lab.method) return;
+    if (same) target.searchParams.set('scenario',same);
+    location.assign(target);
+  };
+  el('add-random').onclick = () => {
+    const {ballots} = castBallots(state), row = clearBallot(kind,item.names,scores => !lab.count(item,[...ballots,scores]).tie.length);
+    commit(now => { now.voters.push(nextVoter(now.voters,item.names)); now.ballots.push(row.map(kind.cell)); });
+    grid.end();
+  };
+  el('copy').onclick = async () => {
+    const {at} = castBallots(state);
+    try {
+      await navigator.clipboard.writeText(copyTable(item.names,{ballots:at.map(i => state.ballots[i]),voters:at.map(i => state.voters[i])}));
+      tell('Copied '+plural(at.length,'ballot')+'. Paste into Google Sheets or Excel.');
+    } catch { tell('This browser did not allow copying.',true); }
+  };
+
+  // One-letter keys also work in the ballots.
+  const letters = {n:() => grid.nextBlank(),r:() => el('add-random').click(),c:() => el('copy').click(),f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
+    ...Object.fromEntries(Object.entries(keys).map(([letter,{run}]) => [letter,run]))};
+  const holds = lab.kind(lessons[first]);
+  const line = ([name,text]) => h('tr',{},h('th',{},name),h('td',{},text)), part = text => h('tr',{},h('th',{colspan:2,class:'part'},text));
+  el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
+    ['N','Go to the next blank ballot'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['F','Open the Full report'],['?','Open this help. Esc closes it']].map(line),
+    part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],
+    ['B, or a voter’s name','Show that voter’s ballot and mark it in the bars'],['Paste','Fill in rows copied from Google Sheets or Excel'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
+  addEventListener('keydown',event => {
+    if (document.querySelector('dialog[open]')) return;
+    if (state && (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); (event.shiftKey ? redo : undo)(); }
+    if (event.key === 'Escape') {
+      if (picked !== null) { picked = null; render(); }
+      else if (document.activeElement.matches('.cell')) document.activeElement.blur();
+    }
+    // The grid has already used the arrows that move between boxes.
+    if (!state || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey && event.key.length > 1) return;
+    const by = {ArrowLeft:-1,ArrowRight:1}[event.key], back = {ArrowUp:undo,ArrowDown:forward}[event.key], press = letters[event.key.toLowerCase()], {target} = event, text = el('text');
+    if (by && !target.closest('input,select:not(#scenario)')) {
+      event.preventDefault();
+      if (!event.repeat) move(by);
+    }
+    // A menu keeps its letters.
+    if (press && (target.matches('.cell') || !target.closest('input,select'))) {
+      event.preventDefault();
+      if (!event.repeat) press();
+    }
+    // Up and down keep scrolling the text report after a click in it, and the page in a window too small for the whole Lab.
+    const long = box => box.scrollHeight > box.clientHeight+1, scrolls = long(document.documentElement) || target === text && long(text);
+    if (back && !event.repeat && !scrolls && !target.closest('input,select,#more') && back()) event.preventDefault();
+  });
+  addEventListener('paste',event => {
+    if (document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    grid.paste(event.clipboardData.getData('text/plain'));
+  });
+
+  // This screen is laid out for a computer, so a phone gets the earlier page.
+  const wanted = params.get('scenario');
+  if (matchMedia('(max-width:700px)').matches) {
+    // The earlier page has only the scenarios from before.
+    if (wanted && !lab.earlier.includes(wanted)) params.delete('scenario');
+    location.replace('play-classic.html'+(params.size ? '?'+params : ''));
+  } else open(wanted);
+  // Until here, an error makes the page get a new copy of itself. See fresh.js.
+  window.started = true;
+  return {render,view:() => view};
+}
+export {bar, el, h, plural};

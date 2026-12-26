@@ -26,7 +26,7 @@ export function count({names,lot}, rows) {
     tie.push('The first tied choice in this order wins. Skip anyone outside the tie.');
     result = winner+(lot?' wins by lot.':' wins by practice order.');
   }
-  return {totals,marks,blank,ranked,winner,tie,result};
+  return {totals,marks,blank,ranked,winner,tie,result,ballots:rows.length};
 }
 
 export function transcript(title, names, rows, report) {

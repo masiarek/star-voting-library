@@ -1,5 +1,5 @@
 // One Bloc STAR count as a headline, a text report and a few plain bars.
-import {plural, share} from '../../../voting_lab/board.mjs?v=1';
+import {plural, share} from '../../../voting_lab/board.mjs?v=2';
 
 const list = names => new Intl.ListFormat('en').format(names);
 const reason = round => round.result.split('wins seat '+round.seat)[1].slice(0,-1);

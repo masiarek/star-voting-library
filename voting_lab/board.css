@@ -61,6 +61,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .cell{display:block;width:100%;max-width:3.8rem;height:1.8rem;margin:0 auto;padding:0;border:1px solid #9fb4b6;border-radius:.35rem;background:#fff;color:#132f39;font:700 1.1rem system-ui;text-align:center;caret-color:transparent}
 .cell::selection{background:transparent}
 .cell:focus{outline:0;border-color:#096c61;box-shadow:0 0 0 .13rem #096c61}
+button.cell{max-width:2.6rem;font-size:1.25rem;line-height:1;padding:0}
+button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#096c61}
 .who{border:0;background:none;padding:.1rem .3rem;color:#086859;text-decoration:underline;text-underline-offset:.15rem}
 .waiting .who{color:#50616b;font-weight:500;font-style:italic;text-decoration:none}
 .vote{font-weight:700;font-size:.9rem;white-space:nowrap}
@@ -82,6 +84,11 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .paper tr>:first-child{width:28%;text-align:left;font-size:1rem}
 .paper td button{width:100%;max-width:2.8rem;padding:.08rem 0;border:2px solid #103c3c;border-radius:1rem;color:#132f39}
 .paper td button[aria-pressed=true]{background:#103c3c;color:#fff}
+.paper .checks{width:auto}
+.checks tr>:first-child{width:auto;padding-right:1.5rem}
+.checks td button{width:2.6rem;border-radius:.4rem}
+.checks td button[aria-pressed=false]{color:transparent}
+#why span{display:block}
 .tip{font-size:.88rem;color:#50616b;line-height:1.35}
 /* The text report is the main view. */
 #report{background:#242934;color:#e5e8ed}

@@ -1,7 +1,8 @@
 // Small helpers the one-screen labs share.
+import {scores as scale} from './ballot-kinds.mjs?v=1';
+
 export const el = id => document.getElementById(id);
-export const plural = (n,unit) => n+' '+unit+(n === 1 ? '' : 's');
-export const share = (n,total) => (100*n/total).toFixed(1).replace('.0','')+'%';
+export {plural, share} from './words.mjs?v=1';
 
 export function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -25,14 +26,13 @@ export function bar({name,color,size,badge,half,mark = 0,caption}) {
 }
 
 // One voter's ballot, laid out like the paper one. A second click clears a score.
-export function paper({title,names,scores,color,words,onScore,onClose}) {
-  const range = [0,1,2,3,4,5];
+export function paper({title,names,scores,color,words,onScore,onClose,kind = scale()}) {
   return h('div',{class:'paper'},
     h('div',{class:'line'},h('h3',{},title),h('button',{class:'small',onclick:onClose},'Close')),
-    h('table',{},h('tr',{},h('td'),range.map(n => h('th',{},n === 0 ? 'Worst' : n === 5 ? 'Best' : ''))),
-      names.map((name,i) => h('tr',{},h('th',{scope:'row',class:color(names,name)},name),range.map(n =>
-        h('td',{},h('button',{'aria-pressed':String(scores[i] === n),'aria-label':name+', '+plural(n,'star'),
-          onclick:() => onScore(i,scores[i] === n ? null : n)},String(n))))))),
+    h('table',{class:kind.marks && 'checks'},kind.marks ? null : h('tr',{},h('td'),kind.scale.map(({head}) => h('th',{},head))),
+      names.map((name,i) => h('tr',{},h('th',{scope:'row',class:color(names,name)},name),kind.scale.map(({value,label,text}) =>
+        h('td',{},h('button',{'aria-pressed':String(scores[i] === value),'aria-label':name+', '+label,
+          onclick:() => onScore(i,scores[i] === value ? null : value)},text ?? String(value))))))),
     h('p',{class:'tip'},words));
 }
 

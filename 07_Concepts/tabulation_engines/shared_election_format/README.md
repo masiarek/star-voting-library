@@ -4,7 +4,7 @@
 
 **One line:** the Library's own case file, plus a version number and four small fields, is enough for the Library, the STAR Voting Lab and [BetterVoting](../BV/README.md) to swap elections without losing the setup, the blanks or the notes.
 
-> **Status: a proposal, with a first tool.** The **Full report** in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) and the [Bloc STAR Lab](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html) writes version 1. No tool reads every field yet. The public discussion is [bettervoting#1896](https://github.com/Equal-Vote/bettervoting/issues/1896), which builds on [bettervoting#778](https://github.com/Equal-Vote/bettervoting/issues/778).
+> **Status: a proposal, with a first tool.** The **Full report** in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html), the [Bloc STAR Lab](../../../02_STAR_Bloc/02_Examples/voting_lab/play.html) and the [Approval Voting Lab](../../../04_Approval/02_Examples/voting_lab/play.html) writes version 1. No tool reads every field yet. The public discussion is [bettervoting#1896](https://github.com/Equal-Vote/bettervoting/issues/1896), which builds on [bettervoting#778](https://github.com/Equal-Vote/bettervoting/issues/778).
 
 ## What it looks like
 

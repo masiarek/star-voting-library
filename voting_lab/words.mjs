@@ -1,0 +1,15 @@
+// Words and columns that the text reports share. No page needed, so the tests can use them too.
+export const plural = (n,unit) => n+' '+unit+(n === 1 ? '' : 's');
+export const share = (n,total) => (100*n/total).toFixed(1).replace('.0','')+'%';
+export const list = names => new Intl.ListFormat('en').format(names);
+export const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : n+' times';
+// Right-aligned names, then one straight column per value. Numbers line up on their last digit.
+export function lines(rows) {
+  const digits = cell => /^[\d½]*/.exec(cell)[0].length, most = (c,size) => Math.max(...rows.map(row => size(String(row[c]))));
+  const columns = rows[0].map((_,c) => {
+    const lead = most(c,digits), shown = rows.map(row => { const cell = String(row[c]), n = digits(cell); return (n ? ' '.repeat(lead-n) : '')+cell; });
+    const wide = Math.max(...shown.map(cell => cell.length));
+    return shown.map(cell => c ? cell.padEnd(wide) : cell.padStart(wide));
+  });
+  return rows.map((_,r) => ('  '+columns.map(cells => cells[r]).join('  —  ')).trimEnd());
+}

@@ -1,5 +1,7 @@
-// Ballots for the one-screen labs. Rows of scores with a name each, blanks included.
+// Ballots for the one-screen labs. Rows of scores, ranks or check marks with a name each, blanks included.
 // The STAR Voting Lab in star-secure-spec works the same way (phase1/web/levels.mjs).
+import {scores as scale} from './ballot-kinds.mjs?v=1';
+
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];
 
@@ -23,7 +25,7 @@ export function castBallots({ballots,voters}) {
 
 // Scores copied from a spreadsheet, or typed with commas or spaces. A heading row with these
 // choices and a first column of names are both optional. One bad cell stops the whole paste.
-export function readPaste(text, names, column = 0) {
+export function readPaste(text, names, column = 0, kind = scale()) {
   const lines = text.replace(/\r\n?/g,'\n').split('\n');
   while (lines.length && !lines.at(-1).trim()) lines.pop();
   if (!lines.length) return {error:'There is nothing to paste.'};
@@ -43,17 +45,18 @@ export function readPaste(text, names, column = 0) {
   for (const [r,row] of table.entries()) {
     if (r < heading) continue;
     const cells = under.map((_,i) => row[i+named] ?? ''), voter = named && row[0] || null;
-    const bad = cells.findIndex(cell => !/^[0-5]?$/.test(cell));
+    const scores = cells.map(kind.read), bad = scores.indexOf(undefined);
     if (bad >= 0) {
-      return {error:(voter ?? 'Row '+(r+1))+', '+under[bad]+' is “'+cells[bad].slice(0,20)+'”. Use 0 to 5, or leave it blank. Nothing was pasted.'};
+      return {error:(voter ?? 'Row '+(r+1))+', '+under[bad]+' is “'+cells[bad].slice(0,20)+'”. '+kind.use+' Nothing was pasted.'};
     }
-    rows.push({voter,scores:cells.map(cell => cell === '' ? null : Number(cell))});
+    if (kind.one && scores.filter(Boolean).length > 1) return {error:(voter ?? 'Row '+(r+1))+' has more than one check mark. Nothing was pasted.'};
+    rows.push({voter,scores});
   }
   return {start,rows};
 }
 
 // Fill in pasted rows from one row down. Extra rows become new voters.
-export function pasteRows({ballots,voters}, {start,rows}, first, names) {
+export function pasteRows({ballots,voters}, {start,rows}, first, names, one = false) {
   const next = {ballots:ballots.map(row => [...row]),voters:[...voters]};
   rows.forEach(({voter,scores},i) => {
     const at = first+i;
@@ -61,6 +64,7 @@ export function pasteRows({ballots,voters}, {start,rows}, first, names) {
       next.ballots.push(names.map(() => null));
       next.voters.push(voter ?? nextVoter(next.voters,names));
     } else if (voter) next.voters[at] = voter;
+    if (one) next.ballots[at].fill(null);
     scores.forEach((score,j) => { next.ballots[at][start+j] = score; });
   });
   return next;

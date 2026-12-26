@@ -1,10 +1,10 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=3';
 import {count} from './count.mjs?v=3';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=7';
-import {reportLink} from './full-report.mjs?v=1';
-import {bar, el, h, paper, plural, popup} from '../../../voting_lab/board.mjs?v=1';
-import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=1';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=2';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=8';
+import {reportLink} from './full-report.mjs?v=2';
+import {bar, el, h, paper, plural, popup} from '../../../voting_lab/board.mjs?v=2';
+import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=2';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=3';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],

@@ -2,13 +2,15 @@
 
 **[Start the Approval Voting Lab](voting_lab/play.html)**. Check as many choices as you like. Each gets one approval, and the choice with the most approvals wins the single seat.
 
-1. [Fruit](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=fruit) lets you change one check and watch one total move.
-2. [Club](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=club) uses Approval 101. Add a check for Ann to see how the recorded draw breaks a tie.
-3. [Pets](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=pets) shows why Cat has 100% approval on 22 ballots with 44 marks. Every voter checked Cat.
-4. Compare [broad approval](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=broad), [stricter approval](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=strict) and [favorites only](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=favorites). The nine voters have the same [underlying preferences](../../01_STAR/05_Practice/cases/cases_pages/ex13_opinions.md). What changes when they draw the approval line in different places?
-5. [Meeting](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=empty) starts with an empty table. Build a three-way tie and see how the Lab handles it.
+1. [Five friends](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=friends) have five ballots for ice cream. Two Vanilla fans also check Chocolate, and Chocolate wins. Uncheck it for both and see who wins then.
+2. [Fruit](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=fruit) adds a ballot with every box checked. Does the order change?
+3. [Panel](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=broad) keeps nine [opinions](../../01_STAR/05_Practice/cases/cases_pages/ex13_opinions.md) the same and moves the line for a check mark: 3 stars, 4 stars, then only 5. Each line gives another winner.
+4. [Club](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=club) uses Approval 101. Add a ballot for Ann to see the recorded draw break a tie.
+5. The [blank grid](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html?scenario=blank) is for your own group. Type or paste the check marks.
 
-The Lab uses recorded draw orders for the six published examples. Meeting uses column order for practice. Blank rows count toward the number of ballots and add zero approvals.
+The yellow box takes you through each example. Press the down arrow for its next step and the up arrow to undo. **Full report** has every number as a YAML file.
+
+Each published example uses its recorded draw order for a tie. The blank grid has none, so a tie there goes to the first column. A row with no check marks isn't counted.
 
 ## One flavor or several?
 

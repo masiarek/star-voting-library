@@ -1,5 +1,5 @@
-import {readReport, yamlReport} from './full-report.mjs?v=1';
-import {parts} from '../../../voting_lab/yaml.mjs?v=1';
+import {readReport, yamlReport} from './full-report.mjs?v=2';
+import {parts} from '../../../voting_lab/yaml.mjs?v=2';
 
 const el = id => document.getElementById(id);
 function render() {

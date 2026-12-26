@@ -34,19 +34,21 @@ export function table(depth, key, rows, note = '') {
 }
 
 const ordinal = n => n+(['th','st','nd','rd'][n%100 > 10 && n%100 < 14 ? 0 : n%10] ?? 'th');
-export function election({title,method,seats = 1,names:choices,lotOrder,cells,voters,winners,id}, lab) {
-  const quoted = text => JSON.stringify(text), row = scores => scores.map(score => score ?? '-').join(',');
-  const wide = Math.max(...cells.map(scores => row(scores).length));
+// grid is for ballots without scores from 0 to 5: {note, row(cells,codes)}. Rows with a row() name their choices, so they need no heading.
+export function election({title,method,seats = 1,names:choices,lotOrder,cells,voters,winners,id,grid}, lab) {
+  const quoted = text => JSON.stringify(text);
   // Some signs in a name would break the grid. Then every choice gets a short code there.
   const coded = choices.some(name => /[,:>=#"~&?%]|^-$/.test(name)), code = name => coded ? 'C'+(choices.indexOf(name)+1) : name;
+  const row = grid?.row ? scores => grid.row(scores,choices.map(code)) : scores => scores.map(score => score ?? '-').join(',');
+  const wide = Math.max(...cells.map(scores => row(scores).length));
   return ['# Full report · '+lab,'# The ballots first, then every step of the count.','',
     'format_version: 1','election_title: '+quoted(title || 'Practice ballots'),'election_status: example',
     ...id ? ['bv_election_id: '+quoted(id),'bv_results_url: https://bettervoting.com/'+id+'/results'] : [],'',
     'voting_method: '+method,'num_winners: '+seats,
     ...coded ? ['candidates:',...choices.map(name => '  - {code: '+code(name)+', name: '+quoted(name)+'}')] : [names(0,'candidates',choices,quoted)],
     ...lotOrder ? [names(0,'lot_numbers',lotOrder.map(code),quoted)+'   # the draw order, for a tie nothing else breaks'] : [],'',
-    'ballots: |-   # one line per voter, 5 is best'+(cells.flat().includes(null) ? ', - is a blank and counts as 0' : ''),
-    '  '+choices.map(code).join(','),...cells.map((scores,i) => '  '+row(scores).padEnd(wide)+'   # '+voters[i]),'',
+    'ballots: |-   # one line per voter, '+(grid?.note ?? '5 is best')+(!grid?.row && cells.flat().includes(null) ? ', - is a blank and counts as 0' : ''),
+    ...grid?.row ? [] : ['  '+choices.map(code).join(',')],...cells.map((scores,i) => '  '+row(scores).padEnd(wide)+'   # '+voters[i]),'',
     names(0,'expected_winners',winners.map(code),quoted)].join('\n');
 }
 
@@ -56,12 +58,12 @@ export function totals(depth, scores, choices, finalists) {
   return [indent(depth)+'stars:',...order.map((i,at) => indent(depth+1)+shown[at]+' '+stars[at]+'   # '+place(i)+(finalists.includes(choices[i]) ? ', goes to the runoff' : ''))].join('\n');
 }
 // How many ballots gave each score.
-export function scores(depth, choices, cells) {
+export function scores(depth, choices, cells, max = 5, unit = 'stars') {
   const middle = values => { const sorted = [...values].sort((a,b) => a-b), half = sorted.length/2; return Number.isInteger(half) ? (sorted[half-1]+sorted[half])/2 : sorted[Math.floor(half)]; };
   return table(depth,'scores',choices.map((name,c) => {
     const given = cells.map(row => row[c]), counted = given.map(score => score ?? 0), stars = counted.reduce((sum,score) => sum+score,0);
-    return [name,[...[5,4,3,2,1,0].map(score => [score,given.filter(value => value === score).length]),['blank',given.filter(value => value === null).length],
-      ['stars',stars],['average',(stars/cells.length).toFixed(2)],['median',middle(counted)]]];
+    return [name,[...Array.from({length:max+1},(_,i) => max-i).map(score => [score,given.filter(value => value === score).length]),['blank',given.filter(value => value === null).length],
+      [unit,stars],['average',(stars/cells.length).toFixed(2)],['median',middle(counted)]]];
   }),'how many ballots gave each score');
 }
 // A runoff with both percentages, and who voted for whom.
