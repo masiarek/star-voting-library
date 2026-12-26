@@ -65,6 +65,8 @@ h1 span svg { position: absolute; width: 105%; height: .19em; bottom: -.05em; le
 .secondary { color: var(--green); }
 .secondary:hover, .copy-hub:hover, .copy-project:hover { background: #e6f3ec; color: var(--deep); }
 .illustration { width: 100%; height: auto; margin: 1.5rem auto; }
+/* The level pages need a computer screen. A phone gets the Voting Lab. */
+.actions .on-phone, .paths .on-phone { display: none; }
 .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding-top: 2rem; }
 .paths > div { border-top: 3px solid var(--green); padding-top: .9rem; }
 .paths h2 { font-size: 1.2rem; margin: 0 0 .35rem; }
@@ -158,6 +160,9 @@ dialog input { width: 100%; padding: .5rem; border: 1px solid #839b98; border-ra
   .eyebrow { font-size: .7rem; letter-spacing: .1em; }
   .summary { font-size: 1rem; }
   .actions { margin-top: 1.25rem; }
+  .actions .on-computer, .paths .on-computer { display: none; }
+  .actions .on-phone { display: flex; }
+  .paths .on-phone { display: inline; }
   .paths { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.45rem; }
   .paths li a { padding-block: .6rem; }
   .illustration { display: block; width: min(100%, 23rem); margin: 1.4rem auto 0; padding-bottom: 1.5rem; }
