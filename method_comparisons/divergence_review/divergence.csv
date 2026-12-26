@@ -234,6 +234,7 @@ IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/cases/display_options_demo.yaml,4,4,Don
 IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/cases/star_ala_approval.yaml,4,8,D,A,D,D,A,A,D,D,A,4,True,True,False
 IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/voting_lab/cases/bv2301_w4jf67_lab_dessert.yaml,3,3,Pie,Cake,Pie,Pie,Cake,Cake,Pie,Pie,Cake,2,True,True,False
 IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/voting_lab/cases/bv2371_9wrtc2_lab_your_turn.yaml,4,6,Strawberry,Chocolate,Strawberry,Strawberry,Strawberry,Chocolate,Chocolate,Strawberry,,1,True,False,False
+IRV_DIFFERS_ARTIFACT,01_STAR/02_Examples/voting_lab/cases/bv2381_y2qtch_lab_guess_the_winner.yaml,3,6,Mint,Chocolate,Mint,Mint,Chocolate,Vanilla,Vanilla,,,1,True,True,True
 IRV_DIFFERS_ARTIFACT,01_STAR/03_Criteria/tactical_maximization/cases/tactical_max_c3_b9_hedged.yaml,3,9,Bruno,Alma,Bruno,Bruno,Alma,Bruno,Bruno,Bruno,Alma,4,True,True,False
 IRV_DIFFERS_ARTIFACT,01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_05_scoring_five_star_vs_adversarial_lot.yaml,3,5,Ben,Cara,Ben,Ben,Cara,Ann,Ann,,,1,True,True,True
 IRV_DIFFERS_ARTIFACT,01_STAR/04_Real_Elections/florida_2026_star_poll/cases/bxj8pxc_attorney_general.yaml,4,25,Rodriguez (DEM),Lewis (DEM),Rodriguez (DEM),Rodriguez (DEM),Lewis (DEM),Lewis (DEM),Rodriguez (DEM),Rodriguez (DEM),Lewis (DEM),6,True,True,False

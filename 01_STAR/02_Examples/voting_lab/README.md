@@ -14,7 +14,7 @@ Can a flavor get the most stars and still lose? Use these invented elections to 
 
 In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it rated higher. An equal score gives neither a vote. The finalist with more votes wins.
 
-**Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. Then count Your turn alone.
+**Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. In Guess the winner, six friends vote one at a time and the winner changes every time. Then count Your turn alone.
 
 **Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Ice cream party splits the chocolate fans between four favorites. In Love or hate, STAR misses the majority's favorite. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. Fruit, Breakfast and Gelato move a tie from one step to another. The last three, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
 
@@ -78,6 +78,31 @@ In Plurality, each person picks one favorite. Vanilla wins 3–2–2. The separa
 **Try it.** Add a ballot giving Vanilla 5 and both chocolates 0. Milk and Vanilla now tie at 20 stars and tie again 4–4 in the runoff. Vanilla wins on five-star ratings, 4–2.
 
 **Go bigger.** [100 voters and three chocolates](../../../method_comparisons/split_voting/_main/_main_pages/02_icecream_chocolate_split.md) splits 66 chocolate fans 24–22–20, so Vanilla wins Plurality with 34. See [vote splitting](../../../method_comparisons/split_voting/README.md) for smaller and larger examples.
+
+## Guess the winner
+
+**Can one ballot change everything?**
+
+[Full count](cases/cases_pages/bv2381_y2qtch_lab_guess_the_winner.md) · [Try Guess the winner in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=guess) · **[BetterVoting results ↗](https://bettervoting.com/y2qtch/results)** · [Text report](cases/cases_tabulated/bv2381_y2qtch_lab_guess_the_winner_tabulated.txt)
+
+Six friends vote one at a time. Read the new ballot, guess the winner out loud, then add it. In this example, every ballot changes the winner.
+
+| New ballot | Chocolate | Vanilla | Mint | Total stars so far (C · V · M) | Winner now |
+|---|---|---|---|---|---|
+| Abby | 5 | 4 | 1 | 5 · 4 · 1 | Chocolate 1–0 |
+| Ben | 0 | 5 | 5 | 5 · 9 · 6 | Vanilla 1–0 |
+| Cara | 5 | 2 | 3 | 10 · 11 · 9 | Chocolate 2–1 |
+| Dan | 2 | 4 | 5 | 12 · 15 · 14 | Mint 2–1 |
+| Ella | 5 | 3 | 0 | 17 · 18 · 14 | Chocolate 3–2 |
+| Finn | 1 | 3 | 5 | 18 · 21 · 19 | Mint 3–2 |
+
+After Ella's ballot the totals are Vanilla 18, Chocolate 17 and Mint 14, so Mint is out. Finn gives Mint 5 stars and Chocolate only 1. Mint now has 19 stars to Chocolate's 18, and it takes the second place in the runoff.
+
+In the final runoff, Cara, Dan and Finn prefer Mint, and Abby and Ella prefer Vanilla. Ben gave both 5 stars, which shows equal support, so that ballot counts for neither. Mint wins 3–2.
+
+**What stays the same?** Vanilla reaches the runoff after every ballot, but it wins only once. The most stars get a flavor into the runoff. The runoff picks the winner.
+
+**Try it.** Add a seventh friend. Can you make Vanilla win?
 
 ## Your turn
 

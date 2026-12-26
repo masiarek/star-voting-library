@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **307** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **306** elections with at least one ranked choice, **182** (59%) have a different winner under at least one method. The remaining **124** agree.
+- Scanned **308** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **307** elections with at least one ranked choice, **183** (60%) have a different winner under at least one method. The remaining **124** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
@@ -15,7 +15,7 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 |---|---:|
 | IRV_OUTLIER_RR_WITH_STAR | 40 |
 | STAR_OUTLIER_RR_WITH_IRV | 15 |
-| IRV_DIFFERS_ARTIFACT | 21 |
+| IRV_DIFFERS_ARTIFACT | 22 |
 | CYCLE_OR_THREE_WAY | 46 |
 | APPROVAL_OR_MINOR | 60 |
 
@@ -28,9 +28,9 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (178 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (179 cases; identical library copies merged).
 
-**116 of these 178 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**117 of these 179 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
 ### IRV_OUTLIER_RR_WITH_STAR — 39
 
@@ -162,7 +162,7 @@ _STAR is the outlier — Ranked Robin sides with RCV-IRV (show it anyway, for ev
 - **[bv2332_g6hjr9_star](cases/STAR_OUTLIER_RR_WITH_IRV/bv2332_g6hjr9_star.md)** — `method_comparisons/winner_tests/cases/bv2332_g6hjr9_star.yaml` (6c/5b)  ·  [BV ↗](https://bettervoting.com/g6hjr9/results)  
     STAR=**B** · IRV=D · RR=D · Approval=E · Score=B · Condorcet=D
 
-### IRV_DIFFERS_ARTIFACT — 21
+### IRV_DIFFERS_ARTIFACT — 22
 
 _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or flips under reversed priority) — log, do NOT bark on IRV_
 
@@ -181,6 +181,9 @@ _RCV-IRV differs but it's a score->rank tie-break artifact (tied ballots and/or 
 - **[bv2371_9wrtc2_lab_your_turn](cases/IRV_DIFFERS_ARTIFACT/bv2371_9wrtc2_lab_your_turn.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2371_9wrtc2_lab_your_turn.yaml` (4c/6b)  ·  [BV ↗](https://bettervoting.com/9wrtc2/results)  
     STAR=**Strawberry** · IRV=Chocolate · RR=Strawberry · Approval=Chocolate · Score=Chocolate · Condorcet=Strawberry  
     _flags: 1 tied-score ballot(s); IRV flips on reversed priority_
+- **[bv2381_y2qtch_lab_guess_the_winner](cases/IRV_DIFFERS_ARTIFACT/bv2381_y2qtch_lab_guess_the_winner.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2381_y2qtch_lab_guess_the_winner.yaml` (3c/6b)  ·  [BV ↗](https://bettervoting.com/y2qtch/results)  
+    STAR=**Mint** · IRV=Chocolate · RR=Mint · Approval=Vanilla · Score=Vanilla · Condorcet=none  
+    _flags: 1 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Mint, strict=Chocolate)_
 - **[tactical_max_c3_b9_hedged](cases/IRV_DIFFERS_ARTIFACT/tactical_max_c3_b9_hedged.md)** — `01_STAR/03_Criteria/tactical_maximization/cases/tactical_max_c3_b9_hedged.yaml` (3c/9b)  
     STAR=**Bruno** · IRV=Alma · RR=Bruno · Approval=Bruno · Score=Bruno · Condorcet=Bruno  
     _flags: 4 tied-score ballot(s); IRV flips on reversed priority; RR conv-sensitive (weak=Bruno, strict=Alma)_

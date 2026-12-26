@@ -1,0 +1,119 @@
+======================================================================
+SOURCE FILE:     bv2381_y2qtch_lab_guess_the_winner.yaml
+TABULATED FILE:  bv2381_y2qtch_lab_guess_the_winner_tabulated.txt
+======================================================================
+
+election_title: BV2381 — Guess the winner — six ballots that keep changing the result
+
+bv_test_id: BV2381
+bv_election_id: y2qtch
+bv_results_url: https://bettervoting.com/y2qtch/results
+
+scenario_description: |-
+  Can you guess the winner before each new ballot is counted?
+  Abby, Ben, Cara, Dan, Ella and Finn vote one at a time. The ballots below are in that order. Every new ballot changes the winner: Chocolate, Vanilla, Chocolate, Mint, Chocolate, Mint.
+  After all six ballots, Vanilla has 21 stars, Mint 19 and Chocolate 18. Vanilla and Mint go to the runoff. Cara, Dan and Finn prefer Mint, Abby and Ella prefer Vanilla, and Ben gives both 5 stars. Mint wins 3–2.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint
+  5,4,1
+  0,5,5
+  5,2,3
+  2,4,5
+  5,3,0
+  1,3,5
+
+expected_winners: [Mint]
+
+# file: bv2381_y2qtch_lab_guess_the_winner.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2381 — Guess the winner — six ballots that keep changing the result ===
+  Can you guess the winner before each new ballot is counted?
+  Abby, Ben, Cara, Dan, Ella and Finn vote one at a time. The ballots below are in that order. Every new ballot changes the winner: Chocolate, Vanilla, Chocolate, Mint, Chocolate, Mint.
+  After all six ballots, Vanilla has 21 stars, Mint 19 and Chocolate 18. Vanilla and Mint go to the runoff. Cara, Dan and Finn prefer Mint, Abby and Ella prefer Vanilla, and Ben gives both 5 stars. Mint wins 3–2.
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |    Chocolate  |  * Vanilla   |   * Mint     |
+-----------------------------------------------------------------
+      Chocolate > |      ---      |  3 - 0 - 3   |  3 - 0 - 3   |
+      * Vanilla > |   3 - 0 - 3   |     ---      |  2 - 1 - 3   |
+         * Mint > |   3 - 0 - 3   |  3 - 1 - 2   |     ---      |
+
+[Condorcet Winner]
+  No strict Condorcet winner; unbeaten candidates: Chocolate, Mint (pairwise ties)
+
+[Condorcet Loser]
+  No strict Condorcet loser; jointly weak Condorcet losers: Chocolate, Vanilla (winless — pairwise ties) — Chocolate elected by Choose-One (Plurality); Vanilla elected by Approval!
+
+[Divergence from STAR]
+  STAR                   = Mint
+  Choose-One (Plurality) = Chocolate   (differs from STAR)
+  RCV-IRV                = Chocolate   (differs from STAR)
+  Approval               = Vanilla   (differs from STAR)
+  Note: 1 of 6 ballots (17%) had equal non-zero scores, so their ranks were
+        decided by candidate priority order. The RCV-IRV result may be an
+        artifact of score-to-rank tie-breaking rather than a deep
+        difference.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+  Full round-by-round reports (generated for review):
+  RCV-IRV rounds: cases_tabulated/bv2381_y2qtch_lab_guess_the_winner_RCV-IRV_tabulated.txt
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Vanilla)
+ - Runoff Round Winner   = (Mint)
+  Candidate Vanilla earned the highest total score, but
+  Candidate Mint won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 6 ballots.
+Chocolate,Vanilla,Mint
+        5,      4,   1
+        0,      5,   5
+        5,      2,   3
+        2,      4,   5
+        5,      3,   0
+        1,      3,   5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  3  0  0  1  1  1  |    18   3.0
+Vanilla    1  2  2  1  0  0  |    21   3.5
+Mint       3  0  1  0  1  1  |    19   3.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Vanilla       -- 21 -- First place
+   Mint          -- 19 -- Second place
+   Chocolate     -- 18
+ Vanilla and Mint advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Mint          -- 3 -- First place
+   Vanilla       -- 2
+   Equal Support -- 1
+ Mint wins.
+   Runoff math:
+     6  ballots cast
+   − 1  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Mint 3 (60%)  ·  Vanilla 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Mint

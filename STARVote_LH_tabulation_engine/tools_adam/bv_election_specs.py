@@ -7434,6 +7434,21 @@ LOVE_OR_HATE_SPEC = {
     "expected": "Vanilla 40, Mint 29, Chocolate 25. Vanilla beats Mint 9-0 in the runoff.",
 }
 
+# The Lab's guessing game (video 1 of "Ice Cream Elections"). The winner changes after every ballot.
+GUESS_THE_WINNER_SPEC = {
+    "test_id": "BV2381",
+    "title": "Guess the winner — six ballots that keep changing the result",
+    "description": ("Six friends vote one at a time, and every ballot changes the winner. Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/02_Examples/voting_lab/index.html#guess-the-winner)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Which ice cream should we buy?", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[5, 4, 1], [0, 5, 5], [5, 2, 3], [2, 4, 5], [5, 3, 0], [1, 3, 5]]}],
+    "expected": "Vanilla 21, Mint 19, Chocolate 18. Mint beats Vanilla 3-2 with 1 equal.",
+}
+
 # Three friends go in a circle (video 3 of "Choosing a voting method, step by step").
 _CIRCLE_LINK = (" [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
                 "01_STAR/01_Learn/voting_method_lessons.html)")
