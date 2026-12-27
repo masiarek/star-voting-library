@@ -6,11 +6,11 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_ranked.png" width="420" alt="A STAR ballot filled in like a ranking, each score used once: Carmen 5, Blake 4, David 3, Andre 2, Ella 1.">
+<img src="img/style_ranked.png" width="420" alt="A STAR ballot filled in like a ranking, each score used once: Mint 5, Vanilla 4, Strawberry 3, Chocolate 2, Lemon 1.">
 
 ## What this ballot says
 
-**"Carmen > Blake > David > Andre > Ella."** By spending each score exactly once, the voter has written a strict 1st-through-5th ranking in stars. STAR reads it happily — every gap is a real preference in the [runoff](../the_count/STAR_Automatic_Runoff.md), and the scoring round hears a clear spread.
+**"Mint > Vanilla > Strawberry > Chocolate > Lemon."** By spending each score exactly once, the voter has written a strict 1st-through-5th ranking in stars. STAR reads it happily — every gap is a real preference in the [runoff](../the_count/STAR_Automatic_Runoff.md), and the scoring round hears a clear spread.
 
 ## When it fits
 
@@ -23,7 +23,7 @@ You've volunteered a constraint the ballot doesn't impose. A ranking must invent
 
 ## This exact style in a real election
 
-In the runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md), the ranked-style row is `2,5,0,3,1,4` — a full six-way ranking (Bianca > Frank > Desi > Allen > Edith > Chris). Bianca and Frank became the finalists, and the ballot's runoff vote went to Bianca (5 over 4) — the ranking's top preference, honored exactly.
+The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the ranked-style row is `2,5,0,3,1,4` — a full six-way ranking (Bianca > Frank > Desi > Allen > Edith > Chris). Bianca and Frank became the finalists, and the ballot's runoff vote went to Bianca (5 over 4) — the ranking's top preference, honored exactly.
 
 ## Related
 

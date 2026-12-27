@@ -6,7 +6,7 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_null_ballot.png" width="420" alt="A STAR ballot with every candidate scored 3: Andre, Blake, Carmen, David, and Ella all identical.">
+<img src="img/style_null_ballot.png" width="420" alt="A STAR ballot with every flavor scored 3: Chocolate, Vanilla, Mint, Strawberry, and Lemon all identical.">
 
 ## What this ballot says
 
@@ -31,7 +31,7 @@ If instead the feeling is "none of these deserve my support," the [Protest Vote]
 
 ## This exact style in a real election
 
-In the runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md), the null row is `3,3,3,3,3`. Delete that voter entirely and the election is unchanged where it matters: the same two finalists, the same winner, the same runoff tally of **Clara 2, Alice 0**. The only movement is that every score total drops by the same 3 — Clara 21 → 18, Alice 15 → 12 — and the Equal Support count falls from 3 to 2, since the silent ballot is no longer there to be silent. Nothing that decides anything moves at all.
+The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the null row is `3,3,3,3,3`. Delete that voter entirely and the election is unchanged where it matters: the same two finalists, the same winner, the same runoff tally of **Clara 2, Alice 0**. The only movement is that every score total drops by the same 3 — Clara 21 → 18, Alice 15 → 12 — and the Equal Support count falls from 3 to 2, since the silent ballot is no longer there to be silent. Nothing that decides anything moves at all.
 
 ## Related
 

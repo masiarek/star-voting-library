@@ -22,39 +22,39 @@ The Lab shows a number for every choice. In the paper examples below, an empty r
 
 ## What the ballot looks like
 
-Here Andre gets 5 stars and Ella gets 0. Carmen and David both get 4. If they face each other in the runoff, this voter has given them equal support.
+The sample ballots on this page all score the same five ice cream flavors. Here Chocolate gets 5 stars and Lemon gets 0. Mint and Strawberry both get 4. If those two face each other in the runoff, this voter has given them equal support.
 
-<img src="../../../07_Concepts/img/star_ballot_example.png" width="460" alt="A filled-in STAR ballot: five candidates scored 0–5 stars — Andre 5, Blake 1, Carmen 4, David 4, Ella 0. Instructions at top: give your favorite(s) five stars, your last choice(s) zero, equal scores allowed, blanks receive zero. Footer: the two highest-scoring candidates are finalists and your full vote goes to the finalist you prefer.">
+<img src="img/sample_ballot.png" width="460" alt="A filled-in STAR ballot: five ice cream flavors scored 0–5 stars — Chocolate 5, Vanilla 1, Mint 4, Strawberry 4, Lemon 0. Instructions at top: give your favorite(s) five stars, your last choice(s) zero, equal scores allowed, blanks receive zero. Footer: the two highest-scoring candidates are finalists and your full vote goes to the finalist you prefer.">
 
 You can give two choices the same score even if they both deserve a 5. If you prefer one, scoring it higher shows which one you would back in a runoff between the two. For paper instructions, see [running a paper-ballot demo](../hands_on/running_a_paper_ballot_demo.md).
 
 ## The style gallery — thirteen voters, thirteen legal ballots
 
-Start with [a strong second choice](decent_backup.md) and [a slight preference](not_much_of_a_backup.md). Both voters give Carmen 5. One gives Ella 4 and the other gives her 1. Choose any style name below to see how that ballot counts.
+Start with [a strong second choice](decent_backup.md) and [a slight preference](not_much_of_a_backup.md). Both voters give Mint 5. One gives Lemon 4 and the other gives it 1. Choose any style name below to see how that ballot counts.
 
 | Ballot | Style | What the voter is saying |
 |---|---|---|
-| <img src="img/style_traditional.png" width="190" alt="Traditional-style ballot: Carmen 5, everything else blank"> | **[Traditional](traditional.md)** | "Carmen. Period." — the familiar single-choice vote, transplanted. |
-| <img src="img/style_partial_ballot.png" width="190" alt="Partial ballot: Carmen 5 and David 3, with Andre, Blake, and Ella left blank"> | **[Partial Ballot](partial_ballot.md)** | "I know these two. I've never heard of the other three." |
-| <img src="img/style_decent_backup.png" width="190" alt="Decent-backup ballot: Carmen 5, Ella 4, rest blank"> | **[Decent Backup](decent_backup.md)** | "Carmen — and if not her, Ella is nearly as good." |
-| <img src="img/style_not_much_of_a_backup.png" width="190" alt="Weak-backup ballot: Carmen 5, Ella 1, rest blank"> | **[Not Much of a Backup](not_much_of_a_backup.md)** | "Carmen — and Ella only over the rest, reluctantly." |
-| <img src="img/style_exaggerated_compromise.png" width="190" alt="Exaggerated-compromise ballot: Carmen 5 and Andre also 5, David 2, Blake 1, Ella 0"> | **[Exaggerated Compromise](exaggerated_compromise.md)** | "Carmen's my favorite — but the front-runner gets a 5 too, just in case." |
-| <img src="img/style_partisan.png" width="190" alt="Partisan ballot: Andre, Carmen, and David all 5, rest blank"> | **[Partisan](partisan.md)** | "My side's three, full support; nobody else." |
-| <img src="img/style_approval_style.png" width="190" alt="Approval-style ballot: Andre, Carmen, and David scored 5; Blake and Ella scored 0"> | **[Approval-style](approval_style.md)** | "These three are acceptable; those two aren't." — only 0s and 5s, no middle. |
-| <img src="img/style_ranked.png" width="190" alt="Ranked-style ballot: each score used once — Carmen 5, Blake 4, David 3, Andre 2, Ella 1"> | **[Ranked](ranked.md)** | "I'll use each score once, like a ranking: Carmen > Blake > David > Andre > Ella." |
-| <img src="img/style_nuanced.png" width="190" alt="Nuanced ballot: Carmen 5, Blake and Ella both 4, Andre 1, David blank"> | **[Nuanced](nuanced.md)** | "Full range — and Blake = Ella because I truly can't split them." |
+| <img src="img/style_traditional.png" width="190" alt="Traditional-style ballot: Mint 5, everything else blank"> | **[Traditional](traditional.md)** | "Mint. Period." — the familiar single-choice vote, transplanted. |
+| <img src="img/style_partial_ballot.png" width="190" alt="Partial ballot: Mint 5 and Strawberry 3, with Chocolate, Vanilla, and Lemon left blank"> | **[Partial Ballot](partial_ballot.md)** | "I've tried these two. I don't know the other three." |
+| <img src="img/style_decent_backup.png" width="190" alt="Decent-backup ballot: Mint 5, Lemon 4, rest blank"> | **[Decent Backup](decent_backup.md)** | "Mint — and if not Mint, Lemon is nearly as good." |
+| <img src="img/style_not_much_of_a_backup.png" width="190" alt="Weak-backup ballot: Mint 5, Lemon 1, rest blank"> | **[Not Much of a Backup](not_much_of_a_backup.md)** | "Mint — and Lemon only over the rest, reluctantly." |
+| <img src="img/style_exaggerated_compromise.png" width="190" alt="Exaggerated-compromise ballot: Mint 5 and Chocolate also 5, Strawberry 2, Vanilla 1, Lemon 0"> | **[Exaggerated Compromise](exaggerated_compromise.md)** | "Mint's my favorite — but the front-runner gets a 5 too, just in case." |
+| <img src="img/style_partisan.png" width="190" alt="Partisan ballot: Chocolate, Mint, and Strawberry all 5, rest blank"> | **[Partisan](partisan.md)** | "My side's three, full support; nothing else." |
+| <img src="img/style_approval_style.png" width="190" alt="Approval-style ballot: Chocolate, Mint, and Strawberry scored 5; Vanilla and Lemon scored 0"> | **[Approval-style](approval_style.md)** | "These three are acceptable; those two aren't." — only 0s and 5s, no middle. |
+| <img src="img/style_ranked.png" width="190" alt="Ranked-style ballot: each score used once — Mint 5, Vanilla 4, Strawberry 3, Chocolate 2, Lemon 1"> | **[Ranked](ranked.md)** | "I'll use each score once, like a ranking: Mint > Vanilla > Strawberry > Chocolate > Lemon." |
+| <img src="img/style_nuanced.png" width="190" alt="Nuanced ballot: Mint 5, Vanilla and Lemon both 4, Chocolate 1, Strawberry blank"> | **[Nuanced](nuanced.md)** | "Full range — and Vanilla = Lemon because I truly can't split them." |
 | <img src="img/style_compressed_middle.png" width="190" alt="Compressed-middle ballot: every score a 2 or a 3, no 5s and no 0s"> | **[Compressed Middle](compressed_middle.md)** | "They're all roughly fine — mild preferences, nothing extreme." |
-| <img src="img/style_null_ballot.png" width="190" alt="Null ballot: every candidate scored 3"> | **[Null Ballot](null_ballot.md)** | Nothing at all — legal, counted, and provably without effect. |
-| <img src="img/style_anyone_but.png" width="190" alt="Anyone-but ballot: everyone 5 except Blake, who is left blank"> | **[Anyone But…](anyone_but.md)** | "Anyone but Blake." |
-| <img src="img/style_protest_vote.png" width="190" alt="Protest ballot: Blake 1, everyone else blank"> | **[Protest Vote](protest_vote.md)** | "I dislike them all; Blake is the least bad." |
+| <img src="img/style_null_ballot.png" width="190" alt="Null ballot: every flavor scored 3"> | **[Null Ballot](null_ballot.md)** | Nothing at all — legal, counted, and provably without effect. |
+| <img src="img/style_anyone_but.png" width="190" alt="Anyone-but ballot: everything 5 except Vanilla, which is left blank"> | **[Anyone But…](anyone_but.md)** | "Anything but Vanilla." |
+| <img src="img/style_protest_vote.png" width="190" alt="Protest ballot: Vanilla 1, everything else blank"> | **[Protest Vote](protest_vote.md)** | "I dislike them all; Vanilla is the least bad." |
 
-**Can a backup score change who wins?** Yes. Giving Ella 4 leaves Carmen’s 5 intact. It can help Ella reach the runoff, where other voters may prefer her to Carmen. If they both advance, your 5 for Carmen still gives Carmen your runoff vote. See [how a second choice can affect the result](../properties_and_limits/STAR_honest_limits.md).
+**Can a backup score change who wins?** Yes. Giving Lemon 4 leaves Mint’s 5 intact. It can help Lemon reach the runoff, where other voters may prefer it to Mint. If they both advance, your 5 for Mint still gives Mint your runoff vote. See [how a second choice can affect the result](../properties_and_limits/STAR_honest_limits.md).
 
 **What if every score is the same?** Each choice gains the same number of stars and the ballot expresses no preference between any pair. A blank row in these examples gives that choice 0. See [how blanks are recorded](#blanks-and-what-they-mean).
 
 ## The gallery, run as real elections
 
-The styles above aren't hypothetical — they're two tabulatable elections, split so each one keeps a single cast of candidates. The first eight styles run together below; the last five have their own race, linked at the end of this section.
+The styles above aren't hypothetical — they're two tabulatable elections, split so each one keeps a single cast of candidates. They are separate elections from the sample ballots, and their candidates are people. The first eight styles run together below; the last five have their own race, linked at the end of this section.
 
 One ballot per style, six candidates (**Allen, Bianca, Chris, Desi, Edith, Frank**): [reader page](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) · [`03c_c6_b8_style-gallery.yaml`](../../02_Examples/cases/03c_c6_b8_style-gallery.yaml).
 
@@ -145,7 +145,7 @@ Contrast RCV-IRV: skipped or repeated rankings are, in many jurisdictions, ballo
 
 ## Why the 5-star ballot earns its keep
 
-**Expressive.** A choose-one ballot carries one bit of your opinion; an approval ballot, one yes/no per candidate; a ranked ballot, order but never strength. The 0–5 ballot carries order *and* strength — "Bianca by a mile" and "Bianca by a hair" are finally different votes. Six levels (0–5) sits near the sweet spot: enough resolution to matter, few enough that every step means something.
+**Expressive.** A choose-one ballot carries one bit of your opinion; an approval ballot, one yes/no per candidate; a ranked ballot, order but never strength. The 0–5 ballot carries order *and* strength — "Mint by a mile" and "Mint by a hair" are finally different votes. Six levels (0–5) sits near the sweet spot: enough resolution to matter, few enough that every step means something.
 
 **Accurate.** Research comparing **ratings and rankings** finds ratings have superior validity — forced full rankings capture *noise*, differences voters don't actually feel. (*"Ratings"* is the measurement literature's term for what STAR calls **scores** — a 0–5 rating *is* a score; we keep the research word here because that's how the studies name it.) Equal scores let voters express exactly the distinctions that matter to them and no more. (The deep dive: [Scores vs. Ranks](../../../07_Concepts/scores_and_ranks/scores_vs_ranks.md).)
 

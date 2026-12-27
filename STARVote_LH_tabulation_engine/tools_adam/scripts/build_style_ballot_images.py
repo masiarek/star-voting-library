@@ -44,8 +44,15 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 IMG_DIR = REPO_ROOT / "01_STAR" / "01_Learn" / "voting_styles" / "img"
 LIMITS_IMG_DIR = REPO_ROOT / "01_STAR" / "01_Learn" / "properties_and_limits" / "img"
 
-# The five-candidate cast used by every style thumbnail on the hub page.
-CANDIDATES = ["Andre", "Blake", "Carmen", "David", "Ella"]
+# The five flavors on every style thumbnail and on the gallery's sample ballot.
+# First names are for voters (CLAUDE.md), so the choices are ice cream. Each
+# flavor has its own initial.
+FLAVORS = ["Chocolate", "Vanilla", "Mint", "Strawberry", "Lemon"]
+
+# The Equal Vote Coalition's example names. Only the Bloc STAR pair uses them,
+# because those two ballots reproduce Figures A and B of the technical
+# specifications.
+SPEC_CAST = ["Andre", "Blake", "Carmen", "David", "Ella"]
 
 # The six-candidate cast of the Test of Balance figure.
 BALANCE_CAST = ["Abby", "Ben", "Carmen", "David", "Eric", "Freya"]
@@ -104,7 +111,7 @@ class Ballot(NamedTuple):
 # in sentence case against "Decent Backup" in title case), and the marks below
 # are transcribed from those originals.
 STYLES: dict[str, tuple[str, list[int | None]]] = {
-    # slug: (title shown on the ballot, scores in CANDIDATES order)
+    # slug: (title shown on the ballot, scores in FLAVORS order)
     "style_traditional": ("Traditional", [None, None, 5, None, None]),
     "style_partial_ballot": ("Partial Ballot", [None, None, 5, 3, None]),
     "style_decent_backup": ("Decent Backup", [None, None, 5, None, 4]),
@@ -121,9 +128,32 @@ STYLES: dict[str, tuple[str, list[int | None]]] = {
 }
 
 BALLOTS: dict[str, Ballot] = {
-    slug: Ballot(title, CANDIDATES, scores, IMG_DIR)
+    slug: Ballot(title, FLAVORS, scores, IMG_DIR)
     for slug, (title, scores) in STYLES.items()
 }
+
+# The large sample ballot at the top of the gallery page. The instructions and the
+# footer are the ones on Equal Vote's own ballot
+# (07_Concepts/img/star_ballot_example.png), and so are the marks: a 5, a 1, two
+# equal 4s and a 0. The equal 4s are there for the page's Equal Support sentence.
+BALLOTS["sample_ballot"] = Ballot(
+    "STAR Voting",
+    FLAVORS,
+    [5, 1, 4, 4, 0],
+    IMG_DIR,
+    quoted=False,
+    header=(
+        "Give your favorite(s) five stars.",
+        "Give your last choice(s) zero stars.",
+        "Show preference order and level of support.",
+        "Equal scores indicate no preference.",
+        "Those left blank receive zero stars.",
+    ),
+    footer=(
+        "The two highest scoring candidates are finalists.",
+        "Your full vote goes to the finalist you prefer.",
+    ),
+)
 
 # Page figures. The Test of Balance pair is one ballot and its exact opposite:
 # every row sums to 5, so the two together move no score total and cancel 1-1 in
@@ -173,7 +203,7 @@ SPEC_MARKS = [5, 0, 1, 4, 4]
 BALLOTS.update({
     "ballot_star_single_winner": Ballot(
         "STAR Voting",
-        CANDIDATES,
+        SPEC_CAST,
         SPEC_MARKS,
         BLOC_IMG_DIR,
         quoted=False,
@@ -187,7 +217,7 @@ BALLOTS.update({
     ),
     "ballot_bloc_star": Ballot(
         "Bloc STAR Voting",
-        CANDIDATES,
+        SPEC_CAST,
         SPEC_MARKS,
         BLOC_IMG_DIR,
         quoted=False,
