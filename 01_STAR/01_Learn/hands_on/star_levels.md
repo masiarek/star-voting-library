@@ -74,12 +74,17 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 - "Where does each score go?" Let them guess before the scores move.
 - "Can you mark `3,1,2` on this ballot?" This goes the other way, from the row to the ballot.
 - "Why would someone leave a blank?" A blank could mean "I don't know this one." It adds 0 stars, just like a 0. Click the two tiles to switch between them.
-- "Can you tell a blank from a 0 here?" Three of the four files keep the difference. Skip this page if your group won't open any files.
-- "Which voting style is closest to yours?" Every style on the screen is a valid ballot.
+- "Which voting style is closest to yours?" Press **Space** to go through ten styles, one at a time. All are allowed, but not all are recommended, and each one says why.
+
+**Which styles are recommended?** The ones that follow the ballot's own rules: 5 stars for your favorite, 0 for your last choice, and a score that says something about the rest.
+
+- **Nuanced comes first**, with 5, 2 and 0, so people have something to compare the others with.
+- **Traditional is allowed, but not recommended.** It gives 5 stars to one flavor and nothing to the rest. If that flavor isn't a finalist, the ballot has no say between the two that are.
+- **The last one is a nuanced ballot with eight flavors.** It shows how much one ballot can say.
 
 **Blank or 0?** People often ask. Here is what to say:
 
-- **One blank.** It counts as 0, and the rest of the ballot counts as usual. BetterVoting's CSV leaves the cell empty, and its JSON says `null`. The Library's election files write a dash, and its score table has an **Abs** column beside the 0 column.
+- **One blank.** It counts as 0, and the rest of the ballot counts as usual. BetterVoting's CSV leaves the cell empty, and its JSON says `null`. The Library's election files write a dash, and its score table has an **Abs** column beside the 0 column. The Lab's report writes 0, so there a blank looks just like a 0.
 - **All blank.** The ballot shows no preference, so it's an abstention. It counts as turnout and adds no stars.
 - **All the same score, such as 3, 3 and 3.** It can't change the winner. BetterVoting reports it as an abstention. The Library's count keeps its stars and shows it as Equal Support.
 

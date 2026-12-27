@@ -2,7 +2,7 @@
 
 **Level: 101 · for voters**
 
-**[Watch the playlist](https://www.youtube.com/playlist?list=PLTdLq9UWxGho)** · [Start with lesson 1](https://youtu.be/uRbaVV84XVE) · [Just for fun: Ice Cream Elections](#ice-cream-elections) · [Open the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps)
+**[Watch the playlist](https://www.youtube.com/playlist?list=PLTdLq9UWxGho)** · [Start with lesson 1](https://youtu.be/uRbaVV84XVE) · [Training videos](#training-videos) · [Just for fun: Ice Cream Elections](#ice-cream-elections) · [Open the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&report=steps)
 
 A few friends pick one ice cream to share. Each lesson takes one question, shows the count in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) and changes a ballot to see what happens. The videos run from 1 to 2 minutes and have English captions. Showing them to a group? The [training page](hands_on/star_training.md) lists where to pause and what to ask. Learning on your own? The [guide to the nine levels](hands_on/star_levels.md) puts each video next to a screen where you can try the same idea.
 
@@ -18,7 +18,14 @@ A few friends pick one ice cream to share. Each lesson takes one question, shows
 
 The seven lessons show an earlier look of the Lab. The ballots and the counts are the same.
 
-**Training a group?** [Watch a rehearsal of a 45-minute video call](https://youtu.be/RtZ8GvupI6E), then use [the plan](hands_on/video_call_training.md).
+## Training videos
+
+Pick the style you like, or play them for your group.
+
+| Watch | What it's like | Do it yourself |
+|---|---|---|
+| [STAR Voting training: four websites](https://www.youtube.com/playlist?list=PLHImOKjmWsX0) | A trainer goes through one website at a time: [score a ballot](https://youtu.be/b6YcPmr5YI4), [change the winner](https://youtu.be/bh9Zteq0d1s), [make a real poll](https://youtu.be/kYg_opP6UlM), [learn more and teach](https://youtu.be/Qtyw5f8i_f0). Pause and try each step. 2 to 3 minutes each. | [The presenter's script](hands_on/website_training.md) |
+| [STAR training on a video call](https://youtu.be/RtZ8GvupI6E) | A rehearsed call where guests vote on their phones and ask hard questions. 9 minutes. | [The 45-minute plan](hands_on/video_call_training.md) |
 
 ## Ice Cream Elections
 
