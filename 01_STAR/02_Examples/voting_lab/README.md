@@ -37,6 +37,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 - **What you see.** Abby gives Chocolate 5 stars, Vanilla 2 and Mint 0. The stars go into each flavor's total. Then the ballot becomes one vote for the finalist with the higher score.
 - **Guess first.** Add Ben, Cara, Dan and Ella one at a time. Before each one, say who will win.
 - **Try it.** When everyone is in, change Abby's scores to your own. Can you change the winner?
+- **No wrong way to fill it in.** Score only your favorite, give two flavors the same score or leave one blank. [Level 2](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=2) ends with nine voting styles to flip through, and the [gallery](../../01_Learn/voting_styles/README.md) has all thirteen.
 
 **For teachers**
 
