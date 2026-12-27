@@ -98,10 +98,8 @@
 }
 .star-hero-img img {
   display: block;
+  width: 100%;
   height: auto;
-  background: white;
-  border-radius: 0.35rem;
-  box-shadow: var(--md-shadow-z2);
 }
 .star-hero-img details {
   font-size: 0.88em;

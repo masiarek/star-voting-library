@@ -6,7 +6,7 @@
 
 → Want the **complete case, with every objection answered**? That's [Why STAR Voting](../../../07_Concepts/topics/Why_STAR_Voting.md). Just want the **mechanics**? [STAR — start here](../STAR_start_here.md).
 
-<img src="../../../07_Concepts/img/star_ballot_example.png" width="460" alt="A real STAR ballot: five candidates (Andre, Blake, Carmen, David, Ella) each rated 0–5 stars, with the instructions — give your favorite(s) five stars, your last choice(s) zero; equal scores mean no preference; blanks count as zero; the two highest-scoring candidates are finalists and your full vote goes to the finalist you prefer">
+<img src="../../../hub/ballot.svg" width="460" alt="Abby’s STAR ballot for ice cream: Chocolate 5 stars, Vanilla 2 and Mint 0.">
 
 *Rate each candidate 0–5 — equal scores allowed, blanks count as zero. That's the whole ballot. Everything below is what it gets you.*
 

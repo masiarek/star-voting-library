@@ -12,17 +12,53 @@ Explore STAR Voting with practice ballots and counts you can check by hand.
 
 <div class="star-practice" markdown="1">
 
-- **[STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks&report=steps)**<br>
+- **[STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first)**<br>
   Practice on your own. Change a score and watch the count update.
 - **[STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/)**<br>
   Practice together. Start a poll or join with a room code.
 
 </div>
 
-[Follow a lunch vote](01_STAR/01_Learn/STAR_start_here.md) · [Print a sample ballot](https://star-voting-room.mobileoleander3.chatgpt.site/classroom)
+**New to STAR?** Start with [level 1, Meet the ballot](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1).
 <!-- --8<-- [end:what-this-is] -->
 
 <!-- --8<-- [start:below-hero] -->
+## Five friends, one ice cream
+
+Abby, Ben, Cara, Dan and Ella buy one ice cream to share. The nine levels, the Lab, the videos and the training script all use these five ballots.
+
+| Voter | Chocolate | Vanilla | Mint | Runoff vote |
+|---|---:|---:|---:|---|
+| Abby | 5 | 2 | 0 | Chocolate |
+| Ben | 5 | 2 | 1 | Chocolate |
+| Cara | 1 | 5 | 2 | Vanilla |
+| Dan | 4 | 1 | 5 | Chocolate |
+| Ella | 2 | 5 | 0 | Vanilla |
+| **Total stars** | **17** | **15** | **8** | **Chocolate 3, Vanilla 2** |
+
+Chocolate and Vanilla have the most stars, so they go to the runoff. **Chocolate wins 3–2.** Dan's favorite, Mint, is out, but Dan's ballot still counts. It goes to Chocolate, which Dan scored higher than Vanilla.
+
+[Count it step by step](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=3) · [Watch the video](https://youtu.be/uRbaVV84XVE) · [Read the full count](01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2370_37w3yf_lab_first_count.md) · [See it on BetterVoting](https://bettervoting.com/37w3yf/results)
+
+## Teach STAR Voting
+
+For a class, a club or a friend. You don't have to be an expert.
+
+<div class="library-routes" markdown="1">
+
+- **[Level by level](01_STAR/01_Learn/hands_on/star_levels.md)**<br>
+  Nine short levels for a big screen, with a question to ask at each one.
+- **[A script for 10 or 30 minutes](01_STAR/01_Learn/hands_on/star_training.md)**<br>
+  What to show, what to say and what people usually ask.
+- **[Ballots to print](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/hands_on/star_training_print.html)**<br>
+  Hand out paper ballots, four to a sheet.
+- **[Short videos](01_STAR/01_Learn/video_lessons.md)**<br>
+  Watch together and pause to guess the winner.
+
+</div>
+
+[Vote and count on paper](01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md) · [See all teaching guides](01_STAR/01_Learn/hands_on/README.md)
+
 ## What's in the library?
 
 Visit the **[STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)** to find practice tools, compare voting methods or explore the code behind the count.
@@ -55,7 +91,7 @@ Visit the **[STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub
 
 ### Lessons and reference
 
-[Explore voting concepts](07_Concepts/README.md), [browse by tag](tags.md) or follow the [curriculum](07_Concepts/CURRICULUM.md) from the basics to advanced comparisons. For a group exercise, try a [paper ballot demonstration](01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md) or a [STAR Voting Room](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/room.html) with fictional choices.
+[Explore voting concepts](07_Concepts/README.md), [browse by tag](tags.md) or follow the [curriculum](07_Concepts/CURRICULUM.md) from the basics to advanced comparisons. For a second example, [follow a lunch vote](01_STAR/01_Learn/STAR_start_here.md). For a group exercise, try a [STAR Voting Room](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/voting_lab/room.html) with fictional choices.
 
 ## Try a pet election in two minutes
 

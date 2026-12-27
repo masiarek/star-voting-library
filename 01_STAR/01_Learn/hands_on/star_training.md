@@ -120,4 +120,4 @@ Then open Start here in the Lab, add the four friends and put their scores in Ab
 - **"What if I give two the same score?"** Both get the stars. If they're the two finalists, your ballot says either one is fine.
 - **"Isn't this ranked choice voting?"** No. A ranked ballot asks for an order. A STAR ballot asks for a score, so you can show how much you like each choice.
 
-[Common misunderstandings](../getting_started/common_misunderstandings.md) has more answers. For a longer talk or a paper count, see [Teaching STAR Voting](teaching_star_voting.md) and the [paper-ballot demo](running_a_paper_ballot_demo.md).
+[Common misunderstandings](../getting_started/common_misunderstandings.md) has more answers. To teach one idea at a time on a big screen, use the [guide to the nine levels](star_levels.md). For a longer talk or a paper count, see [Teaching STAR Voting](teaching_star_voting.md) and the [paper-ballot demo](running_a_paper_ballot_demo.md).

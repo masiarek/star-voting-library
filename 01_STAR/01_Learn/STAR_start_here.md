@@ -6,7 +6,7 @@
 
 And here's the whole thing on paper — one voter's finished STAR ballot:
 
-<img src="../../07_Concepts/img/star_ballot_example.png" width="460" alt="A filled-in STAR ballot: five candidates scored 0–5 stars — Andre 5, Blake 1, Carmen 4, David 4, Ella 0. Instructions at top: give your favorite(s) five stars, your last choice(s) zero, equal scores allowed, blanks receive zero.">
+<img src="../../hub/ballot.svg" width="460" alt="Abby’s STAR ballot for ice cream: Chocolate 5 stars, Vanilla 2 and Mint 0.">
 
 *Score every candidate 0 to 5 — order **and** strength, at a glance. That's the ballot; the rest of this page is what happens to it.*
 

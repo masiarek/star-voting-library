@@ -72,6 +72,16 @@ taxonomy from memory:** see `07_Concepts/tips/TIPS_terminology.md` and `GLOSSARY
   preserves STAR/proportional winners. See `07_Concepts/tips/TIPS_choosing_voter_counts.md`.
 - **Quote a candidate or contest name that YAML would retype** — unquoted `No` parses as `False`, `12:30` as `750` — above all in `expected_winners:` and `election_title:`. Machine-checked (`check_yaml_name_types`; its comment carries the history).
 - **A ballot's weight goes BEFORE the scores**, on every surface: `3 × 5,2,0`, never `5,2,0 ×3` — in Markdown, YAML comments and `scenario_description` prose alike. Machine-checked (`check_ballot_weight_side`).
+- **First names are for voters. Choices are things.** In new examples and sample
+  ballots the choices are ice cream flavors (Chocolate, Vanilla, Mint, then
+  Strawberry) and the voters are people (Abby, Ben, Cara, Dan, Ella). A first
+  name that is a candidate on one page and a voter on the next confuses readers.
+  Give the choices different initials, so they shorten to `C,V,M` over `3,5,0`.
+  Use plain `A,B,C` when the names don't matter. The shared first example is
+  *Five friends* (BV2370, `37w3yf`): the home page, the levels, the Lab, the
+  videos and the training script all use it. Published elections keep their
+  candidates, because their BetterVoting results carry those names. The rules
+  below cover them, and any new example that needs another cast.
 - **Candidate names — a fresh, easy cast per scenario; the same cast within one.**
   Prefer a *new* set of names for each scenario (memorable beats uniform — "the
   Ada/Ben/Cara split," "the Tennessee cities") over one fixed roster. Four rules:

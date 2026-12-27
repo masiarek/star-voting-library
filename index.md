@@ -19,11 +19,11 @@ hide:
 
 <div class="star-hero-img" markdown="1">
 
-<img src="07_Concepts/img/star_ballot_example.png" width="836" height="1026" alt="Sample STAR ballot. Andre gets 5 stars, Blake 1, Carmen 4, David 4 and Ella 0. A blank counts as zero.">
+<img src="hub/ballot.svg" width="540" height="354" alt="Abby’s STAR ballot for ice cream. Chocolate gets 5 stars, Vanilla 2 and Mint 0.">
 
 <details>
-<summary>If Carmen and David are finalists, where does this voter’s runoff vote go?</summary>
-<p>This ballot shows equal support. Carmen and David each get 4 stars in the scoring round. The voter shows no preference between them in the runoff.</p>
+<summary>This is Abby’s ballot. If Chocolate and Vanilla are the finalists, who gets Abby’s runoff vote?</summary>
+<p>Chocolate, because Abby gave it more stars than Vanilla. If both had the same score, the ballot would show equal support, and neither would get the vote.</p>
 </details>
 
 </div>
