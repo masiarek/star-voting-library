@@ -99,7 +99,7 @@ Make a new poll each time you teach. An open poll keeps the votes from your last
 
 ## Make it yours
 
-- **Short on time?** Part 1 alone explains STAR. Parts 1 and 3 are enough for a club that wants to vote today.
+- **Short on time?** Show the [3-minute video](https://youtu.be/EK88QREmYvk), or teach part 1, which explains STAR on its own. Parts 1 and 3 are enough for a club that wants to vote today.
 - **Too many tools?** Four are enough. Leave the others on the Hub and mention them only when someone asks.
 - **Every part has the same shape:** show one thing, ask for a guess, show the answer, then stop and let people try.
 - **Use your own question.** Lunch, a movie or a team name works just as well as ice cream.
