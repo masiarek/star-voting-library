@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://masiarek.github.io/star-voting-library/hub/">
   <link rel="icon" href="star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="directory.js"></script>
+  <script defer src="ballot.js"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -51,7 +52,43 @@
             <a class="secondary" href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/video_lessons.html"><svg aria-hidden="true"><use href="icons.svg#watch"/></svg><span>Watch <span class="optional">a short </span>video</span></a>
           </div>
         </div>
-        <img class="illustration" src="ballot.svg" alt="A STAR ballot for ice cream, scored Chocolate 5, Vanilla 2 and Mint 0" width="540" height="354" fetchpriority="high">
+        <!-- The ballot is a form, so it works without a script. It opens with Abby's scores, like ballot.svg. -->
+        <form class="illustration ballot" aria-label="Practice ballot: which ice cream?" autocomplete="off">
+          <div class="paper">
+            <div class="scale" aria-hidden="true">
+              <span class="question">Which<br>ice cream?</span><span class="ends"><i>Worst</i><i>Best</i></span>
+              <b>0</b><span class="star"><svg><use href="icons.svg#ballot-star"/></svg><b>1</b></span><span class="star"><svg><use href="icons.svg#ballot-star"/></svg><b>2</b></span><span class="star"><svg><use href="icons.svg#ballot-star"/></svg><b>3</b></span><span class="star"><svg><use href="icons.svg#ballot-star"/></svg><b>4</b></span><span class="star"><svg><use href="icons.svg#ballot-star"/></svg><b>5</b></span>
+            </div>
+            <div class="choice" role="radiogroup" aria-labelledby="ballot-chocolate">
+              <span class="flavor" id="ballot-chocolate">Chocolate</span>
+              <label><input type="radio" name="chocolate" value="0" aria-label="0 stars"><span>0</span></label>
+              <label><input type="radio" name="chocolate" value="1" aria-label="1 star"><span>1</span></label>
+              <label><input type="radio" name="chocolate" value="2" aria-label="2 stars"><span>2</span></label>
+              <label><input type="radio" name="chocolate" value="3" aria-label="3 stars"><span>3</span></label>
+              <label><input type="radio" name="chocolate" value="4" aria-label="4 stars"><span>4</span></label>
+              <label><input type="radio" name="chocolate" value="5" aria-label="5 stars" checked><span>5</span></label>
+            </div>
+            <div class="choice" role="radiogroup" aria-labelledby="ballot-vanilla">
+              <span class="flavor" id="ballot-vanilla">Vanilla</span>
+              <label><input type="radio" name="vanilla" value="0" aria-label="0 stars"><span>0</span></label>
+              <label><input type="radio" name="vanilla" value="1" aria-label="1 star"><span>1</span></label>
+              <label><input type="radio" name="vanilla" value="2" aria-label="2 stars" checked><span>2</span></label>
+              <label><input type="radio" name="vanilla" value="3" aria-label="3 stars"><span>3</span></label>
+              <label><input type="radio" name="vanilla" value="4" aria-label="4 stars"><span>4</span></label>
+              <label><input type="radio" name="vanilla" value="5" aria-label="5 stars"><span>5</span></label>
+            </div>
+            <div class="choice" role="radiogroup" aria-labelledby="ballot-mint">
+              <span class="flavor" id="ballot-mint">Mint</span>
+              <label><input type="radio" name="mint" value="0" aria-label="0 stars" checked><span>0</span></label>
+              <label><input type="radio" name="mint" value="1" aria-label="1 star"><span>1</span></label>
+              <label><input type="radio" name="mint" value="2" aria-label="2 stars"><span>2</span></label>
+              <label><input type="radio" name="mint" value="3" aria-label="3 stars"><span>3</span></label>
+              <label><input type="radio" name="mint" value="4" aria-label="4 stars"><span>4</span></label>
+              <label><input type="radio" name="mint" value="5" aria-label="5 stars"><span>5</span></label>
+            </div>
+          </div>
+          <p class="order" aria-live="polite">Try it! Click a number to change a score.</p>
+        </form>
       </div>
     </div>
     <section class="wrap paths" aria-label="Where to start">

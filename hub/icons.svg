@@ -75,4 +75,5 @@
     <rect width="60" height="60" rx="15" fill="#ffefc9"/>
     <g fill="none" stroke="#133d3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 18v24m0-4c1-12 22-2 22-20"/><g fill="#ffca4d"><circle cx="19" cy="15" r="5"/><circle cx="19" cy="45" r="5"/><circle cx="41" cy="15" r="5" fill="#fff"/></g></g>
   </symbol>
+  <symbol id="ballot-star" viewBox="-28 -28 56 56"><path d="M0-26 7.6-8.7 26-7 12 5.4 15.7 24 0 14 -16.2 23.3 -12.4 5.4 -26-7 -7.6-8.7Z"/></symbol>
 </svg>

@@ -80,3 +80,15 @@ def test_every_card_has_a_filter_and_every_filter_has_a_card(page):
 def test_shared_links_have_a_preview(page):
     assert {"og:title", "og:description", "og:url", "og:image"} <= set(page.meta)
     assert _source_exists(page.meta["og:image"])
+
+
+def test_the_ballot_can_be_clicked_and_opens_with_the_scores_in_the_picture():
+    html = (HUB / "index.html").read_text(encoding="utf-8")
+    boxes = re.findall(r'<input type="radio" name="(\w+)" value="(\d)" aria-label="(\d) stars?"( checked)?>', html)
+    assert [(name, value) for name, value, _, _ in boxes] == [
+        (name, str(score)) for name in ("chocolate", "vanilla", "mint") for score in range(6)
+    ]
+    assert all(value == label for _, value, label, _ in boxes)
+    picture = (HUB / "ballot.svg").read_text(encoding="utf-8")
+    filled = re.findall(r'fill="#fff">(\d)</text>', picture)
+    assert [value for _, value, _, checked in boxes if checked] == filled == ["5", "2", "0"]
