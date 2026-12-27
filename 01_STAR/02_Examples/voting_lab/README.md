@@ -176,6 +176,7 @@ Chocolate has 22 stars, Strawberry 20, Mint 14 and Vanilla 9. Chocolate and Stra
 **For teachers**
 
 - **Why this example.** It has one more flavor and one more voter than Five friends, and nobody walks you through the count.
+- **Count first, then check.** [Level 5](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=5) counts these six ballots one at a time, so it gives away the answer. Open it after people have counted.
 - **Ask.** "Whose ballot helps neither finalist in the runoff?" Finn's. Finn gave both 5 stars.
 - **Answer.** With one more Chocolate fan, the runoff ties 3–3. Chocolate has 27 stars to Strawberry's 20, so Chocolate wins the tiebreak.
 

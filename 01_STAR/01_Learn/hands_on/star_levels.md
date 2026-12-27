@@ -35,11 +35,11 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 | **Order** | Nine levels, starting with one ballot | Any scenario, in any order |
 | **Your own ballots** | One in levels 1 and 2, and a small group in level 6 | In every scenario |
 | **Other voting methods** | Level 9 opens the Lab | Six methods in the **Method** menu |
-| **To get to the other one** | Press **L** for all the levels, then follow the link under the title. Levels 5, 8 and 9 also open the Lab | Press **M** for the **More** menu |
+| **To get to the other one** | Press **L** for all the levels, then follow the link under the title. Levels 8 and 9 also open the Lab | Press **M** for the **More** menu |
 
 **Start with the levels, then go on to the Lab.** If you already know STAR, go straight to the Lab.
 
-**Presenting to a group?** Go through levels 1, 3 and 4, then open the Lab at [Five friends](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first). It has the five ballots the group has just counted, so you can try their "what if" questions right away. If you'd rather follow a timed script with paper ballots, use the [training script](star_training.md).
+**Presenting to a group?** Go through levels 1, 3 and 4, then open the Lab at [Five friends](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first). It has the five ballots the group has just counted, so you can try their "what if" questions right away. Add level 5 when someone asks about giving two flavors the same score. If you'd rather follow a timed script with paper ballots, use the [training script](star_training.md).
 
 **Why not one tool?** The Lab shows the whole count at once. That's too much for someone who has never seen a STAR ballot, and it gives away the answer before anyone can guess. The levels fix that by hiding the next step, but then you can't jump to your own question.
 
@@ -142,15 +142,22 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 ## Level 5: Equal Support
 
-[Open Your turn · Six friends in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz&report=steps) · [Watch: Can I give two choices the same score?](https://youtu.be/1IhxOR76O8A)
+[Open level 5](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=5) · [Watch: Can I give two choices the same score?](https://youtu.be/1IhxOR76O8A)
 
 **What it teaches.** The same score for both finalists helps them equally. In the runoff, that ballot is happy with either one.
 
+**What you see.** Press Space to add six ballots, one at a time, and watch the totals grow. Then each ballot goes into one of three boxes: Chocolate, Equal Support or Strawberry. The flavors that are out turn gray, so only two scores are left to compare.
+
 **Why this example.** Finn gives 5 stars to both finalists, Chocolate and Strawberry. That leaves five votes, and Strawberry wins 3–2. Chocolate has more stars, 22 to 20, so this example also repeats level 4. It's the first one with four flavors.
 
-**Ask a group.** "What happened to Finn's vote?" Finn's stars helped both flavors reach the runoff. The other five friends decide between them.
+**Why one ballot at a time.** Everyone sees where each vote goes, and there's a guess before every answer. It takes longer than level 4, so use it with a small example like this one.
 
-**On your own.** Count the six ballots on paper before you open the level, or [count along with the video](https://youtu.be/7GCf8bSUmQ0). Then change Finn's score for Chocolate to 4. Now Finn prefers Strawberry, and it wins 4–2.
+**Ask a group.** Before each ballot goes into a box, ask: "Which box?" Stop at two of them:
+
+- **Dan and Ella.** "Mint is out. Is their vote lost?" No. Both gave Strawberry more than Chocolate, so Strawberry gets their votes.
+- **Finn.** "Both finalists have 5. Which box now?" Equal Support. Finn's stars helped both flavors reach the runoff. The other five friends decide between them.
+
+**On your own.** Count the six ballots on paper before you open the level, or [count along with the video](https://youtu.be/7GCf8bSUmQ0). When all six are in their boxes, change Finn's score for Chocolate to 4. Now Finn prefers Strawberry, and it wins 4–2. The Lab has the same ballots as [Your turn](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=quiz).
 
 ## Level 6: Your turn
 
