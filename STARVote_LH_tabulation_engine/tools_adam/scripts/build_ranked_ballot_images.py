@@ -67,8 +67,9 @@ esc, title_font_size = art.esc, art.title_font_size
 
 IMG_DIR = REPO_ROOT / "07_Concepts" / "scores_and_ranks" / "img"
 
-# The same five candidates as every other ballot picture in this repo (the style
-# gallery, `07_Concepts/img/ballot_panel_ranking.png`, the whole-ballot pair).
+# The same five candidates as `07_Concepts/img/ballot_panel_ranking.png` and the
+# whole-ballot pair: the Equal Vote Coalition's example names. The style gallery
+# has ice cream flavors instead (see `TIPS_canonical_elections.md`).
 # House style asks for a fresh cast per *scenario* — but a ballot figure is not a
 # scenario, it is a picture of paper, and a reader who has already met this cast
 # on the ranking panel should recognise the same ballot here rather than wonder
