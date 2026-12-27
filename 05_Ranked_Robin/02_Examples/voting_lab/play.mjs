@@ -2,8 +2,8 @@ import {lessons, menu} from './lessons.mjs?v=2';
 import {lessons as earlier} from './scenarios.mjs?v=3';
 import {count, preference} from './count.mjs?v=3';
 import {duel, half, headline, reportText, story, words} from './report.mjs?v=1';
-import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=2';
-import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=4';
+import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=3';
+import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=5';
 
 // The ballots show one matchup at a time. A click on a matchup, or the M key, shows another.
 let shown = 0;

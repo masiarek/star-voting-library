@@ -1,7 +1,7 @@
 // A table of ballots to type in or paste into, with a total under each choice. ballot-kinds.mjs says what a box can hold.
 // The extra columns show what each ballot does in the count, such as its runoff vote for a seat.
-import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=3';
-import {scores as scale} from './ballot-kinds.mjs?v=2';
+import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=4';
+import {scores as scale} from './ballot-kinds.mjs?v=3';
 
 export const maxBallots = 100;
 const node = (tag,props = {},...children) => {
@@ -12,7 +12,7 @@ const node = (tag,props = {},...children) => {
 
 // commit(change) saves the ballots for Undo, runs the change and draws the page again.
 // letters are the keys this grid leaves to the page.
-export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncdrf?'}) {
+export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncdrfh?'}) {
   let names = [], titles = '', state, kind = scale(), at = {row:0,col:0}, typed = false;
   const head = node('tr'), body = node('tbody'), sums = node('tr');
   box.append(node('table',{},node('thead',{},head),body,node('tfoot',{},sums)));

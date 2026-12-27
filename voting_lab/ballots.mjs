@@ -1,6 +1,6 @@
 // Ballots for the one-screen labs. Rows of scores, ranks or check marks with a name each, blanks included.
 // The STAR Voting Lab in star-secure-spec works the same way (phase1/web/levels.mjs).
-import {scores as scale} from './ballot-kinds.mjs?v=2';
+import {scores as scale} from './ballot-kinds.mjs?v=3';
 
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];

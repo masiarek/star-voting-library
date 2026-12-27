@@ -6,7 +6,7 @@ const pick = (list,draw) => list[Math.floor(draw()*list.length)];
 
 // Scores from 0 to max. unit names one point, such as a star.
 export const scores = (max = 5, unit = 'star') => ({
-  max, name:'scores',
+  max, name:'scores', stars:unit === 'star',
   note:max+' is best and 0 is worst. A blank counts as 0.',
   wrong:'Scores go from 0 to '+max+'.',
   use:'Use 0 to '+max+', or leave it blank.',

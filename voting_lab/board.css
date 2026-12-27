@@ -82,6 +82,13 @@ button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#09
 .paper table{table-layout:fixed}
 .paper td,.paper th{padding:.1rem;text-align:center;font-size:.85rem}
 .paper tr>:first-child{width:28%;text-align:left;font-size:1rem}
+.paper .choice:nth-child(odd){background:#e0eef1}
+.paper .choice > :first-child{padding-left:.4rem}
+.paper .star{display:grid;place-items:center;height:1.6rem}
+.paper .star > *{grid-area:1/1}
+.paper .star svg{height:1.6rem;fill:#ffca47;stroke:#103c3c;stroke-width:2.4;stroke-linejoin:round}
+.paper .star b{color:#132f39;font-size:.8rem}
+.paper .choice button{border-radius:50%}
 .paper td button{width:100%;max-width:2.8rem;padding:.08rem 0;border:2px solid #103c3c;border-radius:1rem;color:#132f39}
 .paper td button[aria-pressed=true]{background:#103c3c;color:#fff}
 .paper .checks{width:auto}
@@ -98,7 +105,11 @@ button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#09
 pre{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.855rem/1.38 ui-monospace,Menlo,Consolas,monospace}
 pre b{color:#a7e8dc}
 /* The bars are a second look at the same numbers. */
-#glance{overflow:auto;gap:1.1rem}
+#glance{position:relative;overflow:auto;gap:1.1rem}
+/* The H key. */
+.no-text #report{display:none}
+.no-text #glance{grid-column:2/-1}
+#show-text{position:absolute;right:1.1rem;top:.8rem;z-index:1}
 .bar{margin-top:.6rem}
 .bar p,.equal-line{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;font-variant-numeric:tabular-nums}
 .bar span,.equal-line span{color:#132f39;font-weight:600;white-space:nowrap}

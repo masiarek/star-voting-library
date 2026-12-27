@@ -1,5 +1,5 @@
 // Small helpers the one-screen labs share.
-import {scores as scale} from './ballot-kinds.mjs?v=2';
+import {scores as scale} from './ballot-kinds.mjs?v=3';
 
 export const el = id => document.getElementById(id);
 export {plural, share} from './words.mjs?v=2';
@@ -25,15 +25,34 @@ export function bar({name,color,size,badge,half,mark = 0,caption}) {
     h('div',{class:'track','aria-hidden':'true'},fill,half ? h('u') : null));
 }
 
-// One voter's ballot, laid out like the paper one. A second click clears a score.
+// A star like the ones at the top of a BetterVoting ballot.
+export function star() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'), path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  svg.setAttribute('viewBox','-28 -28 56 56');
+  svg.setAttribute('aria-hidden','true');
+  path.setAttribute('d','M0-26 7.6-8.7 26-7 12 5.4 15.7 24 0 14 -16.2 23.3 -12.4 5.4 -26-7 -7.6-8.7Z');
+  svg.append(path);
+  return svg;
+}
+
+// One voter's ballot, laid out like the paper one. A STAR ballot has stars at the top. A second click clears a score.
 export function paper({title,names,scores,color,words,onScore,onClose,kind = scale()}) {
   return h('div',{class:'paper'},
     h('div',{class:'line'},h('h3',{},title),h('button',{class:'small',onclick:onClose},'Close')),
     h('table',{class:kind.marks && 'checks'},kind.marks ? null : h('tr',{},h('td'),kind.scale.map(({head}) => h('th',{},head))),
-      names.map((name,i) => h('tr',{},h('th',{scope:'row',class:color(names,name)},name),kind.scale.map(({value,label,text}) =>
+      kind.stars ? h('tr',{'aria-hidden':'true'},h('td'),kind.scale.map(({value:n}) => h('td',{},h('span',{class:'star'},n ? star() : null,h('b',{},String(n)))))) : null,
+      names.map((name,i) => h('tr',{class:kind.stars && 'choice'},h('th',{scope:'row',class:color(names,name)},name),kind.scale.map(({value,label,text}) =>
         h('td',{},h('button',{'aria-pressed':String(scores[i] === value),'aria-label':name+', '+label,
           onclick:() => onScore(i,scores[i] === value ? null : value)},text ?? String(value))))))),
     h('p',{class:'tip'},words));
+}
+
+// The H key hides the text report. The graph gets its room, and a button brings the report back.
+export function textSwitch() {
+  const flip = () => { back.hidden = !document.body.classList.toggle('no-text'); };
+  const back = h('button',{id:'show-text',class:'small',title:'Bring the text report back (H key)',hidden:true,onclick:flip},'Show text report');
+  el('glance').prepend(back);
+  return flip;
 }
 
 // The More menu closes after a choice, on Escape and on a click anywhere else.
