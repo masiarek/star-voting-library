@@ -3,7 +3,7 @@ import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=3';
 import {headline, points, reportText, story, words} from './report.mjs?v=1';
 import {scores} from '../../../voting_lab/ballot-kinds.mjs?v=2';
-import {bar, h, startLab} from '../../../voting_lab/one-screen.mjs?v=3';
+import {bar, h, startLab} from '../../../voting_lab/one-screen.mjs?v=4';
 
 startLab({
   method:'range', lessons, menu, old:{empty:'blank'}, earlier:Object.keys(earlier),

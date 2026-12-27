@@ -12,7 +12,7 @@ const node = (tag,props = {},...children) => {
 
 // commit(change) saves the ballots for Undo, runs the change and draws the page again.
 // letters are the keys this grid leaves to the page.
-export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncrf?'}) {
+export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncdrf?'}) {
   let names = [], titles = '', state, kind = scale(), at = {row:0,col:0}, typed = false;
   const head = node('tr'), body = node('tbody'), sums = node('tr');
   box.append(node('table',{},node('thead',{},head),body,node('tfoot',{},sums)));
@@ -83,6 +83,23 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
     const inGrid = body.contains(document.activeElement), next = (inGrid && blank.find(r => r > at.row)) || blank[0];
     if (next !== undefined) focus(next,0);
   }
+
+  // A copy of the previous ballot fills the blank row with the cursor. From anywhere else it joins at the end.
+  function duplicate() {
+    const isBlank = row => row.every(score => score === null);
+    const here = body.contains(document.activeElement) && isBlank(rowsNow().rows[at.row]), to = here ? at.row : state.ballots.length;
+    const previous = state.ballots.slice(0,to).findLast(row => !isBlank(row));
+    if (!previous) return tell('There is no previous ballot to duplicate.',true);
+    if (to === maxBallots) return tell('The limit is '+maxBallots+' ballots.',true);
+    commit(next => {
+      if (to === next.ballots.length) next.voters.push(nextVoter(next.voters,names));
+      next.ballots[to] = [...previous];
+    });
+    // Like a typed ballot, the copy leaves the cursor in the next row, ready for another one.
+    if (here) focus(Math.min(to+1,rowsNow().rows.length-1),0);
+    else end();
+  }
+  const end = () => { box.scrollTop = box.scrollHeight; };
 
   // The empty last row turns into a voter with its first score, and back again.
   function setScore(row, col, score) {
@@ -180,5 +197,5 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
     else if (key.length !== 1 || letters.includes(key.toLowerCase())) return; // The page's own shortcuts.
     event.preventDefault();
   });
-  return {draw, paste, setScore, nextBlank, end:() => { box.scrollTop = box.scrollHeight; }};
+  return {draw, paste, setScore, nextBlank, duplicate, end};
 }
