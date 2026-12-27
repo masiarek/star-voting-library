@@ -6,6 +6,8 @@
 
 Start with a ballot. Ask people to score three ice cream flavors, show what one ballot does, then add four friends. Your listener has voted with STAR before you explain it.
 
+**On a video call?** Follow the [45-minute plan](video_call_training.md), where everyone votes from their own phone.
+
 ## How to open
 
 **Say this:** "We're buying one tub of ice cream to share. Chocolate, Vanilla or Mint. Give each one 0 to 5 stars."
