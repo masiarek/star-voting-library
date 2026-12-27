@@ -49,15 +49,17 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 **What it teaches.** Give each choice 0 to 5 stars. Two choices can have the same score, and a blank counts as 0.
 
+**What you see.** First, only the ballot. Four short rules stand above it, and three lines about the count below, as on a printed ballot. Press Space for things to try and four real polls. Once the ballot has a score, three small links lead to equal scores (level 5), blank or 0 (level 2) and finalists (level 3). They stay hidden until then, so nothing competes with the first look.
+
 **Why this example.** Most people know at once which ice cream they like, and nobody has to talk about politics. Three flavors are enough for a favorite, a middle choice and a last choice.
 
 **Why only three flavors.** A longer ballot is just as easy to fill in, but the count is harder to follow. The same three flavors come back in levels 3 and 4, where people can add the stars in their heads and only one flavor drops out. Level 5 has four. To show a longer ballot now, open one of the real polls beside the ballot. They have up to eight choices.
 
 **Ask a group.** "How would you score these?" Then: "Did anyone use the same score twice?" That's allowed, and level 5 shows what it does.
 
-**On a video call.** People can't click a link on your shared screen. Press **C** to copy the links to the four real polls, then paste them into the chat.
+**On a video call.** People can't click a link on your shared screen. Press Space, then **C**, to copy the links to the four real polls, then paste them into the chat.
 
-**On your own.** Do the four things under **Try these**. Then open one of the real polls. Those votes are saved on BetterVoting and count in its public results.
+**On your own.** Score the ballot, press Space and do the four things under **Try these**. Then open one of the real polls. Those votes are saved on BetterVoting and count in its public results.
 
 ## Level 2: From ballot to row
 
@@ -71,10 +73,19 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 - "Where does each score go?" Let them guess before the scores move.
 - "Can you mark `3,1,2` on this ballot?" This goes the other way, from the row to the ballot.
-- "Can you tell a blank from a 0?" Both add 0 stars. Some files keep the difference, because a blank could mean "I don't know this one."
+- "Why would someone leave a blank?" A blank could mean "I don't know this one." It adds 0 stars, just like a 0. Click the two tiles to switch between them.
+- "Can you tell a blank from a 0 here?" Three of the four files keep the difference. Skip this page if your group won't open any files.
 - "Which voting style is closest to yours?" Every style on the screen is a valid ballot.
 
-**On your own.** Press **R** on the third step to practice with another row. Read more about [blank or 0](../properties_and_limits/abstention_vs_zero_vs_nota.md) and the [voting styles](../voting_styles/README.md).
+**Blank or 0?** People often ask. Here is what to say:
+
+- **One blank.** It counts as 0, and the rest of the ballot counts as usual. BetterVoting's CSV leaves the cell empty, and its JSON says `null`. The Library's election files write a dash, and its score table has an **Abs** column beside the 0 column.
+- **All blank.** The ballot shows no preference, so it's an abstention. It counts as turnout and adds no stars.
+- **All the same score, such as 3, 3 and 3.** It can't change the winner. BetterVoting reports it as an abstention. The Library's count keeps its stars and shows it as Equal Support.
+
+[Blank, 0 and None of the Above](../properties_and_limits/abstention_vs_zero_vs_nota.md) has the full rules and shows how each system records them.
+
+**On your own.** Press **R** on the third step to practice with another row. Read more about the [voting styles](../voting_styles/README.md).
 
 ## Level 3: Add up the stars
 
