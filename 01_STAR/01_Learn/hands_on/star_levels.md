@@ -63,6 +63,14 @@
 
 **Why this example.** You can add five ballots in your head. Chocolate gets 17 stars, Vanilla 15 and Mint 8, so there is no tie to explain yet. Mint is out, and it's Dan's favorite. Level 4 comes back to Dan.
 
+**Why these scores?**
+
+- **Abby gives 5, 2 and 0.** The first ballot shows a favorite, a middle choice and a last choice.
+- **Nobody gives two flavors the same score.** Every ballot has a runoff vote, and Equal Support can wait until level 5.
+- **The runoff stays close.** Add the friends one at a time and it goes 1–0, 2–0, 2–1, 3–1 and 3–2.
+- **Abby's place matters.** The other four split 2–2, so a newcomer who takes Abby's place can decide the winner.
+- **Choosing one would tie.** Chocolate and Vanilla are each the favorite of two friends, and Mint is Dan's. With stars, Dan's ballot settles it.
+
 **Ask a group.** "Which two go through?" If someone says that Chocolate has won, tell them there's one more step.
 
 **On your own.** Click a name to open that ballot, and change scores until Mint is a finalist. What is the smallest number of scores you have to change? Two.
