@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1700" width="1600" height="1700">
+<rect width="1600" height="1700" fill="#FFFFFF"/>
+<text x="30" y="78" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="66" font-weight="bold" fill="#C0504D">STAR Voting</text>
+<text x="44" y="130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">•</text>
+<text x="84" y="130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">Give your favorite(s) five stars.</text>
+<text x="44" y="192" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">•</text>
+<text x="84" y="192" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">Give your last choice(s) zero stars.</text>
+<text x="44" y="254" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">•</text>
+<text x="84" y="254" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">Show preference order and level of support.</text>
+<text x="44" y="316" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">•</text>
+<text x="84" y="316" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">Equal scores indicate no preference.</text>
+<text x="44" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">•</text>
+<text x="84" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#000000">Those left blank receive zero stars.</text>
+<text x="670" y="530" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="58" font-weight="bold" fill="#000000" text-anchor="middle">Worst</text>
+<text x="1500" y="530" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="58" font-weight="bold" fill="#000000" text-anchor="middle">Best</text>
+<text x="630" y="654" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="60" font-weight="bold" fill="#000000" text-anchor="middle">0</text>
+<path d="M804.0,574.0L819.3,614.9L863.0,616.8L828.8,644.0L840.4,686.2L804.0,662.0L767.6,686.2L779.2,644.0L745.0,616.8L788.7,614.9Z" fill="none" stroke="#A9C4D9" stroke-width="6" stroke-linejoin="round"/>
+<text x="804" y="654" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="60" font-weight="bold" fill="#000000" text-anchor="middle">1</text>
+<path d="M978.0,574.0L993.3,614.9L1037.0,616.8L1002.8,644.0L1014.4,686.2L978.0,662.0L941.6,686.2L953.2,644.0L919.0,616.8L962.7,614.9Z" fill="none" stroke="#A9C4D9" stroke-width="6" stroke-linejoin="round"/>
+<text x="978" y="654" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="60" font-weight="bold" fill="#000000" text-anchor="middle">2</text>
+<path d="M1152.0,574.0L1167.3,614.9L1211.0,616.8L1176.8,644.0L1188.4,686.2L1152.0,662.0L1115.6,686.2L1127.2,644.0L1093.0,616.8L1136.7,614.9Z" fill="none" stroke="#A9C4D9" stroke-width="6" stroke-linejoin="round"/>
+<text x="1152" y="654" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="60" font-weight="bold" fill="#000000" text-anchor="middle">3</text>
+<path d="M1326.0,574.0L1341.3,614.9L1385.0,616.8L1350.8,644.0L1362.4,686.2L1326.0,662.0L1289.6,686.2L1301.2,644.0L1267.0,616.8L1310.7,614.9Z" fill="none" stroke="#A9C4D9" stroke-width="6" stroke-linejoin="round"/>
+<text x="1326" y="654" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="60" font-weight="bold" fill="#000000" text-anchor="middle">4</text>
+<path d="M1500.0,574.0L1515.3,614.9L1559.0,616.8L1524.8,644.0L1536.4,686.2L1500.0,662.0L1463.6,686.2L1475.2,644.0L1441.0,616.8L1484.7,614.9Z" fill="none" stroke="#A9C4D9" stroke-width="6" stroke-linejoin="round"/>
+<text x="1500" y="654" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="60" font-weight="bold" fill="#000000" text-anchor="middle">5</text>
+<rect x="0" y="714" width="1600" height="158" fill="#DCE6F1"/>
+<line x1="0" y1="714" x2="1600" y2="714" stroke="#95B3D7" stroke-width="7"/>
+<text x="118" y="815.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#000000">Chocolate</text>
+<ellipse cx="630" cy="793.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="630" y="809.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">0</text>
+<ellipse cx="804" cy="793.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="804" y="809.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">1</text>
+<ellipse cx="978" cy="793.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="978" y="809.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">2</text>
+<ellipse cx="1152" cy="793.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1152" y="809.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">3</text>
+<ellipse cx="1326" cy="793.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1326" y="809.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">4</text>
+<ellipse cx="1500" cy="793.0" rx="42" ry="36" fill="#000000"/>
+<line x1="0" y1="872" x2="1600" y2="872" stroke="#95B3D7" stroke-width="7"/>
+<text x="118" y="973.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#000000">Vanilla</text>
+<ellipse cx="630" cy="951.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="630" y="967.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">0</text>
+<ellipse cx="804" cy="951.0" rx="42" ry="36" fill="#000000"/>
+<ellipse cx="978" cy="951.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="978" y="967.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">2</text>
+<ellipse cx="1152" cy="951.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1152" y="967.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">3</text>
+<ellipse cx="1326" cy="951.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1326" y="967.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">4</text>
+<ellipse cx="1500" cy="951.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1500" y="967.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">5</text>
+<rect x="0" y="1030" width="1600" height="158" fill="#DCE6F1"/>
+<line x1="0" y1="1030" x2="1600" y2="1030" stroke="#95B3D7" stroke-width="7"/>
+<text x="118" y="1131.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#000000">Mint</text>
+<ellipse cx="630" cy="1109.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="630" y="1125.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">0</text>
+<ellipse cx="804" cy="1109.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="804" y="1125.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">1</text>
+<ellipse cx="978" cy="1109.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="978" y="1125.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">2</text>
+<ellipse cx="1152" cy="1109.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1152" y="1125.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">3</text>
+<ellipse cx="1326" cy="1109.0" rx="42" ry="36" fill="#000000"/>
+<ellipse cx="1500" cy="1109.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1500" y="1125.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">5</text>
+<line x1="0" y1="1188" x2="1600" y2="1188" stroke="#95B3D7" stroke-width="7"/>
+<text x="118" y="1289.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#000000">Strawberry</text>
+<ellipse cx="630" cy="1267.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="630" y="1283.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">0</text>
+<ellipse cx="804" cy="1267.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="804" y="1283.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">1</text>
+<ellipse cx="978" cy="1267.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="978" y="1283.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">2</text>
+<ellipse cx="1152" cy="1267.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1152" y="1283.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">3</text>
+<ellipse cx="1326" cy="1267.0" rx="42" ry="36" fill="#000000"/>
+<ellipse cx="1500" cy="1267.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1500" y="1283.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">5</text>
+<rect x="0" y="1346" width="1600" height="158" fill="#DCE6F1"/>
+<line x1="0" y1="1346" x2="1600" y2="1346" stroke="#95B3D7" stroke-width="7"/>
+<text x="118" y="1447.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#000000">Lemon</text>
+<ellipse cx="630" cy="1425.0" rx="42" ry="36" fill="#000000"/>
+<ellipse cx="804" cy="1425.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="804" y="1441.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">1</text>
+<ellipse cx="978" cy="1425.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="978" y="1441.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">2</text>
+<ellipse cx="1152" cy="1425.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1152" y="1441.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">3</text>
+<ellipse cx="1326" cy="1425.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1326" y="1441.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">4</text>
+<ellipse cx="1500" cy="1425.0" rx="42" ry="36" fill="#FFFFFF" stroke="#595959" stroke-width="5"/>
+<text x="1500" y="1441.0" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#000000" text-anchor="middle">5</text>
+<line x1="0" y1="1504" x2="1600" y2="1504" stroke="#95B3D7" stroke-width="7"/>
+<text x="30" y="1566" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#000000">The two highest scoring candidates are finalists.</text>
+<text x="30" y="1624" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#000000">Your full vote goes to the finalist you prefer.</text>
+</svg>

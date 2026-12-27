@@ -6,11 +6,11 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_approval_style.png" width="420" alt="A STAR ballot marked approval-style: Andre, Carmen, and David each scored 5; Blake and Ella each scored 0.">
+<img src="img/style_approval_style.png" width="420" alt="A STAR ballot marked approval-style: Chocolate, Mint, and Strawberry each scored 5; Vanilla and Lemon each scored 0.">
 
 ## What this ballot says
 
-**"Andre, Carmen and David are acceptable. Blake and Ella are not."** No middle, no ordering — one line drawn across the field, with everyone above it at 5 and everyone below it at 0. It is a STAR ballot filled out as an [Approval ballot](../../../04_Approval/01_Learn/approval_voting.md), and the count accepts it without complaint.
+**"Chocolate, Mint and Strawberry are acceptable. Vanilla and Lemon are not."** No middle, no ordering — one line drawn across the field, with everything above it at 5 and everything below it at 0. It is a STAR ballot filled out as an [Approval ballot](../../../04_Approval/01_Learn/approval_voting.md), and the count accepts it without complaint.
 
 Worth separating from the [Partisan](partisan.md) style, which produces similar-looking marks for a different reason. Partisan is about a **team** — my side, all of them, none of yours. Approval-style is about a **threshold**: this voter might well have put two rivals from opposing camps above the line and left a nominal ally below it. Same marks, different question answered.
 
@@ -28,7 +28,7 @@ The fix costs nothing and requires no strategy: keep the threshold, but break th
 
 ## This exact style in a real election
 
-In the runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md), the approval-style row is `5,0,5,0,0` — Alice and Clara above the line, Bruno, Diego and Erin below it. Both of this ballot's 5s became the finalists, so it sat out the Clara-versus-Alice runoff as Equal Support: the two candidates it had done the most to promote were the two it then had nothing to say about.
+The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the approval-style row is `5,0,5,0,0` — Alice and Clara above the line, Bruno, Diego and Erin below it. Both of this ballot's 5s became the finalists, so it sat out the Clara-versus-Alice runoff as Equal Support: the two candidates it had done the most to promote were the two it then had nothing to say about.
 
 A whole election of these ballots has its own case: [STAR à la Approval](../../02_Examples/cases/cases_pages/star_ala_approval.md), where every voter scores only 0 or 5 and the scoring round becomes a plain approval count.
 

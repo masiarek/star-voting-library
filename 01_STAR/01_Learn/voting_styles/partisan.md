@@ -6,11 +6,11 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_partisan.png" width="420" alt="A STAR ballot marked partisan-style: Andre, Carmen, and David all scored 5; Blake and Ella left blank, which counts as 0 for each.">
+<img src="img/style_partisan.png" width="420" alt="A STAR ballot marked partisan-style: Chocolate, Mint, and Strawberry all scored 5; Vanilla and Lemon left blank, which counts as 0 for each.">
 
 ## What this ballot says
 
-**"My side's three — Andre, Carmen, David — full support. Nobody else."** Equal 5s are allowed and honest: this voter refuses to rank teammates against each other, and the blanks put everyone outside the slate at 0.
+**"My side's three — Chocolate, Mint, Strawberry — full support. Nothing else."** Equal 5s are allowed and honest: this voter refuses to rank teammates against each other, and the blanks put everything outside the slate at 0.
 
 ## When it fits
 
@@ -23,7 +23,7 @@ Two edges, both by your own choice. If the [runoff](../the_count/STAR_Automatic_
 
 ## This exact style in a real election
 
-In the runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md), the partisan row is `5,5,0,0,0,5` — a three-candidate slate. Two of the slate's own 5s (Bianca and Frank) became the finalists, so this ballot sat the runoff out as Equal Support — precisely the "teammates in the final" edge case above, caught live in a six-candidate race.
+The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the partisan row is `5,5,0,0,0,5` — a three-candidate slate. Two of the slate's own 5s (Bianca and Frank) became the finalists, so this ballot sat the runoff out as Equal Support — precisely the "teammates in the final" edge case above, caught live in a six-candidate race.
 
 ## Related
 

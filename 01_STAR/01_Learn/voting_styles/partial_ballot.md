@@ -2,15 +2,15 @@
 
 **Level: 101 · for voters**
 
-*Two candidates you've actually heard of get real scores. The others stay blank, because you have no opinion to give them.*
+*The two you know get real scores. The others stay blank, because you have no opinion to give them.*
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_partial_ballot.png" width="420" alt="A partially filled STAR ballot: Carmen scored 5 and David scored 3; Andre, Blake, and Ella left blank, which counts as 0 for each.">
+<img src="img/style_partial_ballot.png" width="420" alt="A partially filled STAR ballot: Mint scored 5 and Strawberry scored 3; Chocolate, Vanilla, and Lemon left blank, which counts as 0 for each.">
 
 ## What this ballot says
 
-**"Carmen I like, David is decent, and I genuinely don't know the other three."** This isn't a statement about the field — it's a statement about the voter's information. It's probably the most common ballot in any real down-ballot race, and it's completely legal: no skipped row can spoil a STAR ballot.
+**"I like the Mint, the Strawberry is decent, and I haven't tried the other three."** This isn't a statement about the field — it's a statement about the voter's information. It's probably the most common ballot in any real down-ballot race, and it's completely legal: no skipped row can spoil a STAR ballot.
 
 It's worth distinguishing from [Traditional](traditional.md), which looks similar in the marks. A traditional bullet vote is a decision — *this one, nobody else*. A partial ballot is a gap in knowledge. The count can't tell them apart, which is exactly what the next section is about.
 
@@ -30,7 +30,7 @@ This library's YAML files keep the distinction visible even though the arithmeti
 
 ## This exact style in a real election
 
-In the runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md), the partial row is `-,-,5,3,-` — Clara 5, Diego 3, and blanks for Alice, Bruno and Erin. Alice went on to become a **finalist**, losing the runoff to Clara. This ballot contributed a 0 to Alice's score total and then cast a full runoff vote against her — all from a voter whose actual opinion of Alice was that they had never heard of her. The ballot did no harm to its own goals (Clara won), but it's a clean illustration of a blank doing real work.
+The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the partial row is `-,-,5,3,-` — Clara 5, Diego 3, and blanks for Alice, Bruno and Erin. Alice went on to become a **finalist**, losing the runoff to Clara. This ballot contributed a 0 to Alice's score total and then cast a full runoff vote against her — all from a voter whose actual opinion of Alice was that they had never heard of her. The ballot did no harm to its own goals (Clara won), but it's a clean illustration of a blank doing real work.
 
 ## Related
 

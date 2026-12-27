@@ -6,11 +6,11 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_compressed_middle.png" width="420" alt="A STAR ballot with all scores in a narrow band: Andre 3, Blake 2, Carmen 3, David 3, Ella 2 — no 5s and no 0s.">
+<img src="img/style_compressed_middle.png" width="420" alt="A STAR ballot with all scores in a narrow band: Chocolate 3, Vanilla 2, Mint 3, Strawberry 3, Lemon 2 — no 5s and no 0s.">
 
 ## What this ballot says
 
-**"They're all roughly fine. I lean slightly toward Andre, Carmen and David, but nobody here excites or alarms me."** It's the ballot of a voter with real but small preferences, who declines to manufacture larger ones.
+**"They're all roughly fine. I lean slightly toward Chocolate, Mint and Strawberry, but nothing here excites or alarms me."** It's the ballot of a voter with real but small preferences, who declines to manufacture larger ones.
 
 ## When it fits
 
@@ -32,7 +32,7 @@ The one thing to avoid is compressing so far that the band collapses. A ballot w
 
 ## This exact style in a real election
 
-In the runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md), the compressed row is `2,2,3,2,3` — a single point between best and worst. It barely moved the scoring round. But in the Clara-versus-Alice runoff, its 3-over-2 was one of only **two** full votes cast out of five ballots (the other three were Equal Support) — so the quietest ballot in the election turned out to be half the decisive margin.
+The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the compressed row is `2,2,3,2,3` — a single point between best and worst. It barely moved the scoring round. But in the Clara-versus-Alice runoff, its 3-over-2 was one of only **two** full votes cast out of five ballots (the other three were Equal Support) — so the quietest ballot in the election turned out to be half the decisive margin.
 
 ## Related
 

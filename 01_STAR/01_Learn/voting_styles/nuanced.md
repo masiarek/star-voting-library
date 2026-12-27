@@ -6,11 +6,11 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_nuanced.png" width="420" alt="A STAR ballot marked nuanced-style: Carmen 5, Blake 4, Ella 4 — an honest tie — Andre 1, and David left blank, which counts as 0.">
+<img src="img/style_nuanced.png" width="420" alt="A STAR ballot marked nuanced-style: Mint 5, Vanilla 4, Lemon 4 — an honest tie — Chocolate 1, and Strawberry left blank, which counts as 0.">
 
 ## What this ballot says
 
-**"Carmen first; Blake and Ella both strong — and I truly can't split them; Andre barely; David no."** The equal 4s are the signature move: a real tie, recorded as one, because equal scores are allowed and no rule forces you to invent a preference you don't feel.
+**"Mint first; Vanilla and Lemon both strong — and I truly can't split them; Chocolate barely; Strawberry no."** The equal 4s are the signature move: a real tie, recorded as one, because equal scores are allowed and no rule forces you to invent a preference you don't feel.
 
 ## When it fits
 
@@ -23,7 +23,7 @@ There barely is one — that's the point of this page sitting beside the others.
 
 ## This exact style in a real election
 
-In the runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md), the nuanced row is `3,4,0,3,1,5` — full range, with an honest 3–3 tie for two mid-field candidates. Bianca (4) and Frank (5) became the finalists, and the ballot's runoff vote went to Frank — this voter's true favorite — by the 5-over-4 gap. Every distinction it recorded got used; the one tie it declared was between two candidates who didn't make the final anyway.
+The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the nuanced row is `3,4,0,3,1,5` — full range, with an honest 3–3 tie for two mid-field candidates. Bianca (4) and Frank (5) became the finalists, and the ballot's runoff vote went to Frank — this voter's true favorite — by the 5-over-4 gap. Every distinction it recorded got used; the one tie it declared was between two candidates who didn't make the final anyway.
 
 ## Related
 

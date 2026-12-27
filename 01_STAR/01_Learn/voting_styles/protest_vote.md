@@ -6,11 +6,11 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_protest_vote.png" width="420" alt="A STAR ballot marked as a protest vote: Blake scored 1; Andre, Carmen, David, and Ella all left blank, which counts as 0 for each.">
+<img src="img/style_protest_vote.png" width="420" alt="A STAR ballot marked as a protest vote: Vanilla scored 1; Chocolate, Mint, Strawberry, and Lemon all left blank, which counts as 0 for each.">
 
 ## What this ballot says
 
-**"I'm unhappy with this whole field — and if you make me pick, Blake is the least bad."** The near-empty ballot is the protest; the single 1 is the safety valve that keeps the protest from being silence.
+**"I'm unhappy with this whole field — and if you make me pick, Vanilla is the least bad."** The near-empty ballot is the protest; the single 1 is the safety valve that keeps the protest from being silence.
 
 ## When it fits
 
@@ -19,11 +19,11 @@
 
 ## The trade-off, honestly
 
-The protest is real but quiet. In the scoring round this ballot spends one point of the twenty-five it could carry, so it barely moves who the finalists are. Its strength arrives later: in any Blake-versus-anyone [runoff](../the_count/STAR_Automatic_Runoff.md), the 1-over-0 gap is a **full vote** for Blake — runoff votes don't care how big the gap is, only which way it points. And if Blake isn't in the final, the ballot is [Equal Support](../../../07_Concepts/GLOSSARY.md) between two 0s — an abstention you chose. A protest ballot counts; it just counts the way a whisper counts.
+The protest is real but quiet. In the scoring round this ballot spends one point of the twenty-five it could carry, so it barely moves who the finalists are. Its strength arrives later: in any Vanilla-versus-anything [runoff](../the_count/STAR_Automatic_Runoff.md), the 1-over-0 gap is a **full vote** for Vanilla — runoff votes don't care how big the gap is, only which way it points. And if Vanilla isn't in the final, the ballot is [Equal Support](../../../07_Concepts/GLOSSARY.md) between two 0s — an abstention you chose. A protest ballot counts; it just counts the way a whisper counts.
 
 ## This exact style in a real election
 
-In the runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md), the protest row is `0,0,0,0,0,1` — one star for Frank, nothing for anyone else. Frank made the final, so this near-silent ballot cast a full runoff vote for him (he lost the runoff 4–2, but the vote was heard). The dedicated small demo of a protest ballot deciding a race outright: [reader page](../../02_Examples/cases/cases_pages/03b_c3_b3_1_style-protest-vote.md) · [`03b_c3_b3_1_style-protest-vote.yaml`](../../02_Examples/cases/03b_c3_b3_1_style-protest-vote.yaml).
+The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the protest row is `0,0,0,0,0,1` — one star for Frank, nothing for anyone else. Frank made the final, so this near-silent ballot cast a full runoff vote for him (he lost the runoff 4–2, but the vote was heard). The dedicated small demo of a protest ballot deciding a race outright: [reader page](../../02_Examples/cases/cases_pages/03b_c3_b3_1_style-protest-vote.md) · [`03b_c3_b3_1_style-protest-vote.yaml`](../../02_Examples/cases/03b_c3_b3_1_style-protest-vote.yaml).
 
 ## Related
 

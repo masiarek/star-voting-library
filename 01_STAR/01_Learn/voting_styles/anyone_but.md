@@ -6,11 +6,11 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_anyone_but.png" width="420" alt="A STAR ballot marked anyone-but-style: Andre, Carmen, David, and Ella all scored 5; Blake left blank, which counts as 0.">
+<img src="img/style_anyone_but.png" width="420" alt="A STAR ballot marked anyone-but-style: Chocolate, Mint, Strawberry, and Lemon all scored 5; Vanilla left blank, which counts as 0.">
 
 ## What this ballot says
 
-**"Anyone but Blake."** Four candidates at the maximum, Blake at 0. This voter isn't choosing a champion — they're drawing a line, and the ballot lets them draw it at full strength.
+**"Anything but Vanilla."** Four flavors at the maximum, Vanilla at 0. This voter isn't choosing a champion — they're drawing a line, and the ballot lets them draw it at full strength.
 
 ## When it fits
 
@@ -19,11 +19,11 @@
 
 ## The trade-off, honestly
 
-Against Blake, this ballot is maximal: every rival gets full scoring help, and in any Blake-versus-anyone [runoff](../the_count/STAR_Automatic_Runoff.md), your whole vote lands on the anyone. The cost cuts the other way: if Blake *misses* the final — partly thanks to ballots like yours — the runoff is between two of your identical 5s, and yours is an [Equal Support](../../../07_Concepts/GLOSSARY.md) ballot with no say between them. You also boosted candidates you may only tepidly accept on equal footing with ones you genuinely like. If you can feel *any* daylight between the acceptables, score it — a 5-4-4-3 "anyone but" keeps all the stopping power and adds a voice in the aftermath.
+Against Vanilla, this ballot is maximal: every rival gets full scoring help, and in any Vanilla-versus-anything [runoff](../the_count/STAR_Automatic_Runoff.md), your whole vote lands on the other flavor. The cost cuts the other way: if Vanilla *misses* the final — partly thanks to ballots like yours — the runoff is between two of your identical 5s, and yours is an [Equal Support](../../../07_Concepts/GLOSSARY.md) ballot with no say between them. You also boosted candidates you may only tepidly accept on equal footing with ones you genuinely like. If you can feel *any* daylight between the acceptables, score it — a 5-4-4-3 "anyone but" keeps all the stopping power and adds a voice in the aftermath.
 
 ## This exact style in a real election
 
-In the runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md), the anyone-but row is `5,5,0,5,5,5` — anyone but Chris. It worked: Chris finished dead last with zero points. And then the finalists were two of the ballot's own 5s, so it watched the final as Equal Support — the exact aftermath scenario above, caught live.
+The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the anyone-but row is `5,5,0,5,5,5` — anyone but Chris. It worked: Chris finished dead last with zero points. And then the finalists were two of the ballot's own 5s, so it watched the final as Equal Support — the exact aftermath scenario above, caught live.
 
 ## Related
 
