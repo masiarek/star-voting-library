@@ -65,6 +65,37 @@ h1 span svg { position: absolute; width: 105%; height: .19em; bottom: -.05em; le
 .secondary { color: var(--green); }
 .secondary:hover, .copy-hub:hover, .copy-project:hover { background: #e6f3ec; color: var(--deep); }
 .illustration { width: 100%; height: auto; margin: 1.5rem auto; }
+/* The ballot grows and shrinks as one piece. It is 516 units wide, as in ballot.svg. */
+.ballot { container-type: inline-size; }
+.paper {
+  --u: calc(100cqi / 526); width: calc(516 * var(--u)); overflow: hidden; background: #fff; font-weight: 700; line-height: 1.25;
+  border: calc(3.3 * var(--u)) solid #103c3c; border-radius: calc(16 * var(--u)); box-shadow: calc(10 * var(--u)) calc(12 * var(--u)) #c0dace;
+}
+.ballot { padding-bottom: 1px; }
+.scale, .choice { display: grid; grid-template-columns: 1fr repeat(6, calc(54 * var(--u))); align-items: center; padding: 0 calc(12 * var(--u)) 0 calc(20 * var(--u)); }
+.scale { grid-template-rows: auto 1fr; height: calc(114 * var(--u)); padding-block: calc(16 * var(--u)) calc(14 * var(--u)); text-align: center; font-size: calc(19 * var(--u)); }
+.question { grid-row: span 2; text-align: left; font-size: calc(22 * var(--u)); }
+.ends { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 4fr 1fr; font-size: calc(17 * var(--u)); color: var(--muted); }
+.ends i { font-style: normal; white-space: nowrap; }
+.ends i:last-child { grid-column: 3; }
+.star { display: grid; place-items: center; }
+.star > * { grid-area: 1 / 1; }
+.star svg { width: calc(50 * var(--u)); height: calc(50 * var(--u)); fill: #ffca47; stroke: #103c3c; stroke-width: 2.7; stroke-linejoin: round; }
+.choice { height: calc(68 * var(--u)); border-top: calc(2 * var(--u)) solid #9cc5b8; }
+.choice:nth-child(even) { background: #e0f2ea; }
+.flavor { font-size: calc(26 * var(--u)); }
+.choice label { position: relative; display: grid; place-items: center; height: 100%; cursor: pointer; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice label span {
+  display: grid; place-items: center; width: calc(44 * var(--u)); height: calc(36 * var(--u));
+  border: calc(2.2 * var(--u)) solid #103c3c; border-radius: 50%; background: #fff; font-size: calc(18 * var(--u));
+}
+.choice label:hover span { background: #ffe9a8; }
+.choice input:checked + span { background: var(--green); color: #fff; }
+.choice input:focus-visible + span { outline: 3px solid #146dc0; outline-offset: 2px; }
+/* Room for the longest answer, so the ballot stays still under the pointer. */
+.order { margin-top: 1.4rem; min-height: 4.5em; line-height: 1.5; text-wrap: pretty; }
+@container (max-width: 22rem) { .order { min-height: 7.5em; } }
 /* The level pages need a computer screen. A phone gets the Voting Lab. */
 .actions .on-phone, .paths .on-phone { display: none; }
 .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding-top: 2rem; }
@@ -200,4 +231,5 @@ dialog input { width: 100%; padding: .5rem; border: 1px solid #839b98; border-ra
 }
 @media (forced-colors: active) {
   .tools [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
+  .choice input:checked + span { border: 4px double Highlight; }
 }
