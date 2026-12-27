@@ -24,6 +24,25 @@
 | [8. Ties](#level-8-ties) | Gelato | [My favorite lost. Does my vote still count?](https://youtu.be/kHGFIOdkYy4?t=25) |
 | [9. Other voting methods](#level-9-other-voting-methods) | Nine friends | [Why not just choose one?](https://youtu.be/CVU0t2y_YeM) |
 
+## The levels or the Lab?
+
+The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) teach STAR one step at a time. The [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html) lets you explore it. Both use the same counter, so the same ballots give the same result.
+
+| | Levels | Lab |
+|---|---|---|
+| **Good for** | A first visit, a class or a big screen | Your own questions, once you know the steps |
+| **On the screen** | One step. The next one stays hidden until you press Space | The ballots, the full report and the graph together |
+| **Order** | Nine levels, starting with one ballot | Any scenario, in any order |
+| **Your own ballots** | One in levels 1 and 2, and a small group in level 6 | In every scenario |
+| **Other voting methods** | Level 9 opens the Lab | Six methods in the **Method** menu |
+| **To get to the other one** | Press **L** for all the levels, then follow the link under the title. Levels 5, 8 and 9 also open the Lab | Press **M** for the **More** menu |
+
+**Start with the levels, then go on to the Lab.** If you already know STAR, go straight to the Lab.
+
+**Presenting to a group?** Go through levels 1, 3 and 4, then open the Lab at [Five friends](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first). It has the five ballots the group has just counted, so you can try their "what if" questions right away. If you'd rather follow a timed script with paper ballots, use the [training script](star_training.md).
+
+**Why not one tool?** The Lab shows the whole count at once. That's too much for someone who has never seen a STAR ballot, and it gives away the answer before anyone can guess. The levels fix that by hiding the next step, but then you can't jump to your own question.
+
 ## Level 1: Meet the ballot
 
 [Open level 1](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1) · [Watch the ballot being filled in](https://youtu.be/uRbaVV84XVE) (first 20 seconds)

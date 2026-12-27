@@ -1,10 +1,10 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=3';
 import {count} from './count.mjs?v=3';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=10';
-import {reportLink} from './full-report.mjs?v=4';
-import {bar, el, h, paper, plural, popup, textSwitch} from '../../../voting_lab/board.mjs?v=5';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=11';
+import {reportLink} from './full-report.mjs?v=5';
+import {bar, el, h, paper, plural, popup, textSwitch} from '../../../voting_lab/board.mjs?v=6';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=4';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=6';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=7';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -196,7 +196,7 @@ el('guide').onclick = () => {
     })]));
   el('lessons').showModal();
 };
-popup(el('more'));
+const more = popup(el('more'));
 el('method').onchange = () => {
   const {value,selectedOptions:[option]} = el('method'), target = option.dataset.url && new URL(option.dataset.url);
   el('method').value = 'bloc';
@@ -235,7 +235,7 @@ addEventListener('keydown',event => {
     if (!event.repeat) move(by);
   }
   // One-letter keys also work in the score boxes. A menu or a name being typed keeps its letters.
-  const press = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:hideText,r:() => el('add-random').click(),c:() => el('copy').click(),f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
+  const press = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:hideText,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
   if (press && (target.matches('.cell') || !target.closest('input,select'))) {
     event.preventDefault();
     if (!event.repeat) press();

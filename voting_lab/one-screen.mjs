@@ -2,10 +2,10 @@
 // Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
-import {bar, el, h, paper, plural, popup, textSwitch} from './board.mjs?v=5';
+import {bar, el, h, paper, plural, popup, textSwitch} from './board.mjs?v=6';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=4';
 import {clearBallot} from './ballot-kinds.mjs?v=3';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=6';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=7';
 import {added, stepOf, stories} from './steps.mjs?v=2';
 import {reportLink} from './report-link.mjs?v=2';
 
@@ -109,7 +109,7 @@ export function startLab(lab) {
     el('note').classList.toggle('bad',!!message?.bad);
   }
 
-  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'ncdrfh?'+Object.keys(keys).join(''),
+  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'ncdrfhm?'+Object.keys(keys).join(''),
     onPick:row => { picked = picked === row ? null : row; render(); },
     // An open ballot follows the cursor from row to row.
     onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
@@ -226,7 +226,7 @@ export function startLab(lab) {
       })]));
     el('lessons').showModal();
   };
-  popup(el('more'));
+  const more = popup(el('more'));
   el('method').onchange = () => {
     const {value,selectedOptions:[option]} = el('method'), target = new URL(option.dataset.url), same = together[key]?.[value];
     el('method').value = lab.method;
@@ -248,12 +248,12 @@ export function startLab(lab) {
   };
 
   // One-letter keys also work in the ballots.
-  const letters = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:textSwitch(),r:() => el('add-random').click(),c:() => el('copy').click(),f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
+  const letters = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:textSwitch(),m:more,r:() => el('add-random').click(),c:() => el('copy').click(),f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
     ...Object.fromEntries(Object.entries(keys).map(([letter,{run}]) => [letter,run]))};
   const holds = lab.kind(lessons[first]);
   const line = ([name,text]) => h('tr',{},h('th',{},name),h('td',{},text)), part = text => h('tr',{},h('th',{colspan:2,class:'part'},text));
   el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
-    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['F','Open the Full report'],['H','Hide the text report to show only the ballots and the graph. H again brings it back'],['?','Open this help. Esc closes it']].map(line),
+    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['F','Open the Full report'],['H','Hide the text report to show only the ballots and the graph. H again brings it back'],['M','Open the More menu. M again closes it'],['?','Open this help. Esc closes it']].map(line),
     part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],
     ['B, or a voter’s name','Show that voter’s ballot and mark it in the bars'],['Paste','Fill in rows copied from Google Sheets or Excel'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
   addEventListener('keydown',event => {

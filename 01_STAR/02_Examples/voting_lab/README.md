@@ -4,6 +4,8 @@
 
 **One section for each scenario.** The first part is for students, or anyone learning alone. It asks the questions. The second part is for teachers. It says why we chose the example, what to ask and what the answers are. In the Lab, press **A** or choose **About this scenario** in the yellow box to open the section for the scenario on your screen.
 
+**New to STAR, or teaching a group?** The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1) show one step at a time. See [when to use the levels and when to use the Lab](../../01_Learn/hands_on/star_levels.md#the-levels-or-the-lab).
+
 **Why most scenarios open with the ballots already in.** The result raises the question. In Ice cream, for example, the flavor with the most stars loses. Then change or add one ballot to test your answer. Start here and Guess the winner open with a single ballot, because there you watch the count change.
 
 **Prefer to watch first?** [Seven short videos](../../01_Learn/video_lessons.md) use four of these elections, one question at a time. Three more, the [Ice Cream Elections](../../01_Learn/video_lessons.md#ice-cream-elections), are short comedies.
