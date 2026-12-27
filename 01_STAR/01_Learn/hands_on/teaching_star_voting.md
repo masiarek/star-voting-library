@@ -4,7 +4,7 @@
 
 **Level: reference · for presenters**
 
-**Short on time?** Use the timed script in [STAR training · 10 and 30 minutes](star_training.md).
+**Short on time?** Use the timed script in [STAR training · 10 and 30 minutes](star_training.md). **Presenting on a big screen?** Follow [STAR Voting, level by level](star_levels.md), one idea and one question at a time.
 
 ## Where to start depends on who's in the room
 

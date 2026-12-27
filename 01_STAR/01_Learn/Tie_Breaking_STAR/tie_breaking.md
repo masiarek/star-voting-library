@@ -22,20 +22,22 @@ The thing to hold onto: **the random "lot" order is the *last* resort, not the f
 
 ```
 SCORING ROUND  — choose the two finalists
-  0. Two highest total scores advance.
+  0. The two candidates with the most stars advance.
   └─ tie for the last finalist slot?
      1. PAIRWISE     — compare the tied candidates head to head; whoever
                        LOST the most matchups is eliminated, repeat as needed
      2. FIVE-STAR    — still tied? advance whoever has the most score-5 votes
-     3. LOT ORDER    — still tied? the highest-priority lot number advances
+     3. LOT ORDER    — still tied? the tied candidate drawn first advances
 
 AUTOMATIC RUNOFF  — choose the winner from the two finalists
   0. The finalist preferred head-to-head (more ballots scored higher) wins.
   └─ tie?
      1. SCORE        — the higher total score wins
      2. FIVE-STAR    — still tied? the most score-5 votes wins
-     3. LOT ORDER    — still tied? the highest-priority lot number wins
+     3. LOT ORDER    — still tied? the finalist drawn first wins
 ```
+
+**"Drawn first" means nearest the start of the lot order.** Lot number 1 beats lot number 2. [Breakfast](#example-breakfast-two-candidates-one-place) shows it with three ballots.
 
 **The same two ladders as a picture:** [a map of every tie case](../../../07_Concepts/topics/ties/why_contrived_tie_cases.md#a-map-of-every-tie-case-single-winner-star) — a flowchart of every branch from a clean win down to the lot, each one with the probe case that isolates it.
 
@@ -156,7 +158,36 @@ The lot only decides when pairwise **and** score **and** five-star are *all* tie
 
 ## The lot order (the floor of both ladders)
 
-When the ladder bottoms out, the engine consults a **lot order**: a list of candidates in **priority order, highest first**. The tied candidate that appears *earliest* in the list wins. (In code this is the `LotNumberTiebreaker`; `index 0 = highest priority = wins ties`.)
+When the ladder bottoms out, the engine consults a **lot order**: all the candidates, listed in the order they were drawn. **The tied candidate nearest the start of the list wins.** Number the list from 1, and the *smaller* number wins. (In code this is the `LotNumberTiebreaker`, and the first name is index 0. The engine's reports call it the "highest-priority" lot number. That means drawn first, not the biggest number.)
+
+### Example: Breakfast, two candidates, one place
+
+[Breakfast](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=breakfast) has three ballots ([BV2303, `g2vym7`](../../02_Examples/voting_lab/cases/cases_pages/bv2303_g2vym7_lab_breakfast.md)):
+
+| Ballot | Waffles | Toast | Eggs |
+|---|---:|---:|---:|
+| 1 | 5 | 4 | 0 |
+| 2 | 5 | 0 | 4 |
+| 3 | 3 | 2 | 2 |
+| **Total stars** | **13** | **6** | **6** |
+
+Waffles advances. Toast and Eggs tie for the second place, and the ladder runs:
+
+1. **Pairwise:** one ballot prefers Toast, one prefers Eggs and one scores them the same. Still tied, 1–1.
+2. **Five-star:** neither has a 5. Still tied, 0–0.
+3. **Lot order:** the draw for this election was Toast, Waffles, Eggs.
+
+| Lot number | Candidate | In this tie? |
+|---:|---|---|
+| 1 | Toast | Yes. Drawn before Eggs, so **Toast advances** |
+| 2 | Waffles | No. Waffles is already a finalist |
+| 3 | Eggs | Yes. Drawn after Toast, so Eggs is out |
+
+Waffles then beats Toast 3–0. If Eggs had been drawn before Toast, Eggs would have advanced, and Waffles would have won 3–0 all the same.
+
+**See it step by step:** [level 3, Breakfast](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=3&part=2) opens one check at a time.
+
+### Why draw it in advance
 
 This mirrors how real STAR elections handle a true tie: officials draw a random order **once**, publish it, and use it for any tie that arises. Publishing it up front is what makes the result **reproducible and auditable** — anyone can re-run the count and get the same winner.
 
@@ -178,7 +209,7 @@ The exact JSON fields, the field-by-field mapping, the fallbacks, and the worked
 
 `lot_numbers:` is **optional**. Two cases:
 
-**You provide it.** Write an inline list of `cand_id`s in priority order, highest first:
+**You provide it.** Write an inline list of `cand_id`s in the order they were drawn. The first one wins a tie:
 
 ```yaml
 lot_numbers: [Strawberry, Fudge Brownie, Mango, Chocolate Chip, Vanilla, Chocolate]
@@ -188,7 +219,7 @@ lot_numbers: [Strawberry, Fudge Brownie, Mango, Chocolate Chip, Vanilla, Chocola
 - Only the relative order among the *tied* candidates matters, but listing **all** candidates is the clear, safe habit (and matches what the converter writes).
 - It can sit at the **race** level (normal) or the **election** level; the race value wins if both are present.
 
-**You omit it.** The engine **assumes the CSV ballot-column order** as the lot priority — i.e. left-to-right, so the **first column wins** a pure lot tie. This is a deliberate, deterministic fallback, not randomness.
+**You omit it.** The engine **uses the CSV ballot-column order** as the lot order — i.e. left-to-right, so the **first column wins** a pure lot tie. This is a deliberate, deterministic fallback, not randomness.
 
 ### When to set it vs. omit it
 
@@ -205,7 +236,7 @@ The practical upshot: for most hand-built examples you never write `lot_numbers`
 ## Quick rules
 
 - **Lot order is last.** Pairwise / score / five-star resolve almost everything first. Don't reach for `lot_numbers` to explain a winner unless the output literally shows a lot tiebreaker firing.
-- **Index 0 wins.** Earliest in `lot_numbers` (or leftmost ballot column, if omitted) = highest priority = wins the tie.
+- **First in the list wins.** The tied candidate nearest the start of `lot_numbers` (or the leftmost ballot column, if omitted) wins the tie.
 - **Two rounds, two ladders.** Scoring Round: pairwise → five-star → lot. Runoff: score → five-star → lot. An election can break ties in both.
 - **Five-star needs actual 5s.** That rung counts votes of the *scale maximum* (5). If no tied candidate earned one, it reads 0–0 and the tie drops to the lot — common in low-score elections. See "dead rung" above.
 - **Imported files carry the order; hand-written files usually don't need to.**

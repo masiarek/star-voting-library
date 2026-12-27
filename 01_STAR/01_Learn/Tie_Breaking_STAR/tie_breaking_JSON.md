@@ -20,8 +20,8 @@ A real STAR election resolves a perfect tie by a **lot** — a random order draw
 
 The export's `Results[]` carries the tie-break order in up to three related places. The converter reads them in this order of preference:
 
-1. **`Results[].perm`** — a list of candidate **UUIDs** in **priority order, highest first**. This *is* the lot order; `perm[0]` wins any tie it's part of.
-2. **`Results[].summaryData.candidates[].tieBreakOrder`** — a per-candidate integer, **ascending = higher priority**. This is the same information spread across the candidates (`perm` is just the candidates sorted by `tieBreakOrder`). Used **only as a fallback** when `perm` is missing (older exports).
+1. **`Results[].perm`** — a list of candidate **UUIDs** in **the order they were drawn, first one first**. This *is* the lot order; `perm[0]` wins any tie it's part of.
+2. **`Results[].summaryData.candidates[].tieBreakOrder`** — a per-candidate integer, and **the smallest number wins a tie**. This is the same information spread across the candidates (`perm` is just the candidates sorted by `tieBreakOrder`). Used **only as a fallback** when `perm` is missing (older exports).
 3. **Neither present** — the export carries no official order. The converter does **not** invent one; it omits `lot_numbers` (see [the three input shapes](#the-three-input-shapes)).
 
 `Results[].elected` is the winner BetterVoting computed. It is **not** used to build the order — it's the answer key the converter and tests check our tabulation against.
@@ -75,7 +75,7 @@ The converter turns that order into the race's `lot_numbers:` list:
 
 Two invariants worth stating plainly:
 
-- **Index 0 wins.** Earliest in `perm` / lowest `tieBreakOrder` = highest priority = wins ties. This carries straight through to `lot_numbers` (also index-0-wins).
+- **First in the list wins.** The tied candidate nearest the start of `perm`, with the smallest `tieBreakOrder`, wins. This carries straight through to `lot_numbers`, where the first name wins too.
 - **Order is all that matters.** The UUIDs themselves are discarded; only the resulting sequence of `cand_id`s is kept.
 
 ### Worked mapping — Ice Cream
