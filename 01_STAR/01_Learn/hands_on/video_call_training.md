@@ -2,9 +2,11 @@
 
 **Level: reference · for presenters**
 
-[Before the call](#before-the-call) · [The plan](#the-plan) · [Links for the chat](#links-for-the-chat) · [Hard questions](#hard-questions) · [Less time?](#less-time)
+**[Watch the rehearsal](https://youtu.be/RtZ8GvupI6E)** · [Before the call](#before-the-call) · [The plan](#the-plan) · [Links for the chat](#links-for-the-chat) · [Hard questions](#hard-questions) · [Less time?](#less-time)
 
 Everyone scores a ballot, votes in a real poll, learns to count it, and then reads their own results. The hard questions come last, when the whole group can follow the answers.
+
+The video shows the plan in under nine minutes. The guests are invented and their voices are synthetic. Between steps, the trainer says which tool comes next and why.
 
 ## Before the call
 
@@ -69,7 +71,7 @@ If the honest answer is yes, say yes.
 
 ## Help us improve it
 
-This is a first version. After your call, tell us in [an issue](https://github.com/masiarek/star-voting-library/issues):
+This is a first version. Watch [the rehearsal](https://youtu.be/RtZ8GvupI6E) and tell us in the comments:
 
 1. What was too fast?
 2. Which question did we miss?

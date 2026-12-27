@@ -51,7 +51,7 @@ For a class, a club or a friend. You don't have to be an expert.
 - **[A script for 10 or 30 minutes](01_STAR/01_Learn/hands_on/star_training.md)**<br>
   What to show, what to say and what people usually ask.
 - **[A plan for a video call](01_STAR/01_Learn/hands_on/video_call_training.md)**<br>
-  45 minutes online, with everyone voting from their own phone.
+  45 minutes online, with a recorded rehearsal to watch first.
 - **[Ballots to print](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/hands_on/star_training_print.html)**<br>
   Hand out paper ballots, four to a sheet.
 - **[Short videos](01_STAR/01_Learn/video_lessons.md)**<br>

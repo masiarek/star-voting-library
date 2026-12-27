@@ -18,6 +18,8 @@ A few friends pick one ice cream to share. Each lesson takes one question, shows
 
 The seven lessons show an earlier look of the Lab. The ballots and the counts are the same.
 
+**Training a group?** [Watch a rehearsal of a 45-minute video call](https://youtu.be/RtZ8GvupI6E), then use [the plan](hands_on/video_call_training.md).
+
 ## Ice Cream Elections
 
 Three short comedies in which the ice cream does the talking. They show the Lab as it looks now.
