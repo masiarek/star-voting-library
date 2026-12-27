@@ -65,6 +65,7 @@ If the honest answer is yes, say yes.
 
 ## Less time?
 
+- **One website at a time:** use [four short videos and their script](website_training.md).
 - **30 minutes:** skip level 5 and take two hard questions.
 - **15 minutes:** level 1, your poll, level 3, level 4, then your poll's results.
 - **In the same room?** Use the [10- or 30-minute script](star_training.md) with paper ballots.
