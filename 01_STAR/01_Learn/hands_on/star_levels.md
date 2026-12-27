@@ -51,6 +51,8 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 **Why this example.** Most people know at once which ice cream they like, and nobody has to talk about politics. Three flavors are enough for a favorite, a middle choice and a last choice.
 
+**Why only three flavors.** A longer ballot is just as easy to fill in, but the count is harder to follow. The same three flavors come back in levels 3 and 4, where people can add the stars in their heads and only one flavor drops out. Level 5 has four. To show a longer ballot now, open one of the real polls beside the ballot. They have up to eight choices.
+
 **Ask a group.** "How would you score these?" Then: "Did anyone use the same score twice?" That's allowed, and level 5 shows what it does.
 
 **On your own.** Do the four things under **Try these**. Then open one of the real polls. Those votes are saved on BetterVoting and count in its public results.
