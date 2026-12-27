@@ -56,13 +56,22 @@ export function textSwitch() {
 }
 
 // The More menu closes after a choice, on Escape and on a click anywhere else.
+// It gives the page a way to open and close the menu, for the M key.
 export function popup(menu) {
+  let from = null;
+  // Opening it with a key lets Tab reach its links. Closing it with a key goes back to the box you were in.
+  const toggle = () => {
+    const top = menu.querySelector('summary');
+    menu.open = !menu.open;
+    if (menu.open) from = document.activeElement;
+    (!menu.open && from?.isConnected && from.matches('.cell') ? from : top).focus();
+  };
   menu.onclick = ({target}) => { if (target.closest('a,.menu button')) menu.open = false; };
-  addEventListener('pointerdown',({target}) => { if (!menu.contains(target)) menu.open = false; });
+  addEventListener('pointerdown',({target}) => { from = null; if (!menu.contains(target)) menu.open = false; });
   menu.onkeydown = event => {
     if (event.key !== 'Escape' || !menu.open) return;
     event.stopPropagation();
-    menu.open = false;
-    menu.querySelector('summary').focus();
+    toggle();
   };
+  return toggle;
 }

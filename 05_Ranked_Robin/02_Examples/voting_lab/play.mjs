@@ -3,9 +3,9 @@ import {lessons as earlier} from './scenarios.mjs?v=3';
 import {count, preference} from './count.mjs?v=3';
 import {duel, half, headline, reportText, story, words} from './report.mjs?v=1';
 import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=3';
-import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=5';
+import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=6';
 
-// The ballots show one matchup at a time. A click on a matchup, or the M key, shows another.
+// The ballots show one matchup at a time. A click on a matchup, or the V key (for versus), shows another.
 let shown = 0;
 const show = n => { shown = n; lab.render(); };
 const next = () => show((shown+1)%lab.view().report.pairs.length);
@@ -34,7 +34,7 @@ const lab = startLab({
     const {a,b,left,right} = pairs[shown];
     return [{title:names[a]+' or '+names[b]+'?',votes:ballots.map(row => names[preference(row,a,b)] ?? 'Equal'),total:left+'–'+right}];
   },
-  keys:{m:{say:'Show the next matchup in the ballots',run:() => { if (lab.view().ballots.length) next(); }}},
+  keys:{v:{say:'Show the next matchup in the ballots',run:() => { if (lab.view().ballots.length) next(); }}},
   bars:view => {
     const {item:{names},report:{ranked,scores,winner},color} = view, most = names.length-1;
     return {key:'votes',totals:[h('h2',{},'Matchup wins'),...ranked.map(i => bar({name:names[i],color:color(names[i]),size:scores[i]/most,badge:i === winner && 'Wins',caption:half(scores[i])+' of '+most}))],
