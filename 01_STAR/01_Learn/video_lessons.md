@@ -24,6 +24,7 @@ Pick the style you like, or play them for your group.
 
 | Watch | What it's like | Do it yourself |
 |---|---|---|
+| [STAR Voting training in 3 minutes](https://youtu.be/EK88QREmYvk) | One short video to send to a friend: how to vote, how the votes are counted, and why there's a runoff. | [Score a practice ballot](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1) |
 | [STAR Voting training: four websites](https://www.youtube.com/playlist?list=PLHImOKjmWsX0) | A trainer goes through one website at a time: [score a ballot](https://youtu.be/b6YcPmr5YI4), [change the winner](https://youtu.be/bh9Zteq0d1s), [make a real poll](https://youtu.be/kYg_opP6UlM), [learn more and teach](https://youtu.be/Qtyw5f8i_f0). Pause and try each step. 2 to 3 minutes each. | [The presenter's script](hands_on/website_training.md) |
 | [STAR training on a video call](https://youtu.be/RtZ8GvupI6E) | A rehearsed call where guests vote on their phones and ask hard questions. 9 minutes. | [The 45-minute plan](hands_on/video_call_training.md) |
 
