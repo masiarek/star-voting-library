@@ -55,6 +55,8 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 **Ask a group.** "How would you score these?" Then: "Did anyone use the same score twice?" That's allowed, and level 5 shows what it does.
 
+**On a video call.** People can't click a link on your shared screen. Press **C** to copy the links to the four real polls, then paste them into the chat.
+
 **On your own.** Do the four things under **Try these**. Then open one of the real polls. Those votes are saved on BetterVoting and count in its public results.
 
 ## Level 2: From ballot to row
