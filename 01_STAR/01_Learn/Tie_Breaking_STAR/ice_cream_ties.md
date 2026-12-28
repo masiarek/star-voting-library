@@ -112,7 +112,7 @@ BV2387: [BetterVoting result](https://bettervoting.com/p679mw/results) · [full 
 | **Total stars** | **6** | **6** | **1** |
 | **Five-star ratings** | **1** | **1** | **0** |
 
-Both finalists have 6 stars and one five-star rating. The two flavors are even at every step, so **a draw picks the winner**. BetterVoting drew Vanilla. Another draw order can elect the other flavor. That is why the draw order should be public before voting starts.
+Both finalists have 6 stars and one five-star rating. The two flavors are even at every step, so **a draw picks the winner**. BetterVoting drew Vanilla. It saves its order, so you can [give other software the same one](tie_breaking_JSON.md#compare-bettervoting-with-other-software). Another draw order can elect the other flavor. That is why the draw order should be public before voting starts.
 
 BV2388: [BetterVoting result](https://bettervoting.com/32drvg/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md)
 

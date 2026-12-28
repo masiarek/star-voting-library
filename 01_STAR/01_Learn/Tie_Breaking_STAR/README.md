@@ -77,7 +77,7 @@ The [STAR Voting Room](../../02_Examples/voting_lab/room.html) draws a random or
 
 - [Seven sets of ballots to try](tie_cases.html) and the [comparison of four programs](tie_comparison_study.md).
 - [Eric Gorr's Voting Calculator](https://condorcet.ericgorr.net/) — counts one set of ballots by many voting methods at once, with [two STAR tie rules](https://condorcet.ericgorr.net/readme.html#star) to choose from. Keep **Report ties (break none)** selected when you compare it with BetterVoting. [A fixed order can give a different winner](tie_comparison_study.md#eric-gorrs-calculator).
-- [Tie-Breaking in BetterVoting JSON](tie_breaking_JSON.md) — where an export records the tie order, and how to replay it.
+- [Compare BetterVoting with other software](tie_breaking_JSON.md#compare-bettervoting-with-other-software) — its JSON export saves the random order. Give the other program the same order first.
 
 ### Go deeper
 

@@ -1,5 +1,5 @@
 ---
-description: "Find perm and tieBreakOrder in a BetterVoting export and carry the order into YAML. Learn what to verify if either field is missing."
+description: "BetterVoting saves its random tie order in the JSON export. Give the same order to other software to compare winners, or carry it into YAML."
 ---
 
 # Tie-Breaking in BetterVoting JSON — Format & Mapping to YAML
@@ -11,6 +11,28 @@ description: "Find perm and tieBreakOrder in a BetterVoting export and carry the
 → For the *rest* of the export — `Election`, `Ballots`, and everything in `Results` other than the lot — see [The BetterVoting JSON export, field-by-field](../../../07_Concepts/tabulation_engines/BV/bv_json_export_format.md).
 
 → Companion to [STAR Tie-Breaking — The Full Chain](tie_breaking.md) (the tiebreak *ladder* and the hand-written-YAML side). This page is the **JSON-side reference**: where the order lives in the export, and exactly how it maps to YAML. Implemented in the converter ([`YAML_library/1_positive/01_convert_json_yaml.py`](../../../YAML_library/1_positive/01_convert_json_yaml.py)), guarded by [`tests/test_lot_number_tiebreak.py`](../../../STARVote_LH_tabulation_engine/tests/test_lot_number_tiebreak.py) · Level **301**.
+
+---
+
+## Compare BetterVoting with other software
+
+BetterVoting saves its random order in the export. Give another program the same order before you compare winners. Then the draw can't be the reason they differ.
+
+1. On the results page, choose **Download**, then **Download JSON**. For a quick look, open the results address with the election's ID at the end, such as [BV2388's results](https://bettervoting.com/API/ElectionResult/32drvg).
+2. Under `summaryData`, find `tieBreakOrder` for each candidate and sort from 0 up. In BV2388 that gives Mint, Vanilla, Chocolate.
+3. Give that order to the other program and count the same ballots.
+
+| Program | Where the order goes | BetterVoting's order | Reversed |
+|---|---|---|---|
+| STAR Voting Library | `lot_numbers: [Mint, Vanilla, Chocolate]` in the YAML file | Vanilla | Chocolate |
+| Larry Hastings' starvote | `tiebreaker=starvote.predefined_permutation_tiebreaker(["Mint", "Vanilla", "Chocolate"])` | Vanilla | Chocolate |
+| [Eric Gorr's calculator](https://condorcet.ericgorr.net/) | Under Ties, choose **Break with a fixed order…** and enter `Mint, Vanilla, Chocolate` | Vanilla | Chocolate |
+
+[BetterVoting elected Vanilla](https://bettervoting.com/32drvg/results), and with its order the other three agree. The ballots are in [Ice Cream Ties](ice_cream_ties.md#a-draw-picks-the-winner).
+
+**Still a different winner?** Then the programs use different rules. In [BV2389](ice_cream_ties.md#four-ballots-three-winners) three programs elect three different flavors, and no order changes that. With three or more tied, Eric's calculator can also [differ from BetterVoting when you set a fixed order](tie_comparison_study.md#eric-gorrs-calculator).
+
+**When did BetterVoting start saving the order?** In May 2026. [Issue #1296](https://github.com/Equal-Vote/bettervoting/issues/1296) and [PR #1297](https://github.com/Equal-Vote/bettervoting/pull/1297) made the order repeatable and added `tieBreakOrder`. [PR #1373](https://github.com/Equal-Vote/bettervoting/pull/1373) added `perm`, the same order as one list. [Issue #1417](https://github.com/Equal-Vote/bettervoting/issues/1417) had asked for a draw that a re-count can repeat, and was closed as done in July. An order published before voting is still an open request, [#1063](https://github.com/Equal-Vote/bettervoting/issues/1063).
 
 ---
 
