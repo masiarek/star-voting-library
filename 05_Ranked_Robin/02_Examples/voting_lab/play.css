@@ -5,7 +5,6 @@
 .duel:hover{background:#eff9f9;border-color:#aebfc1}
 .duel[aria-pressed=true]{background:#e9f5f2;border-color:#096c61}
 .duel .names{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;font-variant-numeric:tabular-nums}
-.duel .names strong{color:currentColor}
 .duel .names span{font-size:.88rem;color:#50616b}
 .duel .track{display:block;border-radius:.25rem}
 .duel .track b{position:absolute;top:0}

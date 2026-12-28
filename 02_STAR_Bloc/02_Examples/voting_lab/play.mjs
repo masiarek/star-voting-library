@@ -2,10 +2,10 @@ import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4'
 import {count} from './count.mjs?v=4';
 import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=14';
 import {readReport, reportLink} from './full-report.mjs?v=9';
-import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=9';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=10';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=4';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=9';
-import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=4';
+import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=5';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],

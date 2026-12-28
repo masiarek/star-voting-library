@@ -27,7 +27,7 @@ export function bar({name,color,size,badge,half,mark = 0,caption}) {
   fill.style.width = (size*100).toFixed(3)+'%';
   part.style.width = size ? (mark/size*100).toFixed(3)+'%' : '0';
   if (mark) fill.append(part);
-  return h('div',{class:'bar'},h('p',{},h('strong',{},name,badge ? h('em',{},badge) : null),h('span',{},caption)),
+  return h('div',{class:'bar'},h('p',{},h('strong',{class:color},name,badge ? h('em',{},badge) : null),h('span',{},caption)),
     h('div',{class:'track','aria-hidden':'true'},fill,half ? h('u') : null));
 }
 
