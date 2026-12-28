@@ -22,7 +22,7 @@ Everything explaining **STAR** (Score Then Automatic Runoff). New here? Start wi
 ## The ballot
 
 - [The STAR ballot & voting styles](voting_styles/README.md) — what the ballot looks like, and the full gallery of legal ways to fill it out, one page per style
-- [Tie-breaking](Tie_Breaking_STAR/tie_breaking.md) — the tiebreak ladder (pairwise → five-star → lot)
+- [Tie-breaking](Tie_Breaking_STAR/tie_breaking.md) — the tie steps, S1 to S3 in the scoring round and R1 to R3 in the runoff
 
 ## Properties & honest limits
 

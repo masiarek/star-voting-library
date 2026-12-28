@@ -29,46 +29,47 @@ A deliberately-degenerate election isn't pedantry — it's the same move as a un
 
 ## A map of every tie case (single-winner STAR)
 
-Where a STAR result can land, from a clean win down to the lot. Each round has its own ladder; the lot is the floor of both.
+Where a STAR result can land, from a clean win down to the lot. Each round has its own three steps, S1 to S3 and R1 to R3, and both end with a draw.
 
-**This map shows the Library's rule.** BetterVoting's differs in one box: when three or more candidates tie for a finalist slot, it skips head-to-head and goes straight to five-star. That can [elect a different winner](../../../01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md#three-ballots-two-winners).
+**Solid arrows show the Library's rule.** The dotted arrow is where BetterVoting's differs: when three or more candidates tie for a finalist slot, it skips S1 and goes straight to S2. That can [elect a different winner](../../../01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md#three-ballots-two-winners).
 
 Read each column from the top. **Stop at the first step that separates the tied candidates.** Go down only while they are still tied.
 
 ```mermaid
 flowchart LR
-    subgraph S["SCORING ROUND: who are the two finalists?"]
+    subgraph S["SCORING ROUND: which two go to the runoff?"]
         direction TB
-        S0["Add up the stars.<br/>The top two advance."] -->|"tie for a finalist slot"| S1["1. Head-to-head<br/>Most losses is out. Repeat."]
-        S1 -->|"still tied"| S2["2. Five-star<br/>Most 5s advances."]
-        S2 -->|"still tied"| S3["3. Lot<br/>First drawn advances."]
+        S0["Add up the stars.<br/>The top two go on."] -->|"tie for a place"| S1["S1. One on one<br/>Most losses is out. Repeat."]
+        S0 -.->|"BetterVoting, three<br/>or more tied: skip S1"| S2
+        S1 -->|"still tied"| S2["S2. Five-star ratings<br/>The most 5s goes on."]
+        S2 -->|"still tied"| S3["S3. A draw<br/>The first one drawn goes on."]
     end
-    subgraph R["AUTOMATIC RUNOFF: who wins?"]
+    subgraph R["AUTOMATIC RUNOFF: which finalist wins?"]
         direction TB
-        R0["Which one do more<br/>voters prefer? It wins."] -->|"equal preference"| R1["1. Total score<br/>More stars wins."]
-        R1 -->|"still tied"| R2["2. Five-star<br/>Most 5s wins."]
-        R2 -->|"still tied"| R3["3. Lot<br/>First drawn wins."]
+        R0["Count the votes.<br/>The one more voters prefer wins."] -->|"equal votes"| R1["R1. Total stars<br/>More stars wins."]
+        R1 -->|"still tied"| R2["R2. Five-star ratings<br/>The most 5s wins."]
+        R2 -->|"still tied"| R3["R3. A draw<br/>The first one drawn wins."]
     end
     S ==>|"two finalists"| R
 ```
 
-The top box of each column is the ordinary election: a clean top two and a decisive runoff, no tiebreak ever consulted. Every box below it is a tie rung, and each one has a probe. A win by lot is rare and worth an audit.
+The top box of each column is the ordinary election: a clean top two and a decisive runoff, no tiebreak ever consulted. Every box below it is a tie step, and each one has a probe. A win by draw is rare and worth an audit.
 
 ## Every branch has a test
 
 | Branch reached | What it isolates | Probe |
 |----------------|------------------|-------|
 | Clean top two + decisive runoff | the baseline (no tiebreak) | [`Flat_scores_ties_01`](../../../01_STAR/09_Parked/Flat_scores_ties/README.md#case-01) |
-| Scoring tie → **pairwise** breaks it | a finalist chosen by head-to-head | [dead-rung case 01](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
-| Scoring tie → **five-star** breaks it | a finalist chosen by most 5s | [dead-rung case 05](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
-| Scoring tie → **dead rung → lot** | no 5s; the lot picks the finalist | [dead-rung cap ladder](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
-| Runoff tie → **score** breaks it | winner by higher total score | [dead-rung case 04](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
-| Runoff tie → **five-star** breaks it | winner by most 5s | [dead-rung case 04/07](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
-| Runoff tie → **dead rung → lot** | no 5s; the lot picks the winner | [BV `jfk7pd`](../../../01_STAR/03_Criteria/tie_break_dead_rung/lot_random_vs_published_jfk7pd/lot_random_vs_published_jfk7pd.md) |
-| Runoff tie → five-star **tied non-zero → lot** | rung runs, decides nothing | [dead-rung case 09](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
+| **S1, one on one**, breaks a scoring tie | a finalist chosen by head-to-head | [dead-rung case 01](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
+| **S2, five-star ratings**, breaks a scoring tie | a finalist chosen by most 5s | [dead-rung case 05](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
+| **S3, a draw**, after a dead rung | no 5s; the draw picks the finalist | [dead-rung cap ladder](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
+| **R1, total stars**, breaks a runoff tie | winner by more total stars | [dead-rung case 04](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
+| **R2, five-star ratings**, breaks a runoff tie | winner by most 5s | [dead-rung case 04/07](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
+| **R3, a draw**, after a dead rung | no 5s; the draw picks the winner | [BV `jfk7pd`](../../../01_STAR/03_Criteria/tie_break_dead_rung/lot_random_vs_published_jfk7pd/lot_random_vs_published_jfk7pd.md) |
+| **R3, a draw**, after equal fives | R2 runs and decides nothing | [dead-rung case 09](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) |
 | **Fully flat** (no preference anywhere) | ties at both loci at once | [`Flat_scores_ties_07`](../../../01_STAR/09_Parked/Flat_scores_ties/README.md#case-07) |
 | **k-way symmetric** (rotation) | any of k wins by lot; divergence (k−1)/k | [three-way dead-rung](../../../01_STAR/03_Criteria/tie_break_dead_rung/three_way_dead_rung_tie/three_way_dead_rung_tie.md) |
-| Scoring tie → **rung 1 eliminates**, survivors go on | 3+ tied, partial separation — the branch symmetry cannot test | [matchups-won probe](../../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md) |
+| **S1 drops one**, and the rest go on | 3+ tied, partial separation — the branch symmetry cannot test | [matchups-won probe](../../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md) |
 
 Generate your own along any branch with [`generate_dead_rung_scenarios.py`](../../../STARVote_LH_tabulation_engine/tools_adam/generate_dead_rung_scenarios.md).
 

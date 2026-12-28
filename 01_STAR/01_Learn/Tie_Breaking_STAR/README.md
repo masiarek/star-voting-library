@@ -11,11 +11,13 @@ STAR stands for **Score Then Automatic Runoff**. First add the stars to find two
 
 Take the steps in order and stop as soon as one settles the tie.
 
-| Step | Tie for a place in the runoff | Tie in the runoff |
-|---|---|---|
-| 1 | Compare the tied choices one on one. The choice that loses the most matchups is out. Repeat if needed. | The finalist with more total stars wins. |
-| 2 | The choice with more five-star ratings advances. | The finalist with more five-star ratings wins. |
-| 3 | The random draw decides. | The random draw decides. |
+| Tie for a place in the runoff (scoring round) | Tie in the runoff |
+|---|---|
+| **S1. One on one.** Compare the tied choices in pairs. The choice that loses the most matchups is out. Repeat if needed. | **R1. Total stars.** The finalist with more stars wins. |
+| **S2. Five-star ratings.** The choice with the most 5s goes on. | **R2. Five-star ratings.** The finalist with the most 5s wins. |
+| **S3. A draw.** The first one drawn goes on. | **R3. A draw.** The first one drawn wins. |
+
+**S** is the scoring round and **R** is the runoff. Our pages about STAR ties use these numbers. You may know the steps by [other names](tie_breaking.md#the-tie-steps-in-both-rounds), such as pairwise or lot order.
 
 **Which version is this?** Equal Vote's *Official Tiebreaker Protocol* as published in 2025, which this Library counts with. BetterVoting and others start with a different check when three or more choices tie, and that can change the winner. [Compare the versions](tie_breaking.md#other-versions-of-the-tie-rule), [see how three flavors get two different winners](three_way_tie_rules.md), or [watch the two-minute video](https://youtu.be/kToWqOlHixs).
 
@@ -35,11 +37,11 @@ In [Fruit](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario
 
 In [Breakfast](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=breakfast&report=text), Waffles leads with 13 stars. Toast and Eggs each have 6. Who gets the second spot?
 
-1. Compare the tied choices on each ballot. One voter prefers Toast, one prefers Eggs and one scores them equally. Still tied, 1–1.
-2. Count the five-star ratings for Toast and Eggs. Both have zero.
-3. Use the order drawn for this example. Toast comes before Eggs, so Toast advances. Waffles then beats Toast 3–0.
+- **S1, one on one.** Compare the tied choices on each ballot. One voter prefers Toast, one prefers Eggs and one scores them equally. Still tied, 1–1.
+- **S2, five-star ratings.** Count them for Toast and Eggs. Both have zero.
+- **S3, a draw.** Use the order drawn for this example. Toast comes before Eggs, so Toast advances. Waffles then beats Toast 3–0.
 
-With three or more tied choices competing for too few places, the rule matters. This Library compares losses in head-to-head matchups. BetterVoting checks five-star ratings first. The [three-flavor example](three_way_tie_rules.md) shows how this changes the finalists.
+With three or more tied choices competing for too few places, the rule matters. This Library starts at S1 and counts lost matchups. BetterVoting skips to S2 and counts five-star ratings. The [three-flavor example](three_way_tie_rules.md) shows how this changes the finalists.
 
 ### Two finalists, one winner
 
@@ -53,7 +55,7 @@ In [Gelato](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenari
 | 4 | 2 | 5 | 0 | Pistachio |
 | **Total stars** | **15** | **12** | **3** | **2–2 tie** |
 
-**Coffee wins.** The runoff tied, so compare the total stars. Coffee leads 15–12. Stop there. Only if the stars also tie do we compare five-star ratings and then, if necessary, use the draw.
+**Coffee wins.** The runoff tied, so compare the total stars (R1). Coffee leads 15–12. Stop there. Only if the stars also tie do we compare five-star ratings (R2) and then, if necessary, use the draw (R3).
 
 The [STAR Voting Room](../../02_Examples/voting_lab/room.html) draws a random order when a room opens. The Lab replays the order saved with each example. A fresh room can give a different result when a tie reaches that last step.
 

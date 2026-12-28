@@ -10,31 +10,49 @@ When a round of a STAR count comes out **exactly tied**, take the steps below in
 
 New to STAR ties? [Start with the ice cream ties](ice_cream_ties.md), one tiny election for each step.
 
-## The ladder (both rounds)
+<a id="the-ladder-both-rounds"></a>
+
+## The tie steps in both rounds
 
 ```
-SCORING ROUND  — choose the two finalists
-  0. The two candidates with the most stars advance.
-  └─ tie for the last finalist slot?
-     1. PAIRWISE     — compare the tied candidates head to head; whoever
-                       LOST the most matchups is eliminated, repeat as needed
-     2. FIVE-STAR    — still tied? advance whoever has the most score-5 votes
-     3. LOT ORDER    — still tied? the tied candidate drawn first advances
+SCORING ROUND  — which two go to the runoff?
+  Add up the stars. The two with the most stars go on.
+  └─ tie for a place in the runoff?
+     S1. ONE ON ONE         — compare the tied choices in pairs. Whoever
+                              LOST the most matchups is out. Repeat if needed.
+                              ► BetterVoting SKIPS S1 when three or more tie.
+     S2. FIVE-STAR RATINGS  — still tied? The one with the most 5s goes on.
+     S3. A DRAW             — still tied? The first one drawn goes on.
 
-AUTOMATIC RUNOFF  — choose the winner from the two finalists
-  0. The finalist preferred head-to-head (more ballots scored higher) wins.
-  └─ tie?
-     1. SCORE        — the higher total score wins
-     2. FIVE-STAR    — still tied? the most score-5 votes wins
-     3. LOT ORDER    — still tied? the finalist drawn first wins
+AUTOMATIC RUNOFF  — which finalist wins?
+  Count the votes. The finalist more ballots prefer wins.
+  └─ equal votes?
+     R1. TOTAL STARS        — the one with more stars wins.
+     R2. FIVE-STAR RATINGS  — still tied? The one with the most 5s wins.
+     R3. A DRAW             — still tied? The first one drawn wins.
 ```
+
+**S** is the scoring round and **R** is the runoff. With these numbers, "step S2" can mean only one thing.
+
+**The rules split at one point, marked ►.** When three or more tie for a place in the runoff, the Library starts at S1 and BetterVoting skips to S2. [The flowchart](ice_cream_ties.md#ice-cream-ties) shows the split as an arrow.
+
+The same steps have other names in reports, files and older pages:
+
+| Step | Name here | Other names | In the Library's report | `tieBreakType` in BetterVoting's JSON |
+|---|---|---|---|---|
+| **S1** | One on one | pairwise, head-to-head, matchups | Scoring Round: First tiebreaker | `head_to_head` |
+| **S2** | Five-star ratings | five-star, most 5s | Scoring Round: Second tiebreaker | `five_star` |
+| **S3** | A draw | lot order, lot number, random order | Tiebreaker: Lot Number Priority | `random` |
+| **R1** | Total stars | score, total score | Automatic Runoff Round: First tiebreaker | `score` |
+| **R2** | Five-star ratings | five-star, most 5s | Automatic Runoff Round: Second tiebreaker | `five_star` |
+| **R3** | A draw | lot order, lot number, random order | Tiebreaker: Lot Number Priority | `random` |
 
 **"Drawn first" means nearest the start of the lot order.** Lot number 1 beats lot number 2. [Breakfast](#example-breakfast-two-candidates-one-place) shows it with three ballots.
 
 "Five-star" means "votes of the maximum score" (5 on a 0–5 ballot). **Equal Support** in the output is not a candidate — it's the no-preference bucket (ballots that scored the two compared candidates the same), shown so the pairwise math adds up.
 
 - **One election can tie twice.** [Ice Cream](#worked-example-ice-cream-6-flavors-ties-in-both-rounds) ties in both rounds, and each round uses its own steps.
-- **The lot order comes last.** It is there so that a perfect tie still gives one winner, and so that anyone can repeat the count and get the same one.
+- **The draw comes last** (S3 and R3). It is there so that a perfect tie still gives one winner, and so that anyone can repeat the count and get the same one.
 - **Prefer a picture?** [The map of every tie case](../../../07_Concepts/topics/ties/why_contrived_tie_cases.md#a-map-of-every-tie-case-single-winner-star) is a flowchart with an example for each branch.
 
 ## Other versions of the tie rule
@@ -57,16 +75,16 @@ Both the 2025 protocol and BetterVoting's page call their rule "official", so th
 
 ### Why the two rounds start differently
 
-Each round breaks its tie with the *other* round's measure, because the measure that tied can't also separate the candidates.
+S1 and R1 are different on purpose. Each round breaks its tie with the *other* round's measure, because the measure that tied can't also separate the candidates.
 
 - **Scoring Round:** the total stars are equal, so ask the runoff's question. Which candidate do more ballots prefer?
 - **Automatic Runoff:** the preferences are equal, so go back to the total stars.
 
-Both rounds then check five-star ratings, and the lot order comes last.
+Both rounds then check five-star ratings (S2 and R2), and the draw comes last (S3 and R3).
 
 ### Count lost matchups, not votes
 
-The first step in the Scoring Round takes each *pair* of tied candidates and asks which one more ballots prefer. Then it counts the matchups each candidate **lost**. It does not add up the ballots across all the pairs.
+Step S1 takes each *pair* of tied candidates and asks which one more ballots prefer. Then it counts the matchups each candidate **lost**. It does not add up the ballots across all the pairs.
 
 With two candidates tied, both ways of counting agree. With three or more they can differ. A candidate who loses *every* matchup can collect as many preference votes as the candidates who beat it, and could then advance on five-star ratings. So whoever lost the most matchups goes out first, and the rest are compared again before anyone moves to the next step.
 
@@ -78,10 +96,10 @@ Read more in [Matchups won vs. preference votes](matchups_won_vs_preference_vote
 
 ## Edge case: "five-star" is a *dead rung* when nobody scored the max
 
-The five-star rung counts votes equal to the **scale maximum** — literally `score == 5` on a 0–5 ballot. (In the engine this is `_maximum_score_count_round`, which compares each score to `maximum_score`, the *option* — **not** the highest score any voter actually used.) Two consequences that surprise people:
+Steps S2 and R2 count votes equal to the **scale maximum** — literally `score == 5` on a 0–5 ballot. (In the engine this is `_maximum_score_count_round`, which compares each score to `maximum_score`, the *option* — **not** the highest score any voter actually used.) Two consequences that surprise people:
 
 1. **If none of the tied candidates earned a single 5, the rung is inert.** It still runs, and the report still prints it, but every count is `0`, so it can't separate anyone — the tie falls straight through to the **lot**.
-2. **It's the scale's max, not the field's max.** On a 0–9 ballot (`maximum_score: 9`) the same rung becomes a *nine-star* count. A cautious electorate that tops out at 4s hands the rung nothing to weigh, so the ladder is effectively one rung shorter: pairwise/score → **lot**.
+2. **It's the scale's max, not the field's max.** On a 0–9 ballot (`maximum_score: 9`) the same rung becomes a *nine-star* count. A cautious electorate that tops out at 4s hands the rung nothing to weigh, so each round is effectively one step shorter: S1 or R1, then **the draw**.
 
 The same two ballots, capped a single point apart, decide the second finalist by two different rules — five-star in one, the lot in the other:
 
@@ -99,9 +117,9 @@ The same two ballots, capped a single point apart, decide the second finalist by
                                                 Resolved: Ben (by lot / column order)
 ```
 
-The **runoff** ladder does the same thing: when the two finalists are tied head-to-head **and** tied on total score, five-star is consulted — but if neither finalist earned a 5, it reads `0–0` and the **lot** decides. (Constructed cases: `Alice,Ben / 5,1 / 0,4` → five-star breaks it; `Alice,Ben / 4,0 / 0,4` → no fives, lot decides. Both verified against the engine.)
+The **runoff** does the same thing: when the two finalists are tied head-to-head **and** tied on total score, five-star is consulted — but if neither finalist earned a 5, it reads `0–0` and the **lot** decides. (Constructed cases: `Alice,Ben / 5,1 / 0,4` → five-star breaks it; `Alice,Ben / 4,0 / 0,4` → no fives, lot decides. Both verified against the engine.)
 
-**Why it matters.** The "deterministic tests settle almost everything, the lot is rare" framing holds for typical elections, where leading candidates attract *some* 5s. But in **low-score / conservative-grading** contests — or real data compressed onto a coarse scale that never reaches the top — the five-star rung can quietly do nothing, and the **lot decides more often than the ladder's length suggests**. When you build or read a close example, check whether the tied candidates actually have max-score votes before crediting the outcome to five-star.
+**Why it matters.** The "deterministic tests settle almost everything, the lot is rare" framing holds for typical elections, where leading candidates attract *some* 5s. But in **low-score / conservative-grading** contests — or real data compressed onto a coarse scale that never reaches the top — the five-star rung can quietly do nothing, and the **draw decides more often than you might expect**. When you build or read a close example, check whether the tied candidates actually have max-score votes before crediting the outcome to five-star.
 
 Mnemonic worth keeping: **"it counts fives, not fours"** — an equal or absent five-star count never steps down to the 4s, it drops to the lot. (akas for the term: broken / missing / empty / phantom rung.)
 
@@ -175,15 +193,17 @@ Chocolate,Chocolate Chip,Fudge Brownie,Vanilla,Strawberry,Mango
  Strawberry
 ```
 <!-- /report -->
-So this election tied **twice** — a three-way tie for the second finalist slot, then a two-way tie in the runoff — and resolved both *without* the lot: five-star settled the first, total score settled the second. The file's `lot_numbers:` was present (carried over from BetterVoting) but **never consulted**. That is the normal case.
+So this election tied **twice** — a three-way tie for the second finalist slot, then a two-way tie in the runoff — and resolved both *without* the lot: five-star ratings (S2) settled the first, and total stars (R1) settled the second. The file's `lot_numbers:` was present (carried over from BetterVoting) but **never consulted**. That is the normal case.
 
-The lot only decides when pairwise **and** score **and** five-star are *all* tied — e.g. a perfect symmetric election.
+The draw decides only when every other step in that round is tied — e.g. a perfect symmetric election.
 
 ---
 
-## The lot order (the floor of both ladders)
+<a id="the-lot-order-the-floor-of-both-ladders"></a>
 
-When the ladder bottoms out, the engine consults a **lot order**: all the candidates, listed in the order they were drawn. **The tied candidate nearest the start of the list wins.** Number the list from 1, and the *smaller* number wins. (In code this is the `LotNumberTiebreaker`, and the first name is index 0. The engine's reports call it the "highest-priority" lot number. That means drawn first, not the biggest number.)
+## The lot order (what the draw uses)
+
+At S3 and R3, the engine consults a **lot order**: all the candidates, listed in the order they were drawn. **The tied candidate nearest the start of the list wins.** Number the list from 1, and the *smaller* number wins. (In code this is the `LotNumberTiebreaker`, and the first name is index 0. The engine's reports call it the "highest-priority" lot number. That means drawn first, not the biggest number.)
 
 ### Example: Breakfast, two candidates, one place
 
@@ -196,11 +216,11 @@ When the ladder bottoms out, the engine consults a **lot order**: all the candid
 | 3 | 3 | 2 | 2 |
 | **Total stars** | **13** | **6** | **6** |
 
-Waffles advances. Toast and Eggs tie for the second place, and the ladder runs:
+Waffles advances. Toast and Eggs tie for the second place, so the steps run:
 
-1. **Pairwise:** one ballot prefers Toast, one prefers Eggs and one scores them the same. Still tied, 1–1.
-2. **Five-star:** neither has a 5. Still tied, 0–0.
-3. **Lot order:** the draw for this election was Toast, Waffles, Eggs.
+- **S1, one on one:** one ballot prefers Toast, one prefers Eggs and one scores them the same. Still tied, 1–1.
+- **S2, five-star ratings:** neither has a 5. Still tied, 0–0.
+- **S3, a draw:** the draw for this election was Toast, Waffles, Eggs.
 
 | Lot number | Candidate | In this tie? |
 |---:|---|---|
@@ -260,18 +280,18 @@ The practical upshot: for most hand-built examples you never write `lot_numbers`
 
 ## Quick rules
 
-- **Lot order is last.** Pairwise / score / five-star resolve almost everything first. Don't reach for `lot_numbers` to explain a winner unless the output literally shows a lot tiebreaker firing.
+- **The draw is last.** The other steps settle almost everything first. Don't reach for `lot_numbers` to explain a winner unless the output literally shows a lot tiebreaker firing.
 - **First in the list wins.** The tied candidate nearest the start of `lot_numbers` (or the leftmost ballot column, if omitted) wins the tie.
-- **Two rounds, two ladders.** Scoring Round: pairwise → five-star → lot. Runoff: score → five-star → lot. An election can break ties in both.
-- **Five-star needs actual 5s.** That rung counts votes of the *scale maximum* (5). If no tied candidate earned one, it reads 0–0 and the tie drops to the lot — common in low-score elections. See "dead rung" above.
+- **Two rounds, two sets of steps.** Scoring round: S1 one on one → S2 five-star ratings → S3 a draw. Runoff: R1 total stars → R2 five-star ratings → R3 a draw. An election can break ties in both.
+- **Five-star needs actual 5s.** S2 and R2 count votes of the *scale maximum* (5). If no tied candidate earned one, it reads 0–0 and the tie drops to the lot — common in low-score elections. See "dead rung" above.
 - **Imported files carry the order; hand-written files usually don't need to.**
-- **`-` / blank = 0.** A blank or marker cell counts as score 0 (no support); it doesn't affect the tiebreak ladder beyond its zero contribution.
+- **`-` / blank = 0.** A blank or marker cell counts as score 0 (no support); it doesn't affect the tie steps beyond its zero contribution.
 
 ---
 
 ## LH vs BetterVoting — where the two STAR ladders differ
 
-The ladder on this page belongs to the **STAR Voting Library**. Its Python engine is a modified version of **Larry Hastings’ starvote (LH)**. With two candidates tied for one place, both programs and **BetterVoting (BV)** first compare those two candidates head to head. With more candidates competing for too few places, the programs ask different questions.
+The steps on this page belong to the **STAR Voting Library**. Its Python engine is a modified version of **Larry Hastings’ starvote (LH)**. With two candidates tied for one place, both programs and **BetterVoting (BV)** first compare those two candidates head to head. With more candidates competing for too few places, the programs ask different questions.
 
 | Program | First check when three or more are tied at the cutoff | Final fallback |
 |---|---|---|

@@ -24,11 +24,11 @@ The check counts only scores of exactly 5. It never moves down to the fours. The
 ## The two ladders (recap)
 
 ```
-SCORING ROUND  finalists:  pairwise → five-star → lot
-AUTOMATIC RUNOFF winner:    score    → five-star → lot
+SCORING ROUND     S1 one on one   → S2 five-star ratings → S3 a draw
+AUTOMATIC RUNOFF  R1 total stars  → R2 five-star ratings → R3 a draw
 ```
 
-These are the Library's steps, explained in full in [The Library's STAR Tie Rule, Step by Step](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). When three or more tie for a place, BetterVoting skips the pairwise step. [That can change the winner](../../01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md).
+These are the Library's steps, explained in full in [The Library's STAR Tie Rule, Step by Step](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). When three or more tie for a place, BetterVoting skips S1. [That can change the winner](../../01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md).
 
 ## Cases 01–04: with and without a five
 

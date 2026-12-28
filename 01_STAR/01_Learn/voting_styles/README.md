@@ -124,7 +124,7 @@ The 13 styles are examples. Five choices with six possible scores each give **6�
 
 For an optional counting puzzle, group ballots by the **gaps between scores**. Subtract the lowest score on a ballot from every score. This leaves at least one zero and preserves every point difference and every head-to-head preference. There are **6⁵ − 5⁵ = 4,651** patterns with at least one zero. Set aside the [all-equal pattern](null_ballot.md) and **4,650** patterns express some preference.
 
-**Keep the original scores for a count.** Shifting 5 and 4 down to 4 and 3 keeps the one-star gap but removes a five-star rating. That can matter under a [five-star tiebreak](../Tie_Breaking_STAR/tie_breaking.md#the-ladder-both-rounds).
+**Keep the original scores for a count.** Shifting 5 and 4 down to 4 and 3 keeps the one-star gap but removes a five-star rating. That can matter under a [five-star tiebreak](../Tie_Breaking_STAR/tie_breaking.md#the-tie-steps-in-both-rounds).
 
 ```python
 from itertools import product

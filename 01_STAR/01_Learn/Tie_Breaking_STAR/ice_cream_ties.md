@@ -14,18 +14,20 @@ Abby, Ben, Cara and Dan score Chocolate, Vanilla and Mint from 0 to 5 stars. No 
 | What settles it | Election | BetterVoting | Library | LH | Try it |
 |---|---|---|---|---|---|
 | **A tie for second place** |  |  |  |  |  |
-| [One on one](#one-on-one-picks-second-place) | BV2383 | [Vanilla](https://bettervoting.com/x23x27/results) | [Vanilla](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2383_x23x27_ice_cream_one_on_one_second_place.md) | Vanilla | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place1) |
-| [Five-star ratings](#five-star-ratings-pick-second-place) | BV2384 | [Chocolate](https://bettervoting.com/qbhqy4/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2384_qbhqy4_ice_cream_five_star_second_place.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place2) |
-| [A draw](#a-draw-picks-second-place) | BV2385 | [Chocolate](https://bettervoting.com/tjdb3d/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2385_tjdb3d_ice_cream_draw_second_place.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place3) |
+| [S1. One on one](#one-on-one-picks-second-place) | BV2383 | [Vanilla](https://bettervoting.com/x23x27/results) | [Vanilla](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2383_x23x27_ice_cream_one_on_one_second_place.md) | Vanilla | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place1) |
+| [S2. Five-star ratings](#five-star-ratings-pick-second-place) | BV2384 | [Chocolate](https://bettervoting.com/qbhqy4/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2384_qbhqy4_ice_cream_five_star_second_place.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place2) |
+| [S3. A draw](#a-draw-picks-second-place) | BV2385 | [Chocolate](https://bettervoting.com/tjdb3d/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2385_tjdb3d_ice_cream_draw_second_place.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place3) |
 | **A tie in the runoff** |  |  |  |  |  |
-| [Total stars](#total-stars-pick-the-winner) | BV2386 | [Chocolate](https://bettervoting.com/36k7rd/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2386_36k7rd_ice_cream_total_stars_winner.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff1) |
-| [Five-star ratings](#five-star-ratings-pick-the-winner) | BV2387 | [Chocolate](https://bettervoting.com/p679mw/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2387_p679mw_ice_cream_five_star_winner.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff2) |
-| [A draw](#a-draw-picks-the-winner) | BV2388 | [By draw](https://bettervoting.com/32drvg/results) | [By draw](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md) | By draw | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff3) |
-| **Three tie, and the rules split** |  |  |  |  |  |
+| [R1. Total stars](#total-stars-pick-the-winner) | BV2386 | [Chocolate](https://bettervoting.com/36k7rd/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2386_36k7rd_ice_cream_total_stars_winner.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff1) |
+| [R2. Five-star ratings](#five-star-ratings-pick-the-winner) | BV2387 | [Chocolate](https://bettervoting.com/p679mw/results) | [Chocolate](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2387_p679mw_ice_cream_five_star_winner.md) | Chocolate | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff2) |
+| [R3. A draw](#a-draw-picks-the-winner) | BV2388 | [By draw](https://bettervoting.com/32drvg/results) | [By draw](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md) | By draw | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff3) |
+| **Three tie, and the rules split: S1 or S2 first?** |  |  |  |  |  |
 | [Three ballots](#three-tie-and-the-rules-split) | BV2382 | [**Mint**](https://bettervoting.com/xx2f34/results) | [**Vanilla**](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2382_xx2f34_three_way_tie_rules.md) | **Vanilla** | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=three1) |
 | [Four ballots](#four-ballots-three-winners) | BV2389 | [**Mint**](https://bettervoting.com/k47mvm/results) | [**Vanilla**](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2389_k47mvm_ice_cream_three_winners.md) | **Chocolate** | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=three2) |
 | **The worst case** |  |  |  |  |  |
 | [A draw, both times](#every-step-ties) | BV2390 | [By draw](https://bettervoting.com/m3y2xp/results) | [By draw](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2390_m3y2xp_ice_cream_every_step_ties.md) | By draw | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=worst) |
+
+**S** steps belong to the scoring round and **R** steps to the runoff. [All six steps](tie_breaking.md#the-tie-steps-in-both-rounds).
 
 Under BetterVoting each winner links to the results, and under Library to the full count. **Try it** opens the ballots in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place1), where you can change them.
 
@@ -33,7 +35,7 @@ Under BetterVoting each winner links to the results, and under Library to the fu
 
 In the first six elections all three programs use the same step. When three tie they don't, and in BV2382 and BV2389 that changes the winner. In the last election no step can help, so all three end with the draw.
 
-![The tie steps in both rounds, with the election that shows each one. Scoring round: one on one is BV2383, five-star ratings BV2384 and a draw BV2385. Automatic runoff: total stars is BV2386, five-star ratings BV2387 and a draw BV2388. With three or more tied, the Library starts at one on one and BetterVoting skips to five-star ratings, as BV2382 and BV2389 show.](img/ice_cream_ties_map.png)
+![The tie steps in both rounds, with the election that shows each one. Scoring round: S1, one on one, is BV2383. S2, five-star ratings, is BV2384. S3, a draw, is BV2385. Automatic runoff: R1, total stars, is BV2386. R2, five-star ratings, is BV2387. R3, a draw, is BV2388. With three or more tied, the Library starts at S1 and BetterVoting skips to S2, as BV2382 and BV2389 show.](img/ice_cream_ties_map.png)
 
 ## A tie for second place
 
@@ -49,7 +51,7 @@ Chocolate has the most stars, so it is in the runoff. Vanilla and Mint tie for t
 | **Total stars** | **9** | **6** | **6** |
 | **Five-star ratings** | **1** | **0** | **0** |
 
-Vanilla and Mint have 6 stars each. Compare them on each ballot. Ben and Cara prefer Vanilla, and Abby prefers Mint. **Vanilla advances 2–1.** In the runoff Ben and Cara prefer Vanilla to Chocolate, so **Vanilla wins 2–1**.
+Vanilla and Mint have 6 stars each. **S1:** compare them on each ballot. Ben and Cara prefer Vanilla, and Abby prefers Mint. **Vanilla advances 2–1.** In the runoff Ben and Cara prefer Vanilla to Chocolate, so **Vanilla wins 2–1**.
 
 BV2383: [BetterVoting result](https://bettervoting.com/x23x27/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2383_x23x27_ice_cream_one_on_one_second_place.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place1)
 
@@ -62,7 +64,7 @@ BV2383: [BetterVoting result](https://bettervoting.com/x23x27/results) · [full 
 | **Total stars** | **10** | **5** | **5** |
 | **Five-star ratings** | **2** | **1** | **0** |
 
-Vanilla and Mint have 5 stars each. Abby prefers Vanilla and Ben prefers Mint, so one on one is a tie. Now count the five-star ratings. Vanilla has one and Mint has none. **Vanilla advances.** In the runoff Ben prefers Chocolate, and Abby scored both the same. **Chocolate wins 1–0.**
+Vanilla and Mint have 5 stars each. Abby prefers Vanilla and Ben prefers Mint, so S1 is a tie. **S2:** count the five-star ratings. Vanilla has one and Mint has none. **Vanilla advances.** In the runoff Ben prefers Chocolate, and Abby scored both the same. **Chocolate wins 1–0.**
 
 BV2384: [BetterVoting result](https://bettervoting.com/qbhqy4/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2384_qbhqy4_ice_cream_five_star_second_place.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place2)
 
@@ -75,7 +77,7 @@ BV2384: [BetterVoting result](https://bettervoting.com/qbhqy4/results) · [full 
 | **Total stars** | **10** | **4** | **4** |
 | **Five-star ratings** | **2** | **0** | **0** |
 
-Vanilla and Mint have 4 stars each. Abby prefers Vanilla and Ben prefers Mint. Neither flavor has a five-star rating. Nothing on the ballots can separate them, so a draw picks one. **Chocolate wins 2–0 against either flavor.**
+Vanilla and Mint have 4 stars each. Abby prefers Vanilla and Ben prefers Mint. Neither flavor has a five-star rating. Nothing on the ballots can separate them, so **S3**, a draw, picks one. **Chocolate wins 2–0 against either flavor.**
 
 BV2385: [BetterVoting result](https://bettervoting.com/tjdb3d/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2385_tjdb3d_ice_cream_draw_second_place.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place3)
 
@@ -92,7 +94,7 @@ Chocolate and Vanilla are the finalists here. Abby prefers Chocolate and Ben pre
 | **Total stars** | **7** | **6** | **1** |
 | **Five-star ratings** | **1** | **0** | **0** |
 
-Chocolate has 7 stars and Vanilla has 6. **Chocolate wins.**
+**R1:** Chocolate has 7 stars and Vanilla has 6. **Chocolate wins.**
 
 BV2386: [BetterVoting result](https://bettervoting.com/36k7rd/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2386_36k7rd_ice_cream_total_stars_winner.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff1)
 
@@ -105,7 +107,7 @@ BV2386: [BetterVoting result](https://bettervoting.com/36k7rd/results) · [full 
 | **Total stars** | **6** | **6** | **1** |
 | **Five-star ratings** | **1** | **0** | **0** |
 
-Both finalists have 6 stars. Chocolate has one five-star rating and Vanilla has none. **Chocolate wins.**
+Both finalists have 6 stars, so R1 is a tie. **R2:** Chocolate has one five-star rating and Vanilla has none. **Chocolate wins.**
 
 BV2387: [BetterVoting result](https://bettervoting.com/p679mw/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2387_p679mw_ice_cream_five_star_winner.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff2)
 
@@ -118,7 +120,7 @@ BV2387: [BetterVoting result](https://bettervoting.com/p679mw/results) · [full 
 | **Total stars** | **6** | **6** | **1** |
 | **Five-star ratings** | **1** | **1** | **0** |
 
-Both finalists have 6 stars and one five-star rating. The two flavors are even at every step, so **a draw picks the winner**. BetterVoting drew Vanilla. It saves its order, so you can [give other software the same one](tie_breaking_JSON.md#compare-bettervoting-with-other-software). Another draw order can elect the other flavor. That is why the draw order should be public before voting starts.
+Both finalists have 6 stars and one five-star rating. The two flavors are even at R1 and R2, so **R3, a draw, picks the winner**. BetterVoting drew Vanilla. It saves its order, so you can [give other software the same one](tie_breaking_JSON.md#compare-bettervoting-with-other-software). Another draw order can elect the other flavor. That is why the draw order should be public before voting starts.
 
 BV2388: [BetterVoting result](https://bettervoting.com/32drvg/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff3)
 
@@ -136,9 +138,9 @@ All three flavors have the same number of stars, but only two can go to the runo
 | **Total stars** | **6** | **6** | **6** |
 | **Five-star ratings** | **1** | **0** | **1** |
 
-- **The Library** drops the flavor that loses the most matchups. Chocolate loses to both others. Vanilla beats Mint 2–1. **Vanilla wins.**
+- **The Library** starts at S1 and drops the flavor that loses the most matchups. Chocolate loses to both others. Vanilla beats Mint 2–1. **Vanilla wins.**
 - **LH** adds up how many ballots prefer each flavor to the others. Vanilla gets 4, Mint 3 and Chocolate 2. Vanilla and Mint advance, and **Vanilla wins**.
-- **BetterVoting** counts five-star ratings. Vanilla has none, so it is out. Mint beats Chocolate 2–1. **Mint wins.**
+- **BetterVoting** skips to S2 and counts five-star ratings. Vanilla has none, so it is out. Mint beats Chocolate 2–1. **Mint wins.**
 
 [Read the full story](three_way_tie_rules.md) or [watch it in two minutes](https://youtu.be/kToWqOlHixs).
 
@@ -155,9 +157,9 @@ BV2382: [BetterVoting result](https://bettervoting.com/xx2f34/results) · [full 
 | **Total stars** | **10** | **10** | **10** |
 | **Five-star ratings** | **2** | **0** | **1** |
 
-- **The Library** counts lost matchups. Vanilla has none, so it advances. Chocolate and Mint have one each, and Mint beats Chocolate 2–1 for the other place. In the runoff Vanilla beats Mint 2–1. **Vanilla wins.**
+- **The Library** starts at S1 and counts lost matchups. Vanilla has none, so it advances. Chocolate and Mint have one each, and Mint beats Chocolate 2–1 for the other place. In the runoff Vanilla beats Mint 2–1. **Vanilla wins.**
 - **LH** adds up preferences. Vanilla gets 4 and advances. Chocolate and Mint get 3 each, and Chocolate has more five-star ratings. In the runoff Chocolate and Vanilla tie 2–2 and 10–10, and Chocolate has more five-star ratings again. **Chocolate wins.**
-- **BetterVoting** counts five-star ratings. Vanilla has none, so it is out. Mint beats Chocolate 2–1. **Mint wins.**
+- **BetterVoting** skips to S2 and counts five-star ratings. Vanilla has none, so it is out. Mint beats Chocolate 2–1. **Mint wins.**
 
 No draw is involved. The [comparison of four programs](tie_comparison_study.md) shows that with three flavors tied on stars, three different winners need at least four ballots.
 

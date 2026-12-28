@@ -8,16 +8,18 @@
 
 ---
 
-## The ladder, briefly
+<a id="the-ladder-briefly"></a>
+
+## The steps, briefly
 
 Unchanged from single-winner STAR, and worth re-reading [in full](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) rather than from memory:
 
 ```text
-SCORING ROUND  — tie for the last finalist slot?
-  1. PAIRWISE   2. FIVE-STAR   3. LOT ORDER
+SCORING ROUND  — tie for a place in the runoff?
+  S1. ONE ON ONE    S2. FIVE-STAR RATINGS   S3. A DRAW
 
-AUTOMATIC RUNOFF  — the two finalists tied?
-  1. SCORE      2. FIVE-STAR   3. LOT ORDER
+AUTOMATIC RUNOFF  — equal votes?
+  R1. TOTAL STARS   R2. FIVE-STAR RATINGS   R3. A DRAW
 ```
 
 Each round breaks its tie with the *other* round's yardstick, because the measure that tied can't be the one that separates. In a Bloc race this whole apparatus runs **once per seat**, independently — so a 4-seat election can break four ties, in eight different places, by two different rules.

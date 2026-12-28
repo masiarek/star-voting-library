@@ -40,7 +40,7 @@ To be fair to both: a **perfectly symmetric** tie can't be broken from the ballo
 
 ## 5. Reproducibility and consistency
 
-Random tie-breaks are **not** a STAR-specific wart. RCV-IRV jurisdictions commonly break elimination ties **by lot**, so "same ballots, different winner on a re-count" happens there too. And there is **no single canonical RCV-IRV tie-break rule** — it varies by statute, so two jurisdictions can resolve the *identical* tie differently. STAR (as specified by the Equal Vote Coalition) publishes **one** deterministic cascade (pairwise → five-star → lot); the remaining reproducibility gap is only whether the lot order is drawn and **published in advance** (the point of the `jfk7pd` writeup).
+Random tie-breaks are **not** a STAR-specific wart. RCV-IRV jurisdictions commonly break elimination ties **by lot**, so "same ballots, different winner on a re-count" happens there too. And there is **no single canonical RCV-IRV tie-break rule** — it varies by statute, so two jurisdictions can resolve the *identical* tie differently. STAR (as specified by the Equal Vote Coalition) publishes **one** fixed list of steps for each round ([S1 to S3 and R1 to R3](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md#the-tie-steps-in-both-rounds)); the remaining reproducibility gap is only whether the lot order is drawn and **published in advance** (the point of the `jfk7pd` writeup).
 
 **And the academic literature is no tidier — the question is openly described as vexing and often simply ignored.** Two named proposals, both with real costs, both worth knowing because they show the problem isn't a drafting oversight:
 
