@@ -2,13 +2,13 @@
 // Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
-import {bar, el, h, paper, plural, popup, textSwitch} from './board.mjs?v=6';
+import {bar, el, h, paper, plural, popup, switches} from './board.mjs?v=7';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=4';
 import {clearBallot} from './ballot-kinds.mjs?v=3';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=8';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=9';
 import {added, stepOf, stories} from './steps.mjs?v=2';
 import {readReport, reportLink} from './report-link.mjs?v=2';
-import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from './lab-link.mjs?v=1';
+import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from './lab-link.mjs?v=2';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
 const methods = [
@@ -113,7 +113,7 @@ export function startLab(lab) {
     el('note').classList.toggle('bad',!!message?.bad);
   }
 
-  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'ncdrfhlm?'+Object.keys(keys).join(''),
+  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'ncdrfghlmt?'+Object.keys(keys).join(''),
     onPick:row => { picked = picked === row ? null : row; render(); },
     // An open ballot follows the cursor from row to row.
     onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
@@ -255,13 +255,14 @@ export function startLab(lab) {
   };
 
   // One-letter keys also work in the ballots.
-  const letters = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:textSwitch(),m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
+  const flip = switches();
+  const letters = {n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
     ...Object.fromEntries(Object.entries(keys).map(([letter,{run}]) => [letter,run]))};
   const holds = lab.kind(lessons[first]);
   const line = ([name,text]) => h('tr',{},h('th',{},name),h('td',{},text)), part = text => h('tr',{},h('th',{colspan:2,class:'part'},text));
   el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
-    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link to these ballots'],['F','Open the Full report'],['H','Hide the text report to show only the ballots and the graph. H again brings it back'],['M','Open the More menu. M again closes it'],['?','Open this help. Esc closes it']].map(line),
-    part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],
+    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link to these ballots'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['?','Open this help. Esc closes it']].map(line),
+    part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],['Shift and Delete','Remove this voter’s ballot. Undo brings it back'],
     ['B, or a voter’s name','Show that voter’s ballot and mark it in the bars'],['Paste','Fill in rows copied from Google Sheets or Excel'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
   addEventListener('keydown',event => {
     if (document.querySelector('dialog[open]')) return;

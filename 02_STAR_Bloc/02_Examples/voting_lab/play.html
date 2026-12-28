@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
 <meta name="description" content="Type the scores, choose how many winners, and follow the count for every seat on one screen.">
-<link rel="stylesheet" href="../../../voting_lab/board.css?v=7">
+<link rel="stylesheet" href="../../../voting_lab/board.css?v=8">
 <link rel="stylesheet" href="play.css?v=2">
 <script src="../../../voting_lab/fresh.js?v=1"></script>
-<script type="module" src="play.mjs?v=18"></script>
+<script type="module" src="play.mjs?v=19"></script>
 </head>
 <body>
 <header>
@@ -119,13 +119,15 @@
     <tr><th>C</th><td>Copy the scores</td></tr>
     <tr><th>L</th><td>Copy a link to these ballots</td></tr>
     <tr><th>F</th><td>Open the Full report</td></tr>
-    <tr><th>H</th><td>Hide the text report to show only the ballots and the graph. H again brings it back</td></tr>
+    <tr><th>T</th><td>Hide the text report, or bring it back</td></tr>
+    <tr><th>G</th><td>Hide the graph, or bring it back. With both hidden, only the ballots show</td></tr>
     <tr><th>M</th><td>Open the More menu. M again closes it</td></tr>
     <tr><th>?</th><td>Open this help. Esc closes it</td></tr>
     <tr><th colspan="2" class="part">In the scores</th></tr>
     <tr><th>0 to 5</th><td>Score this box and move to the next one</td></tr>
     <tr><th>Tab, arrows, Enter</th><td>Move between boxes. Enter goes to the next voter, and Esc gets you out</td></tr>
     <tr><th>Delete</th><td>Clear a score. A row with no scores isn’t counted</td></tr>
+    <tr><th>Shift and Delete</th><td>Remove this voter’s ballot. Undo brings it back</td></tr>
     <tr><th>B, or a voter’s name</th><td>Show that voter’s ballot and mark it in the bars</td></tr>
     <tr><th>Paste</th><td>Fill in rows copied from Google Sheets or Excel</td></tr>
     <tr><th>Cmd or Ctrl and Z</th><td>Undo. With Shift, bring it back</td></tr>

@@ -47,12 +47,23 @@ export function paper({title,names,scores,color,words,onScore,onClose,kind = sca
     h('p',{class:'tip'},words));
 }
 
-// The H key hides the text report. The graph gets its room, and a button brings the report back.
-export function textSwitch() {
-  const flip = () => { back.hidden = !document.body.classList.toggle('no-text'); };
-  const back = h('button',{id:'show-text',class:'small',title:'Bring the text report back (H key)',hidden:true,onclick:flip},'Show text report');
-  el('glance').prepend(back);
-  return flip;
+// T hides the text report and G hides the graph. T used to be H, and H still works.
+// The other one gets the room, and the ballots stay where they are.
+// The buttons that bring them back are in the part that still shows, or in the empty graph panel.
+export function switches() {
+  const hidden = document.body.classList, shows = h('div',{id:'shows'});
+  const [text,graph] = [['text','text report','T'],['graph','graph','G']].map(([part,name,key]) => {
+    const flip = () => {
+      back.hidden = !hidden.toggle('no-'+part);
+      if (hidden.contains('no-graph') && !hidden.contains('no-text')) el('full').before(shows);
+      else el('glance').prepend(shows);
+    };
+    const back = h('button',{id:'show-'+part,class:'small',title:'Bring the '+name+' back ('+key+' key)',hidden:true,onclick:flip},'Show '+name);
+    shows.append(back);
+    return flip;
+  });
+  el('glance').prepend(shows);
+  return {text,graph};
 }
 
 // The More menu closes after a choice, on Escape and on a click anywhere else.

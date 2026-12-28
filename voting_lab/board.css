@@ -107,26 +107,28 @@ pre{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wra
 pre b{color:#a7e8dc}
 /* The bars are a second look at the same numbers. */
 #glance{position:relative;overflow:auto;gap:1.1rem}
-/* The H key. */
+/* The T and G keys. */
 .no-text #report{display:none}
-.no-text #glance{grid-column:2/-1}
-#show-text{position:absolute;right:1.1rem;top:.8rem;z-index:1}
+.no-text #glance,.no-graph #report{grid-column:2/-1}
+.no-graph:not(.no-text) #glance,.no-graph.no-text #glance > :not(#shows){display:none}
+#shows{display:flex;gap:.5rem}
+#glance #shows{position:absolute;right:1.1rem;top:.8rem;z-index:1}
 .bar{margin-top:.6rem}
 .bar p,.equal-line{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;font-variant-numeric:tabular-nums}
 .bar span,.equal-line span{color:#132f39;font-weight:600;white-space:nowrap}
 .bar.out p *{color:#50616b}
 .track{position:relative;height:1rem;margin-top:.15rem;background:#e8edec;border-radius:0 .25rem .25rem 0}
-.track b{position:relative;display:block;height:100%;background:currentColor;border-radius:0 .25rem .25rem 0;transition:width .35s ease-out}
-.track i{position:absolute;right:0;top:0;bottom:0;min-width:.45rem;border:.18rem solid #ffca47;border-radius:0 .25rem .25rem 0}
+.track b{position:relative;display:block;height:100%;background:var(--fill,currentColor);border-radius:0 .25rem .25rem 0;transition:width .35s ease-out}
+.track i{position:absolute;right:0;top:0;bottom:0;min-width:.45rem;border:.18rem solid var(--mark,#ffca47);box-shadow:0 0 0 1px #132f39,inset 0 0 0 1px #132f39;border-radius:0 .25rem .25rem 0}
 .track u{position:absolute;left:50%;top:-.2rem;bottom:-.2rem;border-left:2px dashed #132f39}
 .bar small{display:block;font-size:.85rem;color:#50616b;text-align:right}
 .cut{border-top:2px dashed #9fb4b6;margin-top:.8rem;padding-top:.15rem;font-size:.85rem;color:#50616b}
 .equal-line{margin:.7rem 0}
 #runoff .tip{margin-top:.6rem}
 #key{padding:.4rem .7rem;border-radius:.5rem;background:#fff1c9;color:#3f2f12;font-size:.92rem}
-/* The Lab's colors. Each reads at 4.5:1 or better on white. */
+/* The Lab's colors. Each reads at 4.5:1 or better on white. Vanilla has a lighter gold for bars and pies (--fill), with dark numbers (--ink) and a paler outline (--mark). */
 .choice-0{color:#08776b}.choice-1{color:#534cba}.choice-2{color:#ac5611}.choice-3{color:#a03269}.choice-4{color:#384f85}
-.flavor-chocolate{color:#7a4527}.flavor-vanilla{color:#8c6400}.flavor-mint{color:#0b7a57}.flavor-milk{color:#a4511f}.flavor-strawberry{color:#b3205a}.flavor-dark{color:#432719}
+.flavor-chocolate{color:#5c2f17}.flavor-vanilla{color:#8c6400;--fill:#e0a92a;--ink:#132f39;--mark:#fff3b0}.flavor-mint{color:#0b7a57}.flavor-milk{color:#a4511f}.flavor-strawberry{color:#b3205a}.flavor-dark{color:#432719}
 .equal{color:#596975}
 dialog{border:0;border-radius:1rem;padding:1.5rem 2rem;width:min(94vw,84rem);font-size:1.08rem;color:inherit;box-shadow:0 1rem 4rem #0005}
 dialog::backdrop{background:#102d38a8}

@@ -12,7 +12,7 @@ const node = (tag,props = {},...children) => {
 
 // commit(change) saves the ballots for Undo, runs the change and draws the page again.
 // letters are the keys this grid leaves to the page.
-export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncdrfhlm?'}) {
+export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncdrfghlmt?'}) {
   let names = [], titles = '', state, kind = scale(), at = {row:0,col:0}, typed = false;
   const head = node('tr'), body = node('tbody'), sums = node('tr');
   box.append(node('table',{},node('thead',{},head),body,node('tfoot',{},sums)));
@@ -55,7 +55,7 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
         const vote = votes[r] ?? '';
         line.append(node('td',{className:'vote '+(names.includes(vote) ? color(names,vote) : 'equal')},vote));
       }
-      const remove = node('button',{className:'remove',tabIndex:-1,title:'Remove '+who[r]},'×');
+      const remove = node('button',{className:'remove',tabIndex:-1,title:'Remove '+who[r]+' (Shift and Delete in the row)'},'×');
       remove.setAttribute('aria-label','Remove '+who[r]);
       remove.dataset.remove = r;
       line.append(node('td',{},...(r < state.ballots.length ? [remove] : [])));
@@ -144,6 +144,13 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
     tell('Pasted '+length+(length === 1 ? ' row' : ' rows')+'. Undo takes '+(length === 1 ? 'it' : 'them')+' back.');
   }
 
+  function removeBallot(row) {
+    if (row >= state.ballots.length) return tell('This row has no ballot yet.');
+    const name = state.voters[row];
+    commit(next => { next.ballots.splice(row,1); next.voters.splice(row,1); },row);
+    tell(name+' is removed. Undo brings the ballot back.');
+  }
+
   box.addEventListener('focusin',({target}) => {
     if (!target.matches('.cell')) return;
     at = {row:Number(target.dataset.r),col:Number(target.dataset.c)};
@@ -169,11 +176,7 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
       at = {row:Number(pick),col:0};
       onPick(at.row);
     }
-    if (remove !== undefined) {
-      const row = Number(remove), name = state.voters[row];
-      commit(next => { next.ballots.splice(row,1); next.voters.splice(row,1); },row);
-      tell(name+' is removed. Undo brings the ballot back.');
-    }
+    if (remove !== undefined) removeBallot(Number(remove));
   });
   box.addEventListener('keydown',event => {
     const {key} = event, after = typed;
@@ -181,7 +184,11 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
     if (key !== 'Shift') typed = false;
     const last = rowsNow().rows.length-1, value = kind.key(key), end = event.shiftKey ? !at.row && !at.col : at.row === last && at.col === names.length-1;
     if (kind.marks && key === ' ') return; // The browser turns Space into a click.
-    if (value !== undefined) enter(value);
+    if (event.shiftKey && (key === 'Delete' || key === 'Backspace')) {
+      // The next ballot moves up into this row, and the cursor stays. A held key removes only one.
+      if (!event.repeat) removeBallot(at.row);
+      focus(Math.min(at.row,rowsNow().rows.length-1));
+    } else if (value !== undefined) enter(value);
     // A digit has already moved on, so the Tab or Enter many people press next stays put.
     else if (after && !event.shiftKey && (key === 'Tab' || key === 'Enter' && !at.col)) { /* already there */ }
     // Safari skips buttons on Tab, and check boxes are buttons here.

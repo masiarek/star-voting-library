@@ -4,7 +4,7 @@ import {count} from './count.mjs?v=3';
 import {headline, points, reportText, story, words} from './report.mjs?v=2';
 import {fits} from './full-report.mjs?v=2';
 import {scores} from '../../../voting_lab/ballot-kinds.mjs?v=3';
-import {bar, h, startLab} from '../../../voting_lab/one-screen.mjs?v=7';
+import {bar, h, startLab} from '../../../voting_lab/one-screen.mjs?v=8';
 
 startLab({
   method:'range', lessons, menu, old:{empty:'blank'}, earlier:Object.keys(earlier),

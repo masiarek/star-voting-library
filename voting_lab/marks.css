@@ -15,12 +15,12 @@
 #charts .stack .track>div{height:30px;border-radius:4px}
 #charts .stack .reach{position:absolute;inset:0 auto 0 0;background:#e9eeed;transition:width .45s ease-in-out}
 .stack .piece{position:relative;flex:none;overflow:hidden;text-align:center;white-space:nowrap;box-shadow:inset -2px 0 #fff;transition:width .45s ease-in-out}
-.stack .piece b{font:700 14px/30px system-ui;color:#fff}
+.stack .piece b{font:700 14px/30px system-ui;color:var(--ink,#fff)}
 .voter{text-align:left;white-space:nowrap;font-weight:600;color:#132f39}
 .voter small{display:inline-block;min-width:1.4em;color:#667882;font-weight:500}
 #practice #headings th:first-child{text-align:left}
-.flavor-chocolate{color:#7a4527}
-.flavor-vanilla{color:#8c6400}
+.flavor-chocolate{color:#5c2f17}
+.flavor-vanilla{color:#8c6400;--fill:#e0a92a;--ink:#132f39}
 .flavor-mint{color:#0b7a57}
 .flavor-milk{color:#a4511f}
 .flavor-strawberry{color:#b3205a}

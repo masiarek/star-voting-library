@@ -4,7 +4,7 @@ import {count, rate} from './count.mjs?v=2';
 import {headline, reportText, story, words} from './report.mjs?v=1';
 import {fits} from './full-report.mjs?v=1';
 import {marks} from '../../../voting_lab/ballot-kinds.mjs?v=3';
-import {bar, h, plural, startLab} from '../../../voting_lab/one-screen.mjs?v=7';
+import {bar, h, plural, startLab} from '../../../voting_lab/one-screen.mjs?v=8';
 
 const one = marks(true);
 startLab({
