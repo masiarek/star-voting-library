@@ -17,9 +17,9 @@ Take the steps in order and stop as soon as one settles the tie.
 | 2 | The choice with more five-star ratings advances. | The finalist with more five-star ratings wins. |
 | 3 | The random draw decides. | The random draw decides. |
 
-These are the steps this Library uses. Some programs change the order when three or more choices tie, and that can change the winner. [See how three flavors get two different winners](three_way_tie_rules.md), or [watch the two-minute video](https://youtu.be/kToWqOlHixs).
+**Which version is this?** Equal Vote's *Official Tiebreaker Protocol* as published in 2025, which this Library counts with. BetterVoting and others start with a different check when three or more choices tie, and that can change the winner. [Compare the versions](tie_breaking.md#other-versions-of-the-tie-rule), [see how three flavors get two different winners](three_way_tie_rules.md), or [watch the two-minute video](https://youtu.be/kToWqOlHixs).
 
-**Running an election?** Publish your tie rule before voting starts.
+**Running an election?** Say which version you use, in writing, before voting starts.
 
 **Checking software?** [Try seven sets of ballots](tie_cases.html) or [compare the four programs and all test cases](tie_comparison_study.md).
 

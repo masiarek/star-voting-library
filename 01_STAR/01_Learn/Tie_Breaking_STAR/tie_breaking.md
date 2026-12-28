@@ -4,23 +4,11 @@ description: "Follow the Library’s tie-breaking procedure by hand. Compare hea
 
 # STAR Tie-Breaking — The Full Chain
 
-**New to STAR ties?** [Start with three small examples](README.md#which-round-tied). Then use this page to check the full sequence.
+When a round of a STAR count comes out **exactly tied**, take the steps below in order. Stop at the first one that settles the tie. If nothing ties, you don't need them: the two candidates with the most stars advance, and the finalist more ballots prefer wins.
 
-**Which rules are shown here?** These are the STAR Voting Library’s steps. The [software comparison](tie_comparison_study.md) explains where BetterVoting and the original starvote program differ. When earlier steps leave a tie unresolved, use the first eligible name in the priority order.
+**Which version is this?** Equal Vote's *Official Tiebreaker Protocol* as published in 2025. This Library counts with it. Other versions exist, and with three or more choices tied they can elect a different winner. [Compare the versions](#other-versions-of-the-tie-rule).
 
-> **Read this first — everything on this page is the *tie* path.** It only runs when a round comes out **exactly tied**. The normal count has no pairwise-vs-score juggling: the **Scoring Round** just adds up the scores (top two advance), and the **Automatic Runoff** is just the head-to-head (the finalist more voters scored higher wins). The ladders below are what happens *only when* one of those two steps is a dead heat — and that context is exactly why each round then borrows the *other* round's measure (see ["Why the swap"](#the-ladder-both-rounds) below).
-
-→ Builds on the **Automatic Runoff** and **Head-to-head / pairwise** glossary entries · cross-method: [Tie-Breaking: STAR vs. RCV-IRV](../../../07_Concepts/topics/ties/tiebreaking_star_vs_irv.md) (why strict ranks make ties *harder*, not easier) · JSON-side companion: [Tie-Breaking in BetterVoting JSON — Format & Mapping to YAML](tie_breaking_JSON.md) (format & mapping) · related: [How the Count Works — STAR vs RCV-IRV, Step by Step](../../../07_Concepts/topics/tabulation_star_vs_irv.md) · operational companions: the JSON→YAML converter ([`YAML_library/1_positive/01_convert_json_yaml.py`](../../../YAML_library/1_positive/01_convert_json_yaml.py)) and its tests ([`tests/test_lot_number_tiebreak.py`](../../../STARVote_LH_tabulation_engine/tests/test_lot_number_tiebreak.py)) · Level **301**.
-
----
-
-## Why tie-breaking gets complicated fast
-
-A STAR election has **two rounds** — a **Scoring Round** (pick the top two finalists) and an **Automatic Runoff** (the two finalists go head-to-head). A tie can happen in **either** round, and each round has its **own** ladder of tiebreakers. So a single election can break ties more than once, in two different places, by two different rules. (The worked example below does exactly that.)
-
-The thing to hold onto: **the random "lot" order is the *last* resort, not the first.** Almost everything is settled by deterministic tests before the lot is ever consulted. The lot exists only so that a genuinely perfect tie still produces a single, *reproducible* winner instead of an error.
-
----
+New to STAR ties? [Start with three small examples](README.md#which-round-tied).
 
 ## The ladder (both rounds)
 
@@ -43,15 +31,48 @@ AUTOMATIC RUNOFF  — choose the winner from the two finalists
 
 **"Drawn first" means nearest the start of the lot order.** Lot number 1 beats lot number 2. [Breakfast](#example-breakfast-two-candidates-one-place) shows it with three ballots.
 
-**The same two ladders as a picture:** [a map of every tie case](../../../07_Concepts/topics/ties/why_contrived_tie_cases.md#a-map-of-every-tie-case-single-winner-star) — a flowchart of every branch from a clean win down to the lot, each one with the probe case that isolates it.
-
-Note the two ladders are **not** identical. In the Scoring Round, pairwise is the *first* tiebreaker; in the Runoff, total score is the first tiebreaker. Five-star is the second tiebreaker in both. The lot is the floor of both.
-
-> **A matchup is not a preference vote — and with three or more tied they differ.** The rung asks, for each *pair* of tied candidates, which one more **ballots** preferred, and then counts pairs. It does not add up how often a candidate was the preferred one across all pairs. With exactly two tied the two readings coincide (one pair, one comparison). With three or more they can disagree, and the disagreement is not academic: a candidate who loses *every* head-to-head can collect the same preference-vote total as candidates who win theirs, and then be advanced by the five-star rung. The protocol closes that door by making the rung **eliminative** — whoever loses the most matchups goes out, and the survivors are compared again before anyone faces the next rung. A drawn matchup is a loss for neither side, which is why the rung counts *losses* and not wins: a candidate who won one and drew one has lost nothing, while a candidate who won one and lost one has. The engine and both STAR Labs count it this way ([what changed in December 2026](matchups_won_vs_preference_votes.md#matchups-lost-and-repeat)). Full treatment, including the 2023 upstream bug this is the other half of: [Matchups won vs. preference votes](matchups_won_vs_preference_votes.md); worked case: [the probe](../../03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md).
-
-> **Why the swap — the elegant part.** Each round breaks its tie with the *other* round's yardstick, because **the measure that tied can't be the one that separates**. The Scoring Round ranks by *total score*, so a scoring-round tie means the scores are **equal** — score can't break it, so STAR asks the runoff's question instead: *whom do more voters prefer head-to-head?* (**pairwise**). The Runoff decides by *head-to-head preference*, so a runoff tie means the preference is **equal** — preference can't break it, so STAR falls back to the scoring round's measure: *who had the higher total score?* (**score**). (Put differently: pairwise *is* the runoff, so it can't also break the runoff; score *is* the scoring round, so it can't also break the scoring round.) Only after that shared **five-star** rung, and finally the **lot**.
-
 "Five-star" means "votes of the maximum score" (5 on a 0–5 ballot). **Equal Support** in the output is not a candidate — it's the no-preference bucket (ballots that scored the two compared candidates the same), shown so the pairwise math adds up.
+
+- **One election can tie twice.** [Ice Cream](#worked-example-ice-cream-6-flavors-ties-in-both-rounds) ties in both rounds, and each round uses its own steps.
+- **The lot order comes last.** It is there so that a perfect tie still gives one winner, and so that anyone can repeat the count and get the same one.
+- **Prefer a picture?** [The map of every tie case](../../../07_Concepts/topics/ties/why_contrived_tie_cases.md#a-map-of-every-tie-case-single-winner-star) is a flowchart with an example for each branch.
+
+## Other versions of the tie rule
+
+STAR has more than one published tie rule. The main ones start the same way when exactly **two** choices tie for a place in the runoff: compare those two and advance the one more ballots prefer. They part ways when **three or more** tie for too few places.
+
+| Version | First check when three or more tie | Where you meet it |
+|---|---|---|
+| **This page:** [Equal Vote's 2025 protocol](https://web.archive.org/web/20250912011025/https://www.starvoting.org/ties) | Who lost the most one-on-one matchups? They are out. | This Library and its STAR Labs |
+| [BetterVoting](https://docs.bettervoting.com/help/ties.html) | Who has the most five-star ratings? They advance. | Elections on BetterVoting. Equal Vote's old tie page now leads here too |
+| [STAR specification v1.3](https://assets.nationbuilder.com/unifiedprimary/pages/501/attachments/original/1734730674/STAR_Voting_Technical_Specifications_V1.3.pdf) | Is one choice preferred over all the others? It advances. | Equal Vote's technical document |
+| [Condorcet Tiebreaker](condorcet_tiebreaker.md) | Who won the most one-on-one matchups? They advance. | Optional, for hand counts |
+| [Original starvote](#lh-vs-bettervoting-where-the-two-star-ladders-differ) | How many ballots prefer each tied choice, added over every matchup? The most advance. | Larry Hastings' counting program |
+
+Both the 2025 protocol and BetterVoting's page call their rule "official", so the name alone doesn't tell you which one an election uses. [Three flavors tie](three_way_tie_rules.md) shows the same three ballots electing Vanilla under one rule and Mint under another.
+
+**Running an election?** Say which version you use, in writing, before voting starts.
+
+## Why it works this way
+
+### Why the two rounds start differently
+
+Each round breaks its tie with the *other* round's measure, because the measure that tied can't also separate the candidates.
+
+- **Scoring Round:** the total stars are equal, so ask the runoff's question. Which candidate do more ballots prefer?
+- **Automatic Runoff:** the preferences are equal, so go back to the total stars.
+
+Both rounds then check five-star ratings, and the lot order comes last.
+
+### Count lost matchups, not votes
+
+The first step in the Scoring Round takes each *pair* of tied candidates and asks which one more ballots prefer. Then it counts the matchups each candidate **lost**. It does not add up the ballots across all the pairs.
+
+With two candidates tied, both ways of counting agree. With three or more they can differ. A candidate who loses *every* matchup can collect as many preference votes as the candidates who beat it, and could then advance on five-star ratings. So whoever lost the most matchups goes out first, and the rest are compared again before anyone moves to the next step.
+
+A drawn matchup is a loss for neither side. That is why the step counts losses and not wins: a candidate with one win and one draw has lost nothing, while a candidate with one win and one loss has lost one. The Library engine and both STAR Labs count it this way ([what changed in December 2026](matchups_won_vs_preference_votes.md#matchups-lost-and-repeat)).
+
+Read more in [Matchups won vs. preference votes](matchups_won_vs_preference_votes.md), which also covers the 2023 bug in the original starvote program, or follow [a worked case](../../03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md).
 
 ---
 
@@ -268,9 +289,14 @@ If a comparison still leaves more candidates than places, the Library and LH che
 
 ## See also
 
+- [Tie-Breaking: STAR vs. RCV-IRV](../../../07_Concepts/topics/ties/tiebreaking_star_vs_irv.md): why strict ranks make ties *harder*, not easier.
+- [How the Count Works — STAR vs RCV-IRV, Step by Step](../../../07_Concepts/topics/tabulation_star_vs_irv.md).
+- [Tie-Breaking in BetterVoting JSON — Format & Mapping to YAML](tie_breaking_JSON.md), and the [JSON→YAML converter](../../../YAML_library/1_positive/01_convert_json_yaml.py) that carries the draw over.
 - [BetterVoting’s published tie rules](https://docs.bettervoting.com/help/ties.html) and [four-program comparison](tie_comparison_study.md).
 - **[Equal Vote's optional *Condorcet Tiebreaker*](condorcet_tiebreaker.md)** (a **third** protocol — an alternative to the recommended 5-Star Tiebreaker for *hand counts*: matches-won → total preference votes → win margin → random). It is a **tiebreaker, not Condorcet compliance** — it only fires on an actual tie, and a candidate who never reaches the runoff can't be rescued by it, so STAR stays not Condorcet-compliant. Its rung 2 (preference votes / margin) differs from the Library’s (five-star), so on a genuine tie it can pick a different winner than either LH or BetterVoting. Worked on two examples, with the compliance-vs-tiebreaker distinction, on that page (source: <https://www.starvoting.org/condorcet_tiebreaker>).
 - **Every method's ladders, engine by engine:** [Tiebreak ladders](../../../07_Concepts/tabulation_engines/tiebreak_ladders.md) — this page's two STAR ladders in one table beside Ranked Robin, RCV-IRV, Approval, Plurality, and the PR family, across every engine this library reaches.
 - Glossary: **Tiebreaker**, **Head-to-head / pairwise**, **Automatic runoff**, **Equal Support** — [Glossary — voting methods & criteria](../../../07_Concepts/GLOSSARY.md)
 - Equal-score handling in the runoff: ["Aren't Equal-Score Votes Just Discounted?"](../reference/are_equal_score_votes_discounted.md) · demo [`equal_support_runoff_demo.yaml`](../../02_Examples/cases/equal_support_runoff_demo.yaml)
 - Converter + engine wiring and the full test matrix (perm, `tieBreakOrder`, no-sequence, manual override, column-order fallback, and the non-vacuous self-check): [`tests/test_lot_number_tiebreak.py`](../../../STARVote_LH_tabulation_engine/tests/test_lot_number_tiebreak.py)
+
+Level **301**.
