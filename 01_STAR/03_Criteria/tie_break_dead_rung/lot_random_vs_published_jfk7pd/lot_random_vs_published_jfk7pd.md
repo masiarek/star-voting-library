@@ -2,6 +2,8 @@
 
 > **Filed upstream as [Equal-Vote/bettervoting#1417](https://github.com/Equal-Vote/bettervoting/issues/1417).** The ready-to-paste text is [`jfk7pd_bv_github_issue.md`](jfk7pd_bv_github_issue.md); a fuller UI-transparency spec (overlaps #1417 rec 3 / #1379) is in [`bv_github_issue_ui_tiebreak_transparency.md`](bv_github_issue_ui_tiebreak_transparency.md).
 
+> **Update, 28 December 2026.** Issue #1417 is closed. BetterVoting now works out the order from the race ID and the raw ballot count, so a recount of the same election gives the same order. It still doesn't announce that order before the vote, which is what [#1063](https://github.com/Equal-Vote/bettervoting/issues/1063) asks for. The rest of this page describes the original run.
+
 This is a small, fully-worked real election on bettervoting.com whose winner was chosen by a **random** tie-break. Re-running the same ballots could elect the *other* candidate. Below is exactly what happened, why, a side-by-side reproduction with an independent engine, and a concrete ask. It's meant to be a friendly, precise bug/feature writeup — the tabulation is correct STAR; the issue is **reproducibility and auditability** of the final tie-break.
 
 **TL;DR.** Election `jfk7pd`: 2 candidates, 2 ballots, a perfect tie at *every* STAR rung (including a "dead" five-star rung — nobody scored a 5). BetterVoting broke the tie with `tieBreakType: "random"` and elected **Ben**. With a deterministic **published lot order** the same ballots elect **Ada**. Same votes, different winner, decided entirely by the tie-break. This is the case for BV issue [#1063](https://github.com/Equal-Vote/bettervoting/issues/1063) (deterministic, pre-published lot numbers).

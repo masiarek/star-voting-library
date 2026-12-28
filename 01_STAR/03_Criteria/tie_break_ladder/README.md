@@ -1,14 +1,12 @@
-# 01_STAR/03_Criteria/tie_break_ladder — the STAR tiebreak ladder, worked
+# Ties the ballots can settle — STAR's tie steps, worked
 
 **Level: 201 · deep dive**
 
-The **happy-path** side of STAR tie-breaking: elections that **tie but never reach the lot**, because the deterministic rungs (pairwise / score, then five-star) settle everything. This is the live, BV-backed home for the worked example in **[the tie-breaking ladder doc](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md)**.
+**New to STAR ties?** [Start with three small examples](../../01_Learn/Tie_Breaking_STAR/README.md). Each election below ties. The last column names the step to watch. The steps are explained in [STAR Tie-Breaking — The Full Chain](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md).
 
-Contrast the two neighbours:
-- **[Flat_scores_ties/…05 — BV555/`xmyf7k`](../../09_Parked/Flat_scores_ties/README.md#case-05)** — every rung ties down to the **random floor** (LH-only).
-- **[tie_break_dead_rung/](../tie_break_dead_rung/README.md)** — five-star is a *dead rung* (no 5s to weigh), so the tie drops to the lot.
+In the first three, the Library and BetterVoting agree on the winner and nobody needs the draw. The last two have more than two choices tied for a place, where the rules differ. In the last one that changes the winner.
 
-Here, five-star and score do their job, so LH and BetterVoting **agree deterministically**, except in the last case below, where a three-way tie makes them elect different winners.
+When the ballots can't settle a tie, the draw decides. See [the dead rung](../tie_break_dead_rung/README.md), where nobody gave a five, and [Flat scores](../../09_Parked/Flat_scores_ties/README.md#case-05), where every step ties.
 
 | Case | Cast | Method | Winner | Ties resolved by |
 |---|---|---|---|---|

@@ -412,9 +412,9 @@ Count × A,B,C,D,E
 <!-- /report -->
 Source: [`Flat_scores_ties_05_scoring_tie_3way_xmyf7k.yaml`](cases/Flat_scores_ties_05_scoring_tie_3way_xmyf7k.yaml) · audit copy: [`_tabulated`](cases/cases_tabulated/Flat_scores_ties_05_scoring_tie_3way_xmyf7k_tabulated.txt) · BV: <https://bettervoting.com/xmyf7k/results>.
 
-**LH-only / not freezable.** This case turns on the terminal tiebreak, and that is the one rung where two conforming engines can legitimately part company: LH breaks the dead heat by **pre-published lot**, BetterVoting by **random shuffle** (BV's protocol deliberately skips head-to-head for 3+ way ties — a documented design choice, [confirmed working-as-intended](https://github.com/Equal-Vote/bettervoting/issues/1379)). A random terminal rung means there is no stable BV result to record, so this case carries no `_bv_export.json` and documents the LH ladder specifically. The Ranked Robin analog of exactly this story is [rr_tiebreak_lh_vs_bv.md](../../../05_Ranked_Robin/01_Learn/rr_tiebreak_lh_vs_bv.md).
+**Only the draw can decide this one.** The Library uses the order in the file, so A wins. BetterVoting's first run put C and A in the runoff and elected C. It now works out its order from the race ID and the raw ballot count, so a recount repeats it, but that order says nothing about how anyone voted. On 28 December 2026 its results page showed no counted ballots for this election, so there is no BetterVoting result to compare. The Ranked Robin version of this story is [rr_tiebreak_lh_vs_bv.md](../../../05_Ranked_Robin/01_Learn/rr_tiebreak_lh_vs_bv.md).
 
-**Takeaway.** When every score-based tiebreaker ties, the only thing that lets two independent systems agree is a **shared, deterministic tie-break order**. LH publishes its lot order and prints every step, so **A** is reproducible from the ballots plus that order; a random terminal rung is not a function of the ballots at all.
+**Takeaway.** When every score-based tiebreaker ties, the only thing that lets two independent systems agree is a **shared, deterministic tie-break order**. The Library prints its order and every step, so anyone can repeat the count and get **A**.
 
 ## Case 06 — 4-way scoring tie, ties at every step {#case-06}
 

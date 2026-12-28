@@ -2,6 +2,8 @@
 
 **Level: 301 · for debaters**
 
+*Written as a note to the Equal Vote Coalition. For the lesson and its elections, see [The dead rung](../../03_Criteria/tie_break_dead_rung/README.md).*
+
 *All examples below are engine-verified and reproducible; the runnable files are listed at the end.*
 
 ## Summary

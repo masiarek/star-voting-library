@@ -1,8 +1,12 @@
+---
+description: "Follow the Library’s tie-breaking procedure by hand. Compare head-to-head losses, five-star ratings, total stars and the final priority order."
+---
+
 # STAR Tie-Breaking — The Full Chain
 
 **New to STAR ties?** [Start with three small examples](README.md#which-round-tied). Then use this page to check the full sequence.
 
-**One line:** ties don't get resolved by a coin flip first — they fall through a **fixed ladder** of deterministic tests (pairwise → five-star → …), and only if *every* rung is still tied does a pre-drawn **lot order** decide it. Most elections never reach the lot.
+**Which rules are shown here?** These are the STAR Voting Library’s steps. The [software comparison](tie_comparison_study.md) explains where BetterVoting and the original starvote program differ. When earlier steps leave a tie unresolved, use the first eligible name in the priority order.
 
 > **Read this first — everything on this page is the *tie* path.** It only runs when a round comes out **exactly tied**. The normal count has no pairwise-vs-score juggling: the **Scoring Round** just adds up the scores (top two advance), and the **Automatic Runoff** is just the head-to-head (the finalist more voters scored higher wins). The ladders below are what happens *only when* one of those two steps is a dead heat — and that context is exactly why each round then borrows the *other* round's measure (see ["Why the swap"](#the-ladder-both-rounds) below).
 
@@ -80,7 +84,7 @@ The **runoff** ladder does the same thing: when the two finalists are tied head-
 
 Mnemonic worth keeping: **"it counts fives, not fours"** — an equal or absent five-star count never steps down to the 4s, it drops to the lot. (akas for the term: broken / missing / empty / phantom rung.)
 
-**The engine flags it.** When a tie falls all the way to the lot, the LH engine prints a `[Lot-decided tie — rare]` callout — the same spirit as the `[Divergence from STAR]` flag — so this uncommon "the ballots didn't decide, the lot did" event is named, not buried in the tiebreak trace.
+**The engine flags it.** When a tie falls all the way to the lot, the Library engine prints a `[Lot-decided tie — rare]` callout — the same spirit as the `[Divergence from STAR]` flag — so this uncommon "the ballots didn't decide, the lot did" event is named, not buried in the tiebreak trace.
 
 Runnable cases (all verified in the test suite): [the dead-rung tie-break cases](../../03_Criteria/tie_break_dead_rung/README.md) — five-star-breaks vs no-fives-→-lot, in both the scoring round and the runoff, including the **cap ladder** (the same tie at cap 4 / 3 / 2, all falling to the lot). Spin up more with the [dead-rung scenario generator](../../../STARVote_LH_tabulation_engine/tools_adam/generate_dead_rung_scenarios.md) (`--rung alive|dead|tied`, `--cap`, `--adversarial-lot`).
 
@@ -189,13 +193,13 @@ Waffles then beats Toast 3–0. If Eggs had been drawn before Toast, Eggs would 
 
 ### Why draw it in advance
 
-This mirrors how real STAR elections handle a true tie: officials draw a random order **once**, publish it, and use it for any tie that arises. Publishing it up front is what makes the result **reproducible and auditable** — anyone can re-run the count and get the same winner.
+An organizer can draw an order in advance and publish it. Saving that order allows an independent reader to replay the last step. Other programs can generate a repeatable order at counting time.
 
 ---
 
 ## Where the order comes from (imported elections)
 
-For elections imported from BetterVoting, the lot order isn't ours to draw — BetterVoting pre-draws it and ships it in the export, and the converter carries it into the YAML's `lot_numbers:` so our re-tabulation reproduces their official winner. The export records it as `Results[].perm` (or per-candidate `tieBreakOrder`), the converter translates those UUIDs to our `cand_id`s, and a generated file ends up with a line like:
+BetterVoting generates a repeatable order for a given set of inputs. Its export can record that order as `Results[].perm` or per-candidate `tieBreakOrder`. The converter maps candidate IDs to the Library’s `lot_numbers`. This preserves priority. The two programs can still choose different finalists earlier in the count. An example of the converted field follows.
 
 ```yaml
 lot_numbers: [Strawberry, Fudge Brownie, Mango, Chocolate Chip, Vanilla, Chocolate]
@@ -246,32 +250,26 @@ The practical upshot: for most hand-built examples you never write `lot_numbers`
 
 ## LH vs BetterVoting — where the two STAR ladders differ
 
-The ladder above is the **LH** ladder. BetterVoting follows its own [official protocol](https://docs.bettervoting.com/help/ties.html), and for **most** elections the two agree — they only part on a genuinely tied race, and even then only at two rungs. It's worth pinning down, because it decides whether a tie case can be cross-checked against a live BetterVoting election or is **LH-only**.
+The ladder on this page belongs to the **STAR Voting Library**. Its Python engine is a modified version of **Larry Hastings’ starvote (LH)**. With two candidates tied for one place, both programs and **BetterVoting (BV)** first compare those two candidates head to head. With more candidates competing for too few places, the programs ask different questions.
 
-| Rung | **LH** `starvote_larry_hastings.py` | **BetterVoting** `Star.ts` / [ties protocol](https://docs.bettervoting.com/help/ties.html) |
+| Program | First check when three or more are tied at the cutoff | Final fallback |
 |---|---|---|
-| Scoring 1 | head-to-head **among the tied set** (any N) | head-to-head **only if exactly 2 are tied**; a 3+ way tie **skips** it |
-| Scoring 2 | most **five-star** votes | most **five-star** votes |
-| Scoring 3 (floor) | **lot order** (pre-published) — *deterministic* | **random** shuffle — *non-deterministic* |
-| Runoff 1 | higher total **score** | higher total **score** |
-| Runoff 2 | most **five-star** votes | most **five-star** votes |
-| Runoff 3 (floor) | **lot order** — *deterministic* | **random** shuffle — *non-deterministic* |
+| Library | Eliminate by head-to-head losses and repeat within the remaining group. | Use the supplied order, falling back to column order in the Library wrapper. |
+| Original LH | Add how many ballots prefer each tied choice to each other tied choice. | By default, derive a repeatable order from the ballots and a counter. |
+| BetterVoting | Count ratings of exactly five stars. [The project explains why](https://github.com/Equal-Vote/bettervoting/issues/1379#issuecomment-4939942554). | Generate a repeatable shuffle using the race ID, raw ballot count and original candidate order. |
 
-Two consequences:
+If a comparison still leaves more candidates than places, the Library and LH check fives before using the fallback. All three resolve a tied runoff by total stars, then fives, then priority.
 
-1. **The 3+ way scoring tie.** LH runs a head-to-head *among the tied set* before five-star; BetterVoting's protocol **deliberately skips** head-to-head once more than two candidates are tied and goes straight to five-star. This is **working-as-intended on BetterVoting's side** — a deliberate complexity/ability trade-off, [confirmed on #1379](https://github.com/Equal-Vote/bettervoting/issues/1379). (Often the extra LH rung changes nothing, because a symmetric dead heat ties head-to-head too. [Three flavors tie](three_way_tie_rules.md) is the smallest election where it changes the winner: LH elects Vanilla and BetterVoting elects Mint.)
-2. **The floor is different.** LH bottoms out at a **published lot** (reproducible from the ballots plus that order); BetterVoting bottoms out at a **random** shuffle. So when a race ties all the way down, **only the LH winner is a function of the ballots** — BetterVoting's is a coin toss that can't be frozen into a `_bv_export.json`.
+**BetterVoting’s shuffle is reproducible.** Its [implementation](https://github.com/Equal-Vote/bettervoting/blob/4b2d42732587b2c37ae1c08e1ad5a279fb4eead2/packages/backend/src/Tabulators/shuffleCandidatesForRandomTiebreak.ts#L31-L43) uses a seed. Keep the same version and inputs to regenerate the order, or [read the saved order](tie_breaking_JSON.md). A new race or a changed raw ballot count can give a different order. [Issue #1417](https://github.com/Equal-Vote/bettervoting/issues/1417) is closed. [Issue #1063](https://github.com/Equal-Vote/bettervoting/issues/1063) proposes a different way of fixing priority.
 
-**Practical upshot — the same rule as the Ranked Robin analog:** a case that *turns on the terminal tiebreak* is **LH-only** — state which engine's rule you're relying on, pin `lot_numbers`, and use the LH tally for a reproducible winner. The worked STAR example is **[Flat scores 05 — the 3-way scoring tie (BV555, `xmyf7k`)](../../09_Parked/Flat_scores_ties/README.md#case-05)**: every score-based rung ties, LH's lot elects **A**, BetterVoting's random shuffle picked **C** — same ballots, and BV's result isn't reproducible. The Ranked Robin version of exactly this story (deterministic margin→lot vs BV's random) is **[rr_tiebreak_lh_vs_bv.md](../../../05_Ranked_Robin/01_Learn/rr_tiebreak_lh_vs_bv.md)**.
-
-Separately, BetterVoting doesn't yet *show* which rung fired in its human-readable report or JSON export (the data exists internally as `roundResults.logs` + `tieBreakType`); surfacing it is tracked in **[#1432](https://github.com/Equal-Vote/bettervoting/issues/1432)** (building on the JSON-v2 export in [PR #1419](https://github.com/Equal-Vote/bettervoting/pull/1419)), with a pre-published lot (vs random floor) tracked in **[#1063](https://github.com/Equal-Vote/bettervoting/issues/1063)**.
+[Three flavors tie](three_way_tie_rules.md) shows why even the same order can produce different winners. The draw only ordered two candidates who both advanced. To see what decided a result, read the steps for each round. [Issue #1432](https://github.com/Equal-Vote/bettervoting/issues/1432) concerns how to show that explanation. [Try the nine counts](tie_cases.html) to see which steps matter.
 
 ---
 
 ## See also
 
-- **BetterVoting's official tie-breaking protocol** (BetterVoting's own ladder — the source of the "shuffle the candidates" random order our `lot_numbers` carries, and *close but not identical* to the LH ladder above; see the divergence section just above): <https://docs.bettervoting.com/help/ties.html>
-- **[Equal Vote's optional *Condorcet Tiebreaker*](condorcet_tiebreaker.md)** (a **third** protocol — an alternative to the recommended 5-Star Tiebreaker for *hand counts*: matches-won → total preference votes → win margin → random). It is a **tiebreaker, not Condorcet compliance** — it only fires on an actual tie, and a candidate who never reaches the runoff can't be rescued by it, so STAR stays not Condorcet-compliant. Its rung 2 (preference votes / margin) differs from LH's (five-star), so on a genuine tie it can pick a different winner than either LH or BetterVoting. Worked on two examples, with the compliance-vs-tiebreaker distinction, on that page (source: <https://www.starvoting.org/condorcet_tiebreaker>).
+- [BetterVoting’s published tie rules](https://docs.bettervoting.com/help/ties.html) and [four-program comparison](tie_comparison_study.md).
+- **[Equal Vote's optional *Condorcet Tiebreaker*](condorcet_tiebreaker.md)** (a **third** protocol — an alternative to the recommended 5-Star Tiebreaker for *hand counts*: matches-won → total preference votes → win margin → random). It is a **tiebreaker, not Condorcet compliance** — it only fires on an actual tie, and a candidate who never reaches the runoff can't be rescued by it, so STAR stays not Condorcet-compliant. Its rung 2 (preference votes / margin) differs from the Library’s (five-star), so on a genuine tie it can pick a different winner than either LH or BetterVoting. Worked on two examples, with the compliance-vs-tiebreaker distinction, on that page (source: <https://www.starvoting.org/condorcet_tiebreaker>).
 - **Every method's ladders, engine by engine:** [Tiebreak ladders](../../../07_Concepts/tabulation_engines/tiebreak_ladders.md) — this page's two STAR ladders in one table beside Ranked Robin, RCV-IRV, Approval, Plurality, and the PR family, across every engine this library reaches.
 - Glossary: **Tiebreaker**, **Head-to-head / pairwise**, **Automatic runoff**, **Equal Support** — [Glossary — voting methods & criteria](../../../07_Concepts/GLOSSARY.md)
 - Equal-score handling in the runoff: ["Aren't Equal-Score Votes Just Discounted?"](../reference/are_equal_score_votes_discounted.md) · demo [`equal_support_runoff_demo.yaml`](../../02_Examples/cases/equal_support_runoff_demo.yaml)
