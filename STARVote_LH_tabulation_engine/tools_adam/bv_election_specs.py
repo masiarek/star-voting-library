@@ -7490,5 +7490,58 @@ THREE_WAY_TIE_RULES_SPEC = {
     "expected": "All tie at 6. BetterVoting: Chocolate and Mint advance on five-star ratings, Mint wins 2-1. "
                 "Equal Vote's published rule: Chocolate is out, Vanilla beats Mint 2-1.",
 }
+# The ice cream ties set (2026-12-28): one smallest election per STAR tie step, same three flavors, voters Abby, Ben, Cara and Dan.
+# BV2382 above is the eighth member. Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+def _ice_cream_tie(test_id, title, text, anchor, ballots, expected):
+    return {
+        "test_id": test_id,
+        "title": "Ice cream ties — " + title,
+        "description": (text + " Made-up ballots. [Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                        "01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.html#" + anchor + ")"),
+        "enable_write_in": False,
+        "require_instruction_confirmation": False,
+        "races": [{"title": "Which ice cream should we buy?", "method": "STAR", "num_winners": 1,
+                   "candidates": ["Chocolate", "Vanilla", "Mint"], "ballots": ballots}],
+        "expected": expected,
+    }
+
+
+ICE_CREAM_TIES = [
+    _ice_cream_tie("BV2383", "one on one picks second place",
+                   "Chocolate leads with 9 stars. Vanilla and Mint tie for second with 6 each. Two of the three voters "
+                   "prefer Vanilla to Mint, so Vanilla goes to the runoff.",
+                   "one-on-one-picks-second-place", [[5, 0, 2], [2, 3, 2], [2, 3, 2]],
+                   "Vanilla beats Mint 2-1 for second place, then beats Chocolate 2-1."),
+    _ice_cream_tie("BV2384", "five-star ratings pick second place",
+                   "Chocolate leads with 10 stars. Vanilla and Mint tie for second with 5 each, and one voter prefers each. "
+                   "Vanilla has a five-star rating and Mint has none, so Vanilla goes to the runoff.",
+                   "five-star-ratings-pick-second-place", [[5, 5, 1], [5, 0, 4]],
+                   "Vanilla advances on one five-star rating. Chocolate beats Vanilla 1-0 with 1 Equal Support."),
+    _ice_cream_tie("BV2385", "a draw picks second place",
+                   "Chocolate leads with 10 stars. Vanilla and Mint tie for second with 4 each, one voter prefers each and "
+                   "neither has a five-star rating. Only a draw can choose. Chocolate wins either way.",
+                   "a-draw-picks-second-place", [[5, 3, 1], [5, 1, 3]],
+                   "The draw picks Vanilla or Mint. Chocolate wins 2-0 against either."),
+    _ice_cream_tie("BV2386", "total stars pick the winner",
+                   "Chocolate and Vanilla reach the runoff, and one voter prefers each. Chocolate has 7 stars and Vanilla "
+                   "has 6, so Chocolate wins.",
+                   "total-stars-pick-the-winner", [[5, 3, 0], [2, 3, 1]],
+                   "Runoff 1-1. Chocolate wins on total stars, 7 to 6."),
+    _ice_cream_tie("BV2387", "five-star ratings pick the winner",
+                   "Chocolate and Vanilla reach the runoff, one voter prefers each and both have 6 stars. Chocolate has a "
+                   "five-star rating and Vanilla has none, so Chocolate wins.",
+                   "five-star-ratings-pick-the-winner", [[5, 4, 0], [1, 2, 1]],
+                   "Runoff 1-1, stars 6-6. Chocolate wins on five-star ratings, 1 to 0."),
+    _ice_cream_tie("BV2388", "a draw picks the winner",
+                   "Chocolate and Vanilla tie at every step: one voter prefers each, both have 6 stars and both have one "
+                   "five-star rating. Only a draw can choose the winner.",
+                   "a-draw-picks-the-winner", [[5, 1, 0], [1, 5, 1]],
+                   "Runoff 1-1, stars 6-6, five-star ratings 1-1. The draw decides."),
+    _ice_cream_tie("BV2389", "four ballots, three winners",
+                   "All three flavors get 10 stars. The STAR Voting Library elects Vanilla, BetterVoting elects Mint and "
+                   "the original starvote program elects Chocolate. They compare three tied choices in different ways.",
+                   "four-ballots-three-winners", [[0, 1, 1], [0, 2, 1], [5, 4, 3], [5, 3, 5]],
+                   "BetterVoting: Mint. Library: Vanilla. Original starvote: Chocolate. No draw order changes any of them."),
+]
 ELECTIONS: list = []
 # Previously: [THREE_FRIENDS_CIRCLE_SPEC]   # BV2375 -> 2cyyxj (2026-12-23). Do not mint it again.
