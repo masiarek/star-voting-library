@@ -31,6 +31,8 @@ A deliberately-degenerate election isn't pedantry — it's the same move as a un
 
 Where a STAR result can land, from a clean win down to the lot. Each round has its own ladder; the lot is the floor of both.
 
+**This map shows the Library's rule.** BetterVoting's differs in one box: when three or more candidates tie for a finalist slot, it skips head-to-head and goes straight to five-star. That can [elect a different winner](../../../01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md#three-ballots-two-winners).
+
 ```mermaid
 flowchart TD
     A["Ballots (each candidate scored 0–5)"] --> B["Scoring Round: sum every candidate's scores"]
