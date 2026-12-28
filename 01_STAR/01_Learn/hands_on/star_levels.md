@@ -21,7 +21,7 @@
 | [5. Equal Support](#level-5-equal-support) | Six friends, four flavors | [Can I give two choices the same score?](https://youtu.be/1IhxOR76O8A) |
 | [6. Your turn](#level-6-your-turn) | Your own group | [How do I make a STAR poll?](https://youtu.be/vNV5sXfAf64) |
 | [7. A big crowd](#level-7-a-big-crowd) | A pet poll with hundreds of voters | [How do I read the results?](https://youtu.be/N2P2y3Dboo0) |
-| [8. Ties](#level-8-ties) | Gelato | [My favorite lost. Does my vote still count?](https://youtu.be/kHGFIOdkYy4?t=25) |
+| [8. Ties](#level-8-ties) | Runoff tie 1 | [My favorite lost. Does my vote still count?](https://youtu.be/kHGFIOdkYy4?t=25) |
 | [9. Other voting methods](#level-9-other-voting-methods) | Nine friends | [Why not just choose one?](https://youtu.be/CVU0t2y_YeM) |
 
 ## The levels or the Lab?
@@ -201,15 +201,15 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 ## Level 8: Ties
 
-[Open Gelato in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=gelato&report=steps) · [Watch a runoff tie](https://youtu.be/kHGFIOdkYy4?t=25) (from 0:25 to 0:41, with other ballots)
+[Open Runoff tie 1 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff1) · [Watch a runoff tie](https://youtu.be/kHGFIOdkYy4?t=25) (from 0:25 to 0:41, with other ballots)
 
 **What it teaches.** When the runoff ties, the finalist with more stars wins.
 
-**Why this example.** Coffee and Pistachio have two votes each. Coffee has 15 stars and Pistachio has 12, so Coffee wins. Breakfast in level 3 was a tie for a place in the runoff, and that kind starts with a different check.
+**Why this example.** Two friends disagree, so Chocolate and Vanilla have one vote each. Chocolate has 7 stars and Vanilla has 6, so Chocolate wins. Breakfast in level 3 was a tie for a place in the runoff, and that kind starts with a different check.
 
-**Ask a group.** "Two votes each. Now what?"
+**Ask a group.** "One vote each. Now what?"
 
-**On your own.** Add a ballot with 4 stars for Coffee and 5 for Pistachio. Pistachio wins 3–2, although Coffee has more stars, 19 to 17. The stars decide only when the votes are tied.
+**On your own.** Add a ballot with 1 star for Vanilla. Vanilla wins 2–1, although both have 7 stars. The stars decide only when the votes are tied. Then press the right arrow key for the next tie.
 
 **Read more.** [How ties are broken](../Tie_Breaking_STAR/tie_breaking.md)
 

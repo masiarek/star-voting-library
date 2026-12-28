@@ -22,7 +22,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 **Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. In Guess the winner, six friends vote one at a time and the winner changes every time. Then count Your turn alone.
 
-**Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Ice cream party splits the chocolate fans between four favorites. In Love or hate, STAR misses the majority's favorite. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. Fruit, Breakfast and Gelato move a tie from one step to another. The last three, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
+**Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Ice cream party splits the chocolate fans between four favorites. In Love or hate, STAR misses the majority's favorite. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. In Fruit, two tied leaders both advance. The eight ice cream ties that follow show one step of the tie rule each. The last five, Breakfast, Gelato, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
 
 **What breaks a tie?** The Lab follows the [Library’s tiebreaks](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). A tie for a finalist spot starts with head-to-head comparisons. A runoff tie starts with total stars. If a tie remains, count five-star ratings, then use the recorded draw if needed. The Lab keeps each example’s original draw order when you edit scores. BetterVoting has its own [tie rules](https://docs.bettervoting.com/help/ties.html).
 
@@ -366,6 +366,142 @@ Abby and Ben both give Chocolate 5 stars, Vanilla 3 and Mint 0. Chocolate leads 
 - **Why this example.** It's the easiest tie, because nothing has to be done about it.
 - **Ask.** "Who goes to the runoff?" Both. There are two places for the two leaders. Apple wins 2–1.
 - **Answer.** Both totals grow to 15. The new ballot shows Equal Support, so Apple still wins 2–1. More ballots like this one never change the winner.
+
+## Second place 1
+
+**Who joins the leader when two tie for second place?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2383_x23x27_ice_cream_one_on_one_second_place.md) · [Try Second place 1 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place1) · **[BetterVoting results ↗](https://bettervoting.com/x23x27/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** Chocolate leads with 9 stars. Vanilla and Mint have 6 each. Which of the two do more ballots prefer?
+- **Try it.** Add Dan, who gives Mint 1 star and nothing else. Who wins now?
+
+**For teachers**
+
+- **Why this example.** It's the first check for second place and nothing more. The flavor that gets the place also wins, so the tie matters.
+- **Ask.** "Who prefers Vanilla to Mint?" Ben and Cara do, and Abby prefers Mint. Vanilla is in and wins the runoff 2–1.
+- **Answer.** Mint has 7 stars and takes the place without a tiebreak. The runoff between Chocolate and Mint ties 1–1, and Chocolate has more stars. One star changed the winner from Vanilla to Chocolate.
+
+## Second place 2
+
+**What if one on one is a tie too?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2384_qbhqy4_ice_cream_five_star_second_place.md) · [Try Second place 2 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place2) · **[BetterVoting results ↗](https://bettervoting.com/qbhqy4/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** Vanilla and Mint have 5 stars each, and each is preferred on one ballot. What else can you count?
+- **Try it.** Add Cara, who gives Mint 1 star. Do the five-star ratings still matter?
+
+**For teachers**
+
+- **Why this example.** Two ballots are enough to need the second check. Vanilla has a five-star rating and Mint doesn't.
+- **Ask.** "Mint has a 4 and a 1. Vanilla has a 5 and a 0. Who should go on?" The rule says Vanilla, because it has more five-star ratings. Chocolate wins the runoff 1–0.
+- **Answer.** No. Mint has 6 stars to Vanilla's 5, so there is no tie to break. Chocolate wins 2–1.
+
+## Second place 3
+
+**What if nothing on the ballots can decide?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2385_tjdb3d_ice_cream_draw_second_place.md) · [Try Second place 3 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place3) · **[BetterVoting results ↗](https://bettervoting.com/tjdb3d/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** Vanilla and Mint tie on stars, one on one and on five-star ratings. What is left?
+- **Try it.** Add Cara, who gives Vanilla 1 star. Is there still a draw?
+
+**For teachers**
+
+- **Why this example.** The draw picks second place here, and it can't change the winner. Chocolate beats either flavor 2–0.
+- **Ask.** "Does it matter who wins this draw?" Not for the winner. BetterVoting drew Mint, and the Lab uses the same order.
+- **Answer.** No. Vanilla has 5 stars to Mint's 4 and takes the place. Chocolate wins 2–1.
+
+## Runoff tie 1
+
+**Who wins when the runoff is a tie?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2386_36k7rd_ice_cream_total_stars_winner.md) · [Try Runoff tie 1 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff1) · **[BetterVoting results ↗](https://bettervoting.com/36k7rd/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** Abby prefers Chocolate and Ben prefers Vanilla. What did we count before the runoff that could help now?
+- **Try it.** Add Cara, who gives Vanilla 1 star. Who wins, and do the stars matter?
+
+**For teachers**
+
+- **Why this example.** It's the first check for a tied runoff, with only two ballots. [Level 8](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=8) opens it too.
+- **Ask.** "One vote each. Now what?" Go back to the stars. Chocolate has 7 and Vanilla has 6, so Chocolate wins.
+- **Answer.** Vanilla wins 2–1. Both have 7 stars now, and that doesn't matter, because the votes aren't tied.
+
+## Runoff tie 2
+
+**What if the finalists have the same stars too?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2387_p679mw_ice_cream_five_star_winner.md) · [Try Runoff tie 2 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff2) · **[BetterVoting results ↗](https://bettervoting.com/p679mw/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** The runoff is 1–1, and both finalists have 6 stars. Which ratings would you count next?
+- **Try it.** Add Cara, who gives Chocolate and Vanilla 5 stars each. Does that settle anything?
+
+**For teachers**
+
+- **Why this example.** The second check decides the winner here. Chocolate has one five-star rating and Vanilla has none.
+- **Ask.** "Abby loves Chocolate. Ben only slightly prefers Vanilla. Does that count?" The rule says yes, but only after the votes and the stars have tied.
+- **Answer.** No. Cara's ballot shows Equal Support, and both totals grow to 11. Chocolate now has two five-star ratings to Vanilla's one and wins again.
+
+## Runoff tie 3
+
+**What if the finalists are even at every step?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md) · [Try Runoff tie 3 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=runoff3) · **[BetterVoting results ↗](https://bettervoting.com/32drvg/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** Compare the votes, the stars and the five-star ratings of Chocolate and Vanilla. Is there any difference?
+- **Try it.** Add Cara, who gives Chocolate 1 star. Who wins now?
+
+**For teachers**
+
+- **Why this example.** This is the only one of the eight where the draw picks the winner. BetterVoting drew Vanilla, and the Lab uses the same order.
+- **Ask.** "When should people learn the draw order?" Before voting starts, so nobody can say that it was picked to suit a winner.
+- **Answer.** Chocolate wins 2–1. One voter with one star replaces the draw.
+
+## Three-way tie 1
+
+**What if three tie for two places?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2382_xx2f34_three_way_tie_rules.md) · [Try Three-way tie 1 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=three1) · **[BetterVoting results ↗](https://bettervoting.com/xx2f34/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** All three flavors have 6 stars, and only two can go on. Compare them one on one. Who loses the most?
+- **Try it.** Add Dan, who gives Vanilla 1 star. Do the Library and BetterVoting still pick different winners?
+
+**For teachers**
+
+- **Why this example.** With three tied, the rules differ. The Library and the Lab drop Chocolate, which loses both matchups, and Vanilla wins. BetterVoting counts five-star ratings, so it drops Vanilla, and Mint wins.
+- **Ask.** "Vanilla is nobody's favorite and beats both others one on one. Should it go to the runoff?" Let both sides speak. [The full story](../../01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md) has a short video.
+- **Answer.** No. Vanilla leads alone with 7 stars, and only two are left to tie for the other place. The rules are the same for two. Vanilla beats Mint 3–1.
+
+## Three-way tie 2
+
+**Can three rules elect three winners?**
+
+[Full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2389_k47mvm_ice_cream_three_winners.md) · [Try Three-way tie 2 in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=three2) · **[BetterVoting results ↗](https://bettervoting.com/k47mvm/results)** · [All eight ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md)
+
+**For students**
+
+- **Look for.** All three flavors have 10 stars. The Lab elects Vanilla. Open the BetterVoting results. Who wins there?
+- **Try it.** Add Ella, who gives one flavor 1 star. Try all three flavors. Who wins each time?
+
+**For teachers**
+
+- **Why this example.** With three flavors tied on stars, four ballots are the fewest where three programs elect three winners. The Library elects Vanilla, BetterVoting elects Mint and Larry Hastings' starvote elects Chocolate. No draw is involved.
+- **Ask.** "Which winner is right?" Each one is right under its own rule. That's why an election should name its rule before voting starts.
+- **Answer.** Whichever flavor gets Ella's star wins. One star at the top turns the three-way tie into a tie for second place, where the rules agree.
 
 ## Breakfast
 
