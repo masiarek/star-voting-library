@@ -1,10 +1,11 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
 import {count} from './count.mjs?v=4';
 import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=12';
-import {reportLink} from './full-report.mjs?v=6';
+import {readReport, reportLink} from './full-report.mjs?v=6';
 import {bar, el, h, paper, plural, popup, textSwitch} from '../../../voting_lab/board.mjs?v=6';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=4';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=7';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=8';
+import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=1';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -33,6 +34,8 @@ function open(name, seats) {
   el('scenario').value = key;
   render();
 }
+// Somebody who opens a link hasn't changed anything yet.
+const shared = () => !!state.linked && !state.past.length;
 const saved = () => structuredClone({ballots:state.ballots,voters:state.voters,seats:state.seats});
 function commit(change, removed) {
   state.past.push(saved());
@@ -75,6 +78,12 @@ const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, onPick:row =
   // An open ballot follows the cursor from row to row.
   onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
 
+// The address has the scenario and the seats, and the ballots once somebody changes them.
+function address() {
+  const {at} = castBallots(state);
+  return '?scenario='+key+'&seats='+state.seats+ballotsHash(el('full').href,at.map(row => state.ballots[row]),at.map(nameAt),fresh());
+}
+const copyAddress = () => copyLink(address(),castBallots(state).at.map(nameAt),tell);
 function render() {
   const {at,ballots} = castBallots(state), {names} = item;
   report = count(item,ballots,state.seats);
@@ -103,9 +112,8 @@ function render() {
   el('bettervoting').hidden = !item.closed;
   if (item.closed) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
   if (item.source) el('hastings').href = '../'+item.source.replace('cases/','cases/cases_pages/')+'.html#what-the-engine-says';
-  const address = '?scenario='+key+'&seats='+state.seats;
-  if (location.search !== address) history.replaceState(null,'',address+location.hash);
-  el('earlier').href = 'play-classic.html'+address.replace('=blank&','=empty&');
+  showAddress(address());
+  el('earlier').href = 'play-classic.html?scenario='+(key === 'blank' ? 'empty' : key)+'&seats='+state.seats;
   const mine = picked === null ? -1 : at.indexOf(picked), row = mine < 0 ? null : ballots[mine];
   bars(ballots.length,row);
   const used = document.activeElement?.closest('#side') && document.activeElement.getAttribute('aria-label');
@@ -143,12 +151,12 @@ function bars(ballots, row) {
 // Every added ballot gets its own story. After other changes, compare the count with the one before them.
 function changed(ballots) {
   if (!ballots.length) return 'Type a score to start, or choose Reset to bring the example back.';
-  const before = headline(count(item,item.rows,item.seats)), now = headline(report);
-  return (before === now ? 'The result is the same with your changes. '+now+'.' : 'Before your changes, '+before.replace(/ win$/,' won')+'. Now '+now+'.')+' Reset brings the example back.';
+  return compared(headline(count(item,item.rows,item.seats)),headline(report),shared());
 }
 function lesson(ballots) {
   const {question,lesson:text,then = [],tried} = item, stories = [[question,text],...then,...tried ? [tried] : []];
-  const story = !item.rows.length ? stories[0] : storyOf(item,ballots,state.seats) ?? ['You changed the '+(JSON.stringify(ballots) === JSON.stringify(item.rows) ? 'number of winners' : 'ballots'),changed(ballots)];
+  const known = !item.rows.length ? shared() ? fromLink : stories[0] : storyOf(item,ballots,state.seats), own = ballots.length > 0 && (!known || !item.rows.length);
+  const story = known ?? [shared() ? fromLink[0] : 'You changed the '+(JSON.stringify(ballots) === JSON.stringify(item.rows) ? 'number of winners' : 'ballots'),changed(ballots)];
   // The box is as tall as its longest story, so the button stays in place.
   const stack = (part,make) => h('div',{class:'stack'},make({},story[part]),stories.map(other => make({class:'spare','aria-hidden':'true'},other[part])));
   const {add,more} = item, full = state.ballots.length >= maxBallots, target = state.seats === item.seats ? item.try : item.seats;
@@ -156,7 +164,7 @@ function lesson(ballots) {
   const action = add ? h('button',{id:'try',class:'adds',title:'Add this ballot (down arrow key)','aria-keyshortcuts':'ArrowDown',disabled:full,onclick:() => { commit(now => { now.voters.push(nextVoter(now.voters,item.names)); now.ballots.push([...add]); }); grid.end(); }},'＋ Add '+add.join(' · '))
     : item.try ? seats(target) : null;
   return h('div',{class:'lesson'},h('div',{class:'line'},stack(0,(props,text) => h('h3',props,text)),action),
-    stack(1,(props,text) => h('p',props,text,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
+    stack(1,(props,text) => h('p',props,text,' ',own && !props.class && linkButton(copyAddress),' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
 }
 
 const start = () => {
@@ -235,7 +243,7 @@ addEventListener('keydown',event => {
     if (!event.repeat) move(by);
   }
   // One-letter keys also work in the score boxes. A menu or a name being typed keeps its letters.
-  const press = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:hideText,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
+  const press = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:hideText,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
   if (press && (target.matches('.cell') || !target.closest('input,select'))) {
     event.preventDefault();
     if (!event.repeat) press();
@@ -250,11 +258,20 @@ addEventListener('paste',event => {
   grid.paste(event.clipboardData.getData('text/plain'));
 });
 
+// The ballots in the link, read before the address changes. Another link in the same tab starts again.
+const linked = lessons[params.get('scenario') ?? 'first'], sent = linkedBallots(location.hash,readReport,linked,maxBallots);
+addEventListener('hashchange',() => location.reload());
 // This screen is laid out for a computer, so a phone gets the earlier page.
 if (matchMedia('(max-width:700px)').matches) {
   if (params.get('scenario') === 'blank') params.set('scenario','empty');
-  location.replace('play-classic.html'+(params.size ? '?'+params : ''));
+  // It can't open ballots from a link, but the Full report can show them.
+  location.replace(sent?.cells ? reportLink({...sent,title:linked.title.split(' · ')[0]+' · Ballots from a link'}) : 'play-classic.html'+(params.size ? '?'+params : ''));
+} else {
+  open(params.get('scenario'),Number(params.get('seats')) || undefined);
+  if (sent?.cells) {
+    Object.assign(state,{ballots:sent.cells,voters:sent.voters,seats:sent.seats,linked:true});
+    render();
+  } else if (sent) tell(sent.error,true);
 }
-else open(params.get('scenario'),Number(params.get('seats')) || undefined);
 // Until here, an error makes the page get a new copy of itself. See voting_lab/fresh.js.
 window.started = true;

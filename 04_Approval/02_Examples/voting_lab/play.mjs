@@ -2,13 +2,14 @@ import {lessons, menu} from './lessons.mjs?v=3';
 import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=2';
 import {headline, reportText, story, words} from './report.mjs?v=2';
+import {fits} from './full-report.mjs?v=2';
 import {marks} from '../../../voting_lab/ballot-kinds.mjs?v=3';
-import {bar, h, plural, startLab} from '../../../voting_lab/one-screen.mjs?v=6';
+import {bar, h, plural, startLab} from '../../../voting_lab/one-screen.mjs?v=7';
 
 const boxes = marks();
 startLab({
   method:'approval', lessons, menu, old:{empty:'blank'}, earlier:Object.keys(earlier),
-  kind:() => boxes, count, headline, story, reportText, words,
+  kind:() => boxes, fits, count, headline, story, reportText, words,
   foot:{title:'Total',values:({totals}) => totals},
   start:'Check a box to start.',
   bars:({item:{names},report:{totals,ranked,winner},ballots,row,color}) => ({key:'check marks',totals:[h('h2',{},'Check marks'),

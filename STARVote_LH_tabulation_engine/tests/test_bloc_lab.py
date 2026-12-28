@@ -268,6 +268,7 @@ def test_full_report(lessons):
         import {readReport, reportLink, yamlReport} from './full-report.mjs';
         import {parts} from '../../../voting_lab/yaml.mjs';
         import {nextVoter} from '../../../voting_lab/ballots.mjs';
+        import {ballotsHash, linkedBallots} from '../../../voting_lab/lab-link.mjs';
         import {readFileSync} from 'node:fs';
         import assert from 'node:assert/strict';
         const texts = JSON.parse(readFileSync(0,'utf8')).map(item => {
@@ -276,6 +277,12 @@ def test_full_report(lessons):
           const link = reportLink({...item,voters}), given = readReport(link.slice(link.indexOf('#')));
           assert.deepEqual([given.names,given.lot ?? null,given.seats,given.cells,given.voters,given.bv],[item.names,item.lot ?? null,item.seats,item.cells,voters,item.bv ?? null]);
           assert.equal(link.includes('voter='),!!item.voters);
+          // Copy link brings the same ballots and seats back, and only into the scenario they came from.
+          const saved = ballotsHash(link,item.cells,voters,{ballots:[],voters:[]}), back = linkedBallots(saved,readReport,item,100);
+          assert.deepEqual([back.cells,back.voters,back.seats,back.error],[item.cells,voters,item.seats,undefined]);
+          assert.doesNotMatch(saved,/title=|bv=/);
+          assert.equal(ballotsHash(link,item.cells,voters,{ballots:item.cells,voters}),'');
+          for (const other of [undefined,{...item,names:[...item.names].reverse()},{...item,lot:[...item.lot ?? item.names].reverse()}]) assert.ok(linkedBallots(saved,readReport,other,100).error);
           const text = yamlReport(given);
           assert.equal(parts(text).map(([part]) => part).join(''),text);
           assert.doesNotMatch(text,/undefined|NaN|DIFFERENT|\\t| \\n/);

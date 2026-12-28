@@ -32,6 +32,8 @@ The Lab returns to the star totals. Chocolate still has 18, and Vanilla now has 
 
 Each lab opens with its own invented ballots. Changing methods can change what voters are asked to mark.
 
+In all six Labs, change the ballots and use **Copy link** to save your election or share it. The link opens the Lab with your ballots.
+
 - [Single-winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks) · Give stars to each snack. See how a one-star difference can decide a full runoff vote.
 - [Bloc STAR](https://masiarek.github.io/star-voting-library/02_STAR_Bloc/02_Examples/voting_lab/play.html) · Fill two seats. After the first winner leaves, see who reaches the next runoff.
 - [Approval Voting](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/voting_lab/play.html) · Check every choice you approve. Each check adds one vote.

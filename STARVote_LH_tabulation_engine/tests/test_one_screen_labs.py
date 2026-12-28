@@ -34,6 +34,7 @@ SCRIPT = """
     import {parts} from 'SHARED/yaml.mjs';
     import {nextVoter} from 'SHARED/ballots.mjs';
     import {stepOf, stories, tables} from 'SHARED/steps.mjs';
+    import {ballotsHash, linkedBallots} from 'SHARED/lab-link.mjs';
 
     function report(item, rows, given = null) {
       const voters = [];
@@ -42,6 +43,16 @@ SCRIPT = """
       const link = reportLink({...item,title:item.title,cells:rows,voters}), read = readReport(link.slice(link.indexOf('#')),fits);
       assert.deepEqual([read.names,read.lot ?? null,read.max ?? null,read.cells,read.voters],[item.names,item.lot ?? null,item.max ?? null,rows,voters]);
       assert.equal(link.includes('voter='),!!given);
+      // Copy link brings the same ballots back, and only into the scenario they came from.
+      const open = (hash,to = item,most = 100) => linkedBallots(hash,given => readReport(given,fits),to,most), none = {ballots:[],voters:[]};
+      const saved = ballotsHash(reportLink({...item,title:item.title,cells:rows,voters,bv:'abc123'}),rows,voters,none), back = open(saved);
+      assert.deepEqual([back.cells,back.voters,back.error],[rows,voters,undefined]);
+      assert.doesNotMatch(saved,/title=|bv=/);
+      assert.equal(ballotsHash(link,rows,voters,{ballots:rows,voters}),'');
+      assert.equal(ballotsHash(link,[],[],none),'');
+      for (const other of [null,{...item,names:[...item.names].reverse()},{...item,lot:[...item.lot ?? item.names].reverse()},{...item,max:item.max === 9 ? 8 : 9}]) assert.ok(open(saved,other).error);
+      assert.ok(open(saved,item,rows.length-1).error && open(saved.replace('rows=','rows=x')).error && open('#rows=').error);
+      assert.equal(open('#choice=Tea'),null);
       const text = reportText(view), written = yamlReport(read), said = [headline(result,item),...story(result,item),...rows.map(row => words(result,row,item))];
       assert.equal(parts(written).map(([part]) => part).join(''),written);
       assert.doesNotMatch([text,written,...said].join(' '),/undefined|NaN|Infinity|DIFFERENT|\\t|null| \\n/);
@@ -424,6 +435,17 @@ def test_plurality():
     race = export["Election"]["races"][friends["race"]-1]
     labels = {c["candidate_id"]: c["candidate_name"] for c in race["candidates"]}
     assert race["voting_method"] == "Plurality" and friends["lot"] == [labels[k] for k in export["Results"][friends["race"]-1]["perm"]]
+
+
+def test_shortcut_letters():
+    """The ballots pass on only the letters they know, so every key of the page has to be on their list."""
+    screen = (ROOT / "voting_lab/one-screen.mjs").read_text(encoding="utf8")
+    bloc = (ROOT / "02_STAR_Bloc/02_Examples/voting_lab/play.mjs").read_text(encoding="utf8")
+    grid = (ROOT / "voting_lab/score-grid.mjs").read_text(encoding="utf8")
+    for page, keys, listed in ((screen, r"const letters = \{(.*?)\n", r"letters:'([^']+)'"), (bloc, r"const press = \{(.*?)\}\[event", None)):
+        used = set(re.findall(r"(?:^|,)'?([a-z?])'?:", re.search(keys, page)[1]))
+        passed = re.search(listed, page)[1] if listed else re.search(r"letters = '([^']+)'", grid)[1]
+        assert {"l", "c", "?"} <= used and used == set(passed)
 
 
 def test_linked_pages_exist():

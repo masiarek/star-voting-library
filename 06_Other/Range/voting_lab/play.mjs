@@ -2,12 +2,13 @@ import {lessons, menu} from './lessons.mjs?v=1';
 import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=3';
 import {headline, points, reportText, story, words} from './report.mjs?v=2';
+import {fits} from './full-report.mjs?v=2';
 import {scores} from '../../../voting_lab/ballot-kinds.mjs?v=3';
-import {bar, h, startLab} from '../../../voting_lab/one-screen.mjs?v=6';
+import {bar, h, startLab} from '../../../voting_lab/one-screen.mjs?v=7';
 
 startLab({
   method:'range', lessons, menu, old:{empty:'blank'}, earlier:Object.keys(earlier),
-  kind:({max}) => scores(max,'point'), count, headline, story, reportText, words,
+  kind:({max}) => scores(max,'point'), fits, count, headline, story, reportText, words,
   foot:{title:'Total',values:({totals}) => totals},
   start:'Type a score to start.',
   // A full bar is the top score from everyone.

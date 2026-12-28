@@ -2,8 +2,9 @@ import {lessons, menu} from './lessons.mjs?v=2';
 import {lessons as earlier} from './scenarios.mjs?v=3';
 import {count, preference} from './count.mjs?v=3';
 import {duel, half, headline, reportText, story, words} from './report.mjs?v=1';
+import {fits} from './full-report.mjs?v=1';
 import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=3';
-import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=6';
+import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=7';
 
 // The ballots show one matchup at a time. A click on a matchup, or the V key (for versus), shows another.
 let shown = 0;
@@ -26,7 +27,7 @@ function matchup({item:{names},report,ballots,row,color}, i) {
 
 const lab = startLab({
   method:'robin', lessons, menu, old:{empty:'blank'}, earlier:Object.keys(earlier),
-  kind:({names}) => ranks(names.length), count, headline, story, reportText, words,
+  kind:({names}) => ranks(names.length), fits, count, headline, story, reportText, words,
   foot:{title:'Wins',values:({scores = []}) => scores.map(half)},
   start:'Type a rank to start. 1 is best.',
   opened:({pair = 0}) => { shown = pair; },

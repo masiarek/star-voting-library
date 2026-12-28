@@ -5,9 +5,10 @@
 import {bar, el, h, paper, plural, popup, textSwitch} from './board.mjs?v=6';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=4';
 import {clearBallot} from './ballot-kinds.mjs?v=3';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=7';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=8';
 import {added, stepOf, stories} from './steps.mjs?v=2';
-import {reportLink} from './report-link.mjs?v=2';
+import {readReport, reportLink} from './report-link.mjs?v=2';
+import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from './lab-link.mjs?v=1';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
 const methods = [
@@ -30,6 +31,7 @@ const together = {
   lessons, menu     the scenarios, and the groups of the menu with their keys. blank is the empty grid
   old               scenarios with another name now, such as {empty:'blank'}
   kind(item)        what a box can hold, from ballot-kinds.mjs
+  fits              whether a row is a real ballot, from the Lab's full-report.mjs
   count(item,rows)  the report. It has a list called tie, which is empty for a clear result
   headline, story, reportText, words   the report in words
   foot              {title, values(report)} for the bottom row of the ballots
@@ -71,6 +73,8 @@ export function startLab(lab) {
     lab.opened?.(item);
     render();
   }
+  // Somebody who opens a link hasn't changed anything yet.
+  const shared = () => !!state.linked && !state.past.length;
   const saved = () => structuredClone({ballots:state.ballots,voters:state.voters});
   function commit(change, removed) {
     state.past.push(saved());
@@ -109,12 +113,15 @@ export function startLab(lab) {
     el('note').classList.toggle('bad',!!message?.bad);
   }
 
-  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'ncdrfhm?'+Object.keys(keys).join(''),
+  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'ncdrfhlm?'+Object.keys(keys).join(''),
     onPick:row => { picked = picked === row ? null : row; render(); },
     // An open ballot follows the cursor from row to row.
     onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
   const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
 
+  // The address has the scenario, and the ballots once somebody changes them.
+  const address = () => '?scenario='+key+ballotsHash(el('full').href,view.at.map(row => state.ballots[row]),view.voters,fresh());
+  const copyAddress = () => copyLink(address(),view.voters,tell);
   function render() {
     const {at,ballots} = castBallots(state), {names} = item;
     report = lab.count(item,ballots);
@@ -140,9 +147,8 @@ export function startLab(lab) {
     el('bettervoting').hidden = !item.closed;
     if (item.closed) el('bettervoting').href = 'https://bettervoting.com/'+item.bv+'/results';
     if (item.page) { el('library').href = item.page; el('library').textContent = (item.star ? 'The same voters with STAR' : 'The Library’s own count')+' ↗'; }
-    const address = '?scenario='+key;
-    if (location.search !== address) history.replaceState(null,'',address+location.hash);
-    if (el('earlier')) el('earlier').href = 'play-classic.html'+address.replace('=blank','=empty');
+    showAddress(address());
+    if (el('earlier')) el('earlier').href = 'play-classic.html?scenario='+(key === 'blank' ? 'empty' : key);
     const mine = picked === null ? -1 : at.indexOf(picked), row = mine < 0 ? null : ballots[mine];
     bars(row);
     const used = document.activeElement?.closest('#side') && document.activeElement.getAttribute('aria-label');
@@ -163,12 +169,13 @@ export function startLab(lab) {
   // After other changes, compare the count with the one before them.
   function changed(ballots) {
     if (!ballots.length) return lab.start+' Reset brings the example back.';
-    const before = lab.headline(lab.count(item,item.rows),item), now = lab.headline(report,item);
-    return (before === now ? 'The result is the same with your changes. '+now+'.' : 'Before your changes, '+before.replace(/\bwins?\b/,'won')+'. Now '+now+'.')+' Reset brings the example back.';
+    return compared(lab.headline(lab.count(item,item.rows),item),lab.headline(report,item),shared());
   }
   // Every step has its own story. The box is as tall as its longest one, so the button stays in place.
   function lesson(ballots) {
-    const all = stories(item), n = item.rows.length ? stepOf(item,ballots) : 0, story = (all[n] ?? ['You changed the ballots',changed(ballots)]).map(whole);
+    const all = stories(item), n = item.rows.length ? stepOf(item,ballots) : 0, story = (shared() && !item.rows.length ? fromLink : all[n] ?? [shared() ? fromLink[0] : 'You changed the ballots',changed(ballots)]).map(whole);
+    // A step of the story needs no link. Your own ballots do.
+    const own = ballots.length > 0 && (n < 0 || !item.rows.length);
     const {steps = [],more} = item, now = steps[n];
     const stack = (part,make) => h('div',{class:'stack'},make({},story[part]),all.map(other => make({class:'spare','aria-hidden':'true'},other[part])));
     const newcomer = s => { const voters = [...fresh().voters]; for (const {add} of steps.slice(0,s)) for (const _ of added(add)) voters.push(nextVoter(voters,item.names)); return nextVoter(voters,item.names); };
@@ -187,7 +194,7 @@ export function startLab(lab) {
       : now ? h('button',{id:'try',class:'adds',title:'Take this step (down arrow key)','aria-label':text,'aria-keyshortcuts':'ArrowDown',disabled:state.ballots.length+added(now.add).length > maxBallots,onclick:take},inside)
       : h('button',{id:'try',title:'Next scenario (right arrow key)','aria-label':'Next scenario',onclick:() => move(1)},inside);
     return h('div',{class:'lesson'},h('div',{class:'line'},stack(0,(props,text) => h('h3',props,text)),button),
-      stack(1,(props,text) => h('p',props,text,' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
+      stack(1,(props,text) => h('p',props,text,' ',own && !props.class && linkButton(copyAddress),' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
   }
 
   const start = () => {
@@ -248,12 +255,12 @@ export function startLab(lab) {
   };
 
   // One-letter keys also work in the ballots.
-  const letters = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:textSwitch(),m:more,r:() => el('add-random').click(),c:() => el('copy').click(),f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
+  const letters = {n:() => grid.nextBlank(),d:() => grid.duplicate(),h:textSwitch(),m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
     ...Object.fromEntries(Object.entries(keys).map(([letter,{run}]) => [letter,run]))};
   const holds = lab.kind(lessons[first]);
   const line = ([name,text]) => h('tr',{},h('th',{},name),h('td',{},text)), part = text => h('tr',{},h('th',{colspan:2,class:'part'},text));
   el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
-    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['F','Open the Full report'],['H','Hide the text report to show only the ballots and the graph. H again brings it back'],['M','Open the More menu. M again closes it'],['?','Open this help. Esc closes it']].map(line),
+    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link to these ballots'],['F','Open the Full report'],['H','Hide the text report to show only the ballots and the graph. H again brings it back'],['M','Open the More menu. M again closes it'],['?','Open this help. Esc closes it']].map(line),
     part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],
     ['B, or a voter’s name','Show that voter’s ballot and mark it in the bars'],['Paste','Fill in rows copied from Google Sheets or Excel'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
   addEventListener('keydown',event => {
@@ -289,11 +296,21 @@ export function startLab(lab) {
   const wanted = params.get('scenario');
   // A few examples stayed on the earlier page, such as one with scores up to 10.
   const stayed = wanted && !lessons[old[wanted] ?? wanted] && lab.earlier.includes(wanted);
+  // The ballots in the link, read before the address changes. Another link in the same tab starts again.
+  const linked = lessons[old[wanted] ?? wanted ?? first], sent = linkedBallots(location.hash,hash => readReport(hash,lab.fits),linked,maxBallots);
+  addEventListener('hashchange',() => location.reload());
   if (stayed || matchMedia('(max-width:700px)').matches) {
     // The earlier page has only the scenarios from before.
     if (wanted && !lab.earlier.includes(wanted)) params.delete('scenario');
-    location.replace('play-classic.html'+(params.size ? '?'+params : ''));
-  } else open(wanted);
+    // It can't open ballots from a link, but the Full report can show them.
+    location.replace(sent?.cells ? reportLink({...sent,title:linked.title.split(' · ')[0]+' · Ballots from a link'}) : 'play-classic.html'+(params.size ? '?'+params : ''));
+  } else {
+    open(wanted);
+    if (sent?.cells) {
+      Object.assign(state,{ballots:cells(sent.cells),voters:sent.voters,linked:true});
+      render();
+    } else if (sent) tell(sent.error,true);
+  }
   // Until here, an error makes the page get a new copy of itself. See fresh.js.
   window.started = true;
   return {render,view:() => view};
