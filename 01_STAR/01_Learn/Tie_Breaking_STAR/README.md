@@ -55,6 +55,7 @@ The [STAR Voting Room](../../02_Examples/voting_lab/room.html) draws a random or
 - [Matchups won vs. preference votes](matchups_won_vs_preference_votes.md) — the same rung read two ways: why they agree at two tied candidates, diverge at three, and how the wrong reading advances a Condorcet loser.
 - [Tie-Breaking in BetterVoting JSON — Format & Mapping to YAML](tie_breaking_JSON.md) — where BV exports record tie information and how it maps onto this library's `lot_numbers`.
 - [Equal Vote's optional *Condorcet Tiebreaker*](condorcet_tiebreaker.md) — the **third** protocol (matches-won → total preference votes → win margin → random), an alternative to the 5-Star Tiebreaker for hand counts, worked on two examples; and why a Condorcet *tiebreaker* is **not** Condorcet *compliance*.
+- **[Eric Gorr's Voting Calculator](https://condorcet.ericgorr.net/)** — counts one set of ballots by many voting methods at once. For STAR it offers two tie rules, **STAR spec v1.3** and **BetterVoting five-star** ([what each one checks](https://condorcet.ericgorr.net/readme.html#star)). On the [three-flavor tie](three_way_tie_rules.md), the first elects Vanilla and the second elects Mint. Keep **Report ties (break none)** selected for that comparison. With a fixed order, its BetterVoting setting elected Vanilla, while BetterVoting itself elects Mint (checked 28 December 2026).
 
 ## External reference
 
