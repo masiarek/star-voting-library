@@ -33,29 +33,26 @@ Where a STAR result can land, from a clean win down to the lot. Each round has i
 
 **This map shows the Library's rule.** BetterVoting's differs in one box: when three or more candidates tie for a finalist slot, it skips head-to-head and goes straight to five-star. That can [elect a different winner](../../../01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md#three-ballots-two-winners).
 
+Read each column from the top. **Stop at the first step that separates the tied candidates.** Go down only while they are still tied.
+
 ```mermaid
-flowchart TD
-    A["Ballots (each candidate scored 0–5)"] --> B["Scoring Round: sum every candidate's scores"]
-    B --> C{"Clear top two?"}
-    C -->|yes| E["Two finalists advance"]
-    C -->|"tie for a finalist slot"| D1{"Head-to-head separates?<br/>(whoever lost the most is eliminated,<br/>repeat with the survivors)"}
-    D1 -->|yes| E
-    D1 -->|no| D2{"Five-star (most 5s) separates?"}
-    D2 -->|yes| E
-    D2 -->|"no — dead rung / tied"| D3["LOT decides the finalist"]
-    D3 --> E
-    E --> F["Automatic Runoff: which finalist do more voters prefer?"]
-    F --> G{"One finalist preferred?"}
-    G -->|yes| W(["Winner — decided by the ballots"])
-    G -->|"tie (equal preference)"| H1{"Higher total score separates?"}
-    H1 -->|yes| W
-    H1 -->|no| H2{"Five-star (most 5s) separates?"}
-    H2 -->|yes| W
-    H2 -->|"no — dead rung / tied"| H3["LOT decides the winner"]
-    H3 --> WL(["Winner — decided by lot (rare, audit-worthy)"])
+flowchart LR
+    subgraph S["SCORING ROUND: who are the two finalists?"]
+        direction TB
+        S0["Add up the stars.<br/>The top two advance."] -->|"tie for a finalist slot"| S1["1. Head-to-head<br/>Most losses is out. Repeat."]
+        S1 -->|"still tied"| S2["2. Five-star<br/>Most 5s advances."]
+        S2 -->|"still tied"| S3["3. Lot<br/>First drawn advances."]
+    end
+    subgraph R["AUTOMATIC RUNOFF: who wins?"]
+        direction TB
+        R0["Which one do more<br/>voters prefer? It wins."] -->|"equal preference"| R1["1. Total score<br/>More stars wins."]
+        R1 -->|"still tied"| R2["2. Five-star<br/>Most 5s wins."]
+        R2 -->|"still tied"| R3["3. Lot<br/>First drawn wins."]
+    end
+    S ==>|"two finalists"| R
 ```
 
-The left spine (all "yes") is the ordinary election: a clean top two and a decisive runoff, no tiebreak ever consulted. Every rightward branch is a tie rung — and each one has a probe.
+The top box of each column is the ordinary election: a clean top two and a decisive runoff, no tiebreak ever consulted. Every box below it is a tie rung, and each one has a probe. A win by lot is rare and worth an audit.
 
 ## Every branch has a test
 
