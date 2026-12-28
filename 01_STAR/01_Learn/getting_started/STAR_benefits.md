@@ -8,7 +8,7 @@
 
 <img src="../../../hub/ballot.svg" width="460" alt="Abby’s STAR ballot for ice cream: Chocolate 5 stars, Vanilla 2 and Mint 0.">
 
-*Rate each candidate 0–5 — equal scores allowed, blanks count as zero. That's the whole ballot. Everything below is what it gets you.*
+*Score each candidate 0–5 — equal scores allowed, blanks count as zero. That's the whole ballot. Everything below is what it gets you.*
 
 ---
 
@@ -18,7 +18,7 @@ Give the candidate you actually love a 5 **and** the front-runner you also like 
 
 ## No more spoilers
 
-Because you rate every candidate on their own, a newcomer entering the race can't bleed support away from someone you already like. Vote-splitting — the reason a third candidate gets blamed for "spoiling" an election — stops happening, so new voices can run on their merits. → [the spoiler effect](../../../07_Concepts/topics/spoiler_effect.md)
+Because you score every candidate on their own, a newcomer entering the race can't bleed support away from someone you already like. Vote-splitting — the reason a third candidate gets blamed for "spoiling" an election — stops happening, so new voices can run on their merits. → [the spoiler effect](../../../07_Concepts/topics/spoiler_effect.md)
 
 ## The winner really has majority support
 

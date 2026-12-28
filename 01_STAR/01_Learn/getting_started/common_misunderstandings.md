@@ -6,7 +6,7 @@
 
 ## About filling out the ballot
 
-**"Do I have to rate every candidate?"**
+**"Do I have to score every candidate?"**
 No. Score the ones you have an opinion about; leave the rest blank (a blank counts as **0**). Scoring only your favorite (a "bullet vote") is perfectly valid — you're just choosing not to weigh in on the others. → [ways to fill out the ballot](../voting_styles/README.md)
 
 **"Can I give two candidates the same score?"**
@@ -18,13 +18,13 @@ No. A 0 is a real, expressed score — "I do not support this candidate" — not
 ## About how it's counted
 
 **"Isn't STAR just averaging the scores?"**
-No — and this is the single most important thing to get. If STAR just added up (or averaged) scores, a bland candidate everyone rates a mild 3 could beat a candidate a *majority* rates 5. STAR adds the **automatic runoff**: after the scores pick the top two, it asks "**which of these two do more voters actually prefer?**" That majority check is exactly what an average can't do — it's why STAR elects the majority's choice, not the highest arithmetic mean. → [why two rounds](../the_count/STAR_Automatic_Runoff.md)
+No — and this is the single most important thing to get. If STAR just added up (or averaged) scores, a bland candidate everyone scores a mild 3 could beat a candidate a *majority* scores 5. STAR adds the **automatic runoff**: after the scores pick the top two, it asks "**which of these two do more voters actually prefer?**" That majority check is exactly what an average can't do — it's why STAR elects the majority's choice, not the highest arithmetic mean. → [why two rounds](../the_count/STAR_Automatic_Runoff.md)
 
 **"Is the runoff a second trip to the polls / a runoff election?"**
 No. The "runoff" is **automatic** — it's computed from the same ballots you already cast, in the same count, in seconds. You vote once. (That's the "**A**" in ST**A**R: *Automatic* Runoff.) → [the Automatic Runoff](../the_count/STAR_Automatic_Runoff.md)
 
-**"So a candidate everyone rates a middling 3 wins?"**
-Only if no one is genuinely preferred over them. If a majority rates candidate A a 5 and the "safe" candidate B a 3, A and B may both reach the runoff — and then A wins, because more voters prefer A head-to-head. The runoff is precisely what stops a forgettable compromise from beating a majority favorite. → [runoff reversal](../../02_Examples/runoff_overturns_leader/README.md)
+**"So a candidate everyone scores a middling 3 wins?"**
+Only if no one is genuinely preferred over them. If a majority scores candidate A a 5 and the "safe" candidate B a 3, A and B may both reach the runoff — and then A wins, because more voters prefer A head-to-head. The runoff is precisely what stops a forgettable compromise from beating a majority favorite. → [runoff reversal](../../02_Examples/runoff_overturns_leader/README.md)
 
 ## About strategy ("won't people game it?")
 
@@ -43,7 +43,7 @@ Almost never. In the runoff, your ballot backs whichever of the two finalists yo
 No. The method usually *called* "RCV" in the US — **[RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md)** (instant-runoff) — uses a **ranked** ballot (1st, 2nd, 3rd) counted by round-by-round elimination; STAR uses a **scored** ballot (0–5) with an automatic runoff. Different ballot, different count, different behavior — STAR isn't instant-runoff. → [scores vs. ranks](../../../07_Concepts/scores_and_ranks/scores_vs_ranks.md)
 
 **"Scoring is for restaurants and movies — is it serious enough for elections?"**
-Rating 0–5 is a *more* expressive, not less serious, way to say what you think — it captures both *who* you prefer and *how strongly*, which "pick one" throws away. It's the same intuition you already use everywhere; STAR just adds the runoff to make it a fair election method.
+Scoring 0–5 is a *more* expressive, not less serious, way to say what you think — it captures both *who* you prefer and *how strongly*, which "pick one" throws away. It's the same intuition you already use everywhere; STAR just adds the runoff to make it a fair election method.
 
 **"Is STAR actually used anywhere, or is it just a proposal?"**
 Both, honestly. It's **really used** — for the internal and primary elections of organizations and political parties (the Multnomah County Democrats since 2019, and several Oregon state parties). It has **not** been adopted for a *government* election yet — recent Oregon ballot measures (Eugene and Oakridge, 2024) fell short — so it's a newer reform still making its case, which is fair to say plainly. The current, authoritative list is kept by the campaign: **[starvoting.org/elections](https://www.starvoting.org/elections)**. And you can run a real STAR election yourself today at [bettervoting.com](https://bettervoting.com).

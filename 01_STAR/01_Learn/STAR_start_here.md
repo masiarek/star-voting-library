@@ -31,7 +31,7 @@ STAR asks for a little more, using two things you already know:
 
 That's the name: **S**core **T**hen **A**utomatic **R**unoff. One ballot; the "runoff" happens automatically in the count.
 
-**Two sound-alike words — keep them straight: here you *rate*, you don't *rank*.** Rating and **scoring** are the same thing (that's the "Score" in STAR's name — and it's the word this library uses): each option judged on its own, so two favorites can honestly both earn a 5. A ranking only lines options up, 1st-2nd-3rd, and says nothing about *how much* you like any of them. People swap the words all the time, but the ballots behave very differently → [Scores vs. ranks — don't confuse them](../../07_Concepts/scores_and_ranks/scores_vs_ranks.md).
+**Here you *score*, you don't *rank*.** Scoring is the "Score" in STAR's name: each option judged on its own, so two favorites can honestly both earn a 5. A ranking only lines options up, 1st-2nd-3rd, and says nothing about *how much* you like any of them. Some people say "rate" for "score". This library avoids that word, because it sounds so much like "rank" and the two ballots behave very differently → [Scores vs. ranks — don't confuse them](../../07_Concepts/scores_and_ranks/scores_vs_ranks.md).
 
 The official [Equal Vote Coalition](https://www.equal.vote/star) rules — the instructions printed on the ballot up top, in plain language:
 
