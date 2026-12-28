@@ -35,8 +35,8 @@ export function reportText({item,report,ballots}) {
     lot ? 'The draw order decides · '+lot.join(', ')+'.' : 'This example has no draw order, so the order of the columns decides · '+names.join(', ')+'.',names[winner]+' comes first.']);
   blocks.push(['[Result]','  '+names[winner]+'  —  '+points(totals[winner])]);
   const other = star(item,ballots);
-  if (other?.plain) blocks.push(['[STAR on the same ballots]','STAR adds a runoff between the two highest totals.','Each ballot votes for the one it scored higher.',
+  if (other?.plain && other.winner !== winner) blocks.push(['[STAR on the same ballots]','STAR adds a runoff between the two highest totals.','Each ballot votes for the one it scored higher.',
     ...lines([other.first,other.second].map(([i,votes]) => [names[i],plural(votes,'vote')])),...other.equal ? ['Equal Support  —  '+other.equal] : [],
-    names[other.winner]+' wins'+(other.winner === winner ? ' here too.' : '. That is a different winner.')]);
+    names[other.winner]+' wins. That is a different winner.']);
   return blocks.map(block => block.join('\n')).join('\n\n')+'\n';
 }

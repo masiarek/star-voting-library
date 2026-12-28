@@ -241,11 +241,16 @@ def check_robin(result, item):
         assert pair.get("winner") == (a if x > y else None) and [len(v) for v in pair["voters"].values()] == [x, y, equal]
     assert report["matchups"]["beats_every_other"] == (winner if record[winner][0] == n-1 else "nobody")
 
-    irv = report["other_methods"]["RCV-IRV"]
-    if (left := rcv_irv(names, rows)) is None:
-        assert irv["winner"] == "not counted"
-    else:
-        assert irv["winner"] == left
+    # Another method is there only when it elects somebody else.
+    others = report.get("other_methods", {"note": ""})
+    assert len(others) != 1 or "other_methods" not in report
+    left = rcv_irv(names, rows)
+    assert others.get("RCV-IRV", {}).get("winner") == (left if left not in (None, "not decided", winner) else None)
+    assert ("[RCV-IRV on the same ballots]" in result["text"]) == ("RCV-IRV" in others)
+    top = [min((r for r in row if r)) for row in rows]
+    firsts = {c: sum(row[i] == t and row.count(t) == 1 for row, t in zip(rows, top)) for i, c in enumerate(names)}
+    favorite = [c for c in names if firsts[c] == max(firsts.values()) > 0]
+    assert others.get("Plurality", {}).get("winner") == (favorite[0] if len(favorite) == 1 and favorite != [winner] else None)
     # Schulze's strongest paths, with the votes of a won matchup as its strength.
     path = {(a, b): matrix[a][b][0] if beats[a, b] > 0 else 0 for a, b in beats}
     for via in names:
@@ -253,9 +258,10 @@ def check_robin(result, item):
             if via not in (a, b):
                 path[a, b] = max(path[a, b], min(path[a, via], path[via, b]))
     best = [a for a in names if all(path[a, b] >= path[b, a] for b in names if b != a)]
-    schulze = report["other_methods"]["Schulze"]
-    assert schulze["tied" if len(best) > 1 else "winner"] == best
-    assert {(a, b): v for a, row in schulze["strongest_paths"].items() for b, v in row.items()} == path
+    assert ("Schulze" in others) == (winner not in best)
+    if schulze := others.get("Schulze"):
+        assert schulze["tied" if len(best) > 1 else "winner"] == best
+        assert {(a, b): v for a, row in schulze["strongest_paths"].items() for b, v in row.items()} == path
     return winner, {f"{a} {b}": f"{matrix[a][b][0]}–{matrix[b][a][0]}" for a, b in beats} | {a: v for a, v in score.items()}
 
 
@@ -313,9 +319,9 @@ def test_robin():
     margin = lambda key, step, name: yaml.safe_load(told[key]["steps"][step]["yaml"])["lab_report"]["standings"]["choices"][name]["margin"]
     assert [margin("chocolate", 1, "Vanilla"), margin("schulze", 0, "Adèle"), margin("cycle", 1, "Cleo"), margin("cycle", 1, "Beto")] == [2, 20, 2, -2]
     assert [margin("fruit", 1, "Orange"), margin("fruit", 1, "Banana")] == [3, 1]
-    other = lambda key, step, method: yaml.safe_load(told[key]["steps"][step]["yaml"])["lab_report"]["other_methods"][method]["winner"]
-    assert [other("nine", s, "RCV-IRV") for s in (0, 1)] == ["Beth", "Carl"] and [other("pets", s, "RCV-IRV") for s in (0, 1)] == ["Fish", "Dog"]
-    assert [other("schulze", s, "Schulze") for s in (0, 1)] == [["Camille"], ["Adèle"]]
+    other = lambda key, step, method: yaml.safe_load(told[key]["steps"][step]["yaml"])["lab_report"].get("other_methods", {}).get(method, {}).get("winner")
+    assert [other("nine", s, "RCV-IRV") for s in (0, 1)] == [None, "Carl"] and [other("pets", s, "RCV-IRV") for s in (0, 1)] == ["Fish", "Dog"]
+    assert [other("schulze", s, "Schulze") for s in (0, 1)] == [["Camille"], None]
     circle = yaml.safe_load(next((LABS["robin"].parent / "cases").glob("bv2375_2cyyxj_1_*.yaml")).read_text(encoding="utf8"))
     assert circle["lot_numbers"] == told["circle"]["item"]["lot"]
 
@@ -344,13 +350,14 @@ def check_range(result, item):
         assert [spread[v] for v in range(item["max"]+1)] == [sum(b[c] == v for b in ballots) for v in range(item["max"]+1)]
     check_pairs(report, ballots, names, lambda b, x, y: (b[x] > b[y])-(b[x] < b[y]))
 
-    star = report["other_methods"]["STAR"]
+    # STAR is there only when it elects somebody else, and never while a tie in it needs a draw order.
+    star, screen = report.get("other_methods", {}).get("STAR"), "[STAR on the same ballots]" in result["text"]
     if item["max"] != 5 or len(names) < 3:
-        assert star["winner"] == "not counted"
+        assert star is None and not screen
     else:
-        # Without a draw order, a STAR tie can stay open. A winner that is named is the same in any order.
         won = {star_winner(ballots, order) for order in ([item["lot"]] if item.get("lot") else map(list, itertools.permutations(names)))}
-        assert won == {star["winner"]} or star["winner"] == "not decided" and not item.get("lot")
+        assert star["winner"] != winner and won == {star["winner"]} if star else winner in won or len(won) > 1
+        assert star or not screen
     return winner, totals
 
 
@@ -382,7 +389,8 @@ def test_range():
         case = yaml.safe_load((cases / (stem+".yaml")).read_text(encoding="utf8"))
         header, *rows = [line.split("#")[0].strip() for line in case["ballots"].splitlines()]
         assert header.split(",") == told[key]["item"]["names"] and [list(map(int, r.split(","))) for r in rows] == told[key]["item"]["rows"]
-        assert case["expected_winners"] == [winner] and winner+" wins" in told[key]["steps"][0]["text"].partition("[STAR on the same ballots]")[2]
+        told_star = told[key]["steps"][0]["text"].partition("[STAR on the same ballots]")[2]
+        assert case["expected_winners"] == [winner] and (winner+" wins" in told_star if key != "dessert" else not told_star)
 
 
 def check_plurality(result, item):
@@ -407,6 +415,7 @@ def check_plurality(result, item):
     report = case["lab_report"]
     assert report["winner"] == winner and (report["decided_by"] == "votes") == (not tied) == ("tiebreak" not in report)
     assert {c: v["votes"] for c, v in report["count"]["votes"].items()} == totals == {c: len(v) for c, v in report["count"]["voters"].items()}
+    assert "other_methods" not in report
     assert report["majority"] == {"votes_needed": need, "reached_by": winner if most >= need else "nobody", "voted_for_someone_else": len(rows)-most}
     return winner, totals
 

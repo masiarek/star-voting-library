@@ -343,3 +343,15 @@ def test_full_report(lessons):
             (a, x), (b, y), (_, equal) = pair.items()
             assert (x, y, equal) == (sum(z[a] > z[b] for z in ballots), sum(z[b] > z[a] for z in ballots), sum(z[a] == z[b] for z in ballots))
         assert report["checks"] == {"stars": "same", "runoff_votes": "same"}
+        # Another method is there only when it clearly elects somebody else.
+        counts = {"Score Voting": totals} | {f"Approval Voting if {label} mean yes": {n: sum(b[n] >= least for b in ballots) for n in names}
+                                             for least, label in ((3, "3 or more stars"), (4, "4 or 5 stars"), (5, "5 stars"))}
+        elsewhere = {}
+        for method, votes in counts.items():
+            place = sorted(votes.values(), reverse=True)
+            top = [n for n in sorted(names, key=lambda n: -votes[n]) if votes[n] >= place[item["seats"]-1]]
+            if len(top) == item["seats"] and set(top) != set(winners):
+                elsewhere[method] = " and ".join(top) if len(top) == 2 else ", ".join(top[:-1])+", and "+top[-1]
+        others = report.get("other_methods", {})
+        assert {m: v["winners"] for m, v in others.items() if m != "note"} == elsewhere
+        assert ("other_methods" in report) == bool(elsewhere)

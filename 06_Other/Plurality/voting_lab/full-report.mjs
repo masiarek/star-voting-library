@@ -18,7 +18,6 @@ export function yamlReport({title,names,lot,cells,voters,bv}) {
     [say(1,'winner',winner),say(1,'decided_by',first.length > 1 ? lot ? 'lot' : 'column order, because there is no draw order' : 'votes')].join('\n'),
     ['  majority:   # more than half of the votes. Plurality doesn’t need one','    votes_needed: '+need,say(2,'reached_by',most >= need ? winner : 'nobody'),
       '    voted_for_someone_else: '+(marks-totals[names.indexOf(winner)])+'   # not for the winner'].join('\n'),
-    ['  other_methods:',say(2,'note','A choose-one ballot shows only the favorite, so no other method can be counted from these votes.')].join('\n'),
     ['  checks:   # this page counts again and compares','    votes: '+(totals.every((total,i) => total === who(i).length) && marks === rows.length ? 'same' : 'DIFFERENT')].join('\n')
   ].filter(Boolean).join('\n\n')+'\n';
 }

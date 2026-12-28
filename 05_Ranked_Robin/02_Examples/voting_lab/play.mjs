@@ -1,8 +1,8 @@
-import {lessons, menu} from './lessons.mjs?v=2';
+import {lessons, menu} from './lessons.mjs?v=3';
 import {lessons as earlier} from './scenarios.mjs?v=3';
 import {count, preference} from './count.mjs?v=3';
-import {duel, half, headline, reportText, story, words} from './report.mjs?v=1';
-import {fits} from './full-report.mjs?v=1';
+import {duel, half, headline, reportText, story, words} from './report.mjs?v=2';
+import {fits} from './full-report.mjs?v=2';
 import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=3';
 import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=8';
 

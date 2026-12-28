@@ -34,6 +34,8 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 [Try Start here in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&report=steps) · [Use it in a 10-minute talk](../../01_Learn/hands_on/star_training.md)
 
+<img src="img/start_here_abby_ballot.png" width="440" alt="Abby’s ballot. Chocolate 5, Vanilla 2, Mint 0. In the runoff, this ballot is one vote for Chocolate.">
+
 **For students**
 
 - **What you see.** Abby gives Chocolate 5 stars, Vanilla 2 and Mint 0. The stars go into each flavor's total. Then the ballot becomes one vote for the finalist with the higher score.
@@ -65,6 +67,8 @@ Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in 
 | Ella | 2 | 5 | 0 | Vanilla |
 | **Total stars** | **17** | **15** | **8** | **Chocolate 3, Vanilla 2** |
 
+<img src="img/five_friends_dan_ballot.png" width="440" alt="Dan’s ballot. Chocolate 4, Vanilla 1, Mint 5.">
+
 **For students**
 
 - **Look for.** Mint is Dan's favorite, and it misses the runoff. Click Dan's name. Did Dan's ballot count?
@@ -83,6 +87,8 @@ Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in 
 **Can one ballot help both finalists?**
 
 [Full count](cases/cases_pages/bv2299_77qq74_lab_ice_cream.md) · [Try Ice cream in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=surprise) · [Watch the video](https://youtu.be/WQz2uB_4zmo) · **[BetterVoting results ↗](https://bettervoting.com/77qq74/results)** · [Text report](cases/cases_tabulated/bv2299_77qq74_lab_ice_cream_tabulated.txt)
+
+<img src="img/ice_cream_ben_ballot.png" width="440" alt="Ben’s ballot. Vanilla 5, Chocolate 4, Mint 1. Cara’s ballot is the same.">
 
 **For students**
 
@@ -185,6 +191,8 @@ Chocolate has 22 stars, Strawberry 20, Mint 14 and Vanilla 9. Chocolate and Stra
 **Can everyone's second choice win?**
 
 [Full count](../../../method_comparisons/center_squeeze/cases/cases_pages/bv2337_7223mh_center_squeeze_ice_cream.md) · [Try Nine friends in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=second) · **[BetterVoting results ↗](https://bettervoting.com/7223mh/results)** · [Text report](../../../method_comparisons/center_squeeze/cases/cases_tabulated/bv2337_7223mh_center_squeeze_ice_cream_tabulated.txt)
+
+<img src="img/nine_friends_ella_ballot.png" width="440" alt="Ella’s ballot. Chocolate 0, Vanilla 3, Mint 5. Finn’s and Gwen’s ballots are the same.">
 
 **For students**
 
@@ -301,6 +309,9 @@ Nine friends share one tub of ice cream. Five love Chocolate and four can't stan
 
 [Full count](cases/cases_pages/bv2300_qdpg77_lab_lunch.md) · [Try Lunch in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=lunch) · **[BetterVoting results ↗](https://bettervoting.com/qdpg77/results)** · [Text report](cases/cases_tabulated/bv2300_qdpg77_lab_lunch_tabulated.txt)
 
+<img src="img/lunch_abby_ballot.png" width="335" alt="Abby’s ballot. Pizza 5, Tacos 4, Soup 0. Ben’s ballot is the same.">
+<img src="img/lunch_cara_ballot.png" width="335" alt="Cara’s ballot. Pizza 0, Tacos 3, Soup 0.">
+
 **For students**
 
 - **Look for.** Add each column. Pizza gets 10 stars, Tacos 11 and Soup 0. Then open Dessert, which has the same three totals. Which scores changed?
@@ -317,6 +328,9 @@ Nine friends share one tub of ice cream. Five love Chocolate and four can't stan
 **Can the same star totals produce a different winner?**
 
 [Full count](cases/cases_pages/bv2301_w4jf67_lab_dessert.md) · [Try Dessert in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=dessert) · **[BetterVoting results ↗](https://bettervoting.com/w4jf67/results)** · [Text report](cases/cases_tabulated/bv2301_w4jf67_lab_dessert_tabulated.txt)
+
+<img src="img/dessert_abby_ballot.png" width="335" alt="Abby’s ballot. Cake 5, Pie 5, Flan 0. Ben’s ballot is the same.">
+<img src="img/dessert_cara_ballot.png" width="335" alt="Cara’s ballot. Cake 0, Pie 1, Flan 0.">
 
 **For students**
 
@@ -559,6 +573,9 @@ Abby and Ben both give Chocolate 5 stars, Vanilla 3 and Mint 0. Chocolate leads 
 **Do different scores always mean disagreement?**
 
 [Full count](cases/cases_pages/bv2298_xwr4m3_lab_snacks.md) · [Try Snacks in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=snacks) · **[BetterVoting results ↗](https://bettervoting.com/xwr4m3/results)** · [Text report](cases/cases_tabulated/bv2298_xwr4m3_lab_snacks_tabulated.txt)
+
+<img src="img/snacks_abby_ballot.png" width="335" alt="Abby’s ballot. Popcorn 5, Pretzels 4, Chips 1.">
+<img src="img/snacks_dan_ballot.png" width="335" alt="Dan’s ballot. Popcorn 2, Pretzels 1, Chips 0.">
 
 **For students**
 

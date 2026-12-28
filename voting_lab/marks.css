@@ -20,10 +20,10 @@
 .voter small{display:inline-block;min-width:1.4em;color:#667882;font-weight:500}
 #practice #headings th:first-child{text-align:left}
 .flavor-chocolate{color:#5c2f17}
-.flavor-vanilla{color:#8c6400;--fill:#e0a92a;--ink:#132f39}
-.flavor-mint{color:#0b7a57}
+.flavor-vanilla{color:#b3205a}
+.flavor-mint{color:#0b7a57;--fill:#2fae84;--ink:#132f39}
 .flavor-milk{color:#a4511f}
-.flavor-strawberry{color:#b3205a}
+.flavor-strawberry{color:#1f66cc}
 .flavor-dark{color:#432719}
 @media(prefers-reduced-motion:reduce){.stack *{transition:none!important}}
 @media(max-width:1180px){

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" width="760" height="318" role="img" aria-labelledby="t" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<title id="t">Ben’s ballot. Vanilla 5, Chocolate 4, Mint 1. Cara’s ballot is the same.</title>
+<rect x="2" y="2" width="756" height="314" rx="18" fill="#fff" stroke="#dc8615" stroke-width="3"/>
+<text x="26" y="44" font-size="25" font-weight="700" fill="#132f39">Ben’s ballot</text>
+<g font-weight="700" text-anchor="middle">
+<g font-size="18" fill="#3d4f59"><text x="255" y="76">Worst</text><text x="695" y="76">Best</text></g>
+<polygon points="343.0,90.0 348.3,102.7 362.0,103.8 351.6,112.8 354.8,126.2 343.0,119.0 331.2,126.2 334.4,112.8 324.0,103.8 337.7,102.7" fill="#ffca47" stroke="#103c3c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="431.0,90.0 436.3,102.7 450.0,103.8 439.6,112.8 442.8,126.2 431.0,119.0 419.2,126.2 422.4,112.8 412.0,103.8 425.7,102.7" fill="#ffca47" stroke="#103c3c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="519.0,90.0 524.3,102.7 538.0,103.8 527.6,112.8 530.8,126.2 519.0,119.0 507.2,126.2 510.4,112.8 500.0,103.8 513.7,102.7" fill="#ffca47" stroke="#103c3c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="607.0,90.0 612.3,102.7 626.0,103.8 615.6,112.8 618.8,126.2 607.0,119.0 595.2,126.2 598.4,112.8 588.0,103.8 601.7,102.7" fill="#ffca47" stroke="#103c3c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="695.0,90.0 700.3,102.7 714.0,103.8 703.6,112.8 706.8,126.2 695.0,119.0 683.2,126.2 686.4,112.8 676.0,103.8 689.7,102.7" fill="#ffca47" stroke="#103c3c" stroke-width="2" stroke-linejoin="round"/>
+<g font-size="18" fill="#132f39"><text x="255" y="116.5">0</text><text x="343" y="116.5">1</text><text x="431" y="116.5">2</text><text x="519" y="116.5">3</text><text x="607" y="116.5">4</text><text x="695" y="116.5">5</text></g>
+<rect x="26" y="138" width="708" height="44" fill="#e0eef1"/>
+<text x="38" y="168" font-size="24" text-anchor="start" fill="#b3205a">Vanilla</text>
+<ellipse cx="255" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="255" y="167.5" font-size="21" fill="#132f39">0</text>
+<ellipse cx="343" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="343" y="167.5" font-size="21" fill="#132f39">1</text>
+<ellipse cx="431" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="431" y="167.5" font-size="21" fill="#132f39">2</text>
+<ellipse cx="519" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="519" y="167.5" font-size="21" fill="#132f39">3</text>
+<ellipse cx="607" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="607" y="167.5" font-size="21" fill="#132f39">4</text>
+<ellipse cx="695" cy="160" rx="33" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="695" y="167.5" font-size="21" fill="#fff">5</text>
+<text x="38" y="212" font-size="24" text-anchor="start" fill="#5c2f17">Chocolate</text>
+<ellipse cx="255" cy="204" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="255" y="211.5" font-size="21" fill="#132f39">0</text>
+<ellipse cx="343" cy="204" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="343" y="211.5" font-size="21" fill="#132f39">1</text>
+<ellipse cx="431" cy="204" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="431" y="211.5" font-size="21" fill="#132f39">2</text>
+<ellipse cx="519" cy="204" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="519" y="211.5" font-size="21" fill="#132f39">3</text>
+<ellipse cx="607" cy="204" rx="33" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="607" y="211.5" font-size="21" fill="#fff">4</text>
+<ellipse cx="695" cy="204" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="695" y="211.5" font-size="21" fill="#132f39">5</text>
+<rect x="26" y="226" width="708" height="44" fill="#e0eef1"/>
+<text x="38" y="256" font-size="24" text-anchor="start" fill="#0b7a57">Mint</text>
+<ellipse cx="255" cy="248" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="255" y="255.5" font-size="21" fill="#132f39">0</text>
+<ellipse cx="343" cy="248" rx="33" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="343" y="255.5" font-size="21" fill="#fff">1</text>
+<ellipse cx="431" cy="248" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="431" y="255.5" font-size="21" fill="#132f39">2</text>
+<ellipse cx="519" cy="248" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="519" y="255.5" font-size="21" fill="#132f39">3</text>
+<ellipse cx="607" cy="248" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="607" y="255.5" font-size="21" fill="#132f39">4</text>
+<ellipse cx="695" cy="248" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="695" y="255.5" font-size="21" fill="#132f39">5</text>
+</g>
+<text x="26" y="297" font-size="19" fill="#50616b">Cara’s ballot is the same.</text>
+</svg>

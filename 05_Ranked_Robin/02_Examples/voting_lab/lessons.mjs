@@ -45,7 +45,7 @@ export const lessons = {
     title:'Council · Two more ballots', pair:2,
     shows:'See two extra ballots change the RCV-IRV winner but not the Ranked Robin winner.',
     question:'Can two more ballots change the winner?',
-    lesson:'Beth beats Andy 6–3 and Carl 5–4. RCV-IRV elects Beth too, as the text report shows below the result. Now add two voters who rank Andy first, Beth second and Carl last.',
+    lesson:'Beth beats Andy 6–3 and Carl 5–4. RCV-IRV elects Beth too. Now add two voters who rank Andy first, Beth second and Carl last.',
     steps:[{label:'Add two Andy fans',add:[[1,2,3],[1,2,3]],title:'Only in RCV-IRV',
       text:'Beth still beats Andy 6–5 and Carl 7–4. In RCV-IRV, Beth now has the fewest first choices, drops out, and Carl wins 7–4. The two new voters ranked Carl last.'}],
     more:council

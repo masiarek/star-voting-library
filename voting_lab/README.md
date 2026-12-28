@@ -9,8 +9,10 @@ Edit fictional ballots in your browser and see how the count changes. You can st
 In [STAR Voting](../01_STAR/01_Learn/STAR_start_here.md), you give each choice 0 to 5 stars. STAR stands for **Score Then Automatic Runoff**. The two choices with the most stars become finalists. Each ballot then gives one vote to the finalist it scored higher. Matching scores show equal support in the runoff. Both scores count toward the star totals.
 
 1. Add the stars for each flavor. Which two reach the runoff?
-2. On ballots 2 and 3, compare just those two flavors. Which one gets each vote?
+2. On ballots 2 and 3, Ben’s and Cara’s, compare just those two flavors. Which one gets each vote?
 3. Predict the winner before you check the result.
+
+<img src="../01_STAR/02_Examples/voting_lab/img/ice_cream_ben_ballot.png" width="440" alt="Ben’s ballot. Vanilla 5, Chocolate 4, Mint 1. Cara’s ballot is the same.">
 
 <details markdown="1">
 <summary>Check your count</summary>

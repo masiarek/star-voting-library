@@ -47,7 +47,12 @@ export function yamlReport({title,names,lot,seats,cells,voters,bv}) {
       ...scoring.length ? [steps(3,'tiebreak',scoring)] : [],
       runoff(2,{pair:finalists,votes,equal,winner:names[winner],decidedBy:by[tiebreak.length],tiebreak},rows,names,voters)].join('\n');
   };
-  const top = values => most(names,values,seats);
+  // Only the methods that clearly elect somebody else. The same winners again would only be clutter.
+  const others = [['Score Voting','stars',report.scores],...[[3,'3 or more stars'],[4,'4 or 5 stars'],[5,'5 stars']].map(([least,label]) =>
+    ['Approval Voting if '+label+' mean yes','approvals',names.map((_,i) => rows.filter(row => row[i] >= least).length)])].filter(([,,values]) => {
+    const place = [...values].sort((a,b) => b-a), last = place[seats-1];
+    return last > place[seats] && names.some((name,i) => values[i] >= last && !winners.includes(name));
+  });
   return [
     election({title,method:'Bloc STAR',seats,names,lotOrder:lot,cells,voters,winners,id:bv},'Bloc STAR Lab'),
     ['lab_report:',say(1,'result',headline(report)),steps(1,'why',story(report)),
@@ -56,12 +61,8 @@ export function yamlReport({title,names,lot,seats,cells,voters,bv}) {
     scores(1,names,cells),
     sameBallots(1,cells),
     headToHead(1,names,rows),
-    ['  other_methods:','    note: Estimates from the same scores. People might vote differently on another ballot.','    Score Voting:',
-      say(3,'winners',top(report.scores)),numbers(3,'stars',names.map((name,i) => [name,report.scores[i]])),
-      ...[[3,'3 or more stars'],[4,'4 or 5 stars'],[5,'5 stars']].flatMap(([least,label]) => {
-        const votes = names.map((_,i) => rows.filter(row => row[i] >= least).length);
-        return ['    Approval Voting if '+label+' mean yes:',say(3,'winners',top(votes)),numbers(3,'approvals',names.map((name,i) => [name,votes[i]]))];
-      })].join('\n'),
+    others.length > 0 && ['  other_methods:   # only those with different winners','    note: Estimates from the same scores. People might vote differently on another ballot.',
+      ...others.flatMap(([method,what,values]) => ['    '+method+':',say(3,'winners',most(names,values,seats)),numbers(3,what,names.map((name,i) => [name,values[i]]))])].join('\n'),
     ['  checks:   # this page counts again and compares',
       '    stars: '+again(report.scores.every((n,i) => n === rows.reduce((sum,row) => sum+row[i],0))),
       '    runoff_votes: '+again(rounds.every(({pair:[a,b],votes:[x,y]}) => x === rows.filter(row => row[a] > row[b]).length && y === rows.filter(row => row[b] > row[a]).length))].join('\n')

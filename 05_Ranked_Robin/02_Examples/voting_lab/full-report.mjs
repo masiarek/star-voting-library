@@ -1,6 +1,6 @@
 // The Full report. One Ranked Robin count as a YAML file, with every number the Lab has.
 import {count, preference} from './count.mjs?v=3';
-import {duel, headline, half, rcv, signed, story} from './report.mjs?v=1';
+import {duel, headline, half, rcv, signed, story} from './report.mjs?v=2';
 import {election, most, names as list, numbers, percent, sameBallots, say, steps, table, word} from '../../../voting_lab/yaml.mjs?v=3';
 
 export const fits = (cells, names) => cells.some(Boolean) && cells.every(value => value === null || Number.isInteger(value) && value >= 0 && value <= names.length);
@@ -13,6 +13,14 @@ export function yamlReport({title,names,lot,cells,voters,bv}) {
   const other = rcv(names,rows), firsts = names.map((_,i) => rows.filter(row => { const top = Math.min(...row.filter(Boolean)); return row[i] === top && row.filter(rank => rank === top).length === 1; }).length);
   const by = leaders.length === 1 ? 'wins' : order ? lot ? 'lot' : 'column order, because there is no draw order' : leaders.filter(i => among[i] === best).length === 1 ? 'margins against the tied choices' : 'margins against every choice';
   const same = pairs.every(({a,b,left,right,equal}) => { const votes = rows.map(row => preference(row,a,b)); return left === votes.filter(v => v === a).length && right === votes.filter(v => v === b).length && equal === votes.filter(v => v === null).length; });
+  // Only the methods that elect somebody else. The same winner again would only be clutter.
+  const plurality = most(names,firsts), others = [
+    ...other && !other.stopped && other.winner !== report.winner ? ['    RCV-IRV:',say(3,'winner',names[other.winner]),'      rounds:',
+      ...other.rounds.map(({active,votes,out,exhausted}) => numbers(3,'- votes',active.map(i => [names[i],votes[i]]))+(exhausted ? '\n        no_choice_left: '+exhausted : '')+(out !== undefined ? '\n        out: '+word(names[out]) : ''))] : [],
+    ...schulze.different ? ['    Schulze:',list(3,schulze.winners.length > 1 ? 'tied' : 'winner',schulze.winners.map(i => names[i])),
+      '      strongest_paths:',...names.map((name,i) => numbers(4,JSON.stringify(name),names.map((to,j) => [to,schulze.paths[i][j]]).filter((_,j) => j !== i)))] : [],
+    ...names.includes(plurality) && plurality !== winner ? ['    Plurality:',say(3,'winner',plurality),numbers(3,'first_choices',names.map((name,i) => [name,firsts[i]]))] : []
+  ];
   return [
     election({title,method:'RankedRobin',names,lotOrder:lot,cells:rows,voters,winners:[winner],id:bv,grid:{note:'best first. A choice that is missing was left blank and ranks last',row:written}},'Ranked Robin Lab'),
     ['lab_report:',say(1,'result',headline(report,item)),steps(1,'why',story(report,item)),
@@ -33,13 +41,7 @@ export function yamlReport({title,names,lot,cells,voters,bv}) {
     [say(1,'winner',winner),say(1,'decided_by',by)].join('\n'),
     table(1,'ranks',names.map((name,c) => [name,[...names.map((_,i) => [i+1,rows.filter(row => row[c] === i+1).length]),['blank',rows.filter(row => !row[c]).length]]]),'how many ballots gave each rank'),
     sameBallots(1,cells,'ranks'),
-    ['  other_methods:','    note: The same rankings, counted another way. People might vote differently with another method.',
-      '    RCV-IRV:',...!other ? ['      winner: not counted','      note: RCV-IRV needs a different rank for each choice, and some ballots here have equal ranks.']
-        : [say(3,'winner',other.stopped ? 'not decided' : names[other.winner]),'      rounds:',...other.rounds.map(({active,votes,out,exhausted}) => numbers(3,'- votes',active.map(i => [names[i],votes[i]]))+(exhausted ? '\n        no_choice_left: '+exhausted : '')+(out !== undefined ? '\n        out: '+word(names[out]) : '')),
-          ...other.stopped ? [say(3,'note',other.stopped)] : []],
-      '    Schulze:',list(3,schulze.winners.length > 1 ? 'tied' : 'winner',schulze.winners.map(i => names[i])),
-      '      strongest_paths:',...names.map((name,i) => numbers(4,JSON.stringify(name),names.map((to,j) => [to,schulze.paths[i][j]]).filter((_,j) => j !== i))),
-      '    Plurality:',say(3,'winner',most(names,firsts)),numbers(3,'first_choices',names.map((name,i) => [name,firsts[i]]))].join('\n'),
+    others.length > 0 && ['  other_methods:   # only those with a different winner','    note: The same rankings, counted another way. People might vote differently with another method.',...others].join('\n'),
     ['  checks:   # this page counts again and compares','    matchups: '+(same ? 'same' : 'DIFFERENT')].join('\n')
   ].filter(Boolean).join('\n\n')+'\n';
 }

@@ -58,14 +58,14 @@ export function reportText({item:{names,lot},report,ballots}) {
       names[winner]+(order ? ' comes first.' : ' has the best margin.')]);
   }
   blocks.push(['[Result]','  '+names[winner]+'  —  '+half(scores[winner])+' of '+plural(names.length-1,'matchup')]);
-  // The other two counts show up only when they have something to say. The Full report always has both.
+  // The other two counts show up only when their winner is different.
   const other = rcv(names,ballots);
-  if (other && !other.stopped) {
+  if (other && !other.stopped && other.winner !== winner) {
     const {rounds,winner:w} = other;
     blocks.push(['[RCV-IRV on the same ballots]','Each ballot counts for its highest choice left. The last one drops out.',
       ...rounds.map(({active,votes,out,exhausted},i) => 'Round '+(i+1)+' · '+active.map(j => names[j]+' '+votes[j]).join(', ')+(exhausted ? ', no choice left '+exhausted : '')+'.'+(out !== undefined ? ' '+names[out]+' drops out.' : '')),
-      names[w]+' wins'+(w === winner ? ' here too.' : '. That is a different winner.'),
-      ...(w !== winner && matrix[winner][w] > matrix[w][winner] ? ['In their matchup, '+names[winner]+' beats '+names[w]+' '+matrix[winner][w]+'–'+matrix[w][winner]+'.'] : [])]);
+      names[w]+' wins. That is a different winner.',
+      ...(matrix[winner][w] > matrix[w][winner] ? ['In their matchup, '+names[winner]+' beats '+names[w]+' '+matrix[winner][w]+'–'+matrix[w][winner]+'.'] : [])]);
   }
   if (schulze.different) blocks.push(['[Schulze on the same ballots]','Schulze is another way to count matchups.',
     schulze.winners.length > 1 ? 'It leaves a tie between '+list(schulze.winners.map(i => names[i]))+'.' : 'It picks '+names[schulze.winners[0]]+'. That is a different winner.']);
