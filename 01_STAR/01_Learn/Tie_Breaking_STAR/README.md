@@ -5,15 +5,27 @@ description: "See when tied candidates both advance, how a tied runoff is decide
 
 # Tie-Breaking in STAR
 
-**Voting?** Give each choice 0 to 5 stars. You may give two choices the same score. You never need to cast a second ballot.
+What happens when a STAR election ties? The ballots already cast usually settle it, and nobody votes again. A random draw decides only when every other step comes out even.
 
-**Running an election?** Publish the tie rule before voting. [See why three flavors can lead to two different winners](three_way_tie_rules.md), or [watch the two-minute video](https://youtu.be/kToWqOlHixs).
+STAR stands for **Score Then Automatic Runoff**. First add the stars to find two finalists. Then count how many ballots prefer each finalist. A tie needs attention only if it keeps you from choosing the two finalists or the winner.
+
+Take the steps in order and stop as soon as one settles the tie.
+
+| Step | Tie for a place in the runoff | Tie in the runoff |
+|---|---|---|
+| 1 | Compare the tied choices one on one. The choice that loses the most matchups is out. Repeat if needed. | The finalist with more total stars wins. |
+| 2 | The choice with more five-star ratings advances. | The finalist with more five-star ratings wins. |
+| 3 | The random draw decides. | The random draw decides. |
+
+These are the steps this Library uses. Some programs change the order when three or more choices tie, and that can change the winner. [See how three flavors get two different winners](three_way_tie_rules.md), or [watch the two-minute video](https://youtu.be/kToWqOlHixs).
+
+**Running an election?** Publish your tie rule before voting starts.
 
 **Checking software?** [Try seven sets of ballots](tie_cases.html) or [compare the four programs and all test cases](tie_comparison_study.md).
 
 ## Which round tied?
 
-STAR stands for **Score Then Automatic Runoff**. First add the stars to find two finalists. Then count how many ballots prefer each finalist. A tie needs attention only if it keeps you from choosing the two finalists or the winner.
+Three small elections show what can happen.
 
 ### Two leaders, two places
 
