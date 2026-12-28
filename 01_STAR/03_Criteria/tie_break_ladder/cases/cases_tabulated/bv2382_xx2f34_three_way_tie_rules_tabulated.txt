@@ -1,0 +1,118 @@
+======================================================================
+SOURCE FILE:     bv2382_xx2f34_three_way_tie_rules.yaml
+TABULATED FILE:  bv2382_xx2f34_three_way_tie_rules_tabulated.txt
+======================================================================
+
+bv_test_id: BV2382
+bv_election_id: xx2f34
+bv_results_url: https://bettervoting.com/xx2f34/results
+
+election:
+  election_title: Three flavors tie — which tie rule decides? (BV2382, xx2f34)
+  election_description: |-
+    Three voters, three flavors, and all three get 6 stars. Vanilla beats each rival
+    2-1 head to head but has no five-star rating.
+    Equal Vote's published rule compares the tied flavors head to head. Chocolate
+    lost both matchups, so Vanilla and Mint reach the runoff and Vanilla wins 2-1.
+    BetterVoting skips that comparison when more than two are tied and counts
+    five-star ratings. Chocolate and Mint have one each, so they reach the runoff
+    and Mint wins 2-1.
+    BetterVoting's file says tieBreakType random, but that draw only ordered Chocolate and
+    Mint, who both advance. It cannot change the winner. The winner below is the
+    published rule's.
+    Live results: https://bettervoting.com/xx2f34/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/xx2f34/results"
+    num_winners: 1
+    voting_method: STAR
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      0, 2, 1   # Abby
+      1, 2, 5   # Ben
+      5, 2, 0   # Cara
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2382_xx2f34_three_way_tie_rules.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Three flavors tie — which tie rule decides? (BV2382, xx2f34) ===
+  https://bettervoting.com/xx2f34/results
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+        Note: Chocolate, Mint and Vanilla tied at 6 in the Scoring Round, and
+              the head-to-head rung advanced Mint and Vanilla. The * marks who
+              advanced, not who scored highest.
+
+                  |    Chocolate  |  * Vanilla   |   * Mint     |
+-----------------------------------------------------------------
+      Chocolate > |      ---      |  1 - 0 - 2   |  1 - 0 - 2   |
+      * Vanilla > |   2 - 0 - 1   |     ---      |  2 - 0 - 1   |
+         * Mint > |   2 - 0 - 1   |  1 - 0 - 2   |     ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Vanilla — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Chocolate — loses every head-to-head matchup — elected by Choose-One (Plurality), Approval!
+
+[Divergence from STAR]
+  STAR                   = Vanilla
+  Choose-One (Plurality) = Chocolate   (differs from STAR)
+  Approval               = Chocolate   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Chocolate,Vanilla,Mint
+        0,      2,   1
+        1,      2,   5
+        5,      2,   0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  1  0  0  0  1  1  |     6   2.0
+Vanilla    0  0  0  3  0  0  |     6   2.0
+Mint       1  0  0  0  1  1  |     6   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 6 -- Tied for first place
+   Mint          -- 6 -- Tied for first place
+   Vanilla       -- 6 -- Tied for first place
+ There's a three-way tie for first.
+
+[STAR Voting: Scoring Round: First tiebreaker]
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Vanilla       -- 0 lost -- First place
+   Mint          -- 1 lost -- Second place
+   Chocolate     -- 2 lost -- Eliminated
+   Equal Support -- 0
+ Vanilla and Mint advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 2 -- First place
+   Mint          -- 1
+   Equal Support -- 0
+ Vanilla wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Vanilla 2 (67%)  ·  Mint 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

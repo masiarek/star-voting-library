@@ -7472,5 +7472,23 @@ THREE_FRIENDS_CIRCLE_SPEC = {
     ],
     "expected": "Race 1: three-way tie, one win each (random winner). Race 2: Mint 2-1.",
 }
+# BV2382 -> xx2f34 (2026-12-28). Three ballots cast. Do not mint it again.
+# Smallest election where the published three-way tie rules elect different winners. BV logs a random draw, but it only orders two finalists who both advance.
+THREE_WAY_TIE_RULES_SPEC = {
+    "test_id": "BV2382",
+    "title": "Three flavors tie — which tie rule decides?",
+    "description": ("Abby, Ben and Cara score three flavors, and all three get 6 stars. Vanilla beats each rival "
+                    "2-1 but has no five-star rating. Which two reach the runoff depends on the tie rule. "
+                    "Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/01_Learn/Tie_Breaking_STAR/three_way_tie_rules.html)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Which ice cream should we buy?", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[0, 2, 1], [1, 2, 5], [5, 2, 0]]}],
+    "expected": "All tie at 6. BetterVoting: Chocolate and Mint advance on five-star ratings, Mint wins 2-1. "
+                "Equal Vote's published rule: Chocolate is out, Vanilla beats Mint 2-1.",
+}
 ELECTIONS: list = []
 # Previously: [THREE_FRIENDS_CIRCLE_SPEC]   # BV2375 -> 2cyyxj (2026-12-23). Do not mint it again.

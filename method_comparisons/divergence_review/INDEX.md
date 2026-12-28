@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **308** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **307** elections with at least one ranked choice, **183** (60%) have a different winner under at least one method. The remaining **124** agree.
+- Scanned **309** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **308** elections with at least one ranked choice, **184** (60%) have a different winner under at least one method. The remaining **124** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
@@ -17,7 +17,7 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 | STAR_OUTLIER_RR_WITH_IRV | 15 |
 | IRV_DIFFERS_ARTIFACT | 22 |
 | CYCLE_OR_THREE_WAY | 46 |
-| APPROVAL_OR_MINOR | 60 |
+| APPROVAL_OR_MINOR | 61 |
 
 ## Score→rank conversion (recorded both ways)
 
@@ -28,9 +28,9 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Cases by bucket
 
-Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (179 cases; identical library copies merged).
+Review order is the teaching value of each bucket. Each case links to a full teaching `.md` (ballots + every method's report + a plain-English explanation) under `cases/`. Listing is **deduped** to one entry per distinct election (180 cases; identical library copies merged).
 
-**117 of these 179 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
+**118 of these 180 elections are live on BetterVoting** and carry a `BV ↗` link straight to the results page — so the divergence can be checked against a tabulator nobody in this repo wrote, not just re-read from our own output. Each case page repeats the link under its title.
 
 ### IRV_OUTLIER_RR_WITH_STAR — 39
 
@@ -336,7 +336,7 @@ _Condorcet cycle / three-way split — genuinely hard case, no clean villain_
 - **[bv2330_dbtr8y_star](cases/CYCLE_OR_THREE_WAY/bv2330_dbtr8y_star.md)** — `method_comparisons/winner_tests/cases/bv2330_dbtr8y_star.yaml` (3c/11b)  ·  [BV ↗](https://bettervoting.com/dbtr8y/results)  
     STAR=**B** · IRV=C · RR=A · Approval=A · Score=A · Condorcet=none
 
-### APPROVAL_OR_MINOR — 59
+### APPROVAL_OR_MINOR — 60
 
 _Only Approval (or a minor method) differs — usually a threshold story, not an IRV one_
 
@@ -393,6 +393,8 @@ _Only Approval (or a minor method) differs — usually a threshold story, not an
 - **[bv2180_fp62p2_ice_cream_ladder](cases/APPROVAL_OR_MINOR/bv2180_fp62p2_ice_cream_ladder.md)** — `01_STAR/03_Criteria/tie_break_ladder/cases/bv2180_fp62p2_ice_cream_ladder.yaml` (6c/2b)  ·  [BV ↗](https://bettervoting.com/fp62p2/results)  
     STAR=**Strawberry** · IRV=Strawberry · RR=Strawberry · Approval=Chocolate · Score=Strawberry · Condorcet=none  
     _flags: 2 tied-score ballot(s)_
+- **[bv2382_xx2f34_three_way_tie_rules](cases/APPROVAL_OR_MINOR/bv2382_xx2f34_three_way_tie_rules.md)** — `01_STAR/03_Criteria/tie_break_ladder/cases/bv2382_xx2f34_three_way_tie_rules.yaml` (3c/3b)  ·  [BV ↗](https://bettervoting.com/xx2f34/results)  
+    STAR=**Vanilla** · IRV=Vanilla · RR=Vanilla · Approval=Chocolate · Score=Chocolate · Condorcet=Vanilla
 - **[bhckrf7_range_of_scores](cases/APPROVAL_OR_MINOR/bhckrf7_range_of_scores.md)** — `01_STAR/04_Real_Elections/abstain_bugs/cases/bhckrf7_range_of_scores.yaml` (3c/3b)  ·  [BV ↗](https://bettervoting.com/hckrf7/results)  
     STAR=**Cal Creative** · IRV=Cal Creative · RR=Cal Creative · Approval=Ann Ambitious · Score=Cal Creative · Condorcet=Cal Creative
 - **[Runoff_02_atom_reversal_yx9447](cases/APPROVAL_OR_MINOR/Runoff_02_atom_reversal_yx9447.md)** — `01_STAR/04_Real_Elections/runoff_reversal_bv_cases/cases/Runoff_02_atom_reversal_yx9447.yaml` (3c/3b)  ·  [BV ↗](https://bettervoting.com/yx9447/results)  

@@ -38,6 +38,7 @@ The [STAR Voting Room](../../02_Examples/voting_lab/room.html) draws a random or
 
 ## Explore the details
 
+- [Three Flavors Tie: Which Rule Decides?](three_way_tie_rules.md) — three ballots where the published tie rules elect different winners, and how to choose a rule before you vote.
 - [STAR Tie-Breaking — The Full Chain](tie_breaking.md) — the complete ladder, rung by rung, with worked examples for ties in the scoring round and the runoff.
 - [The "dead rung" in STAR's official tiebreaker ladder](dead_rung_note_for_equal_vote.md) — a rung that can never decide anything, documented for Equal Vote.
 - [Matchups won vs. preference votes](matchups_won_vs_preference_votes.md) — the same rung read two ways: why they agree at two tied candidates, diverge at three, and how the wrong reading advances a Condorcet loser.
