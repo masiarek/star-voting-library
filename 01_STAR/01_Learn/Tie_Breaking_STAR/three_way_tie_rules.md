@@ -35,7 +35,9 @@ The first puts Vanilla in the runoff. The second leaves it out.
 
 ## The same ballots, two winners
 
-![Two paths from the same three ballots. The Library’s rule compares the flavors one on one: Vanilla beats Chocolate 2–1 and Mint 2–1, and Mint beats Chocolate 2–1. Chocolate lost both matchups, so it is out. Vanilla beats Mint 2–1 in the runoff and wins. BetterVoting’s rule counts five-star ratings: Chocolate has 1, Vanilla has 0 and Mint has 1. Vanilla is out. Mint beats Chocolate 2–1 in the runoff and wins.](img/three_flavors_two_rules.png)
+![Two paths from the same three ballots. The STAR Voting Library starts with one-on-one matchups: Vanilla beats Chocolate 2–1 and Mint 2–1, and Mint beats Chocolate 2–1. Chocolate lost both matchups, so it is out. Vanilla beats Mint 2–1 in the runoff and wins. BetterVoting starts with five-star ratings: Chocolate has 1, Vanilla has 0 and Mint has 1. Vanilla is out. Mint beats Chocolate 2–1 in the runoff and wins.](img/three_flavors_two_rules.png)
+
+Read the rules: [the Library's](tie_breaking.md) · [BetterVoting's](https://docs.bettervoting.com/help/ties.html) · [Equal Vote's 2025 protocol](http://web.archive.org/web/20250912011025/https://www.starvoting.org/ties), which the Library follows. The three ballots: [BV2382 on BetterVoting](https://bettervoting.com/xx2f34/results).
 
 | Rule | What it checks first | Finalists | Runoff | Winner |
 |---|---|---|---|---|
