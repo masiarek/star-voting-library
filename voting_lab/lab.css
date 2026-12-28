@@ -158,3 +158,6 @@ dialog ol{padding-left:22px}
 #paired a{display:block;font-weight:650;color:#085c52;text-underline-offset:3px}
 .text #paired{color:#e5e8ed;background:#303d49;border-color:#81d5c7}
 .text #paired a{color:#a7e8dc}
+/* A phone comes to the earlier Lab from the new one, which is laid out for a computer. */
+#small-screen{display:none;margin:10px 0 0;font-size:14px;line-height:1.35}
+@media(max-width:700px){#small-screen{display:block}}

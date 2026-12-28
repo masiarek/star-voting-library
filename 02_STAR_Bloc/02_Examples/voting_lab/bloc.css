@@ -1,4 +1,4 @@
-@import url('../../../voting_lab/lab.css?v=7');
+@import url('../../../voting_lab/lab.css?v=8');
 #newer{margin:12px 0 0;padding:8px 14px;border-radius:9px;background:#fff1c9;color:#3f2f12}
 @media(max-width:700px){#newer{display:none}}
 #tie-rules{margin-top:10px}

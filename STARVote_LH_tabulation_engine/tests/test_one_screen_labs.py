@@ -484,6 +484,17 @@ def test_graphs_give_the_rule():
         assert any(said in report for rule in rules for said in re.findall(r"[A-Z][^'.]+\.", rule)), (lab, rules)
 
 
+def test_small_screens_get_a_line():
+    """A phone goes to the earlier page, which says so. A large screen never shows that line."""
+    css = (ROOT / "voting_lab/lab.css").read_text(encoding="utf8")
+    assert "#small-screen{display:none" in css
+    assert "@media(max-width:700px){#small-screen{display:block}}" in css
+    for lab in [*LABS.values(), ROOT / "02_STAR_Bloc/02_Examples/voting_lab"]:
+        earlier = (lab / "play-classic.html").read_text(encoding="utf8")
+        assert len(re.findall(r'<p id="small-screen">[^<]*On a computer[^<]*</p>', earlier)) == 1, lab
+        assert "small-screen" not in (lab / "play.html").read_text(encoding="utf8"), lab
+
+
 def test_colors_read_on_the_reports():
     """The names have the same colors on white and on the light background of the text report."""
     def light(color):
