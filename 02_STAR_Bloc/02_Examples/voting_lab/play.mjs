@@ -1,11 +1,11 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
 import {count} from './count.mjs?v=4';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=13';
-import {readReport, reportLink} from './full-report.mjs?v=8';
-import {bar, el, h, paper, plural, popup, switches} from '../../../voting_lab/board.mjs?v=7';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=14';
+import {readReport, reportLink} from './full-report.mjs?v=9';
+import {bar, el, h, paintReport, paper, plural, popup, switches} from '../../../voting_lab/board.mjs?v=8';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=4';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=9';
-import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=2';
+import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=3';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -104,7 +104,7 @@ function render() {
   showNote();
   el('result').textContent = headline(report);
   el('why').replaceChildren(...(ballots.length ? story(report) : ['Type a score to start.']).map(line => h('span',{},line)));
-  el('text').replaceChildren(...reportText(ballots,report).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
+  paintReport(el('text'),reportText(ballots,report),names,choiceColor);
   el('full').hidden = !ballots.length;
   el('full').href = reportLink({title,names,lot:item.lot,seats:state.seats,cells:at.map(row => state.ballots[row]),voters:at.map(nameAt),bv:same && item.bv});
   // The public reports describe the starting ballots and seats, so they go away after an edit.

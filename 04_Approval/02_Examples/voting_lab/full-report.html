@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Full report · Approval Voting Lab</title>
 <meta name="description" content="The Lab’s ballots and the whole Approval count, as a YAML file.">
-<link rel="stylesheet" href="../../../voting_lab/yaml.css?v=1">
+<link rel="stylesheet" href="../../../voting_lab/yaml.css?v=2">
 <script src="../../../voting_lab/fresh.js?v=1"></script>
 <script type="module">
-import {fits, yamlReport} from './full-report.mjs?v=2';
+import {fits, yamlReport} from './full-report.mjs?v=3';
 import {readReport} from '../../../voting_lab/report-link.mjs?v=2';
 import {reportPage} from '../../../voting_lab/report-page.mjs?v=2';
 reportPage({lab:'Approval Voting Lab',file:'approval',read:hash => readReport(hash,fits),write:yamlReport});

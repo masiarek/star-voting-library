@@ -1,6 +1,6 @@
 // The Full report. One Ranked Robin count as a YAML file, with every number the Lab has.
 import {count, preference} from './count.mjs?v=3';
-import {duel, headline, half, rcv, signed, story} from './report.mjs?v=2';
+import {duel, headline, half, rcv, signed, story} from './report.mjs?v=3';
 import {election, most, names as list, numbers, percent, sameBallots, say, steps, table, word} from '../../../voting_lab/yaml.mjs?v=3';
 
 export const fits = (cells, names) => cells.some(Boolean) && cells.every(value => value === null || Number.isInteger(value) && value >= 0 && value <= names.length);

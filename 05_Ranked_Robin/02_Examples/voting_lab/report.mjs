@@ -1,6 +1,6 @@
 // One Ranked Robin count as a headline, a text report and bars.
 import {instantRunoff, preference} from './count.mjs?v=3';
-import {lines, list, plural} from '../../../voting_lab/words.mjs?v=2';
+import {lines, list, plural} from '../../../voting_lab/words.mjs?v=3';
 
 // Half a win reads as ½.
 export const half = n => (n%1 ? (Math.floor(n) || '')+'½' : String(n));

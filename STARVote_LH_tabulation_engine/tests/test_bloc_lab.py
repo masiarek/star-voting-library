@@ -156,6 +156,8 @@ def test_one_screen_report(lessons):
         import {lessons, menu} from './scenarios.mjs';
         import {count} from './count.mjs';
         import {glance, headline, reportText, seatVote, story} from './report.mjs';
+        import {choiceColor} from '../../../voting_lab/ballots.mjs';
+        import {reportParts} from '../../../voting_lab/words.mjs';
         import assert from 'node:assert/strict';
         const of = (key,seats = lessons[key].seats,extra = []) => count(lessons[key],[...lessons[key].rows,...extra],seats);
 
@@ -188,6 +190,11 @@ def test_one_screen_report(lessons):
           for (const block of text.split('\\n\\n')) assert.ok(!block.includes('%') || block.includes('Automatic runoff]'),block);
           const view = glance(report,item.rows.length);
           if (!item.rows.length) { assert.equal(view,null); continue; }
+          // The page only adds color, and every choice and every winner has a row with its own.
+          const painted = reportParts(text,item.names,choiceColor), named = painted.filter(([,kind]) => kind && kind !== 'section');
+          assert.equal(painted.map(([part]) => part).join(''),text);
+          assert.deepEqual([...new Set(named.map(([part]) => part))].sort(),[...item.names].sort());
+          assert.deepEqual(named.slice(-report.rounds.length).map(([part]) => part),report.rounds.map(({winner}) => item.names[winner]));
           assert.equal(view.seats.length,seats);
           for (const [i,round] of report.rounds.entries()) {
             const other = round.pair.find(c => c !== round.winner);

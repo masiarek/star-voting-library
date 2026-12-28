@@ -2,13 +2,13 @@
 // Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
-import {bar, el, h, paper, plural, popup, switches} from './board.mjs?v=7';
+import {bar, el, h, paintReport, paper, plural, popup, switches} from './board.mjs?v=8';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=4';
 import {clearBallot} from './ballot-kinds.mjs?v=3';
 import {maxBallots, scoreGrid} from './score-grid.mjs?v=9';
 import {added, stepOf, stories} from './steps.mjs?v=2';
 import {readReport, reportLink} from './report-link.mjs?v=2';
-import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from './lab-link.mjs?v=2';
+import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from './lab-link.mjs?v=3';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
 const methods = [
@@ -139,7 +139,7 @@ export function startLab(lab) {
     showNote();
     el('result').textContent = ballots.length ? lab.headline(report,item) : 'No ballots yet';
     el('why').replaceChildren(...(ballots.length ? lab.story(report,item) : [lab.start]).map(line => h('span',{},whole(line))));
-    el('text').replaceChildren(...lab.reportText(view).split(/^(\[.*\])$/m).map((part,i) => i%2 ? h('b',{},part) : part));
+    paintReport(el('text'),lab.reportText(view),names,choiceColor);
     el('full').hidden = !ballots.length;
     el('full').href = reportLink({title,names,lot:item.lot,max:item.max,cells:at.map(row => state.ballots[row]),voters:view.voters,bv:original && item.bv});
     // The public reports describe the starting ballots, so they go away after an edit.

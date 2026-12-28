@@ -1,6 +1,6 @@
 // The Full report. One Approval count as a YAML file, with every number the Lab has.
 import {count} from './count.mjs?v=2';
-import {headline, perBallot, story} from './report.mjs?v=2';
+import {headline, perBallot, story} from './report.mjs?v=3';
 import {election, headToHead, names as list, numbers, percent, sameBallots, say, steps, table} from '../../../voting_lab/yaml.mjs?v=3';
 
 export const fits = cells => cells.includes(1) && cells.every(value => value === null || value === 0 || value === 1);

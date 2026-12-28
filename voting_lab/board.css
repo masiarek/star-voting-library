@@ -98,13 +98,12 @@ button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#09
 .checks td button[aria-pressed=false]{color:transparent}
 #why span{display:block}
 .tip{font-size:.88rem;color:#50616b;line-height:1.35}
-/* The text report is the main view. */
-#report{background:#242934;color:#e5e8ed}
-#report h2{color:#fff;font-size:1.75rem}
-#report a{color:#a7e8dc;font-size:.92rem;font-weight:600;white-space:nowrap}
-#why{margin:.1rem 0 .6rem;color:#cdd5de}
+/* The text report is the main view. Its light tint sets it apart, and the names keep the colors of the bars. */
+#report{background:#eef3f5;border:1px solid #cfdbe0;color:#132f39}
+#report h2{font-size:1.75rem}
+#report a{color:#086859;font-size:.92rem;font-weight:600;white-space:nowrap}
+#why{margin:.1rem 0 .6rem;color:#445660}
 pre{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.855rem/1.38 ui-monospace,Menlo,Consolas,monospace}
-pre b{color:#a7e8dc}
 /* The bars are a second look at the same numbers. */
 #glance{position:relative;overflow:auto;gap:1.1rem}
 /* The T and G keys. */
@@ -126,7 +125,7 @@ pre b{color:#a7e8dc}
 .equal-line{margin:.7rem 0}
 #runoff .tip{margin-top:.6rem}
 #key{padding:.4rem .7rem;border-radius:.5rem;background:#fff1c9;color:#3f2f12;font-size:.92rem}
-/* The Lab's colors. Each reads at 4.5:1 or better on white. Mint has a lighter green for bars and pies (--fill), with dark numbers (--ink) and a paler outline (--mark). */
+/* The Lab's colors. Each reads at 4.5:1 or better on white and on the text report. Mint has a lighter green for bars and pies (--fill), with dark numbers (--ink) and a paler outline (--mark). */
 .choice-0{color:#08776b}.choice-1{color:#534cba}.choice-2{color:#ac5611}.choice-3{color:#a03269}.choice-4{color:#384f85}
 .flavor-chocolate{color:#5c2f17}.flavor-vanilla{color:#b3205a}.flavor-mint{color:#0b7a57;--fill:#2fae84;--ink:#132f39;--mark:#fff3b0}.flavor-milk{color:#a4511f}.flavor-strawberry{color:#1f66cc}.flavor-dark{color:#432719}
 .equal{color:#596975}

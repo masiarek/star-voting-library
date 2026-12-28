@@ -1,6 +1,6 @@
 // One Plurality count as a headline, a text report and bars.
 import {rate} from './count.mjs?v=2';
-import {lines, list, plural} from '../../../voting_lab/words.mjs?v=2';
+import {lines, list, plural} from '../../../voting_lab/words.mjs?v=3';
 
 export const majority = votes => Math.floor(votes/2)+1;
 export const top = ({totals,ranked}) => ranked.filter(i => totals[i] === totals[ranked[0]]);

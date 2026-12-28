@@ -1,9 +1,9 @@
-/* A Full report. One YAML file on the dark background of the text reports. */
+/* A Full report. One YAML file on the light background of the text reports. */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{font-size:clamp(13px,1.1vw,32px);background:#242934}
-body{margin:0;color:#e5e8ed;font:1rem/1.4 system-ui,sans-serif}
-a{color:#a7e8dc}
+html{font-size:clamp(13px,1.1vw,32px);background:#eef3f5}
+body{margin:0;color:#132f39;font:1rem/1.4 system-ui,sans-serif}
+a{color:#086859}
 :focus-visible{outline:3px solid #2588c0;outline-offset:2px}
 header{position:sticky;top:0;display:flex;align-items:center;gap:.6rem 1rem;padding:.5rem 1.2rem;background:#102d38}
 header > a:first-child{color:#fff;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;text-decoration:none}
@@ -14,6 +14,6 @@ button,.button{cursor:pointer;font:600 1rem system-ui;color:#fff;background:tran
 button:hover,.button:hover{background:#24515c}
 #empty{padding:1rem 1.2rem}
 pre{margin:0;padding:1rem 1.2rem 3rem;overflow-x:auto;font:1rem/1.42 ui-monospace,Menlo,Consolas,monospace}
-pre b{color:#a7e8dc;font-weight:600}
-pre i{color:#9fb0bd;font-style:normal}
+pre b{color:#086859;font-weight:600}
+pre i{color:#50616b;font-style:normal}
 @media print{html,body,pre{background:#fff;color:#000}header{display:none}pre{white-space:pre-wrap;font-size:9pt}pre b,pre i{color:#000}}

@@ -2,7 +2,8 @@
 import {scores as scale} from './ballot-kinds.mjs?v=3';
 
 export const el = id => document.getElementById(id);
-export {plural, share} from './words.mjs?v=2';
+import {reportParts} from './words.mjs?v=3';
+export {plural, share} from './words.mjs?v=3';
 
 export function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -14,6 +15,8 @@ export function h(tag, props = {}, ...children) {
   node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
   return node;
 }
+
+export const paintReport = (box, text, names, color) => box.replaceChildren(...reportParts(text,names,color).map(([part,kind]) => kind ? h('b',{class:kind},part) : part));
 
 // A plain bar with its numbers printed. The chosen voter's part is outlined at the end.
 export function bar({name,color,size,badge,half,mark = 0,caption}) {

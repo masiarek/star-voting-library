@@ -32,7 +32,8 @@ SCRIPT = """
     import {fits, yamlReport} from './full-report.mjs';
     import {readReport, reportLink} from 'SHARED/report-link.mjs';
     import {parts} from 'SHARED/yaml.mjs';
-    import {nextVoter} from 'SHARED/ballots.mjs';
+    import {choiceColor, nextVoter} from 'SHARED/ballots.mjs';
+    import {reportParts} from 'SHARED/words.mjs';
     import {stepOf, stories, tables} from 'SHARED/steps.mjs';
     import {ballotsHash, linkedBallots} from 'SHARED/lab-link.mjs';
 
@@ -55,6 +56,11 @@ SCRIPT = """
       assert.equal(open('#choice=Tea'),null);
       const text = reportText(view), written = yamlReport(read), said = [headline(result,item),...story(result,item),...rows.map(row => words(result,row,item))];
       assert.equal(parts(written).map(([part]) => part).join(''),written);
+      // The page only adds color, and every choice has a row with its own.
+      const painted = reportParts(text,item.names,choiceColor), named = painted.filter(([,kind]) => kind && kind !== 'section');
+      assert.equal(painted.map(([part]) => part).join(''),text);
+      assert.deepEqual([...new Set(named.map(([part]) => part))].sort(),rows.length ? [...item.names].sort() : []);
+      assert.ok(named.every(([part,kind]) => kind === choiceColor(item.names,part)));
       assert.doesNotMatch([text,written,...said].join(' '),/undefined|NaN|Infinity|DIFFERENT|\\t|null| \\n/);
       return {rows,said,text,yaml:written,tie:result.tie.length > 0};
     }
@@ -455,6 +461,32 @@ def test_shortcut_letters():
         used = set(re.findall(r"(?:^|,)'?([a-z?])'?:", re.search(keys, page)[1]))
         passed = re.search(listed, page)[1] if listed else re.search(r"letters = '([^']+)'", grid)[1]
         assert {"l", "c", "?"} <= used and used == set(passed)
+
+
+def test_report_names_keep_to_columns():
+    """Only a name in a row with columns gets a color, never a part of another name or word."""
+    script = """
+        import {reportParts} from './words.mjs';
+        const text = '[Count the wins]\\nMint wins.\\n      Mint  —  2\\n  Mint tea  —  1\\n       A+B  —  0\\nPeppermint  —  1\\n';
+        const parts = reportParts(text,['Mint','Mint tea','A+B'],(names,name) => 'c'+names.indexOf(name));
+        console.log(JSON.stringify([parts.map(([part]) => part).join('') === text,parts.filter(([,kind]) => kind)]));
+    """
+    done = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT / "voting_lab", capture_output=True, text=True, check=True)
+    assert json.loads(done.stdout) == [True, [["[Count the wins]", "section"], ["Mint", "c0"], ["Mint tea", "c1"], ["A+B", "c2"]]]
+
+
+def test_colors_read_on_the_reports():
+    """The names have the same colors on white and on the light background of the text report."""
+    def light(color):
+        parts = [int(color[i:i+2], 16)/255 for i in (1, 3, 5)]
+        return sum(share*(v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4) for share, v in zip((.2126, .7152, .0722), parts))
+    board, page = ((ROOT / "voting_lab" / name).read_text(encoding="utf8") for name in ("board.css", "yaml.css"))
+    back = re.search(r"#report\{background:(#\w{6})", board)[1]
+    assert f"background:{back}}}" in page
+    colors = re.findall(r"\.((?:choice|flavor)-\w+)\{color:(#\w{6})", board)
+    assert len(colors) > 9
+    for name, color in colors:
+        assert (light(back)+.05)/(light(color)+.05) >= 4.5, name
 
 
 def test_linked_pages_exist():

@@ -1,6 +1,6 @@
 // The Full report. One Plurality count as a YAML file, with every number the Lab has.
 import {count} from './count.mjs?v=2';
-import {headline, majority, story, top} from './report.mjs?v=1';
+import {headline, majority, story, top} from './report.mjs?v=2';
 import {election, names as list, percent, say, steps, table} from '../../../voting_lab/yaml.mjs?v=3';
 
 export const fits = cells => cells.filter(value => value === 1).length === 1 && cells.every(value => value === null || value === 0 || value === 1);

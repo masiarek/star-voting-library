@@ -2,7 +2,7 @@
 // back. The part after the # is a Full report link without its title, and it stays in the browser.
 // The STAR Voting Lab in star-secure-spec works the same way (phase1/web/lab-link.mjs).
 import {voterNames} from './ballots.mjs?v=4';
-import {h} from './board.mjs?v=7';
+import {h} from './board.mjs?v=8';
 
 const same = (a,b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 // Empty while the ballots and voters are the scenario's own, or when there are none.
