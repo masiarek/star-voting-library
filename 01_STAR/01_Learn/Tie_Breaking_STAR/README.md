@@ -47,15 +47,31 @@ The [STAR Voting Room](../../02_Examples/voting_lab/room.html) draws a random or
 
 [Follow the full rules](tie_breaking.md) or check the original ballots for [Fruit](../../02_Examples/voting_lab/cases/cases_pages/bv2302_3wffgk_lab_fruit.md), [Breakfast](../../02_Examples/voting_lab/cases/cases_pages/bv2303_g2vym7_lab_breakfast.md) and [Gelato](../../02_Examples/voting_lab/cases/cases_pages/bv2304_cbkjwv_lab_gelato.md).
 
-## Explore the details
+## Where to go next
+
+### Learn the rule
 
 - [Three Flavors Tie: Which Rule Decides?](three_way_tie_rules.md) — three ballots where the published tie rules elect different winners, and how to choose a rule before you vote.
-- [STAR Tie-Breaking — The Full Chain](tie_breaking.md) — the complete ladder, rung by rung, with worked examples for ties in the scoring round and the runoff.
-- [The "dead rung" in STAR's official tiebreaker ladder](dead_rung_note_for_equal_vote.md) — a rung that can never decide anything, documented for Equal Vote.
-- [Matchups won vs. preference votes](matchups_won_vs_preference_votes.md) — the same rung read two ways: why they agree at two tied candidates, diverge at three, and how the wrong reading advances a Condorcet loser.
-- [Tie-Breaking in BetterVoting JSON — Format & Mapping to YAML](tie_breaking_JSON.md) — where BV exports record tie information and how it maps onto this library's `lot_numbers`.
-- [Equal Vote's optional *Condorcet Tiebreaker*](condorcet_tiebreaker.md) — the **third** protocol (matches-won → total preference votes → win margin → random), an alternative to the 5-Star Tiebreaker for hand counts, worked on two examples; and why a Condorcet *tiebreaker* is **not** Condorcet *compliance*.
-- **[Eric Gorr's Voting Calculator](https://condorcet.ericgorr.net/)** — counts one set of ballots by many voting methods at once. For STAR it offers two tie rules, **STAR spec v1.3** and **BetterVoting five-star** ([what each one checks](https://condorcet.ericgorr.net/readme.html#star)). On the [three-flavor tie](three_way_tie_rules.md), the first elects Vanilla and the second elects Mint. Keep **Report ties (break none)** selected for that comparison. With a fixed order, its BetterVoting setting elected Vanilla, while BetterVoting itself elects Mint (checked 28 December 2026).
+- [STAR Tie-Breaking — The Full Chain](tie_breaking.md) — every step in both rounds, with worked examples.
+
+### See it in small elections
+
+- [Ties the ballots can settle](../../03_Criteria/tie_break_ladder/README.md) — elections that tie, and the step to watch in each one.
+- [When nobody gives five stars](../../03_Criteria/tie_break_dead_rung/README.md) — the five-star check finds nothing to count, so the draw decides.
+- [A map of every tie case](../../../07_Concepts/topics/ties/why_contrived_tie_cases.md#a-map-of-every-tie-case-single-winner-star) — one flowchart, with an example for each branch.
+
+### Compare counting programs
+
+- [Seven sets of ballots to try](tie_cases.html) and the [comparison of four programs](tie_comparison_study.md).
+- [Eric Gorr's Voting Calculator](https://condorcet.ericgorr.net/) — counts one set of ballots by many voting methods at once, with [two STAR tie rules](https://condorcet.ericgorr.net/readme.html#star) to choose from. Keep **Report ties (break none)** selected when you compare it with BetterVoting. [A fixed order can give a different winner](tie_comparison_study.md#eric-gorrs-calculator).
+- [Tie-Breaking in BetterVoting JSON](tie_breaking_JSON.md) — where an export records the tie order, and how to replay it.
+
+### Go deeper
+
+- [Matchups won vs. preference votes](matchups_won_vs_preference_votes.md) — two ways to read the head-to-head step. They agree for two tied choices and can differ for three.
+- [Equal Vote's optional *Condorcet Tiebreaker*](condorcet_tiebreaker.md) — another set of tie steps, for hand counts.
+- [A note to Equal Vote about the five-star step](dead_rung_note_for_equal_vote.md) — should the count look at fours when the fives tie?
+- [Ties in Bloc STAR](../../../02_STAR_Bloc/01_Learn/bloc_tiebreaks.md) and [ties in every voting method](../../../07_Concepts/topics/ties/README.md).
 
 ## External reference
 

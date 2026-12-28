@@ -1,5 +1,4 @@
 ---
-title: "Three flavors tie in STAR Voting. Why do Mint and Vanilla both win?"
 description: "Replay BV2382 on BetterVoting and Eric Gorr’s calculator. Three voters give every flavor six stars and the finalist rule changes who wins."
 ---
 

@@ -2,14 +2,24 @@
 
 **Level: 201 → 301 · deep dive**
 
-*A dozen tiny constructed elections — plus real BetterVoting races that hit the same thing — isolating one fact: STAR's **five-star** tiebreaker counts votes equal to the **scale maximum (5)**. If none of the tied candidates earned a 5, the rung reads `0–0` and the tie falls through to the **lot** — in **both** rounds.*
+**New to STAR ties?** [Start with three small examples](../../01_Learn/Tie_Breaking_STAR/README.md). This page looks at one step, the count of five-star ratings.
 
-Backs the "dead rung" section of the canonical [STAR Tie-Breaking — The Full Chain](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md) (Level 301). Run any file:
+## The smallest example
 
-```bash
-python STARVote_LH_tabulation_engine/starvote_larry_hastings.py \
-  01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_01_scoring_five_star_breaks.yaml
-```
+Two friends score two flavors.
+
+| | Chocolate | Vanilla |
+|---|---:|---:|
+| Abby | 4 | 0 |
+| Ben | 0 | 4 |
+| **Total stars** | **4** | **4** |
+| **Five-star ratings** | **0** | **0** |
+
+Each flavor wins one ballot, so the runoff ties. The stars tie 4–4. Nobody gave a five, so the five-star check has nothing to count, and **the draw decides**. We call that a **dead rung**.
+
+Now let Abby give Chocolate 5 and Vanilla 1. The runoff still ties 1–1 and the stars tie 5–5. But Chocolate has the only five, so **Chocolate wins** and nobody needs the draw.
+
+The check counts only ratings of exactly 5. It never moves down to the fours. The twelve small elections below test that in both rounds, and real BetterVoting elections follow them. For ties that the ballots do settle, see [the companion set](../tie_break_ladder/README.md).
 
 ## The two ladders (recap)
 
@@ -18,9 +28,9 @@ SCORING ROUND  finalists:  pairwise → five-star → lot
 AUTOMATIC RUNOFF winner:    score    → five-star → lot
 ```
 
-"Five-star" = votes of score **5** (the scale max), regardless of whether any voter actually used a 5. That's the pivot these four cases turn on.
+These are the Library's steps, explained in full in [STAR Tie-Breaking — The Full Chain](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). When three or more tie for a place, BetterVoting skips the pairwise step. [That can change the winner](../../01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md).
 
-## The four cases
+## Cases 01–04: with and without a five
 
 | Case (page) | Round | 5 present? | Second rung (five-star) | Decided by | Winner | src |
 |---|---|:--:|---|---|---|:--:|
@@ -31,7 +41,7 @@ AUTOMATIC RUNOFF winner:    score    → five-star → lot
 
 Cases 01/02 are the **same** tie shape one point apart (5s vs capped at 4); 03/04 likewise. Note the eventual **winner is Alice in all four** — the point isn't who wins these toy races, it's **which rung decides**. In a closer election that difference chooses the winner (see the scale-granularity case in [Scale granularity can flip the winner (a 301 case)](../../../07_Concepts/scores_and_ranks/scale_granularity_flips_the_winner.md)).
 
-## The adversarial set (05–09): the rung must CHANGE the winner
+## Cases 05–09: the step must change the winner
 
 Cases 01–04 teach, but they can't *catch a regression*: Alice wins whether or not the engine consults five-star. Cases 05–09 close that hole — each sets `lot_numbers:` to favor the **wrong** candidate, so the expected winner is only elected if the ladder runs in the right order. If the engine ever skipped a rung (or consulted the lot early), these tests fail.
 
@@ -130,6 +140,8 @@ Only an actual **5** revives the rung (that's the `alive` case). These were buil
 
 ## A real one from BetterVoting — `jfk7pd` (random vs. published lot)
 
+> **Since then:** BetterVoting now works out its order from the race ID and the raw ballot count, so a recount of the same election gives the same order ([#1417](https://github.com/Equal-Vote/bettervoting/issues/1417), closed). It still doesn't announce the order before the vote.
+
 A live BetterVoting election that hit exactly this: two candidates, two ballots (Ada 4/0, Ben 0/4), tied at every rung with **no 5s** (a dead rung), which BV resolved by a **random** draw (`tieBreakType: random`) and elected Ben. Import the same ballots with a deterministic **published** lot order and Ada wins — same votes, different winner. Written up as a shareable brief for the BV team: [A lot-decided STAR tie in BetterVoting (jfk7pd)](lot_random_vs_published_jfk7pd/lot_random_vs_published_jfk7pd.md) — with the frozen export and both tabulatable YAMLs ([BV-order → Ben](lot_random_vs_published_jfk7pd/lot_random_vs_published_jfk7pd_bv_order.yaml), [published → Ada](lot_random_vs_published_jfk7pd/lot_random_vs_published_jfk7pd_published_order.yaml)).
 
 **Does it scale past two candidates?** Yes — the phenomenon is about *symmetry*, not candidate count. The [three-way dead-rung tie](three_way_dead_rung_tie/three_way_dead_rung_tie.md) (A 4/0/0, B 0/4/0, C 0/0/4) is the 3-candidate analog: three candidates, **three** possible winners by lot, and a random draw now diverges from a published order **2/3** of the time — `(k−1)/k` for a `k`-way tie. More candidates never fix it; they can make the divergence worse and add a second place (the finalist choice) for the lot to bite. That one is live on BetterVoting too — [`vx89hj`, BV2285 ↗](https://bettervoting.com/vx89hj/results) — where the second bite is visible in the export's own log: the lot picks the finalist pair, eliminating a candidate the ballots never separated, and only then settles the runoff.
@@ -144,4 +156,9 @@ The usual framing — "deterministic tests settle almost everything; the lot is 
 
 *Cases 02 and 03 set `lot_numbers:` explicitly so the lot outcome is pinned and obvious; 01 and 04 never reach the lot.*
 
-# file: README.md
+## Run a case yourself
+
+```bash
+python STARVote_LH_tabulation_engine/starvote_larry_hastings.py \
+  01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_01_scoring_five_star_breaks.yaml
+```

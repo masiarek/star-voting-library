@@ -1,5 +1,4 @@
 ---
-title: "STAR Voting tie-breaking rules for scoring and runoff rounds"
 description: "Follow the Library’s tie-breaking procedure by hand. Compare head-to-head losses, five-star ratings, total stars and the final priority order."
 ---
 

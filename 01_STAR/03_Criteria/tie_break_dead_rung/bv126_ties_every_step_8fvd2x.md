@@ -82,7 +82,7 @@ Full audit copy: [`cases/cases_tabulated/bv126_ties_every_step_8fvd2x_tabulated.
 ## Two findings
 
 1. **Flat ballots dropped (#1052).** BV tallies 2 of 7 (`nAbstentions: 5`), producing a wrong count and the misleading "no ballots"-style message. The five `5,5,5` ballots are real votes; LH keeps them (as Equal Support). The winner is unaffected — a flat ballot adds equally to everyone — but the reported turnout, percentages, and any quorum are wrong.
-2. **Random tie-break → non-reproducible** (cf. [#1063](https://github.com/Equal-Vote/bettervoting/issues/1063) / [#1417](https://github.com/Equal-Vote/bettervoting/issues/1417)). The three-way tie is broken by a coin toss; BV drew Amy, but a different draw elects Brian or Chuck. `lot_numbers: [Amy, Chuck, Brian]` pins BV's draw so the reference is deterministic.
+2. **The draw decided it** (cf. [#1063](https://github.com/Equal-Vote/bettervoting/issues/1063) / [#1417](https://github.com/Equal-Vote/bettervoting/issues/1417)). The three-way tie goes to BetterVoting's shuffle, which put Amy first. Another order elects Brian or Chuck. BetterVoting now repeats the same order on a recount of the same election. `lot_numbers: [Amy, Chuck, Brian]` pins BV's draw so the reference is deterministic.
 
 ## Related
 

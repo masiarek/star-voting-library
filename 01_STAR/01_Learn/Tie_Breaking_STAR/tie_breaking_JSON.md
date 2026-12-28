@@ -1,5 +1,4 @@
 ---
-title: "How to replay a BetterVoting tie from JSON"
 description: "Find perm and tieBreakOrder in a BetterVoting export and carry the order into YAML. Learn what to verify if either field is missing."
 ---
 

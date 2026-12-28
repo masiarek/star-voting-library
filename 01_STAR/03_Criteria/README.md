@@ -19,7 +19,7 @@ Levels follow the [curriculum](../../07_Concepts/CURRICULUM.md): 🟢 101 · �
 
 ## Ties & tie-breaking
 
-STAR resolves ties with a deterministic cascade (pairwise → five-star → lot). These two sets walk it from the happy path to the case where it runs out.
+**Start with [Tie-Breaking in STAR](../01_Learn/Tie_Breaking_STAR/README.md)**, three small examples. The first set below has ties that the ballots can settle. The second has ties that go to the draw.
 
 | Set | Level | What it shows |
 |---|:--:|---|
