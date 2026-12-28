@@ -1,0 +1,28 @@
+bv_test_id: BV2383
+bv_election_id: x23x27
+bv_results_url: https://bettervoting.com/x23x27/results
+
+election:
+  election_title: Ice cream ties — one on one picks second place (BV2383, x23x27)
+  election_description: |-
+    Chocolate leads with 9 stars. Vanilla and Mint tie for second with 6 each.
+    Ben and Cara prefer Vanilla to Mint, and Abby prefers Mint, so Vanilla advances 2-1.
+    In the runoff Vanilla beats Chocolate 2-1. BetterVoting, this Library and the
+    original starvote all use the same step here.
+    Live results: https://bettervoting.com/x23x27/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/x23x27/results"
+    num_winners: 1
+    voting_method: STAR
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      5, 0, 2   # Abby
+      2, 3, 2   # Ben
+      2, 3, 2   # Cara
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2383_x23x27_ice_cream_one_on_one_second_place.yaml

@@ -1,0 +1,95 @@
+======================================================================
+SOURCE FILE:     bv2386_36k7rd_ice_cream_total_stars_winner.yaml
+TABULATED FILE:  bv2386_36k7rd_ice_cream_total_stars_winner_tabulated.txt
+======================================================================
+
+bv_test_id: BV2386
+bv_election_id: 36k7rd
+bv_results_url: https://bettervoting.com/36k7rd/results
+
+election:
+  election_title: Ice cream ties — total stars pick the winner (BV2386, 36k7rd)
+  election_description: |-
+    Chocolate and Vanilla reach the runoff. Abby prefers Chocolate and Ben prefers
+    Vanilla, so the runoff ties 1-1. Chocolate has 7 stars and Vanilla has 6, so
+    Chocolate wins.
+    Live results: https://bettervoting.com/36k7rd/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/36k7rd/results"
+    num_winners: 1
+    voting_method: STAR
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      5, 3, 0   # Abby
+      2, 3, 1   # Ben
+    expected_results:
+      winners:
+      - Chocolate
+
+# file: bv2386_36k7rd_ice_cream_total_stars_winner.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Ice cream ties — total stars pick the winner (BV2386, 36k7rd) ===
+  https://bettervoting.com/36k7rd/results
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |  * Chocolate  |  * Vanilla   |     Mint     |
+-----------------------------------------------------------------
+    * Chocolate > |      ---      |  1 - 0 - 1   |  2 - 0 - 0   |
+      * Vanilla > |   1 - 0 - 1   |     ---      |  2 - 0 - 0   |
+           Mint > |   0 - 0 - 2   |  0 - 0 - 2   |     ---      |
+
+[Condorcet Winner]
+  No strict Condorcet winner; unbeaten candidates: Chocolate, Vanilla (pairwise ties)
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR     = Chocolate
+  Approval = Vanilla   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 2 ballots.
+Chocolate,Vanilla,Mint
+        5,      3,   0
+        2,      3,   1
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  1  0  0  1  0  0  |     7   3.5
+Vanilla    0  0  2  0  0  0  |     6   3.0
+Mint       0  0  0  0  1  1  |     1   0.5
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 7 -- First place
+   Vanilla       -- 6 -- Second place
+   Mint          -- 1
+ Chocolate and Vanilla advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Chocolate     -- 1 -- Tied for first place
+   Vanilla       -- 1 -- Tied for first place
+   Equal Support -- 0
+ There's a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: First tiebreaker]
+ The highest-scoring candidate wins.
+   Chocolate     -- 7 -- First place
+   Vanilla       -- 6
+ Chocolate wins.
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Chocolate

@@ -130,8 +130,10 @@ yyhj9x,BV2196 — Later-No-Harm (2 of 2) — the generous ballots reveal Bess,2,
 2hqmrd,BV2230 — FairVote-vs-STAR check: French 2017 coordinated burial — Macron squeezed out,1,single-race,100,STAR,BV
 2j69cf,BV2379 — Ice cream party — vote splitting with seven flavors,1,single-race,8,STAR,BV
 2kcwbw,BV2221 — STAR vs strategy — sincere ballots elect the Condorcet winner (Beth),1,single-race,100,STAR,BV
+32drvg,BV2388 — Ice cream ties — a draw picks the winner,1,single-race,2,STAR,BV
 3494cb,BV132 - verify number of votes vast - bloc STAR voting,1,single-race,4,STAR,BV
 36f4v2,BV2219 — Equally Weighted Vote — base election (STAR elects Comet),1,single-race,3,STAR,BV
+36k7rd,BV2386 — Ice cream ties — total stars pick the winner,1,single-race,2,STAR,BV
 37w3yf,BV2370 — Five friends pick an ice cream — how STAR Voting works,1,single-race,5,STAR,BV
 39py93,"BV2204 — The Transfer Machine, control — an STV finish with hopefuls still standing",1,single-race,13,STV,BV
 3r3yf7,BV2141 — Ranked Robin — a Copeland tie that needs all four Equal-Vote tiebreak degrees,1,single-race,81,RankedRobin,BV
@@ -561,16 +563,19 @@ j3hqvb,BV2264 — Two-seat board by Bloc STAR: the council six voters elect,1,si
 jfk7pd,"The BV recipe (the ""crazy"" scenario)",1,single-race,2,STAR,BV
 jpt6hk,BV2344 — STAR — Runner-up order after a head-to-head tiebreak (#1776) (BV code test case),1,single-race,6,STAR,BV
 jt6r76,"BV27 - Lackner & Skowron steering committee (Approval, k=4)",1,single-race,12,Approval,BV
+k47mvm,"BV2389 — Ice cream ties — four ballots, three winners",1,single-race,4,STAR,BV
 k7pfqt,BV2266 — Two-seat board by Bloc STAR: the candidate who beats every rival is seated second,1,single-race,7,STAR,BV
 kbh3d9,Guido example - bloc STAR,1,single-race,3,STAR,BV
 kk2gxj,BV_Library STAR_PR — fractional surplus,1,single-race,12,STAR_PR,BV
 my82v6,"01a_c2_b2 — two candidates, two ballots (Chocolate/Vanilla)",1,single-race,2,STAR,BV
 my9jd9,"BV2267 — Two-seat board by Bloc STAR: three candidates, before a fourth runs",1,single-race,7,STAR,BV
+p679mw,BV2387 — Ice cream ties — five-star ratings pick the winner,1,single-race,2,STAR,BV
 pet,What Makes the Best Pet?,1,single-race,461,STAR,BV
 pmrq4q,"BV2245 — The Herb Garden Council — Allocated Score / STAR-PR, 3 seats (each quota seats someone)",1,single-race,36,STAR_PR,BV
 pres24,US 2024 Presidential poll (BetterVoting pres24) - STAR race,1,single-race,2772,STAR,BV
 q2rkfm,"BV2257 — Choose-One lunch vote: five coworkers, one box each, and a 2-2 tie",1,single-race,5,Plurality,BV
 q8q9m7,BV2220 — Equally Weighted Vote — add two exact-opposite ballots (Comet still wins),1,single-race,5,STAR,BV
+qbhqy4,BV2384 — Ice cream ties — five-star ratings pick second place,1,single-race,2,STAR,BV
 qdh9qp,"BV2246 — Quota Circus — STAR-PR with cliff, slate and gentle ballots (6 cand, 2 seats)",1,single-race,29,STAR_PR,BV
 qdpg77,BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same totals A,1,single-race,3,STAR,BV
 qhjyr2,BV2276 — Tied for the second finalist — the runoff pair settled without a coin toss,1,single-race,5,STAR,BV
@@ -585,6 +590,7 @@ tf73v9,Runoff_07 (WIP) — flat ballot exposes the BV abstention bug,1,single-ra
 tfm64p,"BV2259 — Read the ballot, name the method: four voters score four candidates 0 to 5",1,single-race,4,STAR,BV
 tg4779,"BV2182 — Why STAR Has an Automatic Runoff — a Runoff Reversal, with an Equal-Support ballot",1,single-race,10,STAR,BV
 th3pbp,"BV2265 — Two-seat board by Bloc STAR: one more honest voter, and the council gets worse for them",1,single-race,7,STAR,BV
+tjdb3d,BV2385 — Ice cream ties — a draw picks second place,1,single-race,2,STAR,BV
 tk776t,BV2201 — The Transfer Machine — a book club buys two novels by STV,1,single-race,9,STV,BV
 tkp82b,Which ice cream should we share?,1,single-race,5,STAR,BV
 txq4kp,BV2348 — STAR — Five-star ratings break a double tie (BV code test case),1,single-race,2,STAR,BV
@@ -597,6 +603,7 @@ vx89hj,"BV2285 — Three candidates, three possible winners — a STAR tie no ru
 w3vvff,BV2105-r2 — Favorite ice cream (Bloc STAR): the partial ballot re-check,1,single-race,4,STAR,BV
 w4jf67,BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same totals B,1,single-race,3,STAR,BV
 w9f4vd,BV2236 — Bullet Storm — a bullet-voting electorate and the few who spread,1,single-race,33,STAR,BV
+x23x27,BV2383 — Ice cream ties — one on one picks second place,1,single-race,3,STAR,BV
 xgkw3w,Runoff_05 - Reversal with Equal Support,1,single-race,5,STAR,BV
 xw23m9,BV2263 — Over 50% — every point on every ballot,1,single-race,3,STAR,BV
 xwj99h,BV2345 — STAR — Tie for second place (BV code test case),1,single-race,10,STAR,BV

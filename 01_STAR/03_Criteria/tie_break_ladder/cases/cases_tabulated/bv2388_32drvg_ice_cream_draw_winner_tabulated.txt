@@ -1,0 +1,115 @@
+======================================================================
+SOURCE FILE:     bv2388_32drvg_ice_cream_draw_winner.yaml
+TABULATED FILE:  bv2388_32drvg_ice_cream_draw_winner_tabulated.txt
+======================================================================
+
+bv_test_id: BV2388
+bv_election_id: 32drvg
+bv_results_url: https://bettervoting.com/32drvg/results
+
+election:
+  election_title: Ice cream ties — a draw picks the winner (BV2388, 32drvg)
+  election_description: |-
+    Chocolate and Vanilla tie at every step. One voter prefers each, both have 6 stars
+    and both have one five-star rating. Only a draw can choose the winner.
+    Don't read anything into who won. The point is that BetterVoting saves its draw
+    order, and the lot_numbers below repeat that order. The other order elects the
+    other flavor.
+    Live results: https://bettervoting.com/32drvg/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/32drvg/results"
+    num_winners: 1
+    voting_method: STAR
+    lot_numbers: [Mint, Vanilla, Chocolate]
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      5, 1, 0   # Abby
+      1, 5, 1   # Ben
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2388_32drvg_ice_cream_draw_winner.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Ice cream ties — a draw picks the winner (BV2388, 32drvg) ===
+  https://bettervoting.com/32drvg/results
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |  * Chocolate  |  * Vanilla   |     Mint     |
+-----------------------------------------------------------------
+    * Chocolate > |      ---      |  1 - 0 - 1   |  1 - 1 - 0   |
+      * Vanilla > |   1 - 0 - 1   |     ---      |  2 - 0 - 0   |
+           Mint > |   0 - 1 - 1   |  0 - 0 - 2   |     ---      |
+
+[Condorcet Winner]
+  No strict Condorcet winner; unbeaten candidates: Chocolate, Vanilla (pairwise ties)
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 2 ballots.
+Chocolate,Vanilla,Mint
+        5,      1,   0
+        1,      5,   1
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  1  0  0  0  1  0  |     6   3.0
+Vanilla    1  0  0  0  1  0  |     6   3.0
+Mint       0  0  0  0  1  1  |     1   0.5
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 6 -- First place
+   Vanilla       -- 6 -- Second place
+   Mint          -- 1
+ Chocolate and Vanilla advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Chocolate     -- 1 -- Tied for first place
+   Vanilla       -- 1 -- Tied for first place
+   Equal Support -- 0
+ There's a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: First tiebreaker]
+ The highest-scoring candidate wins.
+   Chocolate     -- 6 -- Tied for first place
+   Vanilla       -- 6 -- Tied for first place
+ There's still a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: Second tiebreaker]
+ The candidate with the most votes of score 5 wins.
+   Chocolate     -- 1 -- Tied for first place
+   Vanilla       -- 1 -- Tied for first place
+ There's still a two-way tie for first.
+
+*(Ties are resolved by choosing the tied candidate with the highest-priority official lot number.)*
+    Lot-number priority order: ['Mint', 'Vanilla', 'Chocolate']
+
+[Tiebreaker: Lot Number Priority]
+  Tie among: ['Chocolate', 'Vanilla']
+  Resolved: ['Vanilla'] (selected by lot-number priority).
+
+[Lot-decided tie — rare]
+  ⚠ The ballots did not break this tie: the deterministic rungs
+    (pairwise / score, then five-star) all came back equal, so the
+    pre-published LOT order chose among the tied candidates — the
+    result here was set by lot, not by the votes. Usually the
+    "dead rung": no tied candidate held a score-5 vote (five-star
+    counts fives, not fours). Verify the tied candidates' 5-counts.
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

@@ -9,7 +9,7 @@ Two grains underlie every view here:
 
 Each race carries derived facets so you can slice: **ballot type** (score / ranked / approval / choose-one), **seat class** (single- vs multi-winner), and **character** (majoritarian / proportional / Condorcet). BV-only races with no yaml (e.g. Bloc Plurality) are pulled in from the frozen exports.
 
-**Totals:** 608 elections, 846 races. Full drill-down: [`races.csv`](races.csv) · [`elections.csv`](elections.csv). Related: [BV registry](BV_registry.md) · [multi-race index](multirace_elections.md) · [by method](README.md).
+**Totals:** 615 elections, 853 races. Full drill-down: [`races.csv`](races.csv) · [`elections.csv`](elections.csv). Related: [BV registry](BV_registry.md) · [multi-race index](multirace_elections.md) · [by method](README.md).
 
 ## Elections
 
@@ -146,8 +146,10 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | [`2hqmrd`](https://bettervoting.com/2hqmrd/results) | BV2230 — FairVote-vs-STAR check: French 2017 coordin | 1 | single-race | 100 | STAR | BV |
 | [`2j69cf`](https://bettervoting.com/2j69cf/results) | BV2379 — Ice cream party — vote splitting with seven | 1 | single-race | 8 | STAR | BV |
 | [`2kcwbw`](https://bettervoting.com/2kcwbw/results) | BV2221 — STAR vs strategy — sincere ballots elect th | 1 | single-race | 100 | STAR | BV |
+| [`32drvg`](https://bettervoting.com/32drvg/results) | BV2388 — Ice cream ties — a draw picks the winner | 1 | single-race | 2 | STAR | BV |
 | [`3494cb`](https://bettervoting.com/3494cb/results) | BV132 - verify number of votes vast - bloc STAR voti | 1 | single-race | 4 | STAR | BV |
 | [`36f4v2`](https://bettervoting.com/36f4v2/results) | BV2219 — Equally Weighted Vote — base election (STAR | 1 | single-race | 3 | STAR | BV |
+| [`36k7rd`](https://bettervoting.com/36k7rd/results) | BV2386 — Ice cream ties — total stars pick the winne | 1 | single-race | 2 | STAR | BV |
 | [`37w3yf`](https://bettervoting.com/37w3yf/results) | BV2370 — Five friends pick an ice cream — how STAR V | 1 | single-race | 5 | STAR | BV |
 | [`39py93`](https://bettervoting.com/39py93/results) | BV2204 — The Transfer Machine, control — an STV fini | 1 | single-race | 13 | STV | BV |
 | [`3r3yf7`](https://bettervoting.com/3r3yf7/results) | BV2141 — Ranked Robin — a Copeland tie that needs al | 1 | single-race | 81 | RankedRobin | BV |
@@ -577,16 +579,19 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | [`jfk7pd`](https://bettervoting.com/jfk7pd/results) | The BV recipe (the "crazy" scenario) | 1 | single-race | 2 | STAR | BV |
 | [`jpt6hk`](https://bettervoting.com/jpt6hk/results) | BV2344 — STAR — Runner-up order after a head-to-head | 1 | single-race | 6 | STAR | BV |
 | [`jt6r76`](https://bettervoting.com/jt6r76/results) | BV27 - Lackner & Skowron steering committee (Approva | 1 | single-race | 12 | Approval | BV |
+| [`k47mvm`](https://bettervoting.com/k47mvm/results) | BV2389 — Ice cream ties — four ballots, three winner | 1 | single-race | 4 | STAR | BV |
 | [`k7pfqt`](https://bettervoting.com/k7pfqt/results) | BV2266 — Two-seat board by Bloc STAR: the candidate  | 1 | single-race | 7 | STAR | BV |
 | [`kbh3d9`](https://bettervoting.com/kbh3d9/results) | Guido example - bloc STAR | 1 | single-race | 3 | STAR | BV |
 | [`kk2gxj`](https://bettervoting.com/kk2gxj/results) | BV_Library STAR_PR — fractional surplus | 1 | single-race | 12 | STAR_PR | BV |
 | [`my82v6`](https://bettervoting.com/my82v6/results) | 01a_c2_b2 — two candidates, two ballots (Chocolate/V | 1 | single-race | 2 | STAR | BV |
 | [`my9jd9`](https://bettervoting.com/my9jd9/results) | BV2267 — Two-seat board by Bloc STAR: three candidat | 1 | single-race | 7 | STAR | BV |
+| [`p679mw`](https://bettervoting.com/p679mw/results) | BV2387 — Ice cream ties — five-star ratings pick the | 1 | single-race | 2 | STAR | BV |
 | [`pet`](https://bettervoting.com/pet/results) | What Makes the Best Pet? | 1 | single-race | 461 | STAR | BV |
 | [`pmrq4q`](https://bettervoting.com/pmrq4q/results) | BV2245 — The Herb Garden Council — Allocated Score / | 1 | single-race | 36 | STAR_PR | BV |
 | [`pres24`](https://bettervoting.com/pres24/results) | US 2024 Presidential poll (BetterVoting pres24) - ST | 1 | single-race | 2772 | STAR | BV |
 | [`q2rkfm`](https://bettervoting.com/q2rkfm/results) | BV2257 — Choose-One lunch vote: five coworkers, one  | 1 | single-race | 5 | Plurality | BV |
 | [`q8q9m7`](https://bettervoting.com/q8q9m7/results) | BV2220 — Equally Weighted Vote — add two exact-oppos | 1 | single-race | 5 | STAR | BV |
+| [`qbhqy4`](https://bettervoting.com/qbhqy4/results) | BV2384 — Ice cream ties — five-star ratings pick sec | 1 | single-race | 2 | STAR | BV |
 | [`qdh9qp`](https://bettervoting.com/qdh9qp/results) | BV2246 — Quota Circus — STAR-PR with cliff, slate an | 1 | single-race | 29 | STAR_PR | BV |
 | [`qdpg77`](https://bettervoting.com/qdpg77/results) | BV2300 — STAR Voting Lab 3 of 9 — Lunch · Same total | 1 | single-race | 3 | STAR | BV |
 | [`qhjyr2`](https://bettervoting.com/qhjyr2/results) | BV2276 — Tied for the second finalist — the runoff p | 1 | single-race | 5 | STAR | BV |
@@ -601,6 +606,7 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | [`tfm64p`](https://bettervoting.com/tfm64p/results) | BV2259 — Read the ballot, name the method: four vote | 1 | single-race | 4 | STAR | BV |
 | [`tg4779`](https://bettervoting.com/tg4779/results) | BV2182 — Why STAR Has an Automatic Runoff — a Runoff | 1 | single-race | 10 | STAR | BV |
 | [`th3pbp`](https://bettervoting.com/th3pbp/results) | BV2265 — Two-seat board by Bloc STAR: one more hones | 1 | single-race | 7 | STAR | BV |
+| [`tjdb3d`](https://bettervoting.com/tjdb3d/results) | BV2385 — Ice cream ties — a draw picks second place | 1 | single-race | 2 | STAR | BV |
 | [`tk776t`](https://bettervoting.com/tk776t/results) | BV2201 — The Transfer Machine — a book club buys two | 1 | single-race | 9 | STV | BV |
 | [`tkp82b`](https://bettervoting.com/tkp82b/results) | Which ice cream should we share? | 1 | single-race | 5 | STAR | BV |
 | [`txq4kp`](https://bettervoting.com/txq4kp/results) | BV2348 — STAR — Five-star ratings break a double tie | 1 | single-race | 2 | STAR | BV |
@@ -613,6 +619,7 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | [`w3vvff`](https://bettervoting.com/w3vvff/results) | BV2105-r2 — Favorite ice cream (Bloc STAR): the part | 1 | single-race | 4 | STAR | BV |
 | [`w4jf67`](https://bettervoting.com/w4jf67/results) | BV2301 — STAR Voting Lab 4 of 9 — Dessert · Same tot | 1 | single-race | 3 | STAR | BV |
 | [`w9f4vd`](https://bettervoting.com/w9f4vd/results) | BV2236 — Bullet Storm — a bullet-voting electorate a | 1 | single-race | 33 | STAR | BV |
+| [`x23x27`](https://bettervoting.com/x23x27/results) | BV2383 — Ice cream ties — one on one picks second pl | 1 | single-race | 3 | STAR | BV |
 | [`xgkw3w`](https://bettervoting.com/xgkw3w/results) | Runoff_05 - Reversal with Equal Support | 1 | single-race | 5 | STAR | BV |
 | [`xw23m9`](https://bettervoting.com/xw23m9/results) | BV2263 — Over 50% — every point on every ballot | 1 | single-race | 3 | STAR | BV |
 | [`xwj99h`](https://bettervoting.com/xwj99h/results) | BV2345 — STAR — Tie for second place (BV code test c | 1 | single-race | 10 | STAR | BV |
@@ -636,7 +643,7 @@ Whether a race sits in a single-contest election or a **contested** (multi-race)
 
 | single vs multi-race | # races | example elections |
 |---|--:|---|
-| single-race | 484 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2gv4by`](https://bettervoting.com/2gv4by/results), [`2gvwr9`](https://bettervoting.com/2gvwr9/results) |
+| single-race | 491 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2gv4by`](https://bettervoting.com/2gv4by/results), [`2gvwr9`](https://bettervoting.com/2gvwr9/results) |
 | contested (multi-race) | 362 | [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2cyyxj`](https://bettervoting.com/2cyyxj/results), [`2jrfpg`](https://bettervoting.com/2jrfpg/results), [`2p33qq`](https://bettervoting.com/2p33qq/results) |
 
 ### By seat class
@@ -645,7 +652,7 @@ Whether a race sits in a single-contest election or a **contested** (multi-race)
 
 | seat class | # races | example elections |
 |---|--:|---|
-| single-winner | 710 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cyyxj`](https://bettervoting.com/2cyyxj/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
+| single-winner | 717 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cyyxj`](https://bettervoting.com/2cyyxj/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
 | multi-winner | 136 | [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`3494cb`](https://bettervoting.com/3494cb/results), [`39py93`](https://bettervoting.com/39py93/results), [`3x4vrv`](https://bettervoting.com/3x4vrv/results) |
 
 ### By ballot type
@@ -654,7 +661,7 @@ What the voter marks: **score** (0–5), **ranked** (A>B>C), **approval** (0/1),
 
 | ballot type | # races | example elections |
 |---|--:|---|
-| score | 450 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
+| score | 457 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
 | ranked | 281 | [`2cyyxj`](https://bettervoting.com/2cyyxj/results), [`2gvwr9`](https://bettervoting.com/2gvwr9/results), [`2jrfpg`](https://bettervoting.com/2jrfpg/results), [`2p33qq`](https://bettervoting.com/2p33qq/results) |
 | choose-one | 58 | [`2p33qq`](https://bettervoting.com/2p33qq/results), [`3x4vrv`](https://bettervoting.com/3x4vrv/results), [`4h89vj`](https://bettervoting.com/4h89vj/results), [`4w96tr`](https://bettervoting.com/4w96tr/results) |
 | approval | 53 | [`4hfwqd`](https://bettervoting.com/4hfwqd/results), [`6mcgkq`](https://bettervoting.com/6mcgkq/results), `BV_Library_approval_single_winner`, `Black_Curtain_01a_c3_b5_approval` |
@@ -666,7 +673,7 @@ A rough teaching cut: **majoritarian** (a majority can take every seat), **propo
 
 | character | # races | example elections |
 |---|--:|---|
-| majoritarian | 637 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
+| majoritarian | 644 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
 | Condorcet | 139 | [`2cyyxj`](https://bettervoting.com/2cyyxj/results), [`2gvwr9`](https://bettervoting.com/2gvwr9/results), [`2p33qq`](https://bettervoting.com/2p33qq/results), [`37yf8x`](https://bettervoting.com/37yf8x/results) |
 | proportional | 70 | [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`39py93`](https://bettervoting.com/39py93/results), [`89wwvr`](https://bettervoting.com/89wwvr/results), [`8xwx43`](https://bettervoting.com/8xwx43/results) |
 
@@ -685,7 +692,7 @@ Canonical method family — e.g. Bloc STAR and STAR both normalize to STAR; allo
 
 | method (family) | # races | example elections |
 |---|--:|---|
-| STAR | 390 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
+| STAR | 397 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2gv4by`](https://bettervoting.com/2gv4by/results) |
 | RankedRobin | 139 | [`2cyyxj`](https://bettervoting.com/2cyyxj/results), [`2gvwr9`](https://bettervoting.com/2gvwr9/results), [`2p33qq`](https://bettervoting.com/2p33qq/results), [`37yf8x`](https://bettervoting.com/37yf8x/results) |
 | IRV | 128 | [`2jrfpg`](https://bettervoting.com/2jrfpg/results), [`373gyv`](https://bettervoting.com/373gyv/results), [`37yf8x`](https://bettervoting.com/37yf8x/results), [`3xgkck`](https://bettervoting.com/3xgkck/results) |
 | Plurality | 58 | [`2p33qq`](https://bettervoting.com/2p33qq/results), [`3x4vrv`](https://bettervoting.com/3x4vrv/results), [`4h89vj`](https://bettervoting.com/4h89vj/results), [`4w96tr`](https://bettervoting.com/4w96tr/results) |
@@ -703,7 +710,7 @@ Canonical method family — e.g. Bloc STAR and STAR both normalize to STAR; allo
 
 | backing (BV vs LH-only) | # races | example elections |
 |---|--:|---|
-| BV | 392 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2cyyxj`](https://bettervoting.com/2cyyxj/results) |
+| BV | 399 | [`24b623`](https://bettervoting.com/24b623/results), [`26khr3`](https://bettervoting.com/26khr3/results), [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2cyyxj`](https://bettervoting.com/2cyyxj/results) |
 | LH-only | 352 | `00_c3_b3_bloc-baseline-2-seats`, `00_plurality_vs_majority`, `01_c4_b2_bloc-star-2-seats`, `01_condorcet_winner` |
 | BV (no yaml) | 92 | [`2cdvm6`](https://bettervoting.com/2cdvm6/results), [`2jrfpg`](https://bettervoting.com/2jrfpg/results), [`2p33qq`](https://bettervoting.com/2p33qq/results), [`3grpbb`](https://bettervoting.com/3grpbb/results) |
 | LH-only (exception) | 10 | `abc_committee_monotonicity_1seat_c3_b10`, `abc_committee_monotonicity_2seats_c3_b10`, `alaska_2022_irv_with_palin`, `alaska_2022_irv_without_palin` |

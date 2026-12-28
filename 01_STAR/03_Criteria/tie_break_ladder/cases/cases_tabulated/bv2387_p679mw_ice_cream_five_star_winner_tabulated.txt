@@ -1,0 +1,103 @@
+======================================================================
+SOURCE FILE:     bv2387_p679mw_ice_cream_five_star_winner.yaml
+TABULATED FILE:  bv2387_p679mw_ice_cream_five_star_winner_tabulated.txt
+======================================================================
+
+bv_test_id: BV2387
+bv_election_id: p679mw
+bv_results_url: https://bettervoting.com/p679mw/results
+
+election:
+  election_title: Ice cream ties — five-star ratings pick the winner (BV2387, p679mw)
+  election_description: |-
+    Chocolate and Vanilla reach the runoff. Abby prefers Chocolate, Ben prefers
+    Vanilla and both flavors have 6 stars. Chocolate has one five-star rating and
+    Vanilla has none, so Chocolate wins.
+    Live results: https://bettervoting.com/p679mw/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/p679mw/results"
+    num_winners: 1
+    voting_method: STAR
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      5, 4, 0   # Abby
+      1, 2, 1   # Ben
+    expected_results:
+      winners:
+      - Chocolate
+
+# file: bv2387_p679mw_ice_cream_five_star_winner.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Ice cream ties — five-star ratings pick the winner (BV2387, p679mw) ===
+  https://bettervoting.com/p679mw/results
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |  * Chocolate  |  * Vanilla   |     Mint     |
+-----------------------------------------------------------------
+    * Chocolate > |      ---      |  1 - 0 - 1   |  1 - 1 - 0   |
+      * Vanilla > |   1 - 0 - 1   |     ---      |  2 - 0 - 0   |
+           Mint > |   0 - 1 - 1   |  0 - 0 - 2   |     ---      |
+
+[Condorcet Winner]
+  No strict Condorcet winner; unbeaten candidates: Chocolate, Vanilla (pairwise ties)
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR   = Chocolate
+  RCV-RR = Vanilla   (differs from STAR)
+  Full round-by-round reports (generated for review):
+  RCV-RR round-robin: cases_tabulated/bv2387_p679mw_ice_cream_five_star_winner_RCV-RR_tabulated.txt
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 2 ballots.
+Chocolate,Vanilla,Mint
+        5,      4,   0
+        1,      2,   1
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  1  0  0  0  1  0  |     6   3.0
+Vanilla    0  1  0  1  0  0  |     6   3.0
+Mint       0  0  0  0  1  1  |     1   0.5
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 6 -- First place
+   Vanilla       -- 6 -- Second place
+   Mint          -- 1
+ Chocolate and Vanilla advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Chocolate     -- 1 -- Tied for first place
+   Vanilla       -- 1 -- Tied for first place
+   Equal Support -- 0
+ There's a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: First tiebreaker]
+ The highest-scoring candidate wins.
+   Chocolate     -- 6 -- Tied for first place
+   Vanilla       -- 6 -- Tied for first place
+ There's still a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: Second tiebreaker]
+ The candidate with the most votes of score 5 wins.
+   Chocolate     -- 1 -- First place
+   Vanilla       -- 0
+ Chocolate wins.
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Chocolate

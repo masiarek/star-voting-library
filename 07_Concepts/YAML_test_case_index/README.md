@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**751 election files** (625 single-winner, 126 multi-winner) across 18 method(s).
+**758 election files** (632 single-winner, 126 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 335 |
+| STAR | 342 |
 | RCV-IRV (Hare) | 62 |
 | Ranked Robin (RCV-RR / Copeland) | 110 |
 | Approval | 33 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (335)
+## STAR  (342)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -129,6 +129,13 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2180_fp62p2_ice_cream_ladder`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ladder — a STAR tie in both rounds, settled without the lot (BV2180, fp62p2) → _Strawberry_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2180_fp62p2_ice_cream_ladder.yaml) |
 | [`bv2276_qhjyr2_second_finalist_tie`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Tied for the second finalist — the head-to-head rung settles it (BV2276, qhjyr2) → _Ana_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2276_qhjyr2_second_finalist_tie.yaml) |
 | [`bv2382_xx2f34_three_way_tie_rules`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2382_xx2f34_three_way_tie_rules.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Three flavors tie — which tie rule decides? (BV2382, xx2f34) → _Vanilla_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2382_xx2f34_three_way_tie_rules.yaml) |
+| [`bv2383_x23x27_ice_cream_one_on_one_second_place`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2383_x23x27_ice_cream_one_on_one_second_place.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ties — one on one picks second place (BV2383, x23x27) → _Vanilla_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2383_x23x27_ice_cream_one_on_one_second_place.yaml) |
+| [`bv2384_qbhqy4_ice_cream_five_star_second_place`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2384_qbhqy4_ice_cream_five_star_second_place.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ties — five-star ratings pick second place (BV2384, qbhqy4) → _Chocolate_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2384_qbhqy4_ice_cream_five_star_second_place.yaml) |
+| [`bv2385_tjdb3d_ice_cream_draw_second_place`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2385_tjdb3d_ice_cream_draw_second_place.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ties — a draw picks second place (BV2385, tjdb3d) → _Chocolate_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2385_tjdb3d_ice_cream_draw_second_place.yaml) |
+| [`bv2386_36k7rd_ice_cream_total_stars_winner`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2386_36k7rd_ice_cream_total_stars_winner.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ties — total stars pick the winner (BV2386, 36k7rd) → _Chocolate_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2386_36k7rd_ice_cream_total_stars_winner.yaml) |
+| [`bv2387_p679mw_ice_cream_five_star_winner`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2387_p679mw_ice_cream_five_star_winner.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ties — five-star ratings pick the winner (BV2387, p679mw) → _Chocolate_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2387_p679mw_ice_cream_five_star_winner.yaml) |
+| [`bv2388_32drvg_ice_cream_draw_winner`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ties — a draw picks the winner (BV2388, 32drvg) → _Vanilla_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2388_32drvg_ice_cream_draw_winner.yaml) |
+| [`bv2389_k47mvm_ice_cream_three_winners`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2389_k47mvm_ice_cream_three_winners.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Ice cream ties — four ballots, three winners (BV2389, k47mvm) → _Vanilla_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv2389_k47mvm_ice_cream_three_winners.yaml) |
 | [`bv830_vb3xv2_no_condorcet_tie_score`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv830_vb3xv2_no_condorcet_tie_score.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | No Condorcet winner (top-two tie) — STAR breaks it by score (BV830, vb3xv2) → _B_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/bv830_vb3xv2_no_condorcet_tie_score.yaml) |
 | [`tie_break_ladder_matchups_eliminate_loser`](../../01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md) | `01_STAR/03_Criteria/tie_break_ladder/cases/` | 1 | Matchups won, not preference votes — the rung that eliminates a Condorcet loser → _Ada_ | [`.yaml`](../../01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml) |
 | [`bhckrf7_range_of_scores`](../../01_STAR/04_Real_Elections/abstain_bugs/cases/cases_pages/bhckrf7_range_of_scores.md) | `01_STAR/04_Real_Elections/abstain_bugs/cases/` | 1 | hckrf7 — Range of Scores counts 3 ballots on a page that says 1 voter → _Cal Creative_ | [`.yaml`](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bhckrf7_range_of_scores.yaml) |

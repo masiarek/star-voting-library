@@ -1,0 +1,113 @@
+======================================================================
+SOURCE FILE:     bv2383_x23x27_ice_cream_one_on_one_second_place.yaml
+TABULATED FILE:  bv2383_x23x27_ice_cream_one_on_one_second_place_tabulated.txt
+======================================================================
+
+bv_test_id: BV2383
+bv_election_id: x23x27
+bv_results_url: https://bettervoting.com/x23x27/results
+
+election:
+  election_title: Ice cream ties — one on one picks second place (BV2383, x23x27)
+  election_description: |-
+    Chocolate leads with 9 stars. Vanilla and Mint tie for second with 6 each.
+    Ben and Cara prefer Vanilla to Mint, and Abby prefers Mint, so Vanilla advances 2-1.
+    In the runoff Vanilla beats Chocolate 2-1. BetterVoting, this Library and the
+    original starvote all use the same step here.
+    Live results: https://bettervoting.com/x23x27/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/x23x27/results"
+    num_winners: 1
+    voting_method: STAR
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      5, 0, 2   # Abby
+      2, 3, 2   # Ben
+      2, 3, 2   # Cara
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2383_x23x27_ice_cream_one_on_one_second_place.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Ice cream ties — one on one picks second place (BV2383, x23x27) ===
+  https://bettervoting.com/x23x27/results
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+        Note: Mint and Vanilla tied at 6 in the Scoring Round, and the
+              head-to-head rung advanced Vanilla. The * marks who advanced,
+              not who scored highest.
+
+                  |  * Chocolate  |  * Vanilla   |     Mint     |
+-----------------------------------------------------------------
+    * Chocolate > |      ---      |  1 - 0 - 2   |  1 - 2 - 0   |
+      * Vanilla > |   2 - 0 - 1   |     ---      |  2 - 0 - 1   |
+           Mint > |   0 - 2 - 1   |  1 - 0 - 2   |     ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Vanilla — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Chocolate)
+ - Runoff Round Winner   = (Vanilla)
+  Candidate Chocolate earned the highest total score, but
+  Candidate Vanilla won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Count × Chocolate,Vanilla,Mint
+    2 ×         2,      3,   2
+    1 ×         5,      0,   2
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  1  0  0  2  0  0  |     9   3.0
+Vanilla    0  0  2  0  0  1  |     6   2.0
+Mint       0  0  0  3  0  0  |     6   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Chocolate     -- 9 -- First place
+   Mint          -- 6 -- Tied for second place
+   Vanilla       -- 6 -- Tied for second place
+ Chocolate advances, but there's a two-way tie for second.
+
+[STAR Voting: Scoring Round: First tiebreaker]
+ The candidate preferred in the most head-to-head matchups advances.
+   Vanilla       -- 2 -- Second place
+   Mint          -- 1
+   Equal Support -- 0
+ Chocolate and Vanilla advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 2 -- First place
+   Chocolate     -- 1
+   Equal Support -- 0
+ Vanilla wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Vanilla 2 (67%)  ·  Chocolate 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

@@ -14,16 +14,16 @@ Abby, Ben, Cara and Dan score Chocolate, Vanilla and Mint from 0 to 5 stars. No 
 | What settles it | Election | BetterVoting | Library | LH |
 |---|---|---|---|---|
 | **A tie for second place** | | | | |
-| [One on one](#one-on-one-picks-second-place) |  | Vanilla | Vanilla | Vanilla |
-| [Five-star ratings](#five-star-ratings-pick-second-place) |  | Chocolate | Chocolate | Chocolate |
-| [A draw](#a-draw-picks-second-place) |  | Chocolate | Chocolate | Chocolate |
+| [One on one](#one-on-one-picks-second-place) | BV2383 | Vanilla | Vanilla | Vanilla |
+| [Five-star ratings](#five-star-ratings-pick-second-place) | BV2384 | Chocolate | Chocolate | Chocolate |
+| [A draw](#a-draw-picks-second-place) | BV2385 | Chocolate | Chocolate | Chocolate |
 | **A tie in the runoff** | | | | |
-| [Total stars](#total-stars-pick-the-winner) |  | Chocolate | Chocolate | Chocolate |
-| [Five-star ratings](#five-star-ratings-pick-the-winner) |  | Chocolate | Chocolate | Chocolate |
-| [A draw](#a-draw-picks-the-winner) |  | By draw | By draw | By draw |
+| [Total stars](#total-stars-pick-the-winner) | BV2386 | Chocolate | Chocolate | Chocolate |
+| [Five-star ratings](#five-star-ratings-pick-the-winner) | BV2387 | Chocolate | Chocolate | Chocolate |
+| [A draw](#a-draw-picks-the-winner) | BV2388 | By draw | By draw | By draw |
 | **Three tie, and the rules split** | | | | |
 | [Three ballots](#three-tie-and-the-rules-split) | BV2382 | **Mint** | **Vanilla** | **Vanilla** |
-| [Four ballots](#four-ballots-three-winners) |  | **Mint** | **Vanilla** | **Chocolate** |
+| [Four ballots](#four-ballots-three-winners) | BV2389 | **Mint** | **Vanilla** | **Chocolate** |
 
 **Library** is this STAR Voting Library, which follows Equal Vote's *Official Tiebreaker Protocol* as published in 2025. **LH** is Larry Hastings' original [starvote](https://github.com/larryhastings/starvote) program. [Compare the rules](tie_breaking.md#other-versions-of-the-tie-rule).
 
@@ -45,6 +45,8 @@ Chocolate has the most stars, so it is in the runoff. Vanilla and Mint tie for t
 
 Vanilla and Mint have 6 stars each. Compare them on each ballot. Ben and Cara prefer Vanilla, and Abby prefers Mint. **Vanilla advances 2–1.** In the runoff Ben and Cara prefer Vanilla to Chocolate, so **Vanilla wins 2–1**.
 
+BV2383: [BetterVoting result](https://bettervoting.com/x23x27/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2383_x23x27_ice_cream_one_on_one_second_place.md)
+
 ### Five-star ratings pick second place
 
 | | Chocolate | Vanilla | Mint |
@@ -56,6 +58,8 @@ Vanilla and Mint have 6 stars each. Compare them on each ballot. Ben and Cara pr
 
 Vanilla and Mint have 5 stars each. Abby prefers Vanilla and Ben prefers Mint, so one on one is a tie. Now count the five-star ratings. Vanilla has one and Mint has none. **Vanilla advances.** In the runoff Ben prefers Chocolate, and Abby scored both the same. **Chocolate wins 1–0.**
 
+BV2384: [BetterVoting result](https://bettervoting.com/qbhqy4/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2384_qbhqy4_ice_cream_five_star_second_place.md)
+
 ### A draw picks second place
 
 | | Chocolate | Vanilla | Mint |
@@ -66,6 +70,8 @@ Vanilla and Mint have 5 stars each. Abby prefers Vanilla and Ben prefers Mint, s
 | **Five-star ratings** | **2** | **0** | **0** |
 
 Vanilla and Mint have 4 stars each. Abby prefers Vanilla and Ben prefers Mint. Neither flavor has a five-star rating. Nothing on the ballots can separate them, so a draw picks one. **Chocolate wins 2–0 against either flavor.**
+
+BV2385: [BetterVoting result](https://bettervoting.com/tjdb3d/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2385_tjdb3d_ice_cream_draw_second_place.md)
 
 ## A tie in the runoff
 
@@ -82,6 +88,8 @@ Chocolate and Vanilla are the finalists here. Abby prefers Chocolate and Ben pre
 
 Chocolate has 7 stars and Vanilla has 6. **Chocolate wins.**
 
+BV2386: [BetterVoting result](https://bettervoting.com/36k7rd/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2386_36k7rd_ice_cream_total_stars_winner.md)
+
 ### Five-star ratings pick the winner
 
 | | Chocolate | Vanilla | Mint |
@@ -93,6 +101,8 @@ Chocolate has 7 stars and Vanilla has 6. **Chocolate wins.**
 
 Both finalists have 6 stars. Chocolate has one five-star rating and Vanilla has none. **Chocolate wins.**
 
+BV2387: [BetterVoting result](https://bettervoting.com/p679mw/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2387_p679mw_ice_cream_five_star_winner.md)
+
 ### A draw picks the winner
 
 | | Chocolate | Vanilla | Mint |
@@ -102,7 +112,9 @@ Both finalists have 6 stars. Chocolate has one five-star rating and Vanilla has 
 | **Total stars** | **6** | **6** | **1** |
 | **Five-star ratings** | **1** | **1** | **0** |
 
-Both finalists have 6 stars and one five-star rating. The two flavors are even at every step, so **a draw picks the winner**. Another draw order can elect the other flavor. That is why the draw order should be public before voting starts.
+Both finalists have 6 stars and one five-star rating. The two flavors are even at every step, so **a draw picks the winner**. BetterVoting drew Vanilla. Another draw order can elect the other flavor. That is why the draw order should be public before voting starts.
+
+BV2388: [BetterVoting result](https://bettervoting.com/32drvg/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md)
 
 ## Three tie, and the rules split
 
@@ -142,6 +154,8 @@ BV2382: [BetterVoting result](https://bettervoting.com/xx2f34/results) · [full 
 - **BetterVoting** counts five-star ratings. Vanilla has none, so it is out. Mint beats Chocolate 2–1. **Mint wins.**
 
 No draw is involved. The [comparison of four programs](tie_comparison_study.md) shows that with three flavors tied on stars, three different winners need at least four ballots.
+
+BV2389: [BetterVoting result](https://bettervoting.com/k47mvm/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2389_k47mvm_ice_cream_three_winners.md)
 
 ## Where to go next
 

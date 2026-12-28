@@ -149,7 +149,7 @@ For each ballot count, generate each possible column of scores for one candidate
 
 Each of the 16,866 profiles ran with six common priority orders in each of the three pinned implementations. All 303,588 winners agreed with a separate calculation of the corresponding rule. Across the 198 priority-independent splits, BV differed from both other programs and LH agreed with the Library. Where priority *could* matter, LH and the Library had different sets of possible winners on 1,110 three-ballot profiles.
 
-**Minimum in this domain.** No smaller profile than BV2382 yielded two distinct winners independent of priority. No profile with up to three ballots yielded three such winners. The four-ballot example above supplies the missing upper bound. This establishes a minimum of four for three different certain winners within this domain. It says nothing about minima with more candidates, different score scales or ties for just one place. No exhaustive count of all four-ballot profiles is needed for that bound.
+**Minimum in this domain.** No smaller profile than BV2382 yielded two distinct winners independent of priority. No profile with up to three ballots yielded three such winners. The four-ballot example above supplies the missing upper bound. [An ice cream version, BV2389](ice_cream_ties.md#four-ballots-three-winners), can be replayed on BetterVoting. This establishes a minimum of four for three different certain winners within this domain. It says nothing about minima with more candidates, different score scales or ties for just one place. No exhaustive count of all four-ballot profiles is needed for that bound.
 
 ## A compact test suite
 

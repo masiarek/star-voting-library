@@ -145,6 +145,7 @@ Chocolate,Vanilla,Mint
 ```
 <!-- /report -->
 
+- [Ice Cream Ties](ice_cream_ties.md): this election and seven more, one for each tie step
 - [The full count, with ballots](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2382_xx2f34_three_way_tie_rules.md)
 - [STAR Tie-Breaking — The Full Chain](tie_breaking.md): every step, in both rounds
 - [Matchups won vs. preference votes](matchups_won_vs_preference_votes.md): how the one-on-one step is counted

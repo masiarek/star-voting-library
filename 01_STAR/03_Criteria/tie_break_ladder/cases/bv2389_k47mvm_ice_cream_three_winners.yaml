@@ -1,0 +1,34 @@
+bv_test_id: BV2389
+bv_election_id: k47mvm
+bv_results_url: https://bettervoting.com/k47mvm/results
+
+election:
+  election_title: Ice cream ties — four ballots, three winners (BV2389, k47mvm)
+  election_description: |-
+    All three flavors get 10 stars, and three programs elect three different winners.
+    This Library counts lost matchups. Vanilla has none. Mint beats Chocolate for the
+    other place, and Vanilla beats Mint 2-1.
+    BetterVoting counts five-star ratings when more than two are tied. Vanilla has
+    none, so Chocolate and Mint advance and Mint wins 2-1.
+    The original starvote adds up preferences. Vanilla gets 4, Chocolate and Mint get
+    3 each, and Chocolate has more five-star ratings. The runoff between Chocolate and
+    Vanilla ties 2-2 and 10-10, and Chocolate wins on five-star ratings.
+    No draw order changes any of the three. The winner below is this Library's.
+    Live results: https://bettervoting.com/k47mvm/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/k47mvm/results"
+    num_winners: 1
+    voting_method: STAR
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      0, 1, 1   # Abby
+      0, 2, 1   # Ben
+      5, 4, 3   # Cara
+      5, 3, 5   # Dan
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2389_k47mvm_ice_cream_three_winners.yaml

@@ -1,0 +1,27 @@
+bv_test_id: BV2384
+bv_election_id: qbhqy4
+bv_results_url: https://bettervoting.com/qbhqy4/results
+
+election:
+  election_title: Ice cream ties — five-star ratings pick second place (BV2384, qbhqy4)
+  election_description: |-
+    Chocolate leads with 10 stars. Vanilla and Mint tie for second with 5 each.
+    Abby prefers Vanilla and Ben prefers Mint, so one on one is a tie. Vanilla has one
+    five-star rating and Mint has none, so Vanilla advances. In the runoff Ben prefers
+    Chocolate and Abby scored both the same, so Chocolate wins 1-0.
+    Live results: https://bettervoting.com/qbhqy4/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/qbhqy4/results"
+    num_winners: 1
+    voting_method: STAR
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      5, 5, 1   # Abby
+      5, 0, 4   # Ben
+    expected_results:
+      winners:
+      - Chocolate
+
+# file: bv2384_qbhqy4_ice_cream_five_star_second_place.yaml

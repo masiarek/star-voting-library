@@ -7544,4 +7544,5 @@ ICE_CREAM_TIES = [
                    "BetterVoting: Mint. Library: Vanilla. Original starvote: Chocolate. No draw order changes any of them."),
 ]
 ELECTIONS: list = []
+# Previously: ICE_CREAM_TIES -> BV2383 x23x27, BV2384 qbhqy4, BV2385 tjdb3d, BV2386 36k7rd, BV2387 p679mw, BV2388 32drvg, BV2389 k47mvm (2026-12-28). Do not mint them again.
 # Previously: [THREE_FRIENDS_CIRCLE_SPEC]   # BV2375 -> 2cyyxj (2026-12-23). Do not mint it again.

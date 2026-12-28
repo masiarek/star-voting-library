@@ -1,0 +1,29 @@
+bv_test_id: BV2388
+bv_election_id: 32drvg
+bv_results_url: https://bettervoting.com/32drvg/results
+
+election:
+  election_title: Ice cream ties — a draw picks the winner (BV2388, 32drvg)
+  election_description: |-
+    Chocolate and Vanilla tie at every step. One voter prefers each, both have 6 stars
+    and both have one five-star rating. Only a draw can choose the winner.
+    Don't read anything into who won. The point is that BetterVoting saves its draw
+    order, and the lot_numbers below repeat that order. The other order elects the
+    other flavor.
+    Live results: https://bettervoting.com/32drvg/results
+    Lesson: 01_STAR/01_Learn/Tie_Breaking_STAR/ice_cream_ties.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/32drvg/results"
+    num_winners: 1
+    voting_method: STAR
+    lot_numbers: [Mint, Vanilla, Chocolate]
+    ballots: |-
+      Chocolate, Vanilla, Mint
+      5, 1, 0   # Abby
+      1, 5, 1   # Ben
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2388_32drvg_ice_cream_draw_winner.yaml

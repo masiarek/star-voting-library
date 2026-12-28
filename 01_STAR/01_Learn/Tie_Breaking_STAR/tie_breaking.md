@@ -8,7 +8,7 @@ When a round of a STAR count comes out **exactly tied**, take the steps below in
 
 **Which version is this?** Equal Vote's *Official Tiebreaker Protocol* as published in 2025. This Library counts with it. Other versions exist, and with three or more choices tied they can elect a different winner. [Compare the versions](#other-versions-of-the-tie-rule).
 
-New to STAR ties? [Start with three small examples](README.md#which-round-tied).
+New to STAR ties? [Start with the ice cream ties](ice_cream_ties.md), one tiny election for each step.
 
 ## The ladder (both rounds)
 
