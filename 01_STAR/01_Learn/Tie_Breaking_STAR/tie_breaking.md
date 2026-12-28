@@ -2,11 +2,11 @@
 description: "Follow the Library’s tie-breaking procedure by hand. Compare head-to-head losses, five-star ratings, total stars and the final priority order."
 ---
 
-# STAR Tie-Breaking — The Full Chain
+# The Library's STAR Tie Rule, Step by Step
 
 When a round of a STAR count comes out **exactly tied**, take the steps below in order. Stop at the first one that settles the tie. If nothing ties, you don't need them: the two candidates with the most stars advance, and the finalist more ballots prefer wins.
 
-**Which version is this?** Equal Vote's *Official Tiebreaker Protocol* as published in 2025. This Library counts with it. Other versions exist, and with three or more choices tied they can elect a different winner. [Compare the versions](#other-versions-of-the-tie-rule).
+**Whose rule is this?** The STAR Voting Library's, and its STAR Labs use it too. It is Equal Vote's *Official Tiebreaker Protocol* as published in 2025. **BetterVoting has its own rule.** The two differ only when three or more choices tie for too few places in the runoff, and then they can elect different winners. [Compare all the versions](#other-versions-of-the-tie-rule).
 
 New to STAR ties? [Start with the ice cream ties](ice_cream_ties.md), one tiny election for each step.
 

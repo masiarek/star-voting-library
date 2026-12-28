@@ -4,7 +4,7 @@
 
 **One line:** STAR's first scoring-round rung asks "who won the most head-to-head matchups?", and there are two arithmetically different ways to answer that question — count each *matchup* once after deciding it by ballots, or count each *ballot's* pairwise opinions and add them up. They agree when exactly two candidates are tied and can disagree when three or more are, and the disagreement is severe enough to advance a candidate who loses every head-to-head.
 
-→ Builds on [STAR Tie-Breaking — The Full Chain](tie_breaking.md) · engine-side companion: [Tiebreak ladders — every method, every engine](../../../07_Concepts/tabulation_engines/tiebreak_ladders.md) · sibling note in the same genre: [The "dead rung"](dead_rung_note_for_equal_vote.md) · the probe: [Matchups won, not preference votes](../../03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md).
+→ Builds on [The Library's STAR Tie Rule, Step by Step](tie_breaking.md) · engine-side companion: [Tiebreak ladders — every method, every engine](../../../07_Concepts/tabulation_engines/tiebreak_ladders.md) · sibling note in the same genre: [The "dead rung"](dead_rung_note_for_equal_vote.md) · the probe: [Matchups won, not preference votes](../../03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md).
 
 ---
 
@@ -319,7 +319,7 @@ That is the honest summary of the blast radius: the rung was measuring the wrong
 
 ## See also
 
-- [STAR Tie-Breaking — The Full Chain](tie_breaking.md) — the ladder in words, both rounds.
+- [The Library's STAR Tie Rule, Step by Step](tie_breaking.md) — the ladder in words, both rounds.
 - [The "dead rung"](dead_rung_note_for_equal_vote.md) — the *other* rung that can quietly decide nothing.
 - [Equal Vote's optional Condorcet Tiebreaker](condorcet_tiebreaker.md) — where "total preference votes" is a legitimate rung, as the **second** step of a different protocol.
 - [Tiebreak ladders — every method, every engine](../../../07_Concepts/tabulation_engines/tiebreak_ladders.md) — every engine's ladder side by side, and the four floors they bottom out on.

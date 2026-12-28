@@ -89,5 +89,5 @@ Full audit copy: [`_main_tabulated/bv131_guido_bloc_tabulated.txt`](cases/cases_
 ## Related
 
 - [BV `jfk7pd`](../../01_STAR/03_Criteria/tie_break_dead_rung/lot_random_vs_published_jfk7pd/lot_random_vs_published_jfk7pd.md) — the single-winner original of this exact phenomenon.
-- [STAR Tie-Breaking — The Full Chain](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md).
+- [The Library's STAR Tie Rule, Step by Step](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md).
 - [#904](https://github.com/Equal-Vote/bettervoting/issues/904) — the export also labels `votingMethod: "STAR"`, not "Bloc STAR".

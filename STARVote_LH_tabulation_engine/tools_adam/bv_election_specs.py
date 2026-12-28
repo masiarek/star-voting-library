@@ -7543,6 +7543,16 @@ ICE_CREAM_TIES = [
                    "four-ballots-three-winners", [[0, 1, 1], [0, 2, 1], [5, 4, 3], [5, 3, 5]],
                    "BetterVoting: Mint. Library: Vanilla. Original starvote: Chocolate. No draw order changes any of them."),
 ]
+# The worst case, added the same day: nothing on the ballots separates the flavors, so the draw picks both finalists and the winner.
+ICE_CREAM_WORST_CASE = [
+    _ice_cream_tie("BV2390", "every step ties",
+                   "Three friends each give one flavor 5 stars and the others 0. All three flavors tie on stars, one on one "
+                   "and on five-star ratings, so a draw picks both finalists. The runoff ties at every step too, and the "
+                   "draw picks the winner.",
+                   "every-step-ties", [[5, 0, 0], [0, 5, 0], [0, 0, 5]],
+                   "All tie at 5 stars, 1-1 one on one and 1 five-star rating. The draw decides both rounds."),
+]
 ELECTIONS: list = []
+# Previously: ICE_CREAM_WORST_CASE -> BV2390 m3y2xp (2026-12-28). Do not mint it again.
 # Previously: ICE_CREAM_TIES -> BV2383 x23x27, BV2384 qbhqy4, BV2385 tjdb3d, BV2386 36k7rd, BV2387 p679mw, BV2388 32drvg, BV2389 k47mvm (2026-12-28). Do not mint them again.
 # Previously: [THREE_FRIENDS_CIRCLE_SPEC]   # BV2375 -> 2cyyxj (2026-12-23). Do not mint it again.

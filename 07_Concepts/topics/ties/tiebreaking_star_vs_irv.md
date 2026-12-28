@@ -4,7 +4,7 @@
 
 It's natural to assume that because RCV-IRV uses plain rankings, breaking a tie should be simpler than in a score method. The reverse is closer to the truth, for three reasons: **where** ties happen, **what** you have to break them with, and **how much** a tie changes the outcome.
 
-→ Companion to [STAR Tie-Breaking — The Full Chain](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) and [Strict vs. Weak Ranks](../../scores_and_ranks/strict_vs_weak_ranks.md). Part of the [Ties & Tie-Breaking](README.md) topic hub. Level **301**.
+→ Companion to [The Library's STAR Tie Rule, Step by Step](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) and [Strict vs. Weak Ranks](../../scores_and_ranks/strict_vs_weak_ranks.md). Part of the [Ties & Tie-Breaking](README.md) topic hub. Level **301**.
 
 ---
 
@@ -69,7 +69,7 @@ The single-rule simplicity is a **real virtue**: "eliminate the candidate with t
 
 ## See also
 
-- [STAR Tie-Breaking — The Full Chain](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) — STAR's two ladders and the "dead rung."
+- [The Library's STAR Tie Rule, Step by Step](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) — STAR's two ladders and the "dead rung."
 - [Which RCV-IRV? — variants & tie-breaks](../../../06_Other/RCV_IRV/concepts/variants/RCV_IRV_variants.md) — how ranked-ballot methods differ, including tie handling.
 - [Strict vs. Weak Ranks](../../scores_and_ranks/strict_vs_weak_ranks.md) — why RCV-IRV's strict ranks carry less information than scores.
 - [How the Count Works — STAR vs RCV-IRV](../tabulation_star_vs_irv.md) — the two counts side by side (the non-tie case).

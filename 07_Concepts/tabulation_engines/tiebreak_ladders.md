@@ -64,7 +64,7 @@ RCTab is the outlier that proves the point: it has no fixed floor, because `tieb
 
 ## STAR — two rounds, two ladders
 
-The deep page is [STAR tie-breaking — the full chain](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md); Larry's own working notes on reconciling Equal Vote's three published protocols (Simple / Official / Technical) are [clarifying_star_voting.md](../../STARVote_LH_tabulation_engine/docs/clarifying_star_voting.md). Both engines aim at the **Official** protocol — they diverge on one rung, and it is BetterVoting that leaves the spec (below); each round breaks its tie with the *other* round's yardstick, because the measure that tied cannot be the one that separates.
+The deep page is [The Library's STAR Tie Rule, Step by Step](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md); Larry's own working notes on reconciling Equal Vote's three published protocols (Simple / Official / Technical) are [clarifying_star_voting.md](../../STARVote_LH_tabulation_engine/docs/clarifying_star_voting.md). Both engines aim at the **Official** protocol — they diverge on one rung, and it is BetterVoting that leaves the spec (below); each round breaks its tie with the *other* round's yardstick, because the measure that tied cannot be the one that separates.
 
 | Rung | LH scoring round | BV scoring round (`Star.ts`) | LH runoff | BV runoff |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ The [result contract](result_schema.md) draws the operational conclusion from al
 ## Related
 
 - [Ties & tie-breaking — the topic hub](../topics/ties/README.md) (the teaching side: where ties happen per method, and why they are forced)
-- [Degrees of ties](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/degrees_of_ties.md) · [STAR tie-breaking — the full chain](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [Ranked Robin: LH vs BetterVoting](../../05_Ranked_Robin/01_Learn/rr_tiebreak_lh_vs_bv.md)
+- [Degrees of ties](../../05_Ranked_Robin/03_Criteria/rr_tiebreaks/degrees_of_ties.md) · [The Library's STAR Tie Rule, Step by Step](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [Ranked Robin: LH vs BetterVoting](../../05_Ranked_Robin/01_Learn/rr_tiebreak_lh_vs_bv.md)
 - [The result contract](result_schema.md) · [RCTab](rctab.md) · [BetterVoting's engine, documented](BV/tabulation_engine/README.md) · [the Rust-kernel scope note](rust_kernel_scope.md) this page closes an item of
 - [Coarse ballots and the tie ladder](../topics/ties/coarse_ballots_and_the_tie_ladder.md) — 445,154 small elections swept for tie categories this page does not list; found none, and found one reporting gap in the contract
 - [Batch elimination](../topics/ties/batch_elimination.md) · [Parallel Universe Tiebreaking](../topics/ties/parallel_universe_tiebreaking.md) · [The load-bearing tiebreak](../topics/ties/load_bearing_tiebreak.md) · [Tie-breaking: STAR vs RCV-IRV](../topics/ties/tiebreaking_star_vs_irv.md)

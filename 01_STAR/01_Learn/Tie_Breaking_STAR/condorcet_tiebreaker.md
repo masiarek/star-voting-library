@@ -6,7 +6,7 @@
 
 > Source: **[starvoting.org/condorcet_tiebreaker](https://www.starvoting.org/condorcet_tiebreaker)** (Equal Vote Coalition — advocacy-adjacent, but a factual protocol doc). This page documents and works it; the [full ladder](tie_breaking.md) is the LH engine's chain, and [BetterVoting's automated protocol](https://docs.bettervoting.com/help/ties.html) is a third.
 
-→ Level **301**. Builds on [STAR Tie-Breaking — The Full Chain](tie_breaking.md) and the **Head-to-head / pairwise** glossary entry.
+→ Level **301**. Builds on [The Library's STAR Tie Rule, Step by Step](tie_breaking.md) and the **Head-to-head / pairwise** glossary entry.
 
 ---
 
@@ -111,6 +111,6 @@ They agree on almost every real election (ties are rare, and most ties are broke
 ## See also
 
 - **[starvoting.org/condorcet_tiebreaker](https://www.starvoting.org/condorcet_tiebreaker)** — the source protocol (Equal Vote).
-- [STAR Tie-Breaking — The Full Chain](tie_breaking.md) — the LH engine's ladder, rung by rung.
+- [The Library's STAR Tie Rule, Step by Step](tie_breaking.md) — the LH engine's ladder, rung by rung.
 - [STAR — Honest Limits §1](../properties_and_limits/STAR_honest_limits.md) — why STAR is not Condorcet-compliant, tiebreaker or no.
 - [The cycle-spoiler case (BV2212)](../../03_Criteria/iia_cycle_spoiler/bv2212_g3f7r2_cycle_spoiler.md) — a Condorcet cycle driving a STAR result with no tie at all.

@@ -62,5 +62,5 @@ The full audit, embedded from the [`_tabulated` mirror](cases/cases_tabulated/bv
 ## Related
 
 - The pure no-tie control: [`00_c3_b3_bloc-baseline-2-seats.yaml`](cases/00_c3_b3_bloc-baseline-2-seats.yaml) (both seats decided by the ballots, no rung consulted).
-- The tie-break ladder these seats descend: [STAR Tie-Breaking — The Full Chain](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md).
+- The tie-break ladder these seats descend: [The Library's STAR Tie Rule, Step by Step](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md).
 - [#904](https://github.com/Equal-Vote/bettervoting/issues/904) — the method-name label ("STAR" vs "Bloc STAR").

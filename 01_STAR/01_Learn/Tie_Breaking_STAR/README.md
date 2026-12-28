@@ -64,11 +64,11 @@ The [STAR Voting Room](../../02_Examples/voting_lab/room.html) draws a random or
 ### Learn the rule
 
 - [Three Flavors Tie: Which Rule Decides?](three_way_tie_rules.md) — three ballots where the published tie rules elect different winners, and how to choose a rule before you vote.
-- [STAR Tie-Breaking — The Full Chain](tie_breaking.md) — every step in both rounds, with worked examples.
+- [The Library's STAR Tie Rule, Step by Step](tie_breaking.md) — every step in both rounds, with worked examples.
 
 ### See it in small elections
 
-- [Ice cream ties](ice_cream_ties.md) — the simplest set: eight tiny elections, one for each tie step, counted by three programs.
+- [Ice cream ties](ice_cream_ties.md) — the simplest set: nine tiny elections, from one tie step to a tie at every step, counted by three programs.
 - [Ties the ballots can settle](../../03_Criteria/tie_break_ladder/README.md) — elections that tie, and the step to watch in each one.
 - [When nobody gives five stars](../../03_Criteria/tie_break_dead_rung/README.md) — the five-star check finds nothing to count, so the draw decides.
 - [A map of every tie case](../../../07_Concepts/topics/ties/why_contrived_tie_cases.md#a-map-of-every-tie-case-single-winner-star) — one flowchart, with an example for each branch.

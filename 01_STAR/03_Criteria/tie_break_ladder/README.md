@@ -2,7 +2,7 @@
 
 **Level: 201 · deep dive**
 
-**New to STAR ties?** [Start with the ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md), one tiny election for each step. Each election in this table ties. The last column names the step to watch. The steps are explained in [STAR Tie-Breaking — The Full Chain](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md).
+**New to STAR ties?** [Start with the ice cream ties](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md), one tiny election for each step. Each election in this table ties. The last column names the step to watch. The steps are explained in [The Library's STAR Tie Rule, Step by Step](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md).
 
 In the first three, the Library and BetterVoting agree on the winner and nobody needs the draw. The last two have more than two choices tied for a place, where the rules differ. In the last one that changes the winner.
 
@@ -35,3 +35,4 @@ The smallest election for each step, with the same three flavors. [Ice Cream Tie
 | [Five-star ratings pick the winner **(BV2387, `p679mw`)**](cases/cases_pages/bv2387_p679mw_ice_cream_five_star_winner.md) | ice cream | STAR | Chocolate | **five-star** (runoff) |
 | [A draw picks the winner **(BV2388, `32drvg`)**](cases/cases_pages/bv2388_32drvg_ice_cream_draw_winner.md) | ice cream | STAR | By draw: Vanilla | **draw** (runoff) |
 | [Four ballots, three winners **(BV2389, `k47mvm`)**](cases/cases_pages/bv2389_k47mvm_ice_cream_three_winners.md) | ice cream | STAR | Vanilla (BetterVoting: **Mint**, starvote: **Chocolate**) | **matchups lost** (scoring). The three programs differ here |
+| [Every step ties **(BV2390, `m3y2xp`)**](cases/cases_pages/bv2390_m3y2xp_ice_cream_every_step_ties.md) | ice cream | STAR | By draw: Chocolate | **draw** (scoring and runoff). Nothing on the ballots helps |

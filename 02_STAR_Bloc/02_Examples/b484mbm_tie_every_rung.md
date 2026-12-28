@@ -77,4 +77,4 @@ So the same three ballots produce **four** different outcomes depending only on 
 
 - [BV130-r2 — dead-rung Bloc](bv130r2_dead_rung_bloc.md) — the same reporting gap at 6 candidates / 3 seats, where five-star reads 0–0 because nothing reached a 5.
 - [The "dead rung"](../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) — the single-winner cousins.
-- [STAR Tie-Breaking — the full chain](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [Bloc STAR tiebreaks](../01_Learn/bloc_tiebreaks.md) — the ladders both engines are descending.
+- [The Library's STAR Tie Rule, Step by Step](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [Bloc STAR tiebreaks](../01_Learn/bloc_tiebreaks.md) — the ladders both engines are descending.

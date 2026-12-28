@@ -28,7 +28,7 @@ SCORING ROUND  finalists:  pairwise → five-star → lot
 AUTOMATIC RUNOFF winner:    score    → five-star → lot
 ```
 
-These are the Library's steps, explained in full in [STAR Tie-Breaking — The Full Chain](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). When three or more tie for a place, BetterVoting skips the pairwise step. [That can change the winner](../../01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md).
+These are the Library's steps, explained in full in [The Library's STAR Tie Rule, Step by Step](../../01_Learn/Tie_Breaking_STAR/tie_breaking.md). When three or more tie for a place, BetterVoting skips the pairwise step. [That can change the winner](../../01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md).
 
 ## Cases 01–04: with and without a five
 

@@ -1,13 +1,13 @@
 ---
 title: "Ice cream ties: one small election for each STAR tie step"
-description: "Eight tiny STAR elections with Chocolate, Vanilla and Mint. Each shows one tie step, counted by BetterVoting, the STAR Voting Library and the original starvote program."
+description: "Nine tiny STAR elections with Chocolate, Vanilla and Mint. Each shows one tie step, counted by BetterVoting, the STAR Voting Library and the original starvote program."
 ---
 
 # Ice Cream Ties
 
 **Level: 101 · for voters**
 
-**One line:** eight tiny elections with the same three flavors, and each one shows one step of the STAR tie rule.
+**One line:** nine tiny elections with the same three flavors. They show each step of the STAR tie rule, two ties where the rules split, and one where every step ties.
 
 Abby, Ben, Cara and Dan score Chocolate, Vanilla and Mint from 0 to 5 stars. No election has more than four ballots, so you can count each one by hand. Explaining ties to someone else? Start with these. Checking software? Go to [Cross-check the counts](#cross-check-the-counts).
 
@@ -24,12 +24,14 @@ Abby, Ben, Cara and Dan score Chocolate, Vanilla and Mint from 0 to 5 stars. No 
 | **Three tie, and the rules split** |  |  |  |  |  |
 | [Three ballots](#three-tie-and-the-rules-split) | BV2382 | [**Mint**](https://bettervoting.com/xx2f34/results) | [**Vanilla**](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2382_xx2f34_three_way_tie_rules.md) | **Vanilla** | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=three1) |
 | [Four ballots](#four-ballots-three-winners) | BV2389 | [**Mint**](https://bettervoting.com/k47mvm/results) | [**Vanilla**](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2389_k47mvm_ice_cream_three_winners.md) | **Chocolate** | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=three2) |
+| **The worst case** |  |  |  |  |  |
+| [A draw, both times](#every-step-ties) | BV2390 | [By draw](https://bettervoting.com/m3y2xp/results) | [By draw](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2390_m3y2xp_ice_cream_every_step_ties.md) | By draw | [Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=worst) |
 
 Under BetterVoting each winner links to the results, and under Library to the full count. **Try it** opens the ballots in the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=place1), where you can change them.
 
 **Library** is this STAR Voting Library, which follows Equal Vote's *Official Tiebreaker Protocol* as published in 2025. **LH** is Larry Hastings' original [starvote](https://github.com/larryhastings/starvote) program. [Compare the rules](tie_breaking.md#other-versions-of-the-tie-rule).
 
-In the first six elections all three programs use the same step. In the last two they don't, and the winner changes.
+In the first six elections all three programs use the same step. When three tie they don't, and in BV2382 and BV2389 that changes the winner. In the last election no step can help, so all three end with the draw.
 
 ![The tie steps in both rounds, with the election that shows each one. Scoring round: one on one is BV2383, five-star ratings BV2384 and a draw BV2385. Automatic runoff: total stars is BV2386, five-star ratings BV2387 and a draw BV2388. With three or more tied, the Library starts at one on one and BetterVoting skips to five-star ratings, as BV2382 and BV2389 show.](img/ice_cream_ties_map.png)
 
@@ -161,9 +163,32 @@ No draw is involved. The [comparison of four programs](tie_comparison_study.md) 
 
 BV2389: [BetterVoting result](https://bettervoting.com/k47mvm/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2389_k47mvm_ice_cream_three_winners.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=three2)
 
+## The worst case
+
+### Every step ties
+
+| | Chocolate | Vanilla | Mint |
+|---|---:|---:|---:|
+| Abby | 5 | 0 | 0 |
+| Ben | 0 | 5 | 0 |
+| Cara | 0 | 0 | 5 |
+| **Total stars** | **5** | **5** | **5** |
+| **Five-star ratings** | **1** | **1** | **1** |
+
+Each friend loves a different flavor. All three have 5 stars, every pair ties 1–1, and each has one five-star rating. **A draw picks both finalists.** The runoff ties 1–1, the stars tie 5–5 and the five-star ratings tie 1–1, so **the draw picks the winner too**.
+
+BetterVoting drew Chocolate first, Vanilla second and Mint third, so Chocolate wins. Put another flavor first and that one wins. The three programs have different rules for a three-way tie, but here no rule finds a difference.
+
+- **Another voting method wouldn't help.** Each flavor has one fan and nothing else. Any method that treats all voters and all flavors alike ends in the same three-way tie.
+- **One more voter would.** If Dan gives any flavor a single star, that flavor wins, whatever the draw says.
+
+Two older elections tie at every step too. In [BV2285](../../03_Criteria/tie_break_dead_rung/three_way_dead_rung_tie/three_way_dead_rung_tie.md) nobody gives 5 stars, and [BV126](../../03_Criteria/tie_break_dead_rung/bv126_ties_every_step_8fvd2x.md) has seven ballots.
+
+BV2390: [BetterVoting result](https://bettervoting.com/m3y2xp/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2390_m3y2xp_ice_cream_every_step_ties.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=worst)
+
 ## Cross-check the counts
 
-This part is for people who work on STAR software. Start with BV2382 and BV2389, the two where the winners differ. The other six agree.
+This part is for people who work on STAR software. Start with BV2382 and BV2389, the two where the winners differ. The other seven agree.
 
 The [table at the top](#ice-cream-ties) links every BetterVoting result, every full count in the Library and every election in the Lab. This one is for BetterVoting's JSON.
 
@@ -177,8 +202,9 @@ The [table at the top](#ice-cream-ties) links every BetterVoting result, every f
 | BV2388 | [`32drvg`](https://bettervoting.com/API/ElectionResult/32drvg) | Vanilla | `random` | Mint, Vanilla, Chocolate |
 | BV2382 | [`xx2f34`](https://bettervoting.com/API/ElectionResult/xx2f34) | Mint | `random` | Mint, Chocolate, Vanilla |
 | BV2389 | [`k47mvm`](https://bettervoting.com/API/ElectionResult/k47mvm) | Mint | `five_star` | Vanilla, Mint, Chocolate |
+| BV2390 | [`m3y2xp`](https://bettervoting.com/API/ElectionResult/m3y2xp) | Chocolate | `random` | Chocolate, Vanilla, Mint |
 
-**Same order, fair comparison.** The Library and LH got BetterVoting's saved order here. Only BV2388 depends on it. With the order reversed, the Library and LH elect Chocolate there.
+**Same order, fair comparison.** The Library and LH got BetterVoting's saved order here. Only BV2388 and BV2390 depend on it. With the order reversed, the Library and LH elect Chocolate in BV2388 and Mint in BV2390.
 
 **In the JSON.** Look under `results[0]`:
 
@@ -193,7 +219,7 @@ The file from **Download JSON** on the results page has the same fields under `R
 
 [Eric Gorr's calculator](https://condorcet.ericgorr.net/) is a separate count to check against. It can't save an election or link to one, so the ballots are below, ready to paste. Under Methods choose **One method** and **STAR**. Under Ties choose **Break with a fixed order…** and copy the order from the first line of the block.
 
-We ran all eight on 28 December 2026 with BetterVoting's saved order:
+We ran all nine on 28 December 2026 with BetterVoting's saved order:
 
 | Election | BetterVoting elected | Tie rule "BetterVoting five-star" | Tie rule "STAR spec v1.3" |
 |---|---|---|---|
@@ -205,6 +231,7 @@ We ran all eight on 28 December 2026 with BetterVoting's saved order:
 | BV2388 | Vanilla | Vanilla | Vanilla |
 | BV2382 | Mint | **Vanilla** | Vanilla |
 | BV2389 | Mint | **Chocolate** | Vanilla |
+| BV2390 | Chocolate | Chocolate | Chocolate |
 
 Three differences are worth a look:
 
@@ -273,8 +300,16 @@ Chocolate:5, Vanilla:4, Mint:3
 Chocolate:5, Vanilla:3, Mint:5
 ```
 
+```text
+# BV2390 · fixed order: Chocolate, Vanilla, Mint
+candidates: Chocolate, Vanilla, Mint
+Chocolate:5, Vanilla:0, Mint:0
+Chocolate:0, Vanilla:5, Mint:0
+Chocolate:0, Vanilla:0, Mint:5
+```
+
 ## Where to go next
 
 - [Tie-Breaking in STAR](README.md): the overview
-- [STAR Tie-Breaking: The Full Chain](tie_breaking.md): every step explained
+- [The Library's STAR Tie Rule, Step by Step](tie_breaking.md): every step explained
 - [Seven sets of ballots to try](tie_cases.html): step through the counts

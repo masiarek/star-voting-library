@@ -182,7 +182,7 @@ Anything parsing logs must handle both. The dict form is the good one — it nam
 
 `perm` lists candidate ids in tiebreak priority order, highest first, and `summaryData.candidates[].tieBreakOrder` is the same information spread across candidates. Despite BV labelling rung 3 `"random"`, it is a **seeded** shuffle — `seed = (rawVoteCount + hash(raceId)) >>> 0` — so the export records the complete order and a re-tally reproduces it. Replay it with [`bv_replay_tiebreak.py`](../../../STARVote_LH_tabulation_engine/tools_adam/bv_replay_tiebreak.py).
 
-The full mapping into a YAML `lot_numbers:` line is its own page: [Tie-Breaking in BetterVoting JSON](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking_JSON.md), with the ladder itself in [STAR Tie-Breaking — The Full Chain](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md).
+The full mapping into a YAML `lot_numbers:` line is its own page: [Tie-Breaking in BetterVoting JSON](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking_JSON.md), with the ladder itself in [The Library's STAR Tie Rule, Step by Step](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md).
 
 ---
 

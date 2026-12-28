@@ -86,7 +86,7 @@ TOPIC_LINKS = [
     (r"summab",              "Summability (topic hub)", "07_Concepts/topics/summability/README.md"),
     (r"condorcet|cycle",     "Condorcet efficiency (topic hub)", "07_Concepts/topics/condorcet/README.md"),
     (r"\btie|lot[ _]order|lot[ _]number|dead[ _]rung|tiebreak", "Ties & tie-breaking (topic hub)", "07_Concepts/topics/ties/README.md"),
-    (r"tie[ _-]?break|dead[ _]rung", "The tie-breaking ladder (full chain)", "01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md"),
+    (r"tie[ _-]?break|dead[ _]rung", "The Library's STAR tie rule, step by step", "01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md"),
     (r"quorum",              "Quorum", "07_Concepts/topics/quorum.md"),
     (r"split|spoiler",       "Vote splitting (worked set)", "method_comparisons/split_voting/README.md"),
     (r"runoff",              "Runoff reversal (worked set)", "01_STAR/02_Examples/runoff_overturns_leader/README.md"),

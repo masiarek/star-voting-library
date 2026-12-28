@@ -10,7 +10,7 @@ description: "BetterVoting saves its random tie order in the JSON export. Give t
 
 → For the *rest* of the export — `Election`, `Ballots`, and everything in `Results` other than the lot — see [The BetterVoting JSON export, field-by-field](../../../07_Concepts/tabulation_engines/BV/bv_json_export_format.md).
 
-→ Companion to [STAR Tie-Breaking — The Full Chain](tie_breaking.md) (the tiebreak *ladder* and the hand-written-YAML side). This page is the **JSON-side reference**: where the order lives in the export, and exactly how it maps to YAML. Implemented in the converter ([`YAML_library/1_positive/01_convert_json_yaml.py`](../../../YAML_library/1_positive/01_convert_json_yaml.py)), guarded by [`tests/test_lot_number_tiebreak.py`](../../../STARVote_LH_tabulation_engine/tests/test_lot_number_tiebreak.py) · Level **301**.
+→ Companion to [The Library's STAR Tie Rule, Step by Step](tie_breaking.md) (the tiebreak *ladder* and the hand-written-YAML side). This page is the **JSON-side reference**: where the order lives in the export, and exactly how it maps to YAML. Implemented in the converter ([`YAML_library/1_positive/01_convert_json_yaml.py`](../../../YAML_library/1_positive/01_convert_json_yaml.py)), guarded by [`tests/test_lot_number_tiebreak.py`](../../../STARVote_LH_tabulation_engine/tests/test_lot_number_tiebreak.py) · Level **301**.
 
 ---
 
@@ -119,7 +119,7 @@ lot_numbers:  Strawberry, Fudge Brownie, Mango, Chocolate Chip, Vanilla, Chocola
 lot_numbers: [Strawberry, Fudge Brownie, Mango, Chocolate Chip, Vanilla, Chocolate]
 ```
 
-(In this particular election the lot is never actually consulted — five-star and score settle both ties first. The order is carried anyway, so the file stays faithful and reproducible if the ballots ever change. See the full trace in [STAR Tie-Breaking — The Full Chain](tie_breaking.md).)
+(In this particular election the lot is never actually consulted — five-star and score settle both ties first. The order is carried anyway, so the file stays faithful and reproducible if the ballots ever change. See the full trace in [The Library's STAR Tie Rule, Step by Step](tie_breaking.md).)
 
 ---
 
@@ -151,6 +151,6 @@ If neither field is present, the converter omits the list. Treat the column orde
 ## See also
 
 - **BetterVoting's official tie-breaking protocol** — the source of the order carried in the export (their "Random Tie-breakers" section describes the candidate shuffle that becomes `perm`): <https://docs.bettervoting.com/help/ties.html>
-- [STAR Tie-Breaking — The Full Chain](tie_breaking.md) — the tiebreak ladder (both rounds) and what you may set in a **hand-written** YAML.
+- [The Library's STAR Tie Rule, Step by Step](tie_breaking.md) — the tiebreak ladder (both rounds) and what you may set in a **hand-written** YAML.
 - [STAR Voting — Education & Test-Case Library](../../../readme.md) — the converter in the overall pipeline.
 - Glossary: **Tiebreaker** — [Glossary — voting methods & criteria](../../../07_Concepts/GLOSSARY.md)

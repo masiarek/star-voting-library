@@ -2,7 +2,7 @@
 
 **One line:** Bloc STAR has no tiebreak rules of its own — it runs [STAR's ladder](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) once per seat. What *is* new is the consequence: because each seat is decided in the field the previous seat left behind, a tie broken at seat 1 can change **who wins seat 2**, not merely the order the winners are announced in.
 
-→ The ladder itself: [STAR Tie-Breaking — The Full Chain](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · the mechanics: [Bloc STAR](bloc_star.md) · the case index: [02_STAR_Bloc](../README.md#the-reference-cases)
+→ The ladder itself: [The Library's STAR Tie Rule, Step by Step](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · the mechanics: [Bloc STAR](bloc_star.md) · the case index: [02_STAR_Bloc](../README.md#the-reference-cases)
 
 **Level: 301 · deep dive**
 
@@ -156,7 +156,7 @@ Two adjacent BV defects the same case set turned up, worth knowing because they 
 
 ## See also
 
-- [STAR Tie-Breaking — The Full Chain](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [the dead rung](../../01_STAR/01_Learn/Tie_Breaking_STAR/dead_rung_note_for_equal_vote.md) · [BV JSON → YAML mapping](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking_JSON.md)
+- [The Library's STAR Tie Rule, Step by Step](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [the dead rung](../../01_STAR/01_Learn/Tie_Breaking_STAR/dead_rung_note_for_equal_vote.md) · [BV JSON → YAML mapping](../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking_JSON.md)
 - [The Bloc reference cases](../README.md#the-reference-cases) — the full BV id → tie type → issue table
 - [Ties](../../07_Concepts/topics/ties/README.md) — the cross-method topic hub
 - [Bloc STAR](bloc_star.md) · [honest limits](bloc_honest_limits.md)

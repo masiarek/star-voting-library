@@ -4,6 +4,8 @@
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/vx89hj) · **[results ↗](https://bettervoting.com/vx89hj/results)** (election `vx89hj` · test `BV2285`).
 
+**New to ties?** Start with [three friends and three flavors](../../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md#every-step-ties) (BV2390), the same tie with a five-star rating for each choice.
+
 **Three case files, one election.** The same three ballots are stored three times, differing in a single line — the published `lot_numbers:` order — so the identical votes elect A, B, or C. All three are listed under [The ballots](#the-ballots) below. Parent set: [The "dead rung"](../README.md).
 
 ---

@@ -6,6 +6,8 @@
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/8fvd2x) · **[results ↗](https://bettervoting.com/8fvd2x/results)** (election `8fvd2x` · test `BV126`).
 
+**A smaller example:** [three friends and three flavors](../../01_Learn/Tie_Breaking_STAR/ice_cream_ties.md#every-step-ties) (BV2390) tie at every step with three ballots.
+
 *The worst case for the tie-break ladder: three candidates tie at **every** step, so the lot decides — and BetterVoting also drops the five flat ballots as abstentions. LH and BV agree on the winner (**Amy**), but only because the flat ballots can't change it.*
 
 Reference files: [`bv126_ties_every_step_8fvd2x.yaml`](cases/bv126_ties_every_step_8fvd2x.yaml) (`expected_winners: [Amy]`) · frozen export [`bv126_ties_every_step_8fvd2x_bv_export.json`](cases/bv126_ties_every_step_8fvd2x_bv_export.json) (BV `8fvd2x`). Backs sheet row **BV126** (single-winner STAR, despite the sheet's "STAR Bloc" label).

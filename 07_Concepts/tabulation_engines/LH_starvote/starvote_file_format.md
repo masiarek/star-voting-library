@@ -323,6 +323,6 @@ The trade-off is legibility against tooling: `.starvote` keeps candidate names n
 
 - [The LH starvote engine — what it is, and what we added](README.md) — the two layers, and what the wrapper adds on top.
 - [How to read a STAR report](reading_a_star_report.md) — the section-by-section walkthrough of the output.
-- [STAR Tie-Breaking — the full chain](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [the dead rung](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) — where this example's three rungs come from.
+- [The Library's STAR Tie Rule, Step by Step](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [the dead rung](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) — where this example's three rungs come from.
 - [Bloc STAR](../../../02_STAR_Bloc/README.md) — the method the example uses, and why it is not proportional.
 - [Vendored engine README](../../../STARVote_LH_tabulation_engine/README.md) — upstream's own description of the format.

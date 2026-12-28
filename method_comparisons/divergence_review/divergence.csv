@@ -200,6 +200,7 @@ CYCLE_OR_THREE_WAY,01_STAR/03_Criteria/tie_break_dead_rung/lot_random_vs_publish
 CYCLE_OR_THREE_WAY,01_STAR/03_Criteria/tie_break_dead_rung/three_way_dead_rung_tie/three_way_dead_rung_A.yaml,3,3,A,B,B,A,A,A,A,,,0,False,False,True
 CYCLE_OR_THREE_WAY,01_STAR/03_Criteria/tie_break_dead_rung/three_way_dead_rung_tie/three_way_dead_rung_C.yaml,3,3,C,B,B,C,C,C,C,,,0,False,False,True
 CYCLE_OR_THREE_WAY,01_STAR/03_Criteria/tie_break_ladder/cases/bv2387_p679mw_ice_cream_five_star_winner.yaml,3,2,Chocolate,Chocolate,Vanilla,Vanilla,Chocolate,Chocolate,Chocolate,,,1,True,True,True
+CYCLE_OR_THREE_WAY,01_STAR/03_Criteria/tie_break_ladder/cases/bv2390_m3y2xp_ice_cream_every_step_ties.yaml,3,3,Chocolate,Vanilla,Vanilla,Chocolate,Chocolate,Chocolate,Chocolate,,,0,False,False,True
 CYCLE_OR_THREE_WAY,01_STAR/05_Practice/cases/bv2338_vch6mr_one_backup.yaml,3,9,Bess,Amir,Amir,Bess,Bess,Amir,Amir,,,0,False,False,True
 CYCLE_OR_THREE_WAY,01_STAR/05_Practice/cases/ex02_nine_ballots.yaml,5,9,Alex,Bella,Bella,Eli,Eli,Alex,Alex,,,0,False,False,True
 CYCLE_OR_THREE_WAY,01_STAR/05_Practice/cases/ex02_tenth_ballot.yaml,5,10,Chris,Bella,Bella,Chris,Chris,Alex,Alex,,,0,False,False,True
