@@ -18,6 +18,9 @@ export function h(tag, props = {}, ...children) {
 
 export const paintReport = (box, text, names, color) => box.replaceChildren(...reportParts(text,names,color).map(([part,kind]) => kind ? h('b',{class:kind},part) : part));
 
+// What the bars count, in the words of the text report. It shows only while that report is hidden.
+export const rule = (text, tied) => h('p',{class:'rule'},text+(tied ? ' It’s a tie, so a tiebreak decides.' : ''));
+
 // A plain bar with its numbers printed. The chosen voter's part is outlined at the end.
 export function bar({name,color,size,badge,half,mark = 0,caption}) {
   const fill = h('b',{class:color}), part = h('i');

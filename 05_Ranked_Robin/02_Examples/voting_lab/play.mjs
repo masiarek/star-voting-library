@@ -4,7 +4,7 @@ import {count, preference} from './count.mjs?v=3';
 import {duel, half, headline, reportText, story, words} from './report.mjs?v=3';
 import {fits} from './full-report.mjs?v=3';
 import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=3';
-import {bar, el, h, startLab} from '../../../voting_lab/one-screen.mjs?v=9';
+import {bar, el, h, rule, startLab} from '../../../voting_lab/one-screen.mjs?v=10';
 
 // The ballots show one matchup at a time. A click on a matchup, or the V key (for versus), shows another.
 let shown = 0;
@@ -37,9 +37,9 @@ const lab = startLab({
   },
   keys:{v:{say:'Show the next matchup in the ballots',run:() => { if (lab.view().ballots.length) next(); }}},
   bars:view => {
-    const {item:{names},report:{ranked,scores,winner},color} = view, most = names.length-1;
-    return {key:'votes',totals:[h('h2',{},'Matchup wins'),...ranked.map(i => bar({name:names[i],color:color(names[i]),size:scores[i]/most,badge:i === winner && 'Wins',caption:half(scores[i])+' of '+most}))],
-      runoffs:[h('h2',{},'Matchups'),h('p',{class:'tip'},'Click one to see its votes in the ballots.'),...view.report.pairs.map((_,i) => matchup(view,i))]};
+    const {item:{names},report:{ranked,scores,winner,leaders},color} = view, most = names.length-1;
+    return {key:'votes',totals:[h('h2',{},'Matchup wins'),rule('A win counts 1, and a draw counts ½ for both. The choice with the most wins is elected.',leaders.length > 1),...ranked.map(i => bar({name:names[i],color:color(names[i]),size:scores[i]/most,badge:i === winner && 'Wins',caption:half(scores[i])+' of '+most}))],
+      runoffs:[h('h2',{},'Matchups'),rule('Each ballot votes for the choice it ranks higher.'),h('p',{class:'tip'},'Click one to see its votes in the ballots.'),...view.report.pairs.map((_,i) => matchup(view,i))]};
   }
 });
 // Links from the RCV-IRV pages open the report at that count.

@@ -110,6 +110,15 @@ pre{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wra
 .no-text #report{display:none}
 .no-text #glance,.no-graph #report{grid-column:2/-1}
 .no-graph:not(.no-text) #glance,.no-graph.no-text #glance > :not(#shows){display:none}
+/* The rule behind the bars is in the text report. The graph shows it only without that report. */
+.rule{margin:.1rem 0 .2rem;font-size:1.2rem;line-height:1.3}
+body:not(.no-text) .rule{display:none}
+/* There is room for columns then. The seats of Bloc STAR stand side by side, and a long list of matchups takes two columns. */
+@media (min-width:1101px){
+ .no-text #runoffs:has(> div + div){display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem 2rem}
+ .no-text #runoffs:has(> button:nth-child(7)){display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+ .no-text #runoffs > :is(h2,.rule,.tip){grid-column:1/-1}
+}
 #shows{display:flex;gap:.5rem}
 #glance #shows{position:absolute;right:1.1rem;top:.8rem;z-index:1}
 .bar{margin-top:.6rem}
@@ -122,7 +131,7 @@ pre{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wra
 .track u{position:absolute;left:50%;top:-.2rem;bottom:-.2rem;border-left:2px dashed #132f39}
 .bar small{display:block;font-size:.85rem;color:#50616b;text-align:right}
 .cut{border-top:2px dashed #9fb4b6;margin-top:.8rem;padding-top:.15rem;font-size:.85rem;color:#50616b}
-.equal-line{margin:.7rem 0}
+.equal-line{margin:.7rem 0;flex-wrap:wrap;row-gap:0}
 #runoff .tip{margin-top:.6rem}
 #key{padding:.4rem .7rem;border-radius:.5rem;background:#fff1c9;color:#3f2f12;font-size:.92rem}
 /* The Lab's colors. Each reads at 4.5:1 or better on white and on the text report. Mint has a lighter green for bars and pies (--fill), with dark numbers (--ink) and a paler outline (--mark). */

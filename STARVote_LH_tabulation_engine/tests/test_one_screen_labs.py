@@ -475,6 +475,15 @@ def test_report_names_keep_to_columns():
     assert json.loads(done.stdout) == [True, [["[Count the wins]", "section"], ["Mint", "c0"], ["Mint tea", "c1"], ["A+B", "c2"]]]
 
 
+def test_graphs_give_the_rule():
+    """Without the text report the graphs give the rule themselves, in the words of that report."""
+    for lab in [*LABS.values(), ROOT / "02_STAR_Bloc/02_Examples/voting_lab"]:
+        rules = re.findall(r"\brule\((.+?)\),", (lab / "play.mjs").read_text(encoding="utf8"))
+        report = (lab / "report.mjs").read_text(encoding="utf8")
+        assert rules, lab
+        assert any(said in report for rule in rules for said in re.findall(r"[A-Z][^'.]+\.", rule)), (lab, rules)
+
+
 def test_colors_read_on_the_reports():
     """The names have the same colors on white and on the light background of the text report."""
     def light(color):

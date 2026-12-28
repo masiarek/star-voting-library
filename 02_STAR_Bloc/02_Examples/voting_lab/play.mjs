@@ -2,10 +2,10 @@ import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4'
 import {count} from './count.mjs?v=4';
 import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=14';
 import {readReport, reportLink} from './full-report.mjs?v=9';
-import {bar, el, h, paintReport, paper, plural, popup, switches} from '../../../voting_lab/board.mjs?v=8';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=9';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=4';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=9';
-import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=3';
+import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=4';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -134,12 +134,13 @@ function bars(ballots, row) {
     return el('runoffs').replaceChildren();
   }
   const most = view.totals[0].most;
-  el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The same for every seat.'),
+  el('totals').replaceChildren(h('h2',{},'Star totals'),rule('For each seat, the two choices with the most stars advance. A winner leaves the list.'),h('p',{class:'tip'},'The same for every seat.'),
     ...view.totals.map(line => bar({...line,color:color(line.name),badge:line.seat && 'Seat '+line.seat,
       mark:row ? row[names.indexOf(line.name)]/most : 0,caption:plural(line.n,'star')})));
   el('runoffs').replaceChildren(...view.seats.map(({seat,votes,equal,expressed,majority},i) => {
     const vote = row && seatVote(report,report.rounds[i],row);
     return h('div',{},h('h2',{},'Seat '+seat+' runoff'),
+      rule(i ? 'Count the same ballots again without '+names[report.rounds[i-1].winner]+'.' : 'Each ballot votes for the finalist it scored higher. More votes win the seat.',votes[0].n === votes[1].n),
       votes.map(line => bar({...line,color:color(line.name),half:!!expressed,mark:vote === line.name ? 1/expressed : 0,
         caption:plural(line.n,'vote')+(line.share ? ' · '+line.share : '')})),
       equal && h('p',{class:'equal-line'},h('strong',{},'Equal Support'),h('span',{},plural(equal.n,'ballot')+' · '+equal.share+' of '+ballots)),
