@@ -14,7 +14,7 @@
 
 ## When it fits
 
-- You genuinely support one candidate and genuinely rate everyone else at zero — then this ballot is *exactly* honest, not a shortcut.
+- You genuinely support one candidate and genuinely score everyone else at zero — then this ballot is *exactly* honest, not a shortcut.
 - You're new to scored ballots and reach for the familiar one-mark habit. It works: your vote is legal, full-weight, and can't be spoiled.
 
 ## The trade-off, honestly

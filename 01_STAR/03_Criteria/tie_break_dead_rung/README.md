@@ -19,7 +19,7 @@ Each flavor wins one ballot, so the runoff ties. The stars tie 4–4. Nobody gav
 
 Now let Abby give Chocolate 5 and Vanilla 1. The runoff still ties 1–1 and the stars tie 5–5. But Chocolate has the only five, so **Chocolate wins** and nobody needs the draw.
 
-The check counts only ratings of exactly 5. It never moves down to the fours. The twelve small elections below test that in both rounds, and real BetterVoting elections follow them. For ties that the ballots do settle, see [the companion set](../tie_break_ladder/README.md).
+The check counts only scores of exactly 5. It never moves down to the fours. The twelve small elections below test that in both rounds, and real BetterVoting elections follow them. For ties that the ballots do settle, see [the companion set](../tie_break_ladder/README.md).
 
 ## The two ladders (recap)
 

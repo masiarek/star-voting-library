@@ -1,5 +1,5 @@
-import {lessons} from './scenarios.mjs?v=3';
-import {count, finalistTie, share, unit, transcript} from './count.mjs?v=3';
+import {lessons} from './scenarios.mjs?v=4';
+import {count, finalistTie, share, unit, transcript} from './count.mjs?v=4';
 
 import {el, scenario, add, dialog, download, showView, startLab} from '../../../voting_lab/practice.mjs?v=5';
 
@@ -100,7 +100,7 @@ function runoffTie(round) {
   const lines = [];
   const line = text => lines.push(text);
   const title = 'Why did '+names[round.winner]+' win the seat?';
-  line('The runoff tied '+round.votes.join('–')+'. Equal ratings show equal support. Both finalists keep their stars.');
+  line('The runoff tied '+round.votes.join('–')+'. Equal scores show equal support. Both finalists keep their stars.');
   line('First compare stars on all ballots. '+names[a]+' received '+unit(scores[a],'star')+' and '+names[b]+' received '+unit(scores[b],'star')+'.');
   if (round.runoff.length > 1) line('Those totals tied. Count five-star ratings. '+names[a]+' received '+fives[a]+' and '+names[b]+' received '+fives[b]+'.');
   if (round.runoff.length > 2) {

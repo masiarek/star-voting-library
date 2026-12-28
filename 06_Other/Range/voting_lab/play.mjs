@@ -1,7 +1,7 @@
 import {lessons, menu} from './lessons.mjs?v=1';
 import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=3';
-import {headline, points, reportText, story, words} from './report.mjs?v=1';
+import {headline, points, reportText, story, words} from './report.mjs?v=2';
 import {scores} from '../../../voting_lab/ballot-kinds.mjs?v=3';
 import {bar, h, startLab} from '../../../voting_lab/one-screen.mjs?v=6';
 

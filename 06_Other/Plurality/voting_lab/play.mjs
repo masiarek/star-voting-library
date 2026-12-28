@@ -1,5 +1,5 @@
-import {lessons, menu} from './lessons.mjs?v=1';
-import {lessons as earlier} from './scenarios.mjs?v=1';
+import {lessons, menu} from './lessons.mjs?v=2';
+import {lessons as earlier} from './scenarios.mjs?v=2';
 import {count, rate} from './count.mjs?v=2';
 import {headline, reportText, story, words} from './report.mjs?v=1';
 import {marks} from '../../../voting_lab/ballot-kinds.mjs?v=3';

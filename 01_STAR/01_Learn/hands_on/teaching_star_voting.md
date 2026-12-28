@@ -36,11 +36,11 @@ Everything else (criteria, comparisons, theory) is optional depth for the audien
 
 | Term | Say it like this |
 |---|---|
-| **Score 0–5** | "Rate each candidate like a Yelp review — 5 for a favorite, 0 for a hard no, anything in between." |
+| **Score 0–5** | "Give each candidate stars, like a Yelp review — 5 for a favorite, 0 for a hard no, anything in between." |
 | **[Scoring Round](../the_count/STAR_Scoring_Round.md)** | "Add up everyone's stars. The two highest-scoring candidates become the **finalists**." |
 | **[Finalists](../the_count/STAR_Scoring_Round.md)** | "The top two — the only ones left in the final step." |
 | **[Automatic Runoff](../the_count/STAR_Automatic_Runoff.md)** | "A built-in final round — *no second trip to the polls*. Each ballot counts as one vote for whichever finalist it scored higher." |
-| **[Equal Support](../reference/are_equal_score_votes_discounted.md)** | "If you rated the two finalists the same, you're saying 'either is fine' — your ballot still counted in the scoring round." |
+| **[Equal Support](../reference/are_equal_score_votes_discounted.md)** | "If you scored the two finalists the same, you're saying 'either is fine' — your ballot still counted in the scoring round." |
 | **Vote-splitting / [spoiler](../../../07_Concepts/topics/spoiler_effect.md)** | "The problem STAR solves — where similar candidates split support and the wrong one wins." |
 
 *Reach for these only with an audience that wants depth:* [Condorcet winner](../../../07_Concepts/topics/condorcet/README.md), [monotonicity](../properties_and_limits/STAR_monotonicity.md), [summability](../properties_and_limits/STAR_summability.md), the [honest limits](../properties_and_limits/STAR_honest_limits.md). **Skip them for a first-timer** — they're 201/301, not the on-ramp.
@@ -64,7 +64,7 @@ Everything else (criteria, comparisons, theory) is optional depth for the audien
 - **Do a live count.** Either hand-tally a 3-voter election on the board, or run a real poll of the room on [bettervoting.com](https://bettervoting.com) and reveal the result. Participation beats slides.
 - **Preempt the five misconceptions** *before* they derail you:
   - *"Isn't it just averaging?"* — No; the **runoff** is what makes it a majority method, not a mean.
-  - *"Do I have to rate everyone?"* — No; blanks count as 0, bullet-voting is fine.
+  - *"Do I have to score everyone?"* — No; blanks count as 0, bullet-voting is fine.
   - *"Isn't giving a 0 wasting my vote?"* — No; a 0 is a real score, and you never [split your own vote](../../../07_Concepts/topics/wasted_votes.md).
   - *"Is the runoff a second election?"* — No; it's **automatic**, computed from the same ballots.
   - *"Won't everyone just give all 5s and 0s?"* — The runoff removes the payoff for that, so honest scoring is also the smart move.

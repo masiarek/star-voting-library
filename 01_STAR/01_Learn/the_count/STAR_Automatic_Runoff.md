@@ -16,7 +16,7 @@ New to the runoff? Before the buckets and denominators below, just watch what ST
 
 <img src="../img/runoff_one_ballot_two_rounds.svg" width="640" alt="One ballot, two rounds. Caroline's ballot scores Choco 5, Vanilla 3, Almond 0. Round 1 (Scoring Round): her stars are added to each flavor's total — Choco +5, Vanilla +3, Almond +0 — and the two highest overall, Choco and Vanilla, become the finalists. Round 2 (Automatic Runoff): only the two finalists matter; she scored Choco higher than Vanilla (5 &gt; 3), so her whole ballot becomes a single vote for Choco. In the runoff her 5 and 3 collapse to one vote, for whichever finalist she preferred.">
 
-The key move is in Round 2: your scores **shrink to a single vote** for whichever finalist you rated higher — a 5-vs-3 and a 5-vs-0 count exactly the same there. Size chose the finalists; direction chooses the winner. Everything below is the precise version of that.
+The key move is in Round 2: your scores **shrink to a single vote** for whichever finalist you scored higher — a 5-vs-3 and a 5-vs-0 count exactly the same there. Size chose the finalists; direction chooses the winner. Everything below is the precise version of that.
 
 ---
 
@@ -88,7 +88,7 @@ Now contrast **RCV-IRV**. A ballot that ranks *neither* finalist is **[exhausted
 
 **The precise version (this is the part that trips people up).** STAR measures the runoff majority among the voters who *expressed a preference* between the finalists — Equal Support is set aside **from that percentage** (the "decided-voters" denominator; see [two denominators](runoff_percentages.md)). That is **not** the same as RCV-IRV exhaustion: the Equal Support ballots are still **counted**, still **reported**, and still **shaped who the finalists were**. STAR's winner is "the finalist **more voters prefer**," never "a majority of whoever's left." So the shorthand "STAR keeps the ballots and RCV throws them away" is right in spirit; stated exactly, it's that STAR never *exhausts* a ballot, while RCV-IRV does. Every ballot keeps a voice — [one person, one vote](../properties_and_limits/equally_weighted_vote.md). <!-- terminology-ok: quotes the loose shorthand, then states it exactly -->
 
-This is exactly why the common criticism that STAR "**discounts**" equal-score ballots is misleading — the ballot is counted in full, it just isn't forced to invent a preference between two candidates the voter rated the same. Objection handled in depth: [Aren't equal-score votes just discounted?](../reference/are_equal_score_votes_discounted.md). See it on one small election: [Equal Support demo](../../02_Examples/cases/cases_pages/equal_support_runoff_demo.md) (the 40 "love both finalists" ballots *chose* the finalists, then register as Equal Support in the runoff).
+This is exactly why the common criticism that STAR "**discounts**" equal-score ballots is misleading — the ballot is counted in full, it just isn't forced to invent a preference between two candidates the voter scored the same. Objection handled in depth: [Aren't equal-score votes just discounted?](../reference/are_equal_score_votes_discounted.md). See it on one small election: [Equal Support demo](../../02_Examples/cases/cases_pages/equal_support_runoff_demo.md) (the 40 "love both finalists" ballots *chose* the finalists, then register as Equal Support in the runoff).
 
 ## Variation 1 — Runoff Reversal (the score leader loses)
 

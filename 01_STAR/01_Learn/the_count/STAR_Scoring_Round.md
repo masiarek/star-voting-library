@@ -14,7 +14,7 @@
 2. **Add up each candidate's scores** across all ballots — plain summation.
 3. The **two highest totals** are the **Finalists**. Everyone else is done; only the top two advance to the runoff.
 
-This is *utilitarian aggregation* — it rewards **total** support. A candidate rated a solid 4 by almost everyone can out-total a candidate given 5 by a passionate few and 0 by the rest. Whether that top-total candidate actually *wins* is the runoff's job, not the scoring round's.
+This is *utilitarian aggregation* — it rewards **total** support. A candidate given a solid 4 by almost everyone can out-total a candidate given 5 by a passionate few and 0 by the rest. Whether that top-total candidate actually *wins* is the runoff's job, not the scoring round's.
 
 ```
 Scoring Round
@@ -71,7 +71,7 @@ The scoring round only ever produces **two finalists**. It deliberately does **n
 
 **"Does scoring my second choice hurt my favorite?"** In the *scoring round*, a little — and STAR accepts this **by design.** Giving a second choice a positive score adds to *their* total, which could in principle help them out-total your favorite. That means the scoring round is **not** [Later-No-Harm](../properties_and_limits/STAR_honest_limits.md#3-gives-up-later-no-harm-by-design) compliant (RCV-IRV is; STAR trades it away). The upside is bigger: if your favorite *doesn't* reach the top two, that honest support keeps you a **voice** in the runoff, and scoring an ally doesn't let a rival split your side. (Note: Later-No-Harm is a *different* criterion from favorite-betrayal — STAR never rewards ranking someone *above* your true favorite.)
 
-**"Why not just crown the highest total and skip the runoff?"** Because a big total can come from a passionate **minority** (lots of 5s) while most voters rated that candidate low. That's the whole reason for the second step — see [Why a second step at all?](STAR_Automatic_Runoff.md#why-a-second-step-at-all) and [Runoff Reversal](../../02_Examples/runoff_overturns_leader/README.md).
+**"Why not just crown the highest total and skip the runoff?"** Because a big total can come from a passionate **minority** (lots of 5s) while most voters scored that candidate low. That's the whole reason for the second step — see [Why a second step at all?](STAR_Automatic_Runoff.md#why-a-second-step-at-all) and [Runoff Reversal](../../02_Examples/runoff_overturns_leader/README.md).
 
 **"Can precincts add up their own subtotals?"** Yes — scoring-round totals are plain sums, so they're **summable**: precinct subtotals add to the statewide total, unlike RCV-IRV. → [summability](../properties_and_limits/STAR_summability.md).
 

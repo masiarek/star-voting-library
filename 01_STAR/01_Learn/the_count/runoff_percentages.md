@@ -47,7 +47,7 @@ Which labeling reads better depends on the size of the electorate. At 455 voters
 
 This is the whole lesson. **190 votes for Dog is both 42% and 52%** — nothing changed but what you divide by.
 
-- **% of all voters** = `190 / 455 = 42%`. Useful for one thing: it shows how big the no-preference group is. Here **20%** of voters rated Dog and Cat equally, so they had no say in *this* head-to-head. The three numbers add to 100%.
+- **% of all voters** = `190 / 455 = 42%`. Useful for one thing: it shows how big the no-preference group is. Here **20%** of voters scored Dog and Cat equally, so they had no say in *this* head-to-head. The three numbers add to 100%.
 - **% between finalists** = `190 / 363 = 52%`. This is the number that **decides the race**. The Equal Support voters are set aside (they declined to pick between these two), leaving `455 − 92 = 363` voters with a preference. Of those, more chose Dog. Dog and Cat's two numbers add to 100%; Equal Support has no entry here — it's the group that was removed to form the denominator.
 
 ## Why the winner isn't "majority of everyone"
@@ -82,4 +82,4 @@ The BetterVoting screenshots above and this engine line are **two reports of the
 
 ## The one-sentence version
 
-> The runoff winner needs a majority of the voters **who expressed a preference** between the two finalists — Dog's 190 is 52% of those 363, so Dog wins; the other 20% rated the two finalists equally and counted in the score round but not in this head-to-head.
+> The runoff winner needs a majority of the voters **who expressed a preference** between the two finalists — Dog's 190 is 52% of those 363, so Dog wins; the other 20% scored the two finalists equally and counted in the score round but not in this head-to-head.

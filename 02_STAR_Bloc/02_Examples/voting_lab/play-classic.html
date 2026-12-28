@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · Earlier STAR Voting Lab</title>
 <link rel="stylesheet" href="bloc.css?v=11">
-<script type="module" src="lab.mjs?v=12"></script>
+<script type="module" src="lab.mjs?v=13"></script>
 </head>
 <body>
 <header>
@@ -68,7 +68,7 @@
       <details id="sums"><summary>Show how the stars add up</summary><div id="equations"></div></details>
       <details id="tie-rules">
         <summary>How ties are broken</summary>
-        <p><strong>For a place in the runoff</strong>, compare the tied candidates two at a time. The one rated higher on more ballots wins that matchup. Give priority to those with the most wins. If just two candidates tie for first, both advance.</p>
+        <p><strong>For a place in the runoff</strong>, compare the tied candidates two at a time. The one scored higher on more ballots wins that matchup. Give priority to those with the most wins. If just two candidates tie for first, both advance.</p>
         <p><strong>For the seat</strong>, a tied runoff goes to the finalist with more total stars.</p>
         <p><strong>If still tied</strong> at either step, give priority to whoever has more five-star ratings. If those also tie, fill the open spots in the order below.</p>
         <p id="order-source"></p>
@@ -118,7 +118,7 @@
   <p>STAR means Score Then Automatic Runoff. Bloc STAR fills several seats, one at a time. For one seat, choose Single Winner STAR Voting in the method menu.</p>
   <ol>
     <li>Give each candidate 0 to 5 stars. Add the stars in each column. The two highest totals reach the runoff.</li>
-    <li>Each ballot gives one vote to the finalist it rated higher. Matching ratings show equal support. The finalist with more votes wins the seat.</li>
+    <li>Each ballot gives one vote to the finalist it scored higher. Matching scores show equal support. The finalist with more votes wins the seat.</li>
     <li>Remove only that winner. Keep all ballots at full weight and repeat until every seat is filled. The same majority can win every seat.</li>
   </ol>
   <p><strong>Winners</strong> changes the number of seats while keeping your ballots. Choose at least two and fewer than the number of candidates. <strong>Prefers</strong> lets you check each ballot for a particular seat.</p>

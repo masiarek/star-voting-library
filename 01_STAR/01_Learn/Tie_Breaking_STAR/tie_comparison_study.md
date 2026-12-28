@@ -35,7 +35,7 @@ In BV2382, compare any two columns row by row. The first ballot prefers Vanilla 
 | 2 | 1 | 2 | 5 |
 | 3 | 5 | 2 | 0 |
 | **Stars** | **6** | **6** | **6** |
-| **Ratings of exactly 5** | **1** | **0** | **1** |
+| **Scores of exactly 5** | **1** | **0** | **1** |
 
 Vanilla beats each rival 2–1. Mint beats Chocolate 2–1. BetterVoting uses the counts of fives for this three-way cutoff. Chocolate and Mint have one each, enough to take both places. Vanilla has none. The two ballots preferring Mint to Chocolate decide the runoff.
 
@@ -55,7 +55,7 @@ Start by keeping anyone strictly above the cutoff. Compare only the candidates s
 | [Larry Hastings’ starvote, LH](https://github.com/larryhastings/starvote/blob/c277469ec218ff06041394c33a341f059f6c6728/starvote/__init__.py#L1506-L1593) | Compare head to head | Rank by preference totals within the tied group. Keep places already earned. Compare fives at the remaining boundary, then use priority. |
 | [STAR Voting Library](https://github.com/masiarek/star-voting-library/blob/7216f9f403b5e425504ef7ad3a73f34edd11fc5d/STARVote_LH_tabulation_engine/starvote/__init__.py#L1685-L1813) | Compare head to head | Remove those with the most losses and recompute. If that leaves too few, reserve places for the better group and compare the rest again. If all lose equally, compare fives and then priority. |
 
-For a two-way cutoff that stays tied after the head-to-head check, all three next count actual ratings of 5 and finally use priority. For a runoff all three check, in order, **votes, total stars, number of fives, priority**. Stop at the first difference. [BetterVoting’s tally code](https://github.com/Equal-Vote/bettervoting/blob/4b2d42732587b2c37ae1c08e1ad5a279fb4eead2/packages/backend/src/Tabulators/Util.ts#L190-L194) tests for exactly 5. Four remains four even if no voter used the full scale.
+For a two-way cutoff that stays tied after the head-to-head check, all three next count actual scores of 5 and finally use priority. For a runoff all three check, in order, **votes, total stars, number of fives, priority**. Stop at the first difference. [BetterVoting’s tally code](https://github.com/Equal-Vote/bettervoting/blob/4b2d42732587b2c37ae1c08e1ad5a279fb4eead2/packages/backend/src/Tabulators/Util.ts#L190-L194) tests for exactly 5. Four remains four even if no voter used the full scale.
 
 The names matter. The Library contains a modified copy of starvote. Calling both copies “LH” conceals the change in the unit being counted. [Compare the two units by hand](matchups_won_vs_preference_votes.md).
 

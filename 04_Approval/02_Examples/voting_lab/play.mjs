@@ -1,4 +1,4 @@
-import {lessons, menu} from './lessons.mjs?v=2';
+import {lessons, menu} from './lessons.mjs?v=3';
 import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=2';
 import {headline, reportText, story, words} from './report.mjs?v=2';

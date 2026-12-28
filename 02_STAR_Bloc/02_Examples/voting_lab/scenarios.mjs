@@ -46,7 +46,7 @@ export const lessons = {
     source: 'cases/01_c4_b2_bloc-star-2-seats',
     question: 'What happens after Don wins?',
     try: 3,
-    tried: ['Ann and Bob tie for seat 3','Ann and Bob tie 1–1, with 2 stars each and no ratings of 5 stars. This example has no recorded draw, so column order gives Ann the seat.'],
+    tried: ['Ann and Bob tie for seat 3','Ann and Bob tie 1–1, with 2 stars each and no scores of 5 stars. This example has no recorded draw, so column order gives Ann the seat.'],
     lesson: 'Both ballots prefer Don to Cal. Remove Don and count both ballots again. Does Cal get the second seat automatically? Try three winners to see how Ann and Bob split the next runoff.'
   },
   council: {
@@ -77,8 +77,8 @@ export const lessons = {
     lot: ['Maya','Uma','Mina','Miles','Ugo'], bv: 'xpr4wk', closed: true,
     source: 'bloc_shapes/cases/bloc_divided_majority',
     shows: 'See what equal scores do in each seat’s runoff.',
-    question: 'Do the seven equal ratings still count?',
-    lesson: 'Seven ballots rate Uma and Ugo equally. They give neither a vote for seat 1. Now compare Ugo and Maya for seat 2. How many of those seven favor Ugo?'
+    question: 'Do the seven equal scores still count?',
+    lesson: 'Seven ballots score Uma and Ugo equally. They give neither a vote for seat 1. Now compare Ugo and Maya for seat 2. How many of those seven favor Ugo?'
   },
   draw: {
     title: 'Draw · Tied first seat', seats: 3,
@@ -94,7 +94,7 @@ export const lessons = {
     title: 'Art club · Start empty', seats: 2,
     names: ['Jade','Kai','Lee','Sky'], rows: [],
     question: 'Can one group win both seats?',
-    lesson: 'Give Jade 5 and Kai 4 on two ballots. Give Lee 5 and Sky 4 on a third. Leave other ratings at zero. Predict both winners, then see what happens if you add a third seat.'
+    lesson: 'Give Jade 5 and Kai 4 on two ballots. Give Lee 5 and Sky 4 on a third. Leave other scores at zero. Predict both winners, then see what happens if you add a third seat.'
   }
 };
 

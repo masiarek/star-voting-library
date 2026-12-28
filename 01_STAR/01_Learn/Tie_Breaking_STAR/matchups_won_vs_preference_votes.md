@@ -16,7 +16,7 @@ Equal Vote's [Official Tiebreaker Protocol](https://www.starvoting.org/ties) res
 
 That last clause names a unit: **match-ups**. A matchup is a *pair of candidates*, and it is won by whichever candidate more **ballots** preferred. Decide each pair first, then count the pairs. This is the [Copeland](../../../05_Ranked_Robin/01_Learn/README.md) score computed over the tied group — aggregate, then compare.
 
-The other reading walks the ballots instead. For each ballot, look at every pair of tied candidates and credit whoever that ballot rated higher; sum those credits across all ballots. Compare, then aggregate.
+The other reading walks the ballots instead. For each ballot, look at every pair of tied candidates and credit whoever that ballot scored higher; sum those credits across all ballots. Compare, then aggregate.
 
 Both descriptions can be said out loud as "preferred in the most head-to-head matchups." Only one of them counts matchups.
 
@@ -47,7 +47,7 @@ Ada,Ben,Cara,Doug
 ```
 <!-- /ballots -->
 
-Ada, Ben and Cara form a cycle — Ada beats Ben, Ben beats Cara, Cara beats Ada. Doug loses to all three, which makes him the [Condorcet loser](../../../07_Concepts/topics/condorcet/README.md). But the two voters who like Doug rate him 5 and everyone else 0, so Doug holds **two** maximum-score votes to everybody else's one.
+Ada, Ben and Cara form a cycle — Ada beats Ben, Ben beats Cara, Cara beats Ada. Doug loses to all three, which makes him the [Condorcet loser](../../../07_Concepts/topics/condorcet/README.md). But the two voters who like Doug score him 5 and everyone else 0, so Doug holds **two** maximum-score votes to everybody else's one.
 
 Now walk the rung both ways:
 

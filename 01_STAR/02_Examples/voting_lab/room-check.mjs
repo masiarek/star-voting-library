@@ -190,7 +190,7 @@ if (typeof document!=='undefined') {
     }
     const more=line('','details');
     line('Read the head-to-head table','summary',more);
-    line('Each cell counts how many ballots rated the row higher than the column.', 'p',more);
+    line('Each cell counts how many ballots scored the row higher than the column.', 'p',more);
     const table=line('','table',line('','div',more));
     table.parentNode.className='matrix';
     const head=line('','tr',table);

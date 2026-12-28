@@ -22,7 +22,7 @@ function update(item,rows,r,standard) {
     el('compare-star').href = star;
     el('comparison').textContent = scenario.value==='lunch'
       ? 'Range elects Tacos 11–10 on total scores. STAR elects Pizza because two of three voters prefer it to Tacos.'
-      : 'Both elect Pie. Two voters rate the finalists equally, so Pie wins the STAR runoff 1–0.';
+      : 'Both elect Pie. Two voters score the finalists equally, so Pie wins the STAR runoff 1–0.';
   }
 }
 function charts({names,max},rows,r) {

@@ -44,7 +44,7 @@ export const lessons = {
     title:'Panel · Where to draw the line',
     shows:'See the same nine opinions give three different winners.',
     question:'Whom would you check?',
-    lesson:'Nine voters rated Ash, Beck and Cora from 0 to 5 stars. Here they check everyone with 3 stars or more, and Ash wins with 7. What if they need 4 stars for a check mark?',
+    lesson:'Nine voters scored Ash, Beck and Cora from 0 to 5 stars. Here they check everyone with 3 stars or more, and Ash wins with 7. What if they need 4 stars for a check mark?',
     steps:[
       {label:'Check only 4 or 5 stars',change:[[3,2,0],[4,2,0],[5,0,0],[6,0,0],[7,0,0],[8,0,0]],title:'Beck wins at 4 stars',
         text:'Beck keeps all 5 check marks. Ash drops from 7 to 3, and Cora from 6 to 4. What if they check only their favorite?'},

@@ -33,7 +33,7 @@ The video shows the plan in under nine minutes. The guests are invented and thei
 
 ## Why this order
 
-- **The ballot comes before any theory.** Everyone has rated a film or a restaurant.
+- **The ballot comes before any theory.** Everyone has given stars to a film or a restaurant.
 - **The real vote comes early.** People care about a count when their own votes are in it.
 - **Guess first, count second.** Wait for the chat before you press Space.
 - **Somebody will say "So Chocolate won!" after the stars.** Wait for it, because it leads to the runoff.

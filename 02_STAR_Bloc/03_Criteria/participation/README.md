@@ -48,7 +48,7 @@ A seventh voter arrives. Their honest ballot: **Ada 3, Bruno 2, Cleo 5, Dov 0** 
 
 ## What just happened
 
-By their own ballot, the new voter rates the two possible councils like this:
+By their own ballot, the new voter scores the two possible councils like this:
 
 | | Ada | + partner | total |
 |---|:--:|---|:--:|

@@ -139,7 +139,7 @@ A presentation deck for STAR's second step, built to **scale 101 → 201 → 301
 
 - Scored the two finalists **the same**? You have **no preference** between *these two* — that's **Equal Support**, set aside from the runoff %.
 - It is **not an abstention**: it counts fully in the Scoring Round; only a fully-blank ballot abstains.
-- **Runoff 05.** Rosa leads (21), but two voters rate Rosa = Sage, so **3 of 5** decide — and they pick **Sage 2–1.**
+- **Runoff 05.** Rosa leads (21), but two voters score Rosa = Sage, so **3 of 5** decide — and they pick **Sage 2–1.**
 
 > Notes: The single most-confused term in STAR. Hammer "cast vote, no preference ≠ didn't vote." This is the bridge to the two-denominator slide. Live result: <https://bettervoting.com/xgkw3w/results> Lesson: [Runoff 05 — reversal with Equal Support](../../04_Real_Elections/runoff_reversal_bv_cases/Runoff_05_reversal_with_equal_support_xgkw3w.md) · term: [`GLOSSARY`](../../../07_Concepts/GLOSSARY.md).
 

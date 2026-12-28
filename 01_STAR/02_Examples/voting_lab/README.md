@@ -18,7 +18,7 @@
 
 Can a flavor get the most stars and still lose? Use these invented elections to find out. Most start with at most six ballots, so you can check each step by hand.
 
-In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it rated higher. An equal score gives neither a vote. The finalist with more votes wins.
+In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it scored higher. An equal score gives neither a vote. The finalist with more votes wins.
 
 **Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. In Guess the winner, six friends vote one at a time and the winner changes every time. Then count Your turn alone.
 
@@ -109,7 +109,7 @@ Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in 
 **For teachers**
 
 - **Why this example.** The same seven friends vote both ways, so you can see what naming one favorite leaves out.
-- **Ask.** "Why doesn't Vanilla win?" With one choice each, it does, 3–2–2. With stars, Milk gets 20, Dark 18 and Vanilla 15, because all four chocolate fans score both chocolates above Vanilla. Two Vanilla fans prefer Milk to Dark and one rates them equally, so Milk wins 4–2.
+- **Ask.** "Why doesn't Vanilla win?" With one choice each, it does, 3–2–2. With stars, Milk gets 20, Dark 18 and Vanilla 15, because all four chocolate fans score both chocolates above Vanilla. Two Vanilla fans prefer Milk to Dark and one scores them equally, so Milk wins 4–2.
 - **Answers.** After one new ballot, Milk and Vanilla tie at 20 stars and tie again 4–4 in the runoff. Vanilla wins on five-star ratings, 4–2. After two, Vanilla wins the runoff 5–4.
 - **Go bigger.** [100 voters and three chocolates](../../../method_comparisons/split_voting/_main/_main_pages/02_icecream_chocolate_split.md) splits 66 chocolate fans 24–22–20, so Vanilla wins Plurality with 34. See [vote splitting](../../../method_comparisons/split_voting/README.md) for smaller and larger examples.
 
@@ -169,7 +169,7 @@ Six friends pick one ice cream to share.
 <details markdown="1">
 <summary>Check your count</summary>
 
-Chocolate has 22 stars, Strawberry 20, Mint 14 and Vanilla 9. Chocolate and Strawberry go to the runoff. Abby and Ben prefer Chocolate. Cara, Dan and Ella prefer Strawberry. Finn rates them equally, so neither gets Finn’s runoff vote. **Strawberry wins 3–2.**
+Chocolate has 22 stars, Strawberry 20, Mint 14 and Vanilla 9. Chocolate and Strawberry go to the runoff. Abby and Ben prefer Chocolate. Cara, Dan and Ella prefer Strawberry. Finn scores them equally, so neither gets Finn’s runoff vote. **Strawberry wins 3–2.**
 
 </details>
 
@@ -304,7 +304,7 @@ Nine friends share one tub of ice cream. Five love Chocolate and four can't stan
 **For students**
 
 - **Look for.** Add each column. Pizza gets 10 stars, Tacos 11 and Soup 0. Then open Dessert, which has the same three totals. Which scores changed?
-- **Try a perfect tie.** In [Lunch with just two ballots](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=lunch&example=tie), Pizza and Tacos each earn 9 stars, one runoff vote and one five-star rating. The recorded draw puts Pizza first. Lower Pizza's second rating from 4 to 3. Which one wins now?
+- **Try a perfect tie.** In [Lunch with just two ballots](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=lunch&example=tie), Pizza and Tacos each earn 9 stars, one runoff vote and one five-star rating. The recorded draw puts Pizza first. Lower Pizza's second score from 4 to 3. Which one wins now?
 
 **For teachers**
 
@@ -443,7 +443,7 @@ Abby and Ben both give Chocolate 5 stars, Vanilla 3 and Mint 0. Chocolate leads 
 
 **For students**
 
-- **Look for.** The runoff is 1–1, and both finalists have 6 stars. Which ratings would you count next?
+- **Look for.** The runoff is 1–1, and both finalists have 6 stars. Which scores would you count next?
 - **Try it.** Add Cara, who gives Chocolate and Vanilla 5 stars each. Does that settle anything?
 
 **For teachers**
@@ -589,4 +589,4 @@ Abby and Ben both give Chocolate 5 stars, Vanilla 3 and Mint 0. Chocolate leads 
 - **Why this example.** It has 22 voters, so the bars and the pie start to matter more than single ballots.
 - **Ask.** "Do the Dog fans still have a say?" Yes. All nine prefer Cat to Fish, and Cat wins 15–7. The stars are Cat 78, Fish 62 and Dog 45.
 - **Another method.** Dog wins Plurality with nine votes to Fish's seven and Cat's six.
-- **Answer.** Dog reaches 50 stars and is still third. The new ballot rates the finalists equally, so the runoff stays 15–7.
+- **Answer.** Dog reaches 50 stars and is still third. The new ballot scores the finalists equally, so the runoff stays 15–7.

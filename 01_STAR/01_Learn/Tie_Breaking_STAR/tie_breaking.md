@@ -277,7 +277,7 @@ The ladder on this page belongs to the **STAR Voting Library**. Its Python engin
 |---|---|---|
 | Library | Eliminate by head-to-head losses and repeat within the remaining group. | Use the supplied order, falling back to column order in the Library wrapper. |
 | Original LH | Add how many ballots prefer each tied choice to each other tied choice. | By default, derive a repeatable order from the ballots and a counter. |
-| BetterVoting | Count ratings of exactly five stars. [The project explains why](https://github.com/Equal-Vote/bettervoting/issues/1379#issuecomment-4939942554). | Generate a repeatable shuffle using the race ID, raw ballot count and original candidate order. |
+| BetterVoting | Count scores of exactly five stars. [The project explains why](https://github.com/Equal-Vote/bettervoting/issues/1379#issuecomment-4939942554). | Generate a repeatable shuffle using the race ID, raw ballot count and original candidate order. |
 
 If a comparison still leaves more candidates than places, the Library and LH check fives before using the fallback. All three resolve a tied runoff by total stars, then fives, then priority.
 

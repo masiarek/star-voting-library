@@ -97,9 +97,9 @@ export function finalistTie({names,scores,over,recordedDraw}, round) {
   ];
   const [a,b] = tied;
   if (tied.length===2) {
-    lines.push('Compare the two on each ballot. '+unit(over[a][b],'voter')+' preferred '+names[a]+' and '+unit(over[b][a],'voter')+' preferred '+names[b]+'. Equal ratings count for neither.');
+    lines.push('Compare the two on each ballot. '+unit(over[a][b],'voter')+' preferred '+names[a]+' and '+unit(over[b][a],'voter')+' preferred '+names[b]+'. Equal scores count for neither.');
   } else {
-    lines.push('Compare each pair in the tie. The candidate rated higher on more ballots wins that matchup. Whoever lost the most matchups is out.');
+    lines.push('Compare each pair in the tie. The candidate scored higher on more ballots wins that matchup. Whoever lost the most matchups is out.');
     for (const [i,{values,out}] of matchups.entries()) lines.push((i ? 'Compare those still tied again. ' : '')+'Matchups lost · '+values+'.'+(out.length ? ' '+list(out)+(out.length === 1 ? ' is' : ' are')+' out.' : ''));
   }
   if (fives) lines.push('For those still tied, compare five-star ratings. '+fives.values+'.');

@@ -9,7 +9,7 @@ export const lessons = {
     rows: [...votes(2,0), ...votes(2,1), ...votes(3,2)],
     source: '../../method_comparisons/split_voting/_main/08a_smallest_spoiler_plurality',
     bv: '9cff2d', race: 1, lot: ['Vanilla','Dark','Milk'],
-    pair: 'Four voters prefer both chocolates to Vanilla. Milk beats Dark 4–2 in STAR, with one equal rating.',
+    pair: 'Four voters prefer both chocolates to Vanilla. Milk beats Dark 4–2 in STAR, with one equal score.',
     question: 'What if the chocolate fans agreed?',
     lesson: 'Two people pick Milk Chocolate and two pick Dark Chocolate. Vanilla wins with three votes. Suppose both Dark fans switch to Milk. Will Vanilla still win?',
     action: 'Move both Dark votes to Milk', changes: [[2,0],[3,0]],

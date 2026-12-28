@@ -58,7 +58,7 @@ export function reportText(ballots, report) {
     if (r.scoring.length) blocks.push(['[Seat '+r.seat+' · Scoring tiebreak]',...r.scoring]);
     blocks.push([list(r.pair.map(i => names[i]))+' advance.']);
     blocks.push(['[Seat '+r.seat+' · Automatic runoff]',
-      ...(expressed ? [(r.seat === 1 ? 'Each ballot votes for the finalist it rated higher.\n' : '')+'Percent of the '+plural(expressed,'ballot')+' with a preference.'] : []),
+      ...(expressed ? [(r.seat === 1 ? 'Each ballot votes for the finalist it scored higher.\n' : '')+'Percent of the '+plural(expressed,'ballot')+' with a preference.'] : []),
       ...table(order.map(k => [names[r.pair[k]],r.votes[k],...(expressed ? [share(r.votes[k],expressed)] : [])])),
       'Equal Support  —  '+r.equal,
       ...(expressed ? ['Majority needed = '+(Math.floor(expressed/2)+1)] : []),

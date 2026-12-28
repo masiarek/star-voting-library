@@ -62,7 +62,7 @@ They can part again if that comparison is tied too. The specification then goes 
 
 ## "Five-star" means five
 
-BetterVoting's five-star step counts only ratings of exactly 5. If the highest score any tied choice received is a 4, the step has nothing to count and the tie goes to the draw. The Library calls this a [dead rung](../../03_Criteria/tie_break_dead_rung/README.md).
+BetterVoting's five-star step counts only scores of exactly 5. If the highest score any tied choice received is a 4, the step has nothing to count and the tie goes to the draw. The Library calls this a [dead rung](../../03_Criteria/tie_break_dead_rung/README.md).
 
 ## Why does BetterVoting mention a random draw here?
 

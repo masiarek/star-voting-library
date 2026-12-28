@@ -42,7 +42,7 @@ Those middle two are **mirror images**, and between them they exhaust the ways B
 | Case | Shape | What it shows |
 |---|---|---|
 | [A divided majority wins nothing](cases/cases_pages/bloc_divided_majority.md) | 5 cand · 2 seats · 12 ballots | 58% of voters split three ways and elect nobody; the united 42% takes both seats. |
-| [A seat decided by 11 voters out of 31](cases/cases_pages/bloc_equal_support_seat.md) | 5 cand · 3 seats · 31 ballots | Twenty voters rate both finalists identically, so the seat turns on the eleven who differentiate. [Equal Support](../../../07_Concepts/GLOSSARY.md) is a real answer, not a missing one. |
+| [A seat decided by 11 voters out of 31](cases/cases_pages/bloc_equal_support_seat.md) | 5 cand · 3 seats · 31 ballots | Twenty voters score both finalists identically, so the seat turns on the eleven who differentiate. [Equal Support](../../../07_Concepts/GLOSSARY.md) is a real answer, not a missing one. |
 | [Five seats, six candidates](cases/cases_pages/bloc_all_but_one.md) | 6 cand · **5 seats** · 7 ballots | When you elect almost everyone, every method agrees. Also the folder's one deliberate engine fixture — see below. |
 
 ### Largest — the shape a real council race has

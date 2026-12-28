@@ -25,7 +25,7 @@ Two reassurances worth saying out loud. First, when the second-highest scorer wi
 
 Almost every reversal is one of these (both are the same lesson — stars measure support, the runoff measures *preference*):
 
-1. **The narrow-but-deep leader (polarizing).** A candidate piles up stars from an enthusiastic **minority** (lots of 5s) while the **majority** rates them low or 0. Big total, but loses the head-to-head. *(See `02`, `05`.)*
+1. **The narrow-but-deep leader (polarizing).** A candidate piles up stars from an enthusiastic **minority** (lots of 5s) while the **majority** scores them low or 0. Big total, but loses the head-to-head. *(See `02`, `05`.)*
 2. **The broadly-liked-but-second-choice leader.** A candidate everyone rates *well* (a high consensus total) but who is most voters' **second** pick; the majority's actual favorite wins the runoff. *(See `01a` below.)*
 
 ## Step by step
