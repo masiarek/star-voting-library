@@ -7,7 +7,7 @@ description: "See when tied candidates both advance, how a tied runoff is decide
 
 **Voting?** Give each choice 0 to 5 stars. You may give two choices the same score. You never need to cast a second ballot.
 
-**Running an election?** Publish the tie rule before voting. [See why three flavors can lead to two different winners](three_way_tie_rules.md).
+**Running an election?** Publish the tie rule before voting. [See why three flavors can lead to two different winners](three_way_tie_rules.md), or [watch the two-minute video](https://youtu.be/kToWqOlHixs).
 
 **Checking software?** [Try seven sets of ballots](tie_cases.html) or [compare the four programs and all test cases](tie_comparison_study.md).
 

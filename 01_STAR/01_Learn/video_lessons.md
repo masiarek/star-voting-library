@@ -18,6 +18,8 @@ A few friends pick one ice cream to share. Each lesson takes one question, shows
 
 The seven lessons show an earlier look of the Lab. The ballots and the counts are the same.
 
+**Extra lesson.** [What if three choices tie?](https://youtu.be/kToWqOlHixs) Three flavors get six stars each, and only two can go to the runoff. One tie rule elects Vanilla and another elects Mint. Then [try the same ballots](Tie_Breaking_STAR/tie_cases.html#BV2382).
+
 ## Training videos
 
 Pick the style you like, or play them for your group.
@@ -113,6 +115,16 @@ Six friends, four flavors and four questions. Pause at each question, write down
 **Question to discuss.** Gwen joins and loves only Chocolate. Who wins now, and what decides it?
 
 **Keep reading.** [The written version with the answers](../02_Examples/voting_lab/README.md#your-turn) · [BetterVoting results](https://bettervoting.com/9wrtc2/results) · [Count a STAR election by hand](hands_on/count_star_by_hand.md)
+
+## Extra: What if three choices tie?
+
+**[Watch the extra lesson](https://youtu.be/kToWqOlHixs)**
+
+Abby, Ben and Cara give Chocolate, Vanilla and Mint six stars each. Comparing the flavors one on one leaves Chocolate out, and Vanilla wins. Counting the five-star ratings leaves Vanilla out, and Mint wins. Nobody made a mistake: the rules ask different questions.
+
+**Question to discuss.** Which rule would you choose for your group, and when would you tell the voters?
+
+**Keep reading.** [Three flavors tie: which rule decides?](Tie_Breaking_STAR/three_way_tie_rules.md) · [How ties are broken in STAR](Tie_Breaking_STAR/README.md) · [BetterVoting results](https://bettervoting.com/xx2f34/results)
 
 ## Teaching with the videos
 

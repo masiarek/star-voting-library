@@ -10,6 +10,8 @@ description: "Replay BV2382 on BetterVoting and Eric Gorr’s calculator. Three 
 
 [Official BetterVoting result for BV2382](https://bettervoting.com/xx2f34/results) · Mint won 2–1 on three ballots.
 
+**[Watch it in two minutes](https://youtu.be/kToWqOlHixs)**: the same three ballots, counted both ways.
+
 ## Three friends, three flavors
 
 Abby, Ben and Cara are buying one tub. Each scores three flavors from 0 to 5 stars.
