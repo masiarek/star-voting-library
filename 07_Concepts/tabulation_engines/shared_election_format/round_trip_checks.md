@@ -57,7 +57,7 @@ All of this is our own code. BetterVoting is not involved.
 
 | Step | Today | What has to change |
 |---|---|---|
-| 1. Save the election from the Lab | **Copy scores** copies the grid, without the method or the draw order | **Lab:** a **Save election** button |
+| 1. Save the election from the Lab | **Copy scores** copies the grid, without the method or the draw order. **Copy link** keeps the draw order too, but only the Lab can open it | **Lab:** a **Save election** button |
 | 2. Count the file in the Library | works for a STAR file with plain names | Library: the [first step](README.md#first-step) |
 | 3. Open the file in the Lab | the new Lab cannot open files. The earlier one [reads simple files](https://github.com/masiarek/star-voting-library/blob/master/YAML_library/validation/README.md), but refuses a blank and any field it does not know | **Lab:** an **Open election** button that takes blanks, keeps the notes and carries unknown fields |
 | 4. Compare | nothing does this | ours: save, open, save again. The two files must be the same |

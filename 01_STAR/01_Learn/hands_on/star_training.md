@@ -97,9 +97,10 @@ The poll stays open, so votes from earlier groups stay in the count. For a count
 | | Change a score and the winner updates at once. | People can use it for their own group the same day. |
 | | Every number is on the screen, with each voter's name. | The results stay online, so you can share the link. |
 | | Nothing to set up. Reset starts over. | |
+| | **Copy link** saves the ballots on your screen, so you can send them to somebody. | |
 | **Cons** | Practice only. The ballots are on your screen. | You have to make the poll before the talk. |
 | | Nobody votes from their own phone. | Voting takes a few minutes, and you need a connection. |
-| | Your edits are gone when you reload the page. | You can't change a ballot to show "what if". |
+| | | You can't change a ballot to show "what if". |
 | | | Some numbers in the charts appear only when you hover. |
 
 ## Use the video instead
