@@ -1,10 +1,15 @@
+---
+title: "Three flavors tie in STAR Voting. Why do Mint and Vanilla both win?"
+description: "Replay BV2382 on BetterVoting and Eric Gorr’s calculator. Three voters give every flavor six stars and the finalist rule changes who wins."
+---
+
 # Three Flavors Tie: Which Rule Decides?
 
 **Level: 201 · for voters**
 
 **One line:** when three or more choices tie in the scoring round, STAR's published tie rules don't all say the same thing, and three ballots are enough to make them elect different winners.
 
-**▶ Live on BetterVoting:** [vote](https://bettervoting.com/xx2f34) · **[results ↗](https://bettervoting.com/xx2f34/results)** (BV2382, election `xx2f34`).
+[Official BetterVoting result for BV2382](https://bettervoting.com/xx2f34/results) · Mint won 2–1 on three ballots.
 
 ## Three friends, three flavors
 
@@ -62,13 +67,28 @@ BetterVoting's five-star step counts only ratings of exactly 5. If the highest s
 
 Its data file marks this election's tie-break as `random`. Mint and Chocolate have one five-star rating each, so a draw put one of them first. Both still advanced, so **the draw could not change the winner**.
 
+## Try both rules in Eric Gorr’s calculator
+
+Choose STAR in [Eric Gorr’s Voting Calculator](https://condorcet.ericgorr.net/) and keep **Report ties (break none)** selected. Paste the three ballots below. [The calculator’s guide](https://condorcet.ericgorr.net/readme.html#star) describes its two STAR settings.
+
+```
+candidates: Chocolate, Vanilla, Mint
+Chocolate:0, Vanilla:2, Mint:1
+Chocolate:1, Vanilla:2, Mint:5
+Chocolate:5, Vanilla:2, Mint:0
+```
+
+On 28 December 2026, **STAR spec v1.3** elected Vanilla and **BetterVoting five-star** elected Mint. With **BetterVoting five-star** and a fixed order of Mint, Chocolate, Vanilla, the calculator elected Vanilla. It advanced Mint and then compared the other two head to head. BetterVoting itself kept both flavors with a five.
+
+[Compare the settings and see the test results](tie_comparison_study.md#eric-gorrs-calculator) or [replay the ballots](tie_cases.html#BV2382).
+
 ## What to do before your vote
 
 1. Choose a tie rule and write it down.
 2. Tell the voters before the first ballot is cast.
 3. Say what happens if every step is still tied, such as an order drawn in advance.
 
-A three-way tie for a place in the runoff is most likely in a small poll, like three friends and one tub. This example was built to be as small as possible. We checked every one-ballot and two-ballot election with three choices level on stars. In none of them is BetterVoting's rule certain to elect someone different from the other two.
+This deliberately small example uses three ballots. The [exhaustive check](tie_comparison_study.md#how-small-can-the-examples-be) found no smaller case with three choices tied on stars where BetterVoting and the Library elect different winners under every possible priority order.
 
 ## Check the count
 

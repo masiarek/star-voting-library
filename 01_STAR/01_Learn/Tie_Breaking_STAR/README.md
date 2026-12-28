@@ -1,4 +1,15 @@
+---
+title: "How are ties broken in STAR Voting?"
+description: "See when tied candidates both advance, how a tied runoff is decided and why three-way ties can give different results. Try three small elections."
+---
+
 # Tie-Breaking in STAR
+
+**Voting?** Give each choice 0 to 5 stars. You may give two choices the same score. You never need to cast a second ballot.
+
+**Running an election?** Publish the tie rule before voting. [See why three flavors can lead to two different winners](three_way_tie_rules.md).
+
+**Checking software?** [Try seven sets of ballots](tie_cases.html) or [compare the four programs and all test cases](tie_comparison_study.md).
 
 ## Which round tied?
 
@@ -16,7 +27,7 @@ In [Breakfast](https://masiarek.github.io/star-secure-spec/phase1/play.html?scen
 2. Count the five-star ratings for Toast and Eggs. Both have zero.
 3. Use the order drawn for this example. Toast comes before Eggs, so Toast advances. Waffles then beats Toast 3–0.
 
-With three or more tied choices, compare each pair and give priority to the choices that win more matchups. Apply the next check only to choices still tied for a place.
+With three or more tied choices competing for too few places, the rule matters. This Library compares losses in head-to-head matchups. BetterVoting checks five-star ratings first. The [three-flavor example](three_way_tie_rules.md) shows how this changes the finalists.
 
 ### Two finalists, one winner
 
@@ -47,4 +58,4 @@ The [STAR Voting Room](../../02_Examples/voting_lab/room.html) draws a random or
 
 ## External reference
 
-- **[BetterVoting's official tie-breaking protocol](https://docs.bettervoting.com/help/ties.html)** — BetterVoting's own ladder, and the source of the random "lot" order our BV-backed cases carry. It's *close but not identical* to the LH ladder above (they part only on a genuinely tied race, and only at two rungs); [The Full Chain](tie_breaking.md#lh-vs-bettervoting-where-the-two-star-ladders-differ) pins down exactly where. (BetterVoting is advocacy-adjacent, but this is its own factual protocol doc.)
+- [BetterVoting’s tie rules](https://docs.bettervoting.com/help/ties.html) explain what its software does. See [the comparison](tie_breaking.md#lh-vs-bettervoting-where-the-two-star-ladders-differ) for how this differs from the Library and the original starvote program.

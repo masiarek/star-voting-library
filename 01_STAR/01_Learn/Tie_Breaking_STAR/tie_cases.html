@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try seven STAR Voting tie examples · STAR Voting Library</title>
+<meta name="description" content="Choose a STAR ballot set and change the tie order. Compare BetterVoting, starvote, the STAR Voting Library and Eric Gorr’s calculator.">
+<link rel="canonical" href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_cases.html">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f3b;background:#f5f4ef;font:16px/1.5 system-ui,sans-serif}
+main,.top{max-width:1180px;width:calc(100% - 36px);margin:auto}
+header{background:#123541;color:white}.top,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{padding:16px 0}.top a{color:#fff}.brand{text-decoration:none;font-weight:800;font-size:1.05rem}.star{color:#ffcf42}
+a{color:#00675b;text-underline-offset:3px}
+h1,h2,h3{line-height:1.18;letter-spacing:-.032em}
+h1{font-size:clamp(30px,4vw,46px);margin:10px 0}
+h2{font-size:1.36rem;margin:0 0 12px}
+h3{margin:0 0 6px;font-size:1.06rem}
+p{margin:8px 0 14px;max-width:76ch}
+main{padding:28px 0 44px}
+small,.eyebrow{font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#176755}
+label{display:block;font-weight:670}
+.controls,.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:20px 0}
+select,button,textarea{font:inherit;border:1px solid #96adaa;border-radius:9px;color:inherit;background:#fff;padding:10px;width:100%;height:auto}
+select{font-size:1rem;margin-top:6px}
+button{background:#076854;color:#fff;font-weight:700;cursor:pointer;width:auto;padding:11px 18px;border:0}
+button:hover{background:#123541}
+:focus-visible{outline:3px solid #cd7c0c;outline-offset:3px}
+.card{padding:clamp(15px,2.2vw,27px);border-radius:18px;border:1px solid #cedbd7;background:#fff;min-width:0}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+td,th{padding:10px 6px;border-bottom:1px solid #d8e2dc}
+th{font-size:.9rem;text-align:left}
+thead th:not(:first-child){text-align:center}
+tfoot{background:#eff5f3;color:#075347;font-weight:750}
+.scroll{overflow-x:auto;margin-bottom:16px}
+.note{background:#fff3cc;border-radius:10px;padding:14px 16px;margin:12px 0}
+.record{border-top:1px solid #dae2dc;padding:14px 0 10px}
+.record strong{color:#005e50}
+.record p{font-size:.93rem;margin:4px 0}
+textarea{font:14px/1.65 ui-monospace,monospace;width:100%;resize:vertical;min-height:128px}
+summary{font-weight:670;cursor:pointer;color:#075347;padding:8px 0}
+details{margin-top:8px}
+details p,footer{font-size:.91rem;color:#405661}
+footer{border-top:1px solid #bbc7c0;padding-top:14px}
+#calc{background:#eef6f4;padding:14px;border-radius:10px;margin-top:12px}
+#calc p{font-size:.92rem}#calc p:last-child{margin-bottom:0}
+#reveal{margin:6px 0}.hint{font-size:.91rem;color:#435958}
+@media(max-width:800px){.controls,.grid{grid-template-columns:100%;gap:12px}td,th{padding:8px 4px;font-size:.88rem}.top{gap:8px}.top nav{font-size:.92rem}}
+@media print{header,button,#copybox{display:none}.grid{display:block}.card{border:0}.record{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="https://masiarek.github.io/star-voting-library/hub/"><span class="star">★</span> STAR Voting Library</a>
+<nav><a href="index.html">Ties for beginners</a><a href="tie_comparison_study.html">Full study</a></nav></div></header>
+<main>
+<div class="eyebrow">Seven ballot sets · Nine counts</div>
+<h1>Who gets into the runoff?</h1>
+<p>Give each candidate zero to five stars. The two highest totals advance. If too many candidates tie for those places, the tie rule decides who advances. Try changing only the final priority order.</p>
+<noscript>This comparison needs JavaScript. <a href="tie_comparison_study.html#all-test-cases">Read the ballot and result tables instead.</a></noscript>
+<div class="controls"><label>Choose a count<select id="case"></select></label><label>Priority if the earlier steps tie · first name first<select id="priority"></select></label></div>
+<div class="grid">
+<section class="card"><h2 id="question">Count the ballots</h2><div id="scores" class="scroll"></div>
+<div class="note" id="task"></div>
+<details><summary>Compare the choices head to head</summary><p>Check one pair at a time. A ballot with equal scores gives neither candidate a vote in that comparison.</p><div id="pairs" class="scroll"></div></details>
+<details id="copybox"><summary>Try these ballots in Eric Gorr’s calculator</summary>
+<p>Choose STAR and paste all rows. Select a STAR tie rule. Compare “Report ties (break none)” with “Break with a fixed order…” using the order above.</p>
+<textarea readonly aria-label="Ballots for Eric Gorr’s calculator" id="paste"></textarea>
+<div class="line"><button id="copy">Copy ballots</button><a href="https://condorcet.ericgorr.net/" target="_blank" rel="noopener">Open calculator ↗</a></div>
+<p><a href="https://condorcet.ericgorr.net/readme.html#star">Read Eric’s STAR settings</a></p></details>
+<p id="extra"></p></section>
+<section class="card"><div class="line"><h2>Compare the counts</h2><button id="reveal" aria-expanded="true" aria-controls="results">Hide answers</button></div>
+<div id="results" aria-live="polite"></div><p id="hidden" hidden>Pick the finalists first. Which ballots prefer each one? Reveal the answers to check your count.</p></section>
+</div>
+<footer><b>How to read the results.</b> These are recorded tests of synthetic ballots on 28 December 2026. Changing the order selects a tested result. Each runoff shows the winner’s votes first, then the other finalist’s votes. The Python finalist pairs are inferred from an independent count. The three programs’ winners were checked directly. The calculator was tested in single-seat mode. <a href="tie_comparison_study.html#all-test-cases">See all 25 cases and methods.</a></footer>
+</main>
+<script id="observations" type="application/json">{"pair":{"names":["Robot","Blacksmith","Angel"],"rows":[[0,1,0],[1,5,0],[5,0,3],[1,3,4],[5,2,2],[2,2,4]],"report":["Robot","Robot"],"runs":[[["Robot","Blacksmith","Angel"],{"BV":[["Robot","Angel","pair","preference"]],"LH":[["Robot","Angel","pair","preference"]],"Library":[["Robot","Angel","pair","preference"]]},[["Robot","Angel"],["Robot","Angel"]]],[["Robot","Angel","Blacksmith"],{"BV":[["Robot","Angel","pair","preference"]],"LH":[["Robot","Angel","pair","preference"]],"Library":[["Robot","Angel","pair","preference"]]},[["Robot","Angel"],["Robot","Angel"]]],[["Blacksmith","Robot","Angel"],{"BV":[["Robot","Angel","pair","preference"]],"LH":[["Robot","Angel","pair","preference"]],"Library":[["Robot","Angel","pair","preference"]]},[["Robot","Angel"],["Robot","Angel"]]],[["Blacksmith","Angel","Robot"],{"BV":[["Robot","Angel","pair","preference"]],"LH":[["Robot","Angel","pair","preference"]],"Library":[["Robot","Angel","pair","preference"]]},[["Robot","Angel"],["Robot","Angel"]]],[["Angel","Robot","Blacksmith"],{"BV":[["Robot","Angel","pair","preference"]],"LH":[["Robot","Angel","pair","preference"]],"Library":[["Robot","Angel","pair","preference"]]},[["Robot","Angel"],["Robot","Angel"]]],[["Angel","Blacksmith","Robot"],{"BV":[["Robot","Angel","pair","preference"]],"LH":[["Robot","Angel","pair","preference"]],"Library":[["Robot","Angel","pair","preference"]]},[["Robot","Angel"],["Robot","Angel"]]]]},"paired5":{"names":["A","B","C"],"rows":[[4,5,4],[3,1,2]],"report":["A","A"],"runs":[[["A","B","C"],{"BV":[["A","B","fives","score"]],"LH":[["A","B","fives","score"]],"Library":[["A","B","fives","score"]]},[["A","B"],["A","B"]]],[["A","C","B"],{"BV":[["A","B","fives","score"]],"LH":[["A","B","fives","score"]],"Library":[["A","B","fives","score"]]},[["A","C"],["A","B"]]],[["B","A","C"],{"BV":[["A","B","fives","score"]],"LH":[["A","B","fives","score"]],"Library":[["A","B","fives","score"]]},[["A","B"],["A","B"]]],[["B","C","A"],{"BV":[["A","B","fives","score"]],"LH":[["A","B","fives","score"]],"Library":[["A","B","fives","score"]]},[["A","B"],["A","B"]]],[["C","A","B"],{"BV":[["A","B","fives","score"]],"LH":[["A","B","fives","score"]],"Library":[["A","B","fives","score"]]},[["A","C"],["A","B"]]],[["C","B","A"],{"BV":[["A","B","fives","score"]],"LH":[["A","B","fives","score"]],"Library":[["A","B","fives","score"]]},[["A","C"],["A","B"]]]]},"five":{"names":["A","B"],"rows":[[5,4],[1,2]],"report":["Tie among A, B","A"],"runs":[[["A","B"],{"BV":[["A","B","clear","fives"]],"LH":[["A","B","clear","fives"]],"Library":[["A","B","clear","fives"]]},[["A","B"],["A","B"]]],[["B","A"],{"BV":[["A","B","clear","fives"]],"LH":[["A","B","clear","fives"]],"Library":[["A","B","clear","fives"]]},[["B","A"],["A","B"]]]]},"four":{"names":["A","B"],"rows":[[4,3],[1,2]],"report":["Tie among A, B","A"],"runs":[[["A","B"],{"BV":[["A","B","clear","order"]],"LH":[["A","B","clear","order"]],"Library":[["A","B","clear","order"]]},[["A","B"],["A","B"]]],[["B","A"],{"BV":[["B","A","clear","order"]],"LH":[["B","A","clear","order"]],"Library":[["B","A","clear","order"]]},[["B","A"],["A","B"]]]]},"cycle":{"names":["A","B","C"],"rows":[[5,3,0],[0,5,3],[3,0,5]],"report":["Tie among A, B, C","Tie among A, B, C"],"runs":[[["A","B","C"],{"BV":[["A","B","order","preference"]],"LH":[["A","B","order","preference"]],"Library":[["A","B","order","preference"]]},[["A","B"],["A","B"]]],[["A","C","B"],{"BV":[["C","A","order","preference"]],"LH":[["C","A","order","preference"]],"Library":[["C","A","order","preference"]]},[["A","B"],["A","B"]]],[["B","A","C"],{"BV":[["A","B","order","preference"]],"LH":[["A","B","order","preference"]],"Library":[["A","B","order","preference"]]},[["B","C"],["B","C"]]],[["B","C","A"],{"BV":[["B","C","order","preference"]],"LH":[["B","C","order","preference"]],"Library":[["B","C","order","preference"]]},[["B","C"],["B","C"]]],[["C","A","B"],{"BV":[["C","A","order","preference"]],"LH":[["C","A","order","preference"]],"Library":[["C","A","order","preference"]]},[["C","A"],["C","A"]]],[["C","B","A"],{"BV":[["B","C","order","preference"]],"LH":[["B","C","order","preference"]],"Library":[["B","C","order","preference"]]},[["C","A"],["C","A"]]]]},"BV2382":{"names":["Chocolate","Vanilla","Mint"],"rows":[[0,2,1],[1,2,5],[5,2,0]],"report":["Vanilla","Mint"],"runs":[[["Chocolate","Vanilla","Mint"],{"BV":[["Mint","Chocolate","fives","preference"]],"LH":[["Vanilla","Mint","preferences","preference"]],"Library":[["Vanilla","Mint","losses","preference"]]},[["Vanilla","Mint"],["Vanilla","Chocolate"]]],[["Chocolate","Mint","Vanilla"],{"BV":[["Mint","Chocolate","fives","preference"]],"LH":[["Vanilla","Mint","preferences","preference"]],"Library":[["Vanilla","Mint","losses","preference"]]},[["Vanilla","Mint"],["Vanilla","Chocolate"]]],[["Vanilla","Chocolate","Mint"],{"BV":[["Mint","Chocolate","fives","preference"]],"LH":[["Vanilla","Mint","preferences","preference"]],"Library":[["Vanilla","Mint","losses","preference"]]},[["Vanilla","Mint"],["Vanilla","Chocolate"]]],[["Vanilla","Mint","Chocolate"],{"BV":[["Mint","Chocolate","fives","preference"]],"LH":[["Vanilla","Mint","preferences","preference"]],"Library":[["Vanilla","Mint","losses","preference"]]},[["Vanilla","Mint"],["Vanilla","Mint"]]],[["Mint","Chocolate","Vanilla"],{"BV":[["Mint","Chocolate","fives","preference"]],"LH":[["Vanilla","Mint","preferences","preference"]],"Library":[["Vanilla","Mint","losses","preference"]]},[["Vanilla","Mint"],["Vanilla","Mint"]]],[["Mint","Vanilla","Chocolate"],{"BV":[["Mint","Chocolate","fives","preference"]],"LH":[["Vanilla","Mint","preferences","preference"]],"Library":[["Vanilla","Mint","losses","preference"]]},[["Vanilla","Mint"],["Vanilla","Mint"]]]]},"threeWinners":{"names":["A","B","C"],"rows":[[0,1,1],[0,1,2],[5,3,4],[5,5,3]],"report":["Tie among A, B, C","A"],"runs":[[["A","B","C"],{"BV":[["B","A","fives","preference"]],"LH":[["A","C","fives","fives"]],"Library":[["C","B","losses","preference"]]},[["A","C"],["A","C"]]],[["A","C","B"],{"BV":[["B","A","fives","preference"]],"LH":[["A","C","fives","fives"]],"Library":[["C","B","losses","preference"]]},[["A","C"],["A","C"]]],[["B","A","C"],{"BV":[["B","A","fives","preference"]],"LH":[["A","C","fives","fives"]],"Library":[["C","B","losses","preference"]]},[["B","A"],["A","C"]]],[["B","C","A"],{"BV":[["B","A","fives","preference"]],"LH":[["A","C","fives","fives"]],"Library":[["C","B","losses","preference"]]},[["C","B"],["A","C"]]],[["C","A","B"],{"BV":[["B","A","fives","preference"]],"LH":[["A","C","fives","fives"]],"Library":[["C","B","losses","preference"]]},[["C","B"],["A","C"]]],[["C","B","A"],{"BV":[["B","A","fives","preference"]],"LH":[["A","C","fives","fives"]],"Library":[["C","B","losses","preference"]]},[["C","B"],["A","C"]]]]},"Bloc3":{"names":["A","B","C"],"rows":[[5,3,0],[0,5,3],[3,0,5]],"report":[],"runs":[[["A","B","C"],{"BV":[["A","B","order","preference"],["B","C","clear","preference"]],"LH":[["A","B","order","preference"],["B","C","clear","preference"]],"Library":[["A","B","order","preference"],["B","C","clear","preference"]]},null],[["A","C","B"],{"BV":[["C","A","order","preference"],["A","B","clear","preference"]],"LH":[["C","A","order","preference"],["A","B","clear","preference"]],"Library":[["C","A","order","preference"],["A","B","clear","preference"]]},null],[["B","A","C"],{"BV":[["A","B","order","preference"],["B","C","clear","preference"]],"LH":[["A","B","order","preference"],["B","C","clear","preference"]],"Library":[["A","B","order","preference"],["B","C","clear","preference"]]},null],[["B","C","A"],{"BV":[["B","C","order","preference"],["C","A","clear","preference"]],"LH":[["B","C","order","preference"],["C","A","clear","preference"]],"Library":[["B","C","order","preference"],["C","A","clear","preference"]]},null],[["C","A","B"],{"BV":[["C","A","order","preference"],["A","B","clear","preference"]],"LH":[["C","A","order","preference"],["A","B","clear","preference"]],"Library":[["C","A","order","preference"],["A","B","clear","preference"]]},null],[["C","B","A"],{"BV":[["B","C","order","preference"],["C","A","clear","preference"]],"LH":[["B","C","order","preference"],["C","A","clear","preference"]],"Library":[["B","C","order","preference"],["C","A","clear","preference"]]},null]]},"Bloc4":{"names":["A","B","C"],"rows":[[0,1,1],[0,1,2],[5,3,4],[5,5,3]],"report":[],"runs":[[["A","B","C"],{"BV":[["B","A","fives","preference"],["A","C","clear","fives"]],"LH":[["A","C","fives","fives"],["C","B","clear","preference"]],"Library":[["C","B","losses","preference"],["B","A","clear","preference"]]},null],[["A","C","B"],{"BV":[["B","A","fives","preference"],["A","C","clear","fives"]],"LH":[["A","C","fives","fives"],["C","B","clear","preference"]],"Library":[["C","B","losses","preference"],["B","A","clear","preference"]]},null],[["B","A","C"],{"BV":[["B","A","fives","preference"],["A","C","clear","fives"]],"LH":[["A","C","fives","fives"],["C","B","clear","preference"]],"Library":[["C","B","losses","preference"],["B","A","clear","preference"]]},null],[["B","C","A"],{"BV":[["B","A","fives","preference"],["A","C","clear","fives"]],"LH":[["A","C","fives","fives"],["C","B","clear","preference"]],"Library":[["C","B","losses","preference"],["B","A","clear","preference"]]},null],[["C","A","B"],{"BV":[["B","A","fives","preference"],["A","C","clear","fives"]],"LH":[["A","C","fives","fives"],["C","B","clear","preference"]],"Library":[["C","B","losses","preference"],["B","A","clear","preference"]]},null],[["C","B","A"],{"BV":[["B","A","fives","preference"],["A","C","clear","fives"]],"LH":[["A","C","fives","fives"],["C","B","clear","preference"]],"Library":[["C","B","losses","preference"],["B","A","clear","preference"]]},null]]}}</script>
+<script>
+const records=JSON.parse(document.getElementById('observations').textContent);
+const $=id=>document.getElementById(id);
+const titles=['One place left','Fives, then stars','A five decides the runoff','Nobody gave five stars','The three-way cycle','Three flavors tie','Four ballots, three winners','Two seats from the cycle','Two seats, three committees'];
+const tasks=['Blacksmith and Angel both have 13 stars. Compare just those two. Who challenges Robot?', 'B and C split their comparison. Who has a five? Does that same test decide the runoff?', 'A and B each win one vote. Who has a five? Next, try T4.', 'Can a four count as a five? Reverse the priority order and compare the calculator with the three programs.', 'Every candidate beats one rival and loses to another. Which two advance if C comes first and B second?', 'Can you find a flavor that beats each rival head to head? Did anyone give that flavor five stars?', 'Count the losses, then add the preference votes. Which rule can give each candidate a win?', 'Remove the first winner. Which two candidates remain? Does the second seat need the same tie step?', 'Compare the actual members of the three committees. Is the only difference who won first?'];
+const notes=['Angel beats Blacksmith 3–2 with one equal ballot. In the runoff Robot beats Angel by the same numbers.','B takes the second spot on fives. A wins the tied runoff on total stars.','A has one five. The spec setting goes to priority after the total score stays tied.','No ballot has a five. BetterVoting uses priority. The calculator’s BetterVoting option counts the highest mark seen here, a four.','Each has one five. A beats B, B beats C and C beats A. Changing who qualifies can change the winner.','BetterVoting keeps both candidates with a five. Its recorded order starts with Mint, then Chocolate, then Vanilla. The calculator’s fixed-order mode compares the two remaining names again after picking one.','All totals are 10. BetterVoting keeps A and B on fives. LH puts C through on preferences and A on fives. The Library keeps C and compares B against A again.','Read the evidence for both seats. The final seat alone hides the earlier use of priority.','After each win, remove that candidate and count the remaining two at full ballot weight. Each program elects a different pair.'];
+const labels={BV:'BetterVoting',LH:'Larry Hastings · starvote',Library:'STAR Voting Library'};
+const qualify={clear:'total stars',pair:'head to head',fives:'five-star ratings',order:'priority order',losses:'head-to-head losses',preferences:'preference totals'};
+const finish={score:'total stars',preference:'runoff votes',fives:'five-star ratings',order:'priority order'};
+const ids=Object.keys(records);
+ids.forEach((key,i)=>$('case').add(new Option('T'+(i+1)+' · '+titles[i],key)));
+const pair=(c,a,b)=>{let i=c.names.indexOf(a),j=c.names.indexOf(b);return [1,-1,0].map(k=>c.rows.filter(r=>Math.sign(r[i]-r[j])===k).length)};
+function selectCase(){
+ const id=location.hash.slice(1);
+ $('case').value=ids.includes(id)?id:'BV2382';
+ const c=records[$('case').value],idx=$('case').selectedIndex;
+ $('priority').replaceChildren();
+ c.runs.forEach((r,n)=>$('priority').add(new Option(r[0].join(' → '),String(n))));
+ $('priority').selectedIndex=idx===5?c.runs.findIndex(r=>r[0].join(',')==='Mint,Chocolate,Vanilla'):c.runs.length-1;
+ const row=(key,values,tag='td')=>'<tr><th scope="row">'+key+'</th>'+values.map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>';
+ const table=(head,body,foot='')=>'<table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody><tfoot>'+foot+'</tfoot></table>';
+ $('question').textContent=titles[idx];
+ $('scores').innerHTML=table(['Ballot',...c.names],c.rows.map((r,i)=>row(i+1,r)).join(''),row('Stars',c.names.map((_,i)=>c.rows.reduce((s,r)=>s+r[i],0)))+row('Fives',c.names.map((_,i)=>c.rows.filter(r=>r[i]===5).length)));
+ let body='';
+ c.names.forEach((a,i)=>c.names.slice(i+1).forEach(b=>body+=row(a+' / '+b,pair(c,a,b))));
+ $('pairs').innerHTML=table(['Pair','First','Second','Equal'],body);
+ $('task').textContent=tasks[idx]; $('copybox').hidden=idx>6;
+ $('paste').value='candidates: '+c.names.join(', ')+'\n'+c.rows.map(r=>r.map((score,i)=>c.names[i]+':'+score).join(', ')).join('\n');
+ $('copy').textContent='Copy ballots';
+ $('extra').innerHTML=idx===5?'<a href="https://bettervoting.com/xx2f34/results">Official result ↗</a> · <a href="three_way_tie_rules.html">Three-flavor lesson</a>':'';
+ render();
+}
+function render(){
+ const c=records[$('case').value],i=$('priority').selectedIndex,idx=$('case').selectedIndex;
+ const [order,counts,web]=c.runs[i];
+ let result='';
+ for(const [key,parts] of Object.entries(counts)){
+   result+='<div class="record"><h3>'+labels[key]+'</h3>';
+   parts.forEach(([a,b,q,f],s)=>{
+     let [w,l,e]=pair(c,a,b);
+     result+='<p>'+(parts.length>1?'Seat '+(s+1)+' · ':'')+'<strong>'+a+' wins</strong> over '+b+' · '+w+'–'+l+' · '+e+' equal</p><p class="hint">Finalists by '+qualify[q]+'. Winner by '+finish[f]+'.</p>';
+   });
+   result+='</div>';
+ }
+ if(web){
+   result+='<div id="calc"><h3>Eric Gorr’s calculator</h3>';
+   ['STAR spec v1.3','BetterVoting five-star'].forEach((label,k)=>{
+     const [winner,other]=web[k];
+     result+='<p><b>'+label+'</b><br>Report ties → '+c.report[k]+'<br>Fixed order → '+winner+' wins over '+other+'</p>';
+   });
+   result+='</div>';
+ }
+ $('results').innerHTML=result+'<p class="note">'+notes[idx]+'</p>';
+}
+$('reveal').onclick=()=>{let hidden=$('results').hidden=!$('results').hidden;$('hidden').hidden=!hidden;$('reveal').textContent=hidden?'Show answers':'Hide answers';$('reveal').setAttribute('aria-expanded',String(!hidden))};
+$('case').onchange=()=>{location.hash=$('case').value};
+window.addEventListener('hashchange',selectCase);
+$('priority').onchange=render;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('paste').value);$('copy').textContent='Copied'}catch{$('paste').select();$('copy').textContent='Selection ready to copy'}};
+selectCase();
+</script>
+</body>
+</html>

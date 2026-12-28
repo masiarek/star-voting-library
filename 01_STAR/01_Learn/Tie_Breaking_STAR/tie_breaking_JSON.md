@@ -1,8 +1,13 @@
+---
+title: "How to replay a BetterVoting tie from JSON"
+description: "Find perm and tieBreakOrder in a BetterVoting export and carry the order into YAML. Learn what to verify if either field is missing."
+---
+
 # Tie-Breaking in BetterVoting JSON — Format & Mapping to YAML
 
 **Level: reference · deep dive**
 
-**One line:** a BetterVoting export **pre-draws the official tie-break order** and ships it inside the results JSON; the converter reads it and writes it into the YAML as `lot_numbers:`, so our re-tabulation reproduces BetterVoting's exact winner — even when a tie comes down to the lot.
+**What travels with the file?** The converter can preserve BetterVoting’s tie order in YAML. This lets another program replay a final draw. A [different rule for choosing finalists](three_way_tie_rules.md) may still produce a different winner.
 
 → For the *rest* of the export — `Election`, `Ballots`, and everything in `Results` other than the lot — see [The BetterVoting JSON export, field-by-field](../../../07_Concepts/tabulation_engines/BV/bv_json_export_format.md).
 
@@ -12,7 +17,7 @@
 
 ## Why the order is in the file at all
 
-A real STAR election resolves a perfect tie by a **lot** — a random order drawn **once**, in public, and then used for any tie that arises. BetterVoting does this up front and records the drawn order in the results, so the count is **reproducible**: anyone re-tabulating the same ballots gets the same winner. Our job in conversion is simply to **carry that order across** into the YAML, not to re-draw it. (For *when* the order actually gets used — almost never — see the ladder in [STAR Tie-Breaking — The Full Chain](tie_breaking.md).)
+BetterVoting’s [shuffle](https://github.com/Equal-Vote/bettervoting/blob/4b2d42732587b2c37ae1c08e1ad5a279fb4eead2/packages/backend/src/Tabulators/shuffleCandidatesForRandomTiebreak.ts#L31-L43) is repeatable for a given version, race ID, raw ballot count and original candidate order. The raw count may exceed the number of ballots included in the tally. To replay the final priority step, use the order in the same export as the results.
 
 ---
 
@@ -58,7 +63,7 @@ Here is the relevant slice of the Ice Cream export (UUIDs are BetterVoting's):
 }]
 ```
 
-Note `perm` is exactly the candidates sorted by `tieBreakOrder` ascending — the two always agree; `perm` is just the convenient pre-sorted form.
+In this example, sorting by increasing `tieBreakOrder` reproduces `perm`. If both fields are present, check that they contain each candidate exactly once and agree before relying on them.
 
 ---
 
@@ -101,13 +106,13 @@ lot_numbers: [Strawberry, Fudge Brownie, Mango, Chocolate Chip, Vanilla, Chocola
 
 What the converter emits depends on what the export carries:
 
-| Export carries | `lot_numbers` in the YAML | On a true lot tie, the re-tabulation… |
+| Export carries | `lot_numbers` in the YAML | If the same tied candidates reach the last step… |
 |---|---|---|
-| `perm` | written from `perm` | …reproduces BetterVoting's `elected`. |
-| no `perm`, but `tieBreakOrder` | written from `tieBreakOrder` | …reproduces BetterVoting's `elected`. |
+| `perm` | written from `perm` | …uses BetterVoting’s priority. |
+| no `perm`, but `tieBreakOrder` | written from `tieBreakOrder` | …uses BetterVoting’s priority. |
 | neither | **omitted** | …falls back to CSV column order — which **need not** match BetterVoting. |
 
-The third row is the important caveat: without an official sequence we **cannot** reproduce BetterVoting's lot tiebreak, so the converter is honest about it and writes nothing rather than guessing. This only changes a result when an election actually bottoms out at the lot (rare) — but when it does, the missing order is exactly why the winners could differ.
+If neither field is present, the converter omits the list. Treat the column order as a local fallback. Regenerating BetterVoting’s order requires the original inputs and the matching shuffle implementation. Record any missing evidence in the report.
 
 ---
 
