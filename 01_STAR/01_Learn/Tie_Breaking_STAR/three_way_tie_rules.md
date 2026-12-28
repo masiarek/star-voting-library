@@ -35,6 +35,8 @@ The first puts Vanilla in the runoff. The second leaves it out.
 
 ## The same ballots, two winners
 
+![Two paths from the same three ballots. The Library’s rule compares the flavors one on one: Vanilla beats Chocolate 2–1 and Mint 2–1, and Mint beats Chocolate 2–1. Chocolate lost both matchups, so it is out. Vanilla beats Mint 2–1 in the runoff and wins. BetterVoting’s rule counts five-star ratings: Chocolate has 1, Vanilla has 0 and Mint has 1. Vanilla is out. Mint beats Chocolate 2–1 in the runoff and wins.](img/three_flavors_two_rules.png)
+
 | Rule | What it checks first | Finalists | Runoff | Winner |
 |---|---|---|---|---|
 | [STAR specification v1.3](https://assets.nationbuilder.com/unifiedprimary/pages/501/attachments/original/1734730674/STAR_Voting_Technical_Specifications_V1.3.pdf), section 2.b | Who is preferred over all the other tied choices | Vanilla, Mint | Vanilla 2–1 | **Vanilla** |
