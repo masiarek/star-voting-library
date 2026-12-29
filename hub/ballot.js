@@ -21,10 +21,25 @@ function order() {
   return words + (scores.includes(null) ? ' A blank counts as 0.' : '');
 }
 
+// Keep the Five friends rows, choices and draw in sync with the Lab. Only the
+// sixth row comes from the practice ballot. A blank score counts as zero.
+const join = ballot.querySelector('.join');
+const countLink = join.querySelector('a');
+function practiceLink(scores) {
+  if (scores.every(score => score === null)) return null;
+  const sixth = scores.map(score => score ?? 0).join('');
+  return 'https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first&ballot=6'
+    + '#rows=520.521.152.415.250.' + sixth + '&choice=Chocolate&choice=Vanilla&choice=Mint&draw=2.1.0';
+}
+
 let before = rows.map(scoreOf);
 function update() {
   before = rows.map(scoreOf);
   ballot.querySelector('.order').textContent = order();
+  const link = practiceLink(before);
+  join.hidden = !link;
+  if (link) countLink.href = link;
+  else countLink.removeAttribute('href');
 }
 ballot.addEventListener('click', ({ target }) => {
   if (!target.matches('input')) return;
@@ -40,4 +55,6 @@ ballot.addEventListener('keydown', event => {
   row.inputs[event.key].focus();
   update();
 });
+// Arrow keys and assistive technology can change a radio without a pointer.
+ballot.addEventListener('change', update);
 ballot.addEventListener('submit', event => event.preventDefault());
