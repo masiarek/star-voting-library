@@ -49,6 +49,7 @@ AGREE,01_STAR/03_Criteria/tie_break_ladder/cases/bv2383_x23x27_ice_cream_one_on_
 AGREE,01_STAR/03_Criteria/tie_break_ladder/cases/bv2384_qbhqy4_ice_cream_five_star_second_place.yaml,3,2,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,1,False,False,False
 AGREE,01_STAR/03_Criteria/tie_break_ladder/cases/bv2385_tjdb3d_ice_cream_draw_second_place.yaml,3,2,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,Chocolate,0,False,False,False
 AGREE,01_STAR/03_Criteria/tie_break_ladder/cases/bv2388_32drvg_ice_cream_draw_winner.yaml,3,2,Vanilla,Vanilla,Chocolate,Vanilla,Vanilla,Vanilla,Vanilla,,,1,True,False,True
+AGREE,01_STAR/03_Criteria/tie_break_ladder/cases/bv2393_2qtyh3_six_flavors_same_score.yaml,6,6,Vanilla,Vanilla,Mint,Vanilla,Vanilla,Vanilla,Vanilla,,Vanilla,5,True,False,True
 AGREE,01_STAR/03_Criteria/tie_break_ladder/cases/bv830_vb3xv2_no_condorcet_tie_score.yaml,3,3,B,B,C,B,B,B,B,,B,1,True,False,True
 AGREE,01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml,4,5,Ada,Ada,Ada,Ada,Ada,Ada,Ada,,,0,False,False,True
 AGREE,01_STAR/04_Real_Elections/abstain_bugs/cases/bv11_6xhfp8_full_equal_support.yaml,2,3,Ann,Ann,Bob,Ann,Ann,Ann,Ann,,Ann,3,True,False,True

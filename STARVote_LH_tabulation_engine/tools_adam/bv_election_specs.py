@@ -7589,7 +7589,25 @@ VOTING_STYLES_SPEC = {
     "expected": "Vanilla 25, Chocolate 22, Strawberry 21, Coffee 17, Mint 12. Vanilla wins 4-1 with 3 Equal Support.",
 }
 
+# The extreme tie, for testing software: every ballot gives all six flavors the same score.
+SAME_SCORE_SIX_SPEC = {
+    "test_id": "BV2393",
+    "title": "Six flavors, Same Score for All — a check for counting software",
+    "description": ("Six friends each give all six flavors the same score: 5, 4, 3, 2, 1 and 0. Every flavor gets 15 stars and "
+                    "one five-star rating, and nobody prefers any flavor, so only a draw can choose the winner. A check for "
+                    "counting software: does the report show all six ballots and their stars? Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/01_Learn/voting_styles/same_score_for_all.html#when-every-ballot-is-same-score-for-all)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Which flavor should we buy?", "method": "STAR", "num_winners": 1,
+               "candidates": ["Dark", "Rocky", "Fudge", "Vanilla", "Mint", "Strawberry"],
+               "ballots": [[5] * 6, [4] * 6, [3] * 6, [2] * 6, [1] * 6, [0] * 6]}],
+    "expected": "All six tie at 15 stars, 0-0 one on one and 1 five-star rating. The draw decides both rounds.",
+}
+
 ELECTIONS: list = []
+# Previously: SAME_SCORE_SIX_SPEC -> BV2393 2qtyh3 (2026-12-29). Do not mint it again.
 # Previously: VOTING_STYLES_SPEC -> BV2392 khdkhp (2026-12-28). Do not mint it again.
 # Previously: CHOCOLATE_REST_SPEC -> BV2391 r4pryf (2026-12-28). Do not mint it again.
 # Previously: ICE_CREAM_WORST_CASE -> BV2390 m3y2xp (2026-12-28). Do not mint it again.

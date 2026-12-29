@@ -186,6 +186,8 @@ BetterVoting drew Chocolate first, Vanilla second and Mint third, so Chocolate w
 
 Two older elections tie at every step too. In [BV2285](../../03_Criteria/tie_break_dead_rung/three_way_dead_rung_tie/three_way_dead_rung_tie.md) nobody gives 5 stars, and [BV126](../../03_Criteria/tie_break_dead_rung/bv126_ties_every_step_8fvd2x.md) has seven ballots.
 
+For software, there is a harder check: [six flavors and six ballots, each with the same score for all](../voting_styles/same_score_for_all.md#when-every-ballot-is-same-score-for-all) (BV2393).
+
 BV2390: [BetterVoting result](https://bettervoting.com/m3y2xp/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2390_m3y2xp_ice_cream_every_step_ties.md) · [try it in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=worst)
 
 ## Cross-check the counts

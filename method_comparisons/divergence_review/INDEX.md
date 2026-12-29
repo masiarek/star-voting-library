@@ -6,8 +6,8 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **319** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **318** elections with at least one ranked choice, **188** (59%) have a different winner under at least one method. The remaining **130** agree.
+- Scanned **320** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **319** elections with at least one ranked choice, **188** (59%) have a different winner under at least one method. The remaining **131** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 

@@ -37,6 +37,34 @@ If instead the feeling is "none of these deserve my support," the [Protest Vote]
 
 The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the ballot is `3,3,3,3,3`. Delete that voter entirely and the election is unchanged where it matters: the same two finalists, the same winner, the same runoff tally of **Clara 2, Alice 0**. The only movement is that every score total drops by the same 3 — Clara 21 → 18, Alice 15 → 12 — and the Equal Support count falls from 3 to 2, since that ballot is no longer there. Nothing that decides anything moves at all.
 
+## When every ballot is Same Score for All
+
+Nobody would run this election for real. People who write or check counting software will, because the right answer is known before anyone counts.
+
+| | Dark | Rocky | Fudge | Vanilla | Mint | Strawberry |
+|---|---:|---:|---:|---:|---:|---:|
+| Abby | 5 | 5 | 5 | 5 | 5 | 5 |
+| Ben | 4 | 4 | 4 | 4 | 4 | 4 |
+| Cara | 3 | 3 | 3 | 3 | 3 | 3 |
+| Dan | 2 | 2 | 2 | 2 | 2 | 2 |
+| Ella | 1 | 1 | 1 | 1 | 1 | 1 |
+| Finn | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total stars** | **15** | **15** | **15** | **15** | **15** | **15** |
+| **Five-star ratings** | **1** | **1** | **1** | **1** | **1** | **1** |
+
+A correct report shows:
+
+- **Six ballots**, and none of them blank.
+- **15 stars and one five-star rating** for every flavor.
+- **0–0 in the runoff**, with 6 Equal Support.
+- **A draw** that picks both finalists and the winner, and says so.
+
+Two programs can elect the same flavor only if they use the same draw order. So compare the numbers first, then the order, and don't read anything into who won.
+
+**What BetterVoting shows.** On 29 December 2026 it counted all six ballots as abstentions. Its results page says "No votes have been cast", while its [saved result](https://bettervoting.com/API/ElectionResult/2qtyh3) has 0 stars for every flavor and a winner picked by draw, Vanilla. An open change, [pull request #1820](https://github.com/Equal-Vote/bettervoting/pull/1820), would count every ballot that has at least one score. This election can check it.
+
+BV2393: [BetterVoting result](https://bettervoting.com/2qtyh3/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2393_2qtyh3_six_flavors_same_score.md) · [full report in the Lab, with a different draw order](https://masiarek.github.io/star-secure-spec/phase1/report.html#title=Blank+grid+%C2%B7+Your+own+group&rows=555555.444444.333333.222222.111111.000000&choice=Dark&choice=Rocky&choice=Fudge&choice=Vanilla&choice=Mint&choice=Strawberry&draw=2.4.5.1.0.3)
+
 ## Related
 
 - [Compressed Middle](compressed_middle.md) — one mark away, and decisive

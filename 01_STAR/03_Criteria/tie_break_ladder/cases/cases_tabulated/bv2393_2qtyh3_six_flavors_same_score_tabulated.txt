@@ -1,0 +1,172 @@
+======================================================================
+SOURCE FILE:     bv2393_2qtyh3_six_flavors_same_score.yaml
+TABULATED FILE:  bv2393_2qtyh3_six_flavors_same_score_tabulated.txt
+======================================================================
+
+bv_test_id: BV2393
+bv_election_id: 2qtyh3
+bv_results_url: https://bettervoting.com/2qtyh3/results
+
+election:
+  election_title: Six flavors, Same Score for All (BV2393, 2qtyh3)
+  election_description: |-
+    A check for counting software. Each of six friends gives all six flavors the same
+    score: 5, 4, 3, 2, 1 and 0. A correct report shows six ballots, 15 stars and one
+    five-star rating for every flavor, and 0-0 with 6 Equal Support in the runoff. Only
+    the draw can pick the finalists and the winner.
+    Don't read anything into who won. The lot_numbers below repeat BetterVoting's saved
+    order, and another order can elect any of the six flavors.
+    On 29 December 2026 BetterVoting counted all six ballots as abstentions and its
+    results page said "No votes have been cast". Its open pull request 1820 changes that.
+    Live results: https://bettervoting.com/2qtyh3/results
+    Lesson: 01_STAR/01_Learn/voting_styles/same_score_for_all.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/2qtyh3/results"
+    num_winners: 1
+    voting_method: STAR
+    lot_numbers: [Vanilla, Fudge, Dark, Rocky, Strawberry, Mint]
+    ballots: |-
+      Dark, Rocky, Fudge, Vanilla, Mint, Strawberry
+      5, 5, 5, 5, 5, 5   # Abby
+      4, 4, 4, 4, 4, 4   # Ben
+      3, 3, 3, 3, 3, 3   # Cara
+      2, 2, 2, 2, 2, 2   # Dan
+      1, 1, 1, 1, 1, 1   # Ella
+      0, 0, 0, 0, 0, 0   # Finn
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2393_2qtyh3_six_flavors_same_score.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Six flavors, Same Score for All (BV2393, 2qtyh3) ===
+  https://bettervoting.com/2qtyh3/results
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+        Note: Dark, Fudge, Mint, Rocky, Strawberry and Vanilla tied at 15 in
+              the Scoring Round, and the lot rung (the ballots could not
+              separate them) advanced Fudge and Vanilla. The * marks who
+              advanced, not who scored highest.
+
+                   |       Dark     |     Rocky     |   * Fudge     |  * Vanilla    |      Mint     |   Strawberry  |
+---------------------------------------------------------------------------------------------------------------------
+            Dark > |      ---       |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |
+           Rocky > |   0 - 6 - 0    |     ---       |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |
+         * Fudge > |   0 - 6 - 0    |  0 - 6 - 0    |     ---       |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |
+       * Vanilla > |   0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |     ---       |  0 - 6 - 0    |  0 - 6 - 0    |
+            Mint > |   0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |     ---       |  0 - 6 - 0    |
+      Strawberry > |   0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |  0 - 6 - 0    |     ---       |
+
+[Condorcet Winner]
+  No strict Condorcet winner; unbeaten candidates: Dark, Rocky, Fudge, Vanilla, Mint, Strawberry (pairwise ties)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 6 ballots.
+Dark,Rocky,Fudge,Vanilla,Mint,Strawberry
+   5,    5,    5,      5,   5,         5
+   4,    4,    4,      4,   4,         4
+   3,    3,    3,      3,   3,         3
+   2,    2,    2,      2,   2,         2
+   1,    1,    1,      1,   1,         1
+   0,    0,    0,      0,   0,         0
+
+[Score Distribution] (how many ballots gave each star rating)
+                 Score
+Candidate   5  4  3  2  1  0  | Total   Avg
+Dark        1  1  1  1  1  1  |    15   2.5
+Rocky       1  1  1  1  1  1  |    15   2.5
+Fudge       1  1  1  1  1  1  |    15   2.5
+Vanilla     1  1  1  1  1  1  |    15   2.5
+Mint        1  1  1  1  1  1  |    15   2.5
+Strawberry  1  1  1  1  1  1  |    15   2.5
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Dark          -- 15 -- Tied for first place
+   Fudge         -- 15 -- Tied for first place
+   Mint          -- 15 -- Tied for first place
+   Rocky         -- 15 -- Tied for first place
+   Strawberry    -- 15 -- Tied for first place
+   Vanilla       -- 15 -- Tied for first place
+ There's a six-way tie for first.
+
+[STAR Voting: Scoring Round: First tiebreaker]
+ Compare the tied candidates head to head.
+ Whoever lost the most matchups is eliminated.
+   Dark          -- 0 lost -- Tied for first place
+   Fudge         -- 0 lost -- Tied for first place
+   Mint          -- 0 lost -- Tied for first place
+   Rocky         -- 0 lost -- Tied for first place
+   Strawberry    -- 0 lost -- Tied for first place
+   Vanilla       -- 0 lost -- Tied for first place
+   Equal Support -- 6
+ There's still a six-way tie for first.
+ Every head-to-head among the tied candidates is a draw, so none of them lost a matchup.
+
+[STAR Voting: Scoring Round: Second tiebreaker]
+ The two candidates with the most votes of score 5 advance.
+   Dark          -- 1 -- Tied for first place
+   Fudge         -- 1 -- Tied for first place
+   Mint          -- 1 -- Tied for first place
+   Rocky         -- 1 -- Tied for first place
+   Strawberry    -- 1 -- Tied for first place
+   Vanilla       -- 1 -- Tied for first place
+ There's still a six-way tie for first.
+
+*(Ties are resolved by choosing the tied candidate with the highest-priority official lot number.)*
+    Lot-number priority order: ['Vanilla', 'Fudge', 'Dark', 'Rocky', 'Strawberry', 'Mint']
+
+[Tiebreaker: Lot Number Priority]
+  Tie among: ['Dark', 'Fudge', 'Mint', 'Rocky', 'Strawberry', 'Vanilla']
+  Resolved: ['Vanilla', 'Fudge'] (selected by lot-number priority).
+
+[Lot-decided tie — rare]
+  ⚠ The ballots did not break this tie: the deterministic rungs
+    (pairwise / score, then five-star) all came back equal, so the
+    pre-published LOT order chose among the tied candidates — the
+    result here was set by lot, not by the votes. Usually the
+    "dead rung": no tied candidate held a score-5 vote (five-star
+    counts fives, not fours). Verify the tied candidates' 5-counts.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Fudge         -- 0 -- Tied for first place
+   Vanilla       -- 0 -- Tied for first place
+   Equal Support -- 6
+ There's a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: First tiebreaker]
+ The highest-scoring candidate wins.
+   Fudge         -- 15 -- Tied for first place
+   Vanilla       -- 15 -- Tied for first place
+ There's still a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: Second tiebreaker]
+ The candidate with the most votes of score 5 wins.
+   Fudge         -- 1 -- Tied for first place
+   Vanilla       -- 1 -- Tied for first place
+ There's still a two-way tie for first.
+
+[Tiebreaker: Lot Number Priority]
+  Tie among: ['Fudge', 'Vanilla']
+  Resolved: ['Vanilla'] (selected by lot-number priority).
+
+[Lot-decided tie — rare]
+  ⚠ The ballots did not break this tie: the deterministic rungs
+    (pairwise / score, then five-star) all came back equal, so the
+    pre-published LOT order chose among the tied candidates — the
+    result here was set by lot, not by the votes. Usually the
+    "dead rung": no tied candidate held a score-5 vote (five-star
+    counts fives, not fours). Verify the tied candidates' 5-counts.
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

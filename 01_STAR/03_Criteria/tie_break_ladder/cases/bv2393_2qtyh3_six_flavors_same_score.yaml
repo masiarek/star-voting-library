@@ -1,0 +1,36 @@
+bv_test_id: BV2393
+bv_election_id: 2qtyh3
+bv_results_url: https://bettervoting.com/2qtyh3/results
+
+election:
+  election_title: Six flavors, Same Score for All (BV2393, 2qtyh3)
+  election_description: |-
+    A check for counting software. Each of six friends gives all six flavors the same
+    score: 5, 4, 3, 2, 1 and 0. A correct report shows six ballots, 15 stars and one
+    five-star rating for every flavor, and 0-0 with 6 Equal Support in the runoff. Only
+    the draw can pick the finalists and the winner.
+    Don't read anything into who won. The lot_numbers below repeat BetterVoting's saved
+    order, and another order can elect any of the six flavors.
+    On 29 December 2026 BetterVoting counted all six ballots as abstentions and its
+    results page said "No votes have been cast". Its open pull request 1820 changes that.
+    Live results: https://bettervoting.com/2qtyh3/results
+    Lesson: 01_STAR/01_Learn/voting_styles/same_score_for_all.md
+  races:
+  - race_id: '0'
+    race_description: "https://bettervoting.com/2qtyh3/results"
+    num_winners: 1
+    voting_method: STAR
+    lot_numbers: [Vanilla, Fudge, Dark, Rocky, Strawberry, Mint]
+    ballots: |-
+      Dark, Rocky, Fudge, Vanilla, Mint, Strawberry
+      5, 5, 5, 5, 5, 5   # Abby
+      4, 4, 4, 4, 4, 4   # Ben
+      3, 3, 3, 3, 3, 3   # Cara
+      2, 2, 2, 2, 2, 2   # Dan
+      1, 1, 1, 1, 1, 1   # Ella
+      0, 0, 0, 0, 0, 0   # Finn
+    expected_results:
+      winners:
+      - Vanilla
+
+# file: bv2393_2qtyh3_six_flavors_same_score.yaml
