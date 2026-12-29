@@ -18,7 +18,7 @@
 <ellipse cx="519" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="519" y="167.5" font-size="21" fill="#132f39">3</text>
 <ellipse cx="607" cy="160" rx="33" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="607" y="167.5" font-size="21" fill="#fff">4</text>
 <ellipse cx="695" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="695" y="167.5" font-size="21" fill="#132f39">5</text>
-<text x="38" y="212" font-size="24" text-anchor="start" fill="#b3205a">Vanilla</text>
+<text x="38" y="212" font-size="24" text-anchor="start" fill="#1f66cc">Vanilla</text>
 <ellipse cx="255" cy="204" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="255" y="211.5" font-size="21" fill="#132f39">0</text>
 <ellipse cx="343" cy="204" rx="33" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="343" y="211.5" font-size="21" fill="#fff">1</text>
 <ellipse cx="431" cy="204" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="431" y="211.5" font-size="21" fill="#132f39">2</text>

@@ -1,5 +1,6 @@
 import {add,el,params} from '../../../voting_lab/practice.mjs?v=5';
-import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=5';
+import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=6';
+import {choiceColor} from '../../../voting_lab/colors.mjs?v=1';
 import {lessons} from './scenarios.mjs?v=3';
 import {count,transcript,preference,instantRunoff,comparison} from './count.mjs?v=3';
 
@@ -28,12 +29,12 @@ irv.ontoggle = () => {
 
 function matchup(parent, names, {a,b,left,right,equal}) {
   const label = add(parent,'div','','line');
-  add(label,'span',names[a]+' '+left,'c'+a);
+  add(label,'span',names[a]+' '+left,choiceColor(names,names[a]));
   add(label,'span','Equal '+equal);
-  add(label,'span',right+' '+names[b],'c'+b);
+  add(label,'span',right+' '+names[b],choiceColor(names,names[b]));
   const track = add(parent,'div','','split');
   track.setAttribute('aria-hidden','true');
-  for (const [n,color] of [[left,'c'+a],[equal,'equal'],[right,'c'+b]]) {
+  for (const [n,color] of [[left,choiceColor(names,names[a])],[equal,'equal'],[right,choiceColor(names,names[b])]]) {
     add(track,'span','',color).style.flex = n;
   }
 }
@@ -49,14 +50,14 @@ function update({names},rows,r) {
     el('match').replaceChildren();
     if (rows.length) matchup(el('match'),names,p);
     names.forEach((name,j)=>{
-      el('headings').cells[j+1].className = j===a || j===b ? 'c'+j : '';
+      el('headings').cells[j+1].className = j===a || j===b ? choiceColor(names,name) : '';
     });
     rows.forEach((row,i)=>{
       const cells = el('rows').rows[i].cells;
       const selected = preference(row,a,b);
       const who = cells[names.length+1];
       who.textContent = selected===null?'Equal':names[selected];
-      who.className = selected===null?'':'c'+selected;
+      who.className = selected===null?'':choiceColor(names,names[selected]);
       names.forEach((_,j)=>cells[j+1].firstChild.classList.toggle('marked',j===a || j===b));
     });
     document.querySelectorAll('.matchup').forEach((button,i)=>button.setAttribute('aria-pressed',String(pair.selectedIndex===i)));
@@ -98,7 +99,7 @@ function charts({names},rows,r) {
   const scores = add(el('charts'),'section','');
   add(scores,'h3','Standings');
   add(scores,'p','A win counts as 1. A draw gives both choices ½. Each choice faces '+(names.length-1)+' rivals.');
-  for (const i of r.ranked) bar(scores,names[i],i,r.scores[i],names.length-1,r.scores[i]+' of '+(names.length-1));
+  for (const i of r.ranked) bar(scores,names[i],choiceColor(names,names[i]),r.scores[i],names.length-1,r.scores[i]+' of '+(names.length-1));
   add(scores,'p','Copeland · wins minus losses · '+r.ranked.map(i=>names[i]+' '+r.copeland[i]).join(', '));
   if (r.schulze.detail) add(scores,'p',r.schulze.detail);
 }

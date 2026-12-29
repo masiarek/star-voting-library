@@ -5,9 +5,7 @@ import {scores as scale} from './ballot-kinds.mjs?v=3';
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];
 
-// A flavor keeps its color in every scenario. Other choices use their column.
-const flavors = {Chocolate:'chocolate',Vanilla:'vanilla',Mint:'mint',Strawberry:'strawberry',Milk:'milk',Dark:'dark'};
-export const choiceColor = (names,name) => Object.hasOwn(flavors,name) ? 'flavor-'+flavors[name] : 'choice-'+names.indexOf(name);
+export {choiceColor} from './colors.mjs?v=1';
 
 // The next free name. A voter never shares a name with a candidate.
 export function nextVoter(voters, candidates = []) {

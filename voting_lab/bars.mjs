@@ -5,9 +5,7 @@
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];
 
-// A flavor keeps its color in every scenario. Other choices use their column.
-const flavors = {Chocolate:'chocolate',Vanilla:'vanilla',Mint:'mint',Strawberry:'strawberry',Milk:'milk',Dark:'dark'};
-export const choiceColor = (names,name) => Object.hasOwn(flavors,name) ? 'flavor-'+flavors[name] : 'c'+names.indexOf(name);
+export {choiceColor} from './colors.mjs?v=1';
 
 // Moving a node in the page normally stops its motion. Newer browsers can keep it.
 const place = (box,node,next) => node.parentNode === box && box.moveBefore ? box.moveBefore(node,next) : box.insertBefore(node,next);

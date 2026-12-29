@@ -127,16 +127,22 @@ body:not(.no-text) .rule{display:none}
 .bar.out p *{color:#50616b}
 .track{position:relative;height:1rem;margin-top:.15rem;background:#e8edec;border-radius:0 .25rem .25rem 0}
 .track b{position:relative;display:block;height:100%;background:var(--fill,currentColor);border-radius:0 .25rem .25rem 0;transition:width .35s ease-out}
-.track i{position:absolute;right:0;top:0;bottom:0;min-width:.45rem;border:.18rem solid var(--mark,#ffca47);box-shadow:0 0 0 1px #132f39,inset 0 0 0 1px #132f39;border-radius:0 .25rem .25rem 0}
+.track i{position:absolute;right:0;top:0;bottom:0;min-width:.45rem;border:.18rem solid var(--mark,#ffca47);box-shadow:0 0 0 1px #132f39,inset 0 0 0 1px #132f39;border-radius:0 .25rem .25rem 0;container-type:inline-size;display:grid;place-items:center;overflow:hidden;font-style:normal}
+.track i > span{display:none;white-space:nowrap;line-height:1;font-size:.76rem;font-weight:700;color:var(--ink,#fff)}
+@container (min-width:.8rem){.track i > span{display:block}}
+.track .whose{display:none;color:inherit;font-weight:inherit}
+@container (min-width:5rem){.track .whose{display:inline}}
 .track u{position:absolute;left:50%;top:-.2rem;bottom:-.2rem;border-left:2px dashed #132f39}
 .bar small{display:block;font-size:.85rem;color:#50616b;text-align:right}
 .cut{border-top:2px dashed #9fb4b6;margin-top:.8rem;padding-top:.15rem;font-size:.85rem;color:#50616b}
 .equal-line{margin:.7rem 0;flex-wrap:wrap;row-gap:0}
 #runoff .tip{margin-top:.6rem}
 #key{padding:.4rem .7rem;border-radius:.5rem;background:#fff1c9;color:#3f2f12;font-size:.92rem}
-/* The Lab's colors. Each reads at 4.5:1 or better on white and on the text report. Mint has a lighter green for bars and pies (--fill), with dark numbers (--ink) and a paler outline (--mark). */
-.choice-0{color:#08776b}.choice-1{color:#534cba}.choice-2{color:#ac5611}.choice-3{color:#a03269}.choice-4{color:#384f85}
-.flavor-chocolate{color:#5c2f17}.flavor-vanilla{color:#b3205a}.flavor-mint{color:#0b7a57;--fill:#2fae84;--ink:#132f39;--mark:#fff3b0}.flavor-milk{color:#a4511f}.flavor-strawberry{color:#1f66cc}.flavor-dark{color:#432719}
+/* The Lab's colors: brown, blue, green, raspberry, violet and orange, then four more. Any two of the first six can be told apart with every
+   kind of color blindness. Each reads at 4.5:1 or better on white and on the text report. Green, violet and orange are lighter in bars and
+   pies (--fill), with dark numbers (--ink) and a paler outline (--mark). colors.mjs gives each choice its color. */
+.choice-0{color:#5c2f17}.choice-1{color:#1f66cc}.choice-2{color:#0b7a57;--fill:#2aa57c;--ink:#132f39;--mark:#fff3b0}.choice-3{color:#b3205a}.choice-4{color:#865a9c;--fill:#b97dd7;--ink:#132f39;--mark:#fff3b0}.choice-5{color:#ac5509;--fill:#e9730c;--ink:#132f39;--mark:#fff3b0}
+.choice-6{color:#8f0d1c}.choice-7{color:#080896}.choice-8{color:#7109a5}.choice-9{color:#b309b3}.choice-milk{color:#8a6350}.choice-dark{color:#432719}
 .equal{color:#596975}
 dialog{border:0;border-radius:1rem;padding:1.5rem 2rem;width:min(94vw,84rem);font-size:1.08rem;color:inherit;box-shadow:0 1rem 4rem #0005}
 dialog::backdrop{background:#102d38a8}

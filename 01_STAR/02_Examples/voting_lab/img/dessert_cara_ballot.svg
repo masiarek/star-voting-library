@@ -11,14 +11,14 @@
 <polygon points="498.0,90.0 503.3,102.7 517.0,103.8 506.6,112.8 509.8,126.2 498.0,119.0 486.2,126.2 489.4,112.8 479.0,103.8 492.7,102.7" fill="#ffca47" stroke="#103c3c" stroke-width="2" stroke-linejoin="round"/>
 <g font-size="18" fill="#132f39"><text x="178" y="116.5">0</text><text x="242" y="116.5">1</text><text x="306" y="116.5">2</text><text x="370" y="116.5">3</text><text x="434" y="116.5">4</text><text x="498" y="116.5">5</text></g>
 <rect x="26" y="138" width="504" height="44" fill="#e0eef1"/>
-<text x="38" y="168" font-size="24" text-anchor="start" fill="#08776b">Cake</text>
+<text x="38" y="168" font-size="24" text-anchor="start" fill="#5c2f17">Cake</text>
 <ellipse cx="178" cy="160" rx="26" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="178" y="167.5" font-size="21" fill="#fff">0</text>
 <ellipse cx="242" cy="160" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="242" y="167.5" font-size="21" fill="#132f39">1</text>
 <ellipse cx="306" cy="160" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="306" y="167.5" font-size="21" fill="#132f39">2</text>
 <ellipse cx="370" cy="160" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="370" y="167.5" font-size="21" fill="#132f39">3</text>
 <ellipse cx="434" cy="160" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="434" y="167.5" font-size="21" fill="#132f39">4</text>
 <ellipse cx="498" cy="160" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="498" y="167.5" font-size="21" fill="#132f39">5</text>
-<text x="38" y="212" font-size="24" text-anchor="start" fill="#534cba">Pie</text>
+<text x="38" y="212" font-size="24" text-anchor="start" fill="#1f66cc">Pie</text>
 <ellipse cx="178" cy="204" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="178" y="211.5" font-size="21" fill="#132f39">0</text>
 <ellipse cx="242" cy="204" rx="26" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="242" y="211.5" font-size="21" fill="#fff">1</text>
 <ellipse cx="306" cy="204" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="306" y="211.5" font-size="21" fill="#132f39">2</text>
@@ -26,7 +26,7 @@
 <ellipse cx="434" cy="204" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="434" y="211.5" font-size="21" fill="#132f39">4</text>
 <ellipse cx="498" cy="204" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="498" y="211.5" font-size="21" fill="#132f39">5</text>
 <rect x="26" y="226" width="504" height="44" fill="#e0eef1"/>
-<text x="38" y="256" font-size="24" text-anchor="start" fill="#336000">Flan</text>
+<text x="38" y="256" font-size="24" text-anchor="start" fill="#0b7a57">Flan</text>
 <ellipse cx="178" cy="248" rx="26" ry="17.5" fill="#103c3c" stroke="#103c3c" stroke-width="2.6"/><text x="178" y="255.5" font-size="21" fill="#fff">0</text>
 <ellipse cx="242" cy="248" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="242" y="255.5" font-size="21" fill="#132f39">1</text>
 <ellipse cx="306" cy="248" rx="26" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="306" y="255.5" font-size="21" fill="#132f39">2</text>

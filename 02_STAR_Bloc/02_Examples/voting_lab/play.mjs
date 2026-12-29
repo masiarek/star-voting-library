@@ -1,11 +1,11 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
 import {count} from './count.mjs?v=4';
 import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=14';
-import {readReport, reportLink} from './full-report.mjs?v=9';
-import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=10';
-import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=4';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=9';
-import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from '../../../voting_lab/lab-link.mjs?v=5';
+import {readReport, reportLink} from './full-report.mjs?v=10';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=11';
+import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=5';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=10';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=6';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -78,10 +78,10 @@ const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, onPick:row =
   // An open ballot follows the cursor from row to row.
   onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
 
-// The address has the scenario and the seats, and the ballots once somebody changes them.
+// The address has the scenario, the seats and the layout, and the ballots once somebody changes them.
 function address() {
   const {at} = castBallots(state);
-  return '?scenario='+key+'&seats='+state.seats+ballotsHash(el('full').href,at.map(row => state.ballots[row]),at.map(nameAt),fresh());
+  return '?scenario='+key+'&seats='+state.seats+layoutLink(document.body.classList,at.indexOf(picked))+ballotsHash(el('full').href,at.map(row => state.ballots[row]),at.map(nameAt),fresh());
 }
 const copyAddress = () => copyLink(address(),castBallots(state).at.map(nameAt),tell);
 function render() {
@@ -128,7 +128,7 @@ const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
 function bars(ballots, row) {
   const view = glance(report,ballots), {names} = item, color = name => choiceColor(names,name);
   el('key').hidden = !row;
-  if (row) el('key').textContent = 'The yellow outline marks '+nameAt(picked)+'’s stars and runoff votes.';
+  if (row) el('key').textContent = 'Outlined: '+nameAt(picked)+'’s part of each star total, and '+nameAt(picked)+'’s runoff votes.';
   if (!view) {
     el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The bars appear with the first score.'));
     return el('runoffs').replaceChildren();
@@ -136,7 +136,7 @@ function bars(ballots, row) {
   const most = view.totals[0].most;
   el('totals').replaceChildren(h('h2',{},'Star totals'),rule('For each seat, the two choices with the most stars advance. A winner leaves the list.'),h('p',{class:'tip'},'The same for every seat.'),
     ...view.totals.map(line => bar({...line,color:color(line.name),badge:line.seat && 'Seat '+line.seat,
-      mark:row ? row[names.indexOf(line.name)]/most : 0,caption:plural(line.n,'star')})));
+      mark:row ? row[names.indexOf(line.name)]/most : 0,own:row && [nameAt(picked),row[names.indexOf(line.name)]],caption:plural(line.n,'star')})));
   el('runoffs').replaceChildren(...view.seats.map(({seat,votes,equal,expressed,majority},i) => {
     const vote = row && seatVote(report,report.rounds[i],row);
     return h('div',{},h('h2',{},'Seat '+seat+' runoff'),
@@ -228,7 +228,7 @@ el('copy').onclick = async () => {
     tell('Copied '+plural(at.length,'ballot')+'. Paste into Google Sheets or Excel.');
   } catch { tell('This browser did not allow copying.',true); }
 };
-const flip = switches();
+const flip = switches(() => { if (state) showAddress(address()); });
 addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
   if (state && (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); (event.shiftKey ? redo : undo)(); }
@@ -260,7 +260,7 @@ addEventListener('paste',event => {
 });
 
 // The ballots in the link, read before the address changes. Another link in the same tab starts again.
-const linked = lessons[params.get('scenario') ?? 'first'], sent = linkedBallots(location.hash,readReport,linked,maxBallots);
+const linked = lessons[params.get('scenario') ?? 'first'], sent = linkedBallots(location.hash,readReport,linked,maxBallots), layout = linkedLayout(location.search);
 addEventListener('hashchange',() => location.reload());
 // This screen is laid out for a computer, so a phone gets the earlier page.
 if (matchMedia('(max-width:700px)').matches) {
@@ -268,11 +268,14 @@ if (matchMedia('(max-width:700px)').matches) {
   // It can't open ballots from a link, but the Full report can show them.
   location.replace(sent?.cells ? reportLink({...sent,title:linked.title.split(' · ')[0]+' · Ballots from a link'}) : 'play-classic.html'+(params.size ? '?'+params : ''));
 } else {
+  for (const part of layout.hide) flip[part]();
   open(params.get('scenario'),Number(params.get('seats')) || undefined);
   if (sent?.cells) {
     Object.assign(state,{ballots:sent.cells,voters:sent.voters,seats:sent.seats,linked:true});
     render();
   } else if (sent) tell(sent.error,true);
+  picked = sent?.error ? null : castBallots(state).at[layout.ballot] ?? null;
+  if (picked !== null) render();
 }
 // Until here, an error makes the page get a new copy of itself. See voting_lab/fresh.js.
 window.started = true;

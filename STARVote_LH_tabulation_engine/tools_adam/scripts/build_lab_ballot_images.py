@@ -33,9 +33,9 @@ LAB = REPO_ROOT / "01_STAR" / "02_Examples" / "voting_lab"
 IMG = LAB / "img"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-# Same text colors as the STAR Lab: flavors keep theirs in every Lab (voting_lab/board.css), other choices go by column.
-FLAVORS = {"Chocolate": "#5c2f17", "Vanilla": "#b3205a", "Mint": "#0b7a57", "Strawberry": "#1f66cc"}
-COLUMNS = ["#08776b", "#534cba", "#336000", "#a03269", "#384f85", "#c2410c"]
+# Same text colors as the Labs (voting_lab/board.css). A flavor keeps its color, and another choice has the one of its column.
+COLORS = ["#5c2f17", "#1f66cc", "#0b7a57", "#b3205a", "#865a9c", "#ac5509"]
+FLAVORS = {"Chocolate": 0, "Vanilla": 1, "Mint": 2, "Strawberry": 3}
 INK, FILLED, SOFT = "#132f39", "#103c3c", "#50616b"
 
 # picture: (case YAML, ballot row, voter, line under the ballot).
@@ -102,7 +102,7 @@ def draw(picture: str) -> tuple[str, tuple[int, int], str]:
         y = 138 + 44 * n
         if n % 2 == 0:
             out.append(f'<rect x="26" y="{y}" width="{width - 52}" height="44" fill="#e0eef1"/>')
-        out.append(f'<text x="38" y="{y + 30}" font-size="24" text-anchor="start" fill="{FLAVORS.get(name, COLUMNS[n])}">{escape(name)}</text>')
+        out.append(f'<text x="38" y="{y + 30}" font-size="24" text-anchor="start" fill="{COLORS[FLAVORS.get(name, n)]}">{escape(name)}</text>')
         for i in range(6):
             fill, ink = (FILLED, "#fff") if i == score else ("#fff", INK)
             out.append(f'<ellipse cx="{x(i)}" cy="{y + 22}" rx="{rx}" ry="17.5" fill="{fill}" stroke="{FILLED}" stroke-width="2.6"/>'

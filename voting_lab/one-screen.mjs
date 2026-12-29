@@ -2,13 +2,13 @@
 // Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
-import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from './board.mjs?v=10';
-import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=4';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from './board.mjs?v=11';
+import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=5';
 import {clearBallot} from './ballot-kinds.mjs?v=3';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=9';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=10';
 import {added, stepOf, stories} from './steps.mjs?v=2';
-import {readReport, reportLink} from './report-link.mjs?v=2';
-import {ballotsHash, compared, copyLink, fromLink, linkButton, linkedBallots, showAddress} from './lab-link.mjs?v=5';
+import {readReport, reportLink} from './report-link.mjs?v=3';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from './lab-link.mjs?v=6';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
 const methods = [
@@ -119,8 +119,8 @@ export function startLab(lab) {
     onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
   const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
 
-  // The address has the scenario, and the ballots once somebody changes them.
-  const address = () => '?scenario='+key+ballotsHash(el('full').href,view.at.map(row => state.ballots[row]),view.voters,fresh());
+  // The address has the scenario and the layout, and the ballots once somebody changes them.
+  const address = () => '?scenario='+key+layoutLink(document.body.classList,view.at.indexOf(picked))+ballotsHash(el('full').href,view.at.map(row => state.ballots[row]),view.voters,fresh());
   const copyAddress = () => copyLink(address(),view.voters,tell);
   function render() {
     const {at,ballots} = castBallots(state), {names} = item;
@@ -159,9 +159,9 @@ export function startLab(lab) {
     if (used) el('side').querySelector('[aria-label="'+CSS.escape(used)+'"]')?.focus();
   }
   function bars(row) {
-    const {ballots} = view, shown = ballots.length ? lab.bars({...view,row,color:name => choiceColor(item.names,name)}) : null;
+    const {ballots} = view, shown = ballots.length ? lab.bars({...view,row,voter:row && nameAt(picked),color:name => choiceColor(item.names,name)}) : null;
     el('key').hidden = !row || !shown?.key;
-    if (row && shown?.key) el('key').textContent = 'The yellow outline marks '+nameAt(picked)+'’s '+shown.key+'.';
+    if (row && shown?.key) el('key').textContent = 'Outlined: '+nameAt(picked)+'’s '+shown.key+'.';
     el('totals').replaceChildren(...shown?.totals ?? [h('p',{class:'tip'},'The bars appear with the first ballot.')]);
     el('runoffs').replaceChildren(...shown?.runoffs ?? []);
   }
@@ -255,13 +255,13 @@ export function startLab(lab) {
   };
 
   // One-letter keys also work in the ballots.
-  const flip = switches();
+  const flip = switches(() => { if (state) showAddress(address()); });
   const letters = {n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click(),
     ...Object.fromEntries(Object.entries(keys).map(([letter,{run}]) => [letter,run]))};
   const holds = lab.kind(lessons[first]);
   const line = ([name,text]) => h('tr',{},h('th',{},name),h('td',{},text)), part = text => h('tr',{},h('th',{colspan:2,class:'part'},text));
   el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
-    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link to these ballots'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['?','Open this help. Esc closes it']].map(line),
+    ['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link that opens the Lab just as you see it'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['?','Open this help. Esc closes it']].map(line),
     part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],['Shift and Delete','Remove this voter’s ballot. Undo brings it back'],
     ['B, or a voter’s name','Show that voter’s ballot and mark it in the bars'],['Paste','Fill in rows copied from Google Sheets or Excel'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
   addEventListener('keydown',event => {
@@ -298,7 +298,7 @@ export function startLab(lab) {
   // A few examples stayed on the earlier page, such as one with scores up to 10.
   const stayed = wanted && !lessons[old[wanted] ?? wanted] && lab.earlier.includes(wanted);
   // The ballots in the link, read before the address changes. Another link in the same tab starts again.
-  const linked = lessons[old[wanted] ?? wanted ?? first], sent = linkedBallots(location.hash,hash => readReport(hash,lab.fits),linked,maxBallots);
+  const linked = lessons[old[wanted] ?? wanted ?? first], sent = linkedBallots(location.hash,hash => readReport(hash,lab.fits),linked,maxBallots), layout = linkedLayout(location.search);
   addEventListener('hashchange',() => location.reload());
   if (stayed || matchMedia('(max-width:700px)').matches) {
     // The earlier page has only the scenarios from before.
@@ -306,11 +306,14 @@ export function startLab(lab) {
     // It can't open ballots from a link, but the Full report can show them.
     location.replace(sent?.cells ? reportLink({...sent,title:linked.title.split(' · ')[0]+' · Ballots from a link'}) : 'play-classic.html'+(params.size ? '?'+params : ''));
   } else {
+    for (const part of layout.hide) flip[part]();
     open(wanted);
     if (sent?.cells) {
       Object.assign(state,{ballots:cells(sent.cells),voters:sent.voters,linked:true});
       render();
     } else if (sent) tell(sent.error,true);
+    picked = sent?.error ? null : view.at[layout.ballot] ?? null;
+    if (picked !== null) render();
   }
   // Until here, an error makes the page get a new copy of itself. See fresh.js.
   window.started = true;

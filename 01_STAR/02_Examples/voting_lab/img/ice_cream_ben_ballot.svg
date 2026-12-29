@@ -11,7 +11,7 @@
 <polygon points="695.0,90.0 700.3,102.7 714.0,103.8 703.6,112.8 706.8,126.2 695.0,119.0 683.2,126.2 686.4,112.8 676.0,103.8 689.7,102.7" fill="#ffca47" stroke="#103c3c" stroke-width="2" stroke-linejoin="round"/>
 <g font-size="18" fill="#132f39"><text x="255" y="116.5">0</text><text x="343" y="116.5">1</text><text x="431" y="116.5">2</text><text x="519" y="116.5">3</text><text x="607" y="116.5">4</text><text x="695" y="116.5">5</text></g>
 <rect x="26" y="138" width="708" height="44" fill="#e0eef1"/>
-<text x="38" y="168" font-size="24" text-anchor="start" fill="#b3205a">Vanilla</text>
+<text x="38" y="168" font-size="24" text-anchor="start" fill="#1f66cc">Vanilla</text>
 <ellipse cx="255" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="255" y="167.5" font-size="21" fill="#132f39">0</text>
 <ellipse cx="343" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="343" y="167.5" font-size="21" fill="#132f39">1</text>
 <ellipse cx="431" cy="160" rx="33" ry="17.5" fill="#fff" stroke="#103c3c" stroke-width="2.6"/><text x="431" y="167.5" font-size="21" fill="#132f39">2</text>

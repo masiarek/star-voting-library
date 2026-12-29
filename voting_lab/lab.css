@@ -111,7 +111,9 @@ pre{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 0;overflow
 .bar{display:grid;align-items:center;grid-template-columns:60px 1fr 115px;gap:8px;margin:8px 0;font-weight:650;font-variant-numeric:tabular-nums}
 .bar div{height:16px;background:#eff2f2;border-radius:5px}
 .bar div div{background:var(--fill,currentColor)}
-.c0{color:#08776b}.c1{color:#534cba}.c2{color:#ac5611}.c3{color:#a03269}.c4{color:#265b97}.c5{color:#77500f}
+/* The same colors as in board.css. */
+.choice-0{color:#5c2f17}.choice-1{color:#1f66cc}.choice-2{color:#0b7a57;--fill:#2aa57c;--ink:#132f39;--mark:#fff3b0}.choice-3{color:#b3205a}.choice-4{color:#865a9c;--fill:#b97dd7;--ink:#132f39;--mark:#fff3b0}.choice-5{color:#ac5509;--fill:#e9730c;--ink:#132f39;--mark:#fff3b0}
+.choice-6{color:#8f0d1c}.choice-7{color:#080896}.choice-8{color:#7109a5}.choice-9{color:#b309b3}.choice-milk{color:#8a6350}.choice-dark{color:#432719}
 footer{display:flex;gap:12px 18px;flex-wrap:wrap;padding:18px 0}
 #other-lab{margin-left:auto}
 dialog{color:#354e58;border:0;max-height:88vh;width:min(570px,94vw);border-radius:16px;padding:22px}

@@ -157,8 +157,8 @@ export function startNumbers(method, lessons, {count, transcript, setup, update,
   startLab(lessons,method,load);
 }
 
-export function bar(parent, name, index, value, max, caption) {
-  const row = add(parent,'div',name,'bar c'+index);
+export function bar(parent, name, color, value, max, caption) {
+  const row = add(parent,'div',name,'bar '+color);
   const track = add(row,'div','');
   track.setAttribute('aria-hidden','true');
   add(track,'div','').style.width = 100*value/max+'%';

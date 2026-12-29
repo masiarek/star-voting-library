@@ -19,12 +19,6 @@
 .voter{text-align:left;white-space:nowrap;font-weight:600;color:#132f39}
 .voter small{display:inline-block;min-width:1.4em;color:#667882;font-weight:500}
 #practice #headings th:first-child{text-align:left}
-.flavor-chocolate{color:#5c2f17}
-.flavor-vanilla{color:#b3205a}
-.flavor-mint{color:#0b7a57;--fill:#2fae84;--ink:#132f39}
-.flavor-milk{color:#a4511f}
-.flavor-strawberry{color:#1f66cc}
-.flavor-dark{color:#432719}
 @media(prefers-reduced-motion:reduce){.stack *{transition:none!important}}
 @media(max-width:1180px){
  .actions label:nth-child(2){flex:auto;max-width:310px;min-width:0}

@@ -8,5 +8,7 @@
 #runoffs{display:grid;gap:.8rem}
 #runoffs .tip{margin-top:.55rem}
 #key{position:sticky;bottom:0}
-.bar{margin-top:.45rem}
-.track{height:.85rem}
+.bar{margin-top:.35rem}
+.track{height:.85rem;margin-top:.1rem}
+/* The boxes on the star totals have a number in them. */
+#totals .track{height:1rem}

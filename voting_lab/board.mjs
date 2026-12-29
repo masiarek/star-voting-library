@@ -21,9 +21,10 @@ export const paintReport = (box, text, names, color) => box.replaceChildren(...r
 // What the bars count, in the words of the text report. It shows only while that report is hidden.
 export const rule = (text, tied) => h('p',{class:'rule'},text+(tied ? ' It’s a tie, so a tiebreak decides.' : ''));
 
-// A plain bar with its numbers printed. The chosen voter's part is outlined at the end.
-export function bar({name,color,size,badge,half,mark = 0,caption}) {
-  const fill = h('b',{class:color}), part = h('i');
+// A plain bar with its numbers printed. The chosen voter's part is outlined at the end. own is what the box says,
+// such as ["Cara",5]. CSS leaves out the name, or both, when the box is too small.
+export function bar({name,color,size,badge,half,mark = 0,own,caption}) {
+  const fill = h('b',{class:color}), part = h('i',{},own ? h('span',{},own[0].length < 9 ? h('span',{class:'whose'},own[0]+' ') : null,String(own[1])) : null);
   fill.style.width = (size*100).toFixed(3)+'%';
   part.style.width = size ? (mark/size*100).toFixed(3)+'%' : '0';
   if (mark) fill.append(part);
@@ -56,13 +57,15 @@ export function paper({title,names,scores,color,words,onScore,onClose,kind = sca
 // T hides the text report and G hides the graph. T used to be H, and H still works.
 // The other one gets the room, and the ballots stay where they are.
 // The buttons that bring them back are in the part that still shows, or in the empty graph panel.
-export function switches() {
+// changed runs after each switch, so that the page address can keep the layout.
+export function switches(changed) {
   const hidden = document.body.classList, shows = h('div',{id:'shows'});
   const [text,graph] = [['text','text report','T'],['graph','graph','G']].map(([part,name,key]) => {
     const flip = () => {
       back.hidden = !hidden.toggle('no-'+part);
       if (hidden.contains('no-graph') && !hidden.contains('no-text')) el('full').before(shows);
       else el('glance').prepend(shows);
+      changed();
     };
     const back = h('button',{id:'show-'+part,class:'small',title:'Bring the '+name+' back ('+key+' key)',hidden:true,onclick:flip},'Show '+name);
     shows.append(back);

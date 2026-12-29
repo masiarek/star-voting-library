@@ -35,5 +35,8 @@ def test_every_picture_is_current_and_on_the_page():
 
 def test_flavors_have_the_colors_of_the_labs():
     css = (ROOT / "voting_lab" / "board.css").read_text(encoding="utf-8")
-    for name, color in art.FLAVORS.items():
-        assert f".flavor-{name.lower()}{{color:{color}" in css
+    for n, color in enumerate(art.COLORS):
+        assert f".choice-{n}{{color:{color}" in css
+    rule = (ROOT / "voting_lab" / "colors.mjs").read_text(encoding="utf-8")
+    for name, n in art.FLAVORS.items():
+        assert re.search(rf"[{{,]{name}:{n},", rule), name

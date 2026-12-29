@@ -35,7 +35,7 @@ SCRIPT = """
     import {choiceColor, nextVoter} from 'SHARED/ballots.mjs';
     import {reportParts} from 'SHARED/words.mjs';
     import {stepOf, stories, tables} from 'SHARED/steps.mjs';
-    import {ballotsHash, linkedBallots} from 'SHARED/lab-link.mjs';
+    import {ballotsHash, layoutLink, linkedBallots, linkedLayout} from 'SHARED/lab-link.mjs';
 
     function report(item, rows, given = null) {
       const voters = [];
@@ -44,6 +44,9 @@ SCRIPT = """
       const link = reportLink({...item,title:item.title,cells:rows,voters}), read = readReport(link.slice(link.indexOf('#')),fits);
       assert.deepEqual([read.names,read.lot ?? null,read.max ?? null,read.cells,read.voters],[item.names,item.lot ?? null,item.max ?? null,rows,voters]);
       assert.equal(link.includes('voter='),!!given);
+      // The layout comes back too: what was hidden, and the open ballot by its place.
+      for (const hide of [[],['text'],['graph'],['text','graph']]) for (const ballot of [-1,0,6])
+        assert.deepEqual(linkedLayout('?scenario=x'+layoutLink({contains:name => hide.includes(name.slice(3))},ballot)),{hide,ballot});
       // Copy link brings the same ballots back, and only into the scenario they came from.
       const open = (hash,to = item,most = 100) => linkedBallots(hash,given => readReport(given,fits),to,most), none = {ballots:[],voters:[]};
       const saved = ballotsHash(reportLink({...item,title:item.title,cells:rows,voters,bv:'abc123'}),rows,voters,none), back = open(saved);
@@ -507,6 +510,31 @@ def test_colors_read_on_the_reports():
     assert len(colors) > 9
     for name, color in colors:
         assert (light(back)+.05)/(light(color)+.05) >= 4.5, name
+
+
+def test_every_choice_has_its_own_color():
+    """New and earlier Labs share one set of colors. A flavor keeps its color, and no two choices get the same one."""
+    sheets = [(ROOT / "voting_lab" / name).read_text(encoding="utf8") for name in ("board.css", "lab.css")]
+    board, earlier = (dict(re.findall(r"\.(choice-\w+)\{([^}]+)\}", sheet)) for sheet in sheets)
+    assert board == earlier
+    assert {f"choice-{n}" for n in range(10)} | {"choice-milk", "choice-dark"} == set(board)
+    code = """
+      import {choiceColor} from './colors.mjs';
+      import {readFileSync} from 'node:fs';
+      const sets = JSON.parse(readFileSync(0,'utf8'));
+      console.log(JSON.stringify(sets.map(names => names.map(name => choiceColor(names,name)))));
+    """
+    sets = [["Chocolate", "Vanilla", "Mint", "Strawberry"], ["Vanilla", "Chocolate", "Mint"], ["Dog", "Cat", "Fish"],
+            ["Coffee", "Pistachio", "Lemon"], ["Peach", "Berry", "Lime", "Coconut"], ["Mint", "Tea", "Lime"],
+            [f"Choice {n}" for n in range(10)]]
+    run = subprocess.run([shutil.which("node") or "node", "--input-type=module", "-e", code], input=json.dumps(sets),
+                         cwd=ROOT / "voting_lab", capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    colors = json.loads(run.stdout)
+    assert colors[0] == ["choice-0", "choice-1", "choice-2", "choice-3"]
+    assert colors[1] == ["choice-1", "choice-0", "choice-2"]
+    assert colors[2] == ["choice-0", "choice-1", "choice-2"]
+    assert all(len(set(found)) == len(found) and set(found) <= set(board) for found in colors), colors
 
 
 def test_linked_pages_exist():

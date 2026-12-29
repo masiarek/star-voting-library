@@ -1,4 +1,5 @@
 import {lessons} from './scenarios.mjs?v=4';
+import {choiceColor} from '../../../voting_lab/colors.mjs?v=1';
 import {count, finalistTie, share, unit, transcript} from './count.mjs?v=4';
 
 import {el, scenario, add, dialog, download, showView, startLab} from '../../../voting_lab/practice.mjs?v=5';
@@ -47,7 +48,7 @@ function preferences() {
     const cell = el('rows').rows[i].cells[item.names.length+1];
     const choice = row[a] === row[b] ? -1 : row[a] > row[b] ? a : b;
     cell.textContent = item.names[choice] ?? 'Equal';
-    cell.className = 'c'+choice;
+    cell.className = choice < 0 ? '' : choiceColor(item.names,item.names[choice]);
   });
 }
 
@@ -179,7 +180,7 @@ function chartReport() {
   charts.replaceChildren();
   if (!rounds.length) return add(charts,'p','Add a ballot to begin. No seats awarded.');
   function bar(parent,i,n,limit,label) {
-    const row = add(parent,'div',names[i],'bar c'+i);
+    const row = add(parent,'div',names[i],'bar '+choiceColor(names,names[i]));
     const track = add(row,'div','');
     track.setAttribute('aria-hidden','true');
     add(track,'div','').style.width = (limit ? 100*n/limit : 0)+'%';
