@@ -599,6 +599,8 @@ plugins:
         01_STAR/concepts/the_count/STAR_hybrid_nature.md: 01_STAR/01_Learn/the_count/STAR_hybrid_nature.md
         01_STAR/concepts/the_count/STAR_second_round_FAQ.md: 01_STAR/01_Learn/the_count/STAR_second_round_FAQ.md
         01_STAR/concepts/the_count/runoff_percentages.md: 01_STAR/01_Learn/the_count/runoff_percentages.md
+        # Renamed 2026-12-29: "null ballot" sounds like an invalid one, and this ballot counts.
+        01_STAR/01_Learn/voting_styles/null_ballot.md: 01_STAR/01_Learn/voting_styles/same_score_for_all.md
         01_STAR/concepts/voting_styles/README.md: 01_STAR/01_Learn/voting_styles/README.md
         01_STAR/concepts/voting_styles/anyone_but.md: 01_STAR/01_Learn/voting_styles/anyone_but.md
         01_STAR/concepts/voting_styles/decent_backup.md: 01_STAR/01_Learn/voting_styles/decent_backup.md

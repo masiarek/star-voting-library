@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1160" width="1600" height="1160">
 <rect width="1600" height="1160" fill="#FFFFFF"/>
-<text x="30" y="78" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="38" font-weight="bold" fill="#C0504D">null ballot: same score for everyone — no preference anywhere</text>
+<text x="30" y="78" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="47" font-weight="bold" fill="#C0504D">same score for all: no preference between any two</text>
 <text x="670" y="168" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="58" font-weight="bold" fill="#000000" text-anchor="middle">Worst</text>
 <text x="1500" y="168" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="58" font-weight="bold" fill="#000000" text-anchor="middle">Best</text>
 <text x="630" y="292" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-size="60" font-weight="bold" fill="#000000" text-anchor="middle">0</text>

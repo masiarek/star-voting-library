@@ -67,7 +67,7 @@ Eight friends score the same five flavors, each in a different way. All eight ba
 | Ella | 0 | 0 | 0 | 5 | 0 | [Traditional](../../01_Learn/voting_styles/traditional.md) |
 | Finn | 3 | 4 | 1 | 2 | 5 | [Ranked](../../01_Learn/voting_styles/ranked.md) |
 | Gwen | 2 | 3 | 3 | 2 | 3 | [Compressed Middle](../../01_Learn/voting_styles/compressed_middle.md) |
-| Hugo | 3 | 3 | 3 | 3 | 3 | [Null Ballot](../../01_Learn/voting_styles/null_ballot.md) |
+| Hugo | 3 | 3 | 3 | 3 | 3 | [Same Score for All](../../01_Learn/voting_styles/same_score_for_all.md) |
 
 **For students**
 

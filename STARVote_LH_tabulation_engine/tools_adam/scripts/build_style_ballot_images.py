@@ -104,7 +104,7 @@ class Ballot(NamedTuple):
 
 # Scores are 0-5; None means the row was left blank (which STAR counts as 0, but
 # the ballot shows no mark at all -- that distinction is the whole point of the
-# partial-ballot and null-ballot styles).
+# partial-ballot style).
 # Listed in the hub page's gallery order. Titles match the style names in that
 # table on purpose: the original hand-made art disagreed with itself (some
 # titles rust and left-aligned, some black and centred; "Not much of a backup"
@@ -122,7 +122,7 @@ STYLES: dict[str, tuple[str, list[int | None]]] = {
     "style_ranked": ("Ranked", [2, 4, 5, 3, 1]),
     "style_nuanced": ("Nuanced", [1, 4, 5, None, 4]),
     "style_compressed_middle": ("Compressed Middle", [3, 2, 3, 3, 2]),
-    "style_null_ballot": ("Null Ballot", [3, 3, 3, 3, 3]),
+    "style_same_score_for_all": ("Same Score for All", [3, 3, 3, 3, 3]),
     "style_anyone_but": ("Anyone But…", [5, None, 5, 5, 5]),
     "style_protest_vote": ("Protest Vote", [None, 1, None, None, None]),
 }
@@ -1549,7 +1549,7 @@ def _show(path: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--svg-only", action="store_true", help="write .svg but skip the .png")
-    ap.add_argument("--only", help="render just this slug (e.g. style_null_ballot)")
+    ap.add_argument("--only", help="render just this slug (e.g. style_nuanced)")
     ap.add_argument("--from-yaml", nargs="+", metavar="CASE.yaml",
                     help="draw one ballot per row of these election YAMLs into "
                          "<yaml dir>/img/ (instead of the gallery)")

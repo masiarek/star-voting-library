@@ -11,7 +11,7 @@ bv_results_url: https://bettervoting.com/khdkhp/results
 
 scenario_description: |-
   What can one ballot say?
-  Eight friends score the same five flavors, each in a different way. All eight ballots are allowed. The ballots are Abby (Nuanced), Ben (Decent Backup), Cara (Not Much of a Backup), Dan (Anyone But…), Ella (Traditional), Finn (Ranked), Gwen (Compressed Middle) and Hugo (Null Ballot), in that order.
+  Eight friends score the same five flavors, each in a different way. All eight ballots are allowed. The ballots are Abby (Nuanced), Ben (Decent Backup), Cara (Not Much of a Backup), Dan (Anyone But…), Ella (Traditional), Finn (Ranked), Gwen (Compressed Middle) and Hugo (Same Score for All), in that order.
   Vanilla gets 25 stars and Chocolate 22. Vanilla wins the runoff 4–1, and three ballots show Equal Support.
   BetterVoting counts Hugo's ballot, with 3 stars for every flavor, as an abstention and leaves it out. Its totals are 3 stars lower for each flavor, Vanilla 22 and Chocolate 19. The winner is the same.
 
@@ -38,7 +38,7 @@ TABULATION RESULTS
 
 === BV2392 — Voting styles — eight friends, eight ways to fill out a ballot ===
   What can one ballot say?
-  Eight friends score the same five flavors, each in a different way. All eight ballots are allowed. The ballots are Abby (Nuanced), Ben (Decent Backup), Cara (Not Much of a Backup), Dan (Anyone But…), Ella (Traditional), Finn (Ranked), Gwen (Compressed Middle) and Hugo (Null Ballot), in that order.
+  Eight friends score the same five flavors, each in a different way. All eight ballots are allowed. The ballots are Abby (Nuanced), Ben (Decent Backup), Cara (Not Much of a Backup), Dan (Anyone But…), Ella (Traditional), Finn (Ranked), Gwen (Compressed Middle) and Hugo (Same Score for All), in that order.
   Vanilla gets 25 stars and Chocolate 22. Vanilla wins the runoff 4–1, and three ballots show Equal Support.
   BetterVoting counts Hugo's ballot, with 3 stars for every flavor, as an abstention and leaves it out. Its totals are 3 stars lower for each flavor, Vanilla 22 and Chocolate 19. The winner is the same.
 

@@ -149,7 +149,7 @@ Every election below is a real case file, so each is checkable. The first is sho
   "ballots": [
     { "scores": [5, 0, 5, 0, 0], "note": "approval-style: only 0s and 5s" },
     { "scores": [null, null, 5, 3, null], "note": "partial ballot — knows only Clara and Diego" },
-    { "scores": [3, 3, 3, 3, 3], "note": "null ballot — no preference anywhere" }
+    { "scores": [3, 3, 3, 3, 3], "note": "same score for all — no preference between any two" }
   ]
 }
 ```

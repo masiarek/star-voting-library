@@ -13,7 +13,7 @@ const styles = {
   partial_ballot:['Partial Ballot','Some choices are blank. A blank counts as 0.'],
   compressed_middle:['Compressed Middle','No 5 and no 0. Every score is in the middle.'],
   protest_vote:['Protest Vote','Hardly any stars for anyone.'],
-  null_ballot:['Null Ballot','The same score for every choice, so no preference at all.']
+  same_score_for_all:['Same Score for All','No preference between any two choices.']
 };
 // The pages of the gallery, and the name and the sentence for each. close says what keeps a ballot from being Nuanced.
 export function ballotStyle(scores) {
@@ -21,7 +21,7 @@ export function ballotStyle(scores) {
   if (scores.every(score => score === null)) return null;
   const given = scores.map(score => score ?? 0), [most,second,...rest] = [...given].sort((a,b) => b-a);
   const least = Math.min(...given), some = given.filter(Boolean).length, zeros = given.length-some;
-  if (most === least) return is('null_ballot');
+  if (most === least) return is('same_score_for_all');
   if (most < 3 && !least) return is('protest_vote');
   if (some === 1) return is('traditional');
   if (given.every(score => score === 5 || !score)) return is(zeros === 1 ? 'anyone_but' : 'approval_style');

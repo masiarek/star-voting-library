@@ -28,7 +28,7 @@ In the **[runoff](../the_count/STAR_Automatic_Runoff.md)**, influence is measure
 
 Two consequences worth knowing. First, this is not a weak ballot; it's a ballot that is weak in one round and at full strength in the other. Second, if you want more say in *who makes the final* without inventing opinions you don't have, stretch only the ends: your genuine favorite to 5, your genuine last choice to 0, everyone in between exactly where your honest opinion puts them. You'll have invented nothing — the [Equally Weighted Vote](../properties_and_limits/equally_weighted_vote.md) guarantees no style out-muscles another, and a wider honest spread is simply your own opinion at full volume.
 
-The one thing to avoid is compressing so far that the band collapses. A ballot where every candidate has the *same* score stops saying anything at all — that's the [Null Ballot](null_ballot.md), one step past this one.
+The one thing to avoid is compressing so far that the band collapses. A ballot where every candidate has the *same* score stops saying anything at all — that's [Same Score for All](same_score_for_all.md), one step past this one.
 
 ## This exact style in a real election
 
@@ -36,6 +36,6 @@ The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_
 
 ## Related
 
-- [Null Ballot](null_ballot.md) — one step further: the band collapses and the ballot goes silent
+- [Same Score for All](same_score_for_all.md) — one step further: every score is the same, so no preference is left
 - [Nuanced](nuanced.md) — the same honesty, using the full range
 - [Equally Weighted Vote](../properties_and_limits/equally_weighted_vote.md) — why no style out-muscles another

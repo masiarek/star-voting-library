@@ -4,7 +4,7 @@ import {glance, headline, reportText, seatVote, seatWords, story} from './report
 import {readReport, reportLink} from './full-report.mjs?v=15';
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=15';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=8';
-import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=1';
+import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=2';
 import {keyButtons, notice} from '../../../voting_lab/key-buttons.mjs?v=1';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=16';
 import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=11';

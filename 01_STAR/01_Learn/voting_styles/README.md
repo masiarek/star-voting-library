@@ -44,7 +44,7 @@ Start with [a strong second choice](decent_backup.md) and [a slight preference](
 | <img src="img/style_ranked.png" width="190" alt="Ranked-style ballot: each score used once — Mint 5, Vanilla 4, Strawberry 3, Chocolate 2, Lemon 1"> | **[Ranked](ranked.md)** | "I'll use each score once, like a ranking: Mint > Vanilla > Strawberry > Chocolate > Lemon." |
 | <img src="img/style_nuanced.png" width="190" alt="Nuanced ballot: Mint 5, Vanilla and Lemon both 4, Chocolate 1, Strawberry blank"> | **[Nuanced](nuanced.md)** | "Full range — and Vanilla = Lemon because I truly can't split them." |
 | <img src="img/style_compressed_middle.png" width="190" alt="Compressed-middle ballot: every score a 2 or a 3, no 5s and no 0s"> | **[Compressed Middle](compressed_middle.md)** | "They're all roughly fine — mild preferences, nothing extreme." |
-| <img src="img/style_null_ballot.png" width="190" alt="Null ballot: every flavor scored 3"> | **[Null Ballot](null_ballot.md)** | Nothing at all — legal, counted, and provably without effect. |
+| <img src="img/style_same_score_for_all.png" width="190" alt="Same-score-for-all ballot: every flavor scored 3"> | **[Same Score for All](same_score_for_all.md)** | "I like them all the same." Valid and counted, but it can’t help one flavor beat another. |
 | <img src="img/style_anyone_but.png" width="190" alt="Anyone-but ballot: everything 5 except Vanilla, which is left blank"> | **[Anyone But…](anyone_but.md)** | "Anything but Vanilla." |
 | <img src="img/style_protest_vote.png" width="190" alt="Protest ballot: Vanilla 1, everything else blank"> | **[Protest Vote](protest_vote.md)** | "I dislike them all; Vanilla is the least bad." |
 
@@ -116,13 +116,13 @@ Allen,Bianca,Chris,Desi,Edith,Frank
 <!-- /report -->
 Full report: [`03c_c6_b8_style-gallery_tabulated.txt`](../../02_Examples/cases/cases_tabulated/03c_c6_b8_style-gallery_tabulated.txt).
 
-**The other five styles** — Partial Ballot, Exaggerated Compromise, Approval-style, Compressed Middle, Null Ballot — run as their own race, five candidates (**Alice, Bruno, Clara, Diego, Erin**): [reader page](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) · [`03d_c5_b5_style-gallery-five-more.yaml`](../../02_Examples/cases/03d_c5_b5_style-gallery-five-more.yaml). It's the awkward counterpart to the one above: **three of its five ballots land as Equal Support**, so the race is settled by the two voters who left themselves something to say — and deleting the null ballot entirely changes the finalists, the winner and both runoff tallies not at all.
+**The other five styles** — Partial Ballot, Exaggerated Compromise, Approval-style, Compressed Middle, Same Score for All — run as their own race, five candidates (**Alice, Bruno, Clara, Diego, Erin**): [reader page](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) · [`03d_c5_b5_style-gallery-five-more.yaml`](../../02_Examples/cases/03d_c5_b5_style-gallery-five-more.yaml). It's the awkward counterpart to the one above: **three of its five ballots land as Equal Support**, so the race is settled by the two voters who left themselves something to say — and deleting the ballot with the same score for all changes the finalists, the winner and both runoff tallies not at all.
 
 ## Is that all of them?
 
 The 13 styles are examples. Five choices with six possible scores each give **6⁵ = 7,776** filled ballots.
 
-For an optional counting puzzle, group ballots by the **gaps between scores**. Subtract the lowest score on a ballot from every score. This leaves at least one zero and preserves every point difference and every head-to-head preference. There are **6⁵ − 5⁵ = 4,651** patterns with at least one zero. Set aside the [all-equal pattern](null_ballot.md) and **4,650** patterns express some preference.
+For an optional counting puzzle, group ballots by the **gaps between scores**. Subtract the lowest score on a ballot from every score. This leaves at least one zero and preserves every point difference and every head-to-head preference. There are **6⁵ − 5⁵ = 4,651** patterns with at least one zero. Set aside the [all-equal pattern](same_score_for_all.md) and **4,650** patterns express some preference.
 
 **Keep the original scores for a count.** Shifting 5 and 4 down to 4 and 3 keeps the one-star gap but removes a five-star rating. That can matter under a [five-star tiebreak](../Tie_Breaking_STAR/tie_breaking.md#the-tie-steps-in-both-rounds).
 

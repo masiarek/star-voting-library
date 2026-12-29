@@ -1,18 +1,22 @@
-# "Null Ballot" — every candidate the same score
+# "Same Score for All" — every choice gets the same number of stars
 
 **Level: 101 · for voters**
 
-*A legal, counted ballot that has no effect on anything. The one way to fill out a STAR ballot that says nothing at all.*
+*A valid, counted ballot that can’t help one choice beat another. It shows no preference between any two of them.*
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_null_ballot.png" width="420" alt="A STAR ballot with every flavor scored 3: Chocolate, Vanilla, Mint, Strawberry, and Lemon all identical.">
+<img src="img/style_same_score_for_all.png" width="420" alt="A STAR ballot with every flavor scored 3: Chocolate, Vanilla, Mint, Strawberry, and Lemon all identical.">
 
 ## What this ballot says
 
-**Nothing.** Usually the voter means something warm by it — *"I like them all!"* — and occasionally something cold — *"they're interchangeable."* Either way the count hears the same thing, which is silence.
+**No preference between any two choices.** Usually the voter means something warm by it — *"I like them all!"* — and occasionally something cold — *"they're interchangeable."* Either way, the count can’t tell the two apart.
 
-Four ballots that look quite different on paper are all the same null ballot once counted: **every row 5**, **every row 3**, **every row 0**, and **every row blank**. Adding the same number to every candidate raises every total by that number, so nothing moves relative to anything else — and with no gaps anywhere, there's no preference to carry into a runoff either. "I love them all" and "I hate them all" are, as votes, identical.
+Four ballots that look quite different on paper have the same effect once counted: **every row 5**, **every row 3**, **every row 0**, and **every row blank**. Adding the same number to every candidate raises every total by that number, so nothing moves relative to anything else — and with no gaps anywhere, there's no preference to carry into a runoff either. "I love them all" and "I hate them all" are, as votes, identical.
+
+**Why not call it a null ballot?** This page used to. But a null vote is an invalid one in many countries, and this ballot is valid and counted.
+
+**Is it the same as Equal Support?** Not quite. [Equal Support](../../../07_Concepts/GLOSSARY.md) is about the two finalists. A ballot of 5, 5 and 0 shows Equal Support only if the first two choices reach the runoff. With the same score for all, it’s Equal Support whoever gets there.
 
 ## When it fits
 
@@ -31,7 +35,7 @@ If instead the feeling is "none of these deserve my support," the [Protest Vote]
 
 ## This exact style in a real election
 
-The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the null row is `3,3,3,3,3`. Delete that voter entirely and the election is unchanged where it matters: the same two finalists, the same winner, the same runoff tally of **Clara 2, Alice 0**. The only movement is that every score total drops by the same 3 — Clara 21 → 18, Alice 15 → 12 — and the Equal Support count falls from 3 to 2, since the silent ballot is no longer there to be silent. Nothing that decides anything moves at all.
+The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the ballot is `3,3,3,3,3`. Delete that voter entirely and the election is unchanged where it matters: the same two finalists, the same winner, the same runoff tally of **Clara 2, Alice 0**. The only movement is that every score total drops by the same 3 — Clara 21 → 18, Alice 15 → 12 — and the Equal Support count falls from 3 to 2, since that ballot is no longer there. Nothing that decides anything moves at all.
 
 ## Related
 

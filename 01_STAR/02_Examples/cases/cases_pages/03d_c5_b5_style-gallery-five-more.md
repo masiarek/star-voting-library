@@ -15,10 +15,10 @@ A companion to the eight-style gallery (03c), for the five styles that gallery
 doesn't show: approval-style (only 0s and 5s), the exaggerated compromise (a
 fear-driven 5 for the candidate you'd honestly rate mid-field), a partial
 ballot (score the two you've heard of, leave the rest blank), a compressed
-middle (everything 2s and 3s), and a null ballot (every candidate the same
-score). One voter per style.
-Three of the five say nothing in the runoff. The null ballot says nothing
-anywhere — delete it and the finalists, the winner and both runoff tallies are
+middle (everything 2s and 3s), and the same score for all (3 for every
+candidate). One voter per style.
+Three of the five say nothing in the runoff. The same score for all says
+nothing in either round — delete that ballot and the finalists, the winner and both runoff tallies are
 identical (Clara 21/Alice 15 becomes Clara 18/Alice 12: every total drops by
 the same 3, so nothing moves relative to anything else). That is "equal scores
 indicate no preference" taken to its limit. The
@@ -39,7 +39,7 @@ The ballots as marked — the filled bubble is the score given, and the score is
 | 2 | <img src="../img/03d_c5_b5_style-gallery-five-more_ballot_2.png" width="260" style="min-width:260px" alt="A 0–5 STAR ballot — exaggerated compromise: Clara is the favorite, Alice a fearful 5: Alice 5, Bruno 1, Clara 5, Diego 2, Erin 0."> | 5 | 1 | 5 | 2 | 0 |
 | 3 | <img src="../img/03d_c5_b5_style-gallery-five-more_ballot_3.png" width="260" style="min-width:260px" alt="A 0–5 STAR ballot — partial ballot: only knows Clara and Diego; blanks count as 0: Alice left blank (counts as 0), Bruno left blank (counts as 0), Clara 5, Diego 3, Erin left blank (counts as 0)."> | - | - | 5 | 3 | - |
 | 4 | <img src="../img/03d_c5_b5_style-gallery-five-more_ballot_4.png" width="260" style="min-width:260px" alt="A 0–5 STAR ballot — compressed middle: everything 2s and 3s, nothing extreme: Alice 2, Bruno 2, Clara 3, Diego 2, Erin 3."> | 2 | 2 | 3 | 2 | 3 |
-| 5 | <img src="../img/03d_c5_b5_style-gallery-five-more_ballot_5.png" width="260" style="min-width:260px" alt="A 0–5 STAR ballot — null ballot: same score for everyone — no preference anywhere: Alice 3, Bruno 3, Clara 3, Diego 3, Erin 3."> | 3 | 3 | 3 | 3 | 3 |
+| 5 | <img src="../img/03d_c5_b5_style-gallery-five-more_ballot_5.png" width="260" style="min-width:260px" alt="A 0–5 STAR ballot — same score for all: no preference between any two: Alice 3, Bruno 3, Clara 3, Diego 3, Erin 3."> | 3 | 3 | 3 | 3 | 3 |
 
 The same ballots as the file records them:
 
@@ -53,7 +53,7 @@ Alice,Bruno,Clara,Diego,Erin
     5,    1,    5,    2,   0   # exaggerated compromise: Clara is the favorite, Alice a fearful 5
     -,    -,    5,    3,   -   # partial ballot: only knows Clara and Diego; blanks count as 0
     2,    2,    3,    2,   3   # compressed middle: everything 2s and 3s, nothing extreme
-    3,    3,    3,    3,   3   # null ballot: same score for everyone — no preference anywhere
+    3,    3,    3,    3,   3   # same score for all: no preference between any two
 ```
 
 ## What the engine says
