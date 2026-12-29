@@ -101,6 +101,17 @@ INDEX = "07_Concepts/YAML_test_case_index/README.md"
 MARKER_LEGEND = ("`-` blank · `~` race abstention · `&` candidate abstention · "
                  "`?` spoiled · `%` spoiled+reissued — all tabulate as 0 "
                  "(reported honestly)")
+# A "!" cell, and not an exclamation mark in a row's comment.
+_INVALID_LINE = re.compile(r"^[^#\n]*?(?:^|[,:])\s*!\s*(?:,|#|$)", re.M)
+_HAS_MARKERS = re.compile(r"[~&?%]|(^|,)\s*-\s*(,|$)", re.M)
+
+
+def marker_legend(ballots_text):
+    """The legend line for these ballots, or "" when no marker is used."""
+    if _INVALID_LINE.search(ballots_text):
+        return MARKER_LEGEND.replace("`?` spoiled ·", "`!` invalid line · `?` spoiled ballot ·")
+    return MARKER_LEGEND if _HAS_MARKERS.search(ballots_text) else ""
+
 
 # Widest parameter line we'll allow before falling back to block style.
 PARAM_LINE_WIDTH = 88
@@ -651,7 +662,7 @@ def render(yaml_path, siblings):
     disp, docs, seats, winners, ew, lot = _case_facts(data)
     kind = _ballot_kind(ballots, _norm_method(_find_first(data, ["voting_method"])))
     ballots_text = str(ballots).rstrip("\n")
-    has_markers = bool(re.search(r"[~&?%]|(^|,)\s*-\s*(,|$)", ballots_text, re.M))
+    legend = marker_legend(ballots_text)
 
     L = []
     # Keep generated case dumps out of the site's search index: they were 44%
@@ -748,9 +759,9 @@ def render(yaml_path, siblings):
         L.append(lead)
         L.append("")
     L.append(HOW_TO_READ[kind])
-    if has_markers:
+    if legend:
         L.append("")
-        L.append(f"Markers on these ballots: {MARKER_LEGEND}.")
+        L.append(f"Markers on these ballots: {legend}.")
     L.append("")
     L.append("```text")
     L.append(ballots_text)
@@ -1195,8 +1206,8 @@ def _schema_fence(kind, ballots_text):
     file itself, it cannot drift from the report below it.
     """
     lines = [HOW_TO_READ[kind]]
-    if re.search(r"[~&?%]|(^|,)\s*-\s*(,|$)", ballots_text, re.M):
-        lines += ["", f"Markers on these ballots: {MARKER_LEGEND}."]
+    if legend := marker_legend(ballots_text):
+        lines += ["", f"Markers on these ballots: {legend}."]
     return "\n".join(lines + ["", "```text", ballots_text, "```"]) + "\n"
 
 

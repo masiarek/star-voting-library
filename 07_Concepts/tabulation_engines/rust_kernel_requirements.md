@@ -278,7 +278,7 @@ Written as if G1 were chosen, with per-requirement notes where another goal woul
 |---|---|---|
 | FR-1 | Tabulate STAR (single-winner), Bloc STAR, Approval (single and multi), Ranked Robin, RCV-IRV, Plurality/SNTV, Score/Range | must |
 | FR-2 | Return winners **and** an audit trail: per-round tallies, pairwise matrix where applicable, elimination order, exhausted-ballot counts | must |
-| FR-3 | Preserve ballot-entry *meaning*, not just value — blank, race abstention, candidate abstention, spoiled, spoiled-and-reissued all tabulate as 0 but must remain distinguishable | must |
+| FR-3 | Preserve ballot-entry *meaning*, not just value — blank, race abstention, candidate abstention, invalid line, spoiled, spoiled-and-reissued all tabulate as 0 but must remain distinguishable | must |
 | FR-4 | Support weighted ballots (a leading `Count` on a row) | must |
 | FR-5 | Accept a configurable maximum score; do not hard-code 0–5 | must |
 | FR-6 | Report *which tiebreak rung* decided a result, not merely the winner | must |
@@ -560,7 +560,7 @@ The natural next thought is *"keep developing, in Python, but with Rust in mind.
 **It means rehearsing the architecture, in Python, where mistakes are cheap.** Four things are worth prototyping, and each is a real improvement to the Python on its own terms:
 
 1. **A pure kernel module, beside the existing engine rather than replacing it.** One `tabulate(election) -> Outcome` function with no printing, no file access, no module-level state. If that separation cannot be made cleanly in Python — where nothing is stopping it — it would not be made in Rust either, and discovering that costs a weekend here instead of a rewrite there. This is the single highest-value prototype, because **the kernel/reporting boundary is the entire portable idea.**
-2. **A ballot entry that is an enum, not an integer.** Blank, race abstention, candidate abstention, spoiled, spoiled-and-reissued all tabulate as zero but mean different things, and this is precisely the place Python lets the distinction be quietly dropped and Rust would not. Making it an `Enum` in Python is both a rehearsal of Rust's `match` and, independently, a correctness improvement the library already wants (FR-3).
+2. **A ballot entry that is an enum, not an integer.** Blank, race abstention, candidate abstention, invalid line, spoiled, spoiled-and-reissued all tabulate as zero but mean different things, and this is precisely the place Python lets the distinction be quietly dropped and Rust would not. Making it an `Enum` in Python is both a rehearsal of Rust's `match` and, independently, a correctness improvement the library already wants (FR-3).
 3. **Frozen, fully annotated dataclasses for `Election` and `Outcome`, checked under strict `mypy`.** Immutability by default, no `None`-as-sentinel, `Optional` spelled out. This is the design discipline Rust enforces, adopted voluntarily, and it makes the Python better regardless.
 4. **The JSON result contract.** Language-neutral by construction, so it is the one artifact that ports at zero cost — which is why it is rung 1 of the ladder and stone S-1 both.
 

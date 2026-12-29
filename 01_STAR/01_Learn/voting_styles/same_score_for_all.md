@@ -59,6 +59,8 @@ A correct report shows:
 - **0–0 in the runoff**, with 6 Equal Support.
 - **A draw** that picks both finalists and the winner, and says so.
 
+**Finn's ballot is the hard one.** The specification (rule 1.p) says that on a ballot with several races, a race with only zeros doesn't count as a vote in that race. It doesn't say what happens when there's only one race, as here. A program that lists five votes and Finn's ballot separately has a reason for it. The stars don't change, and Equal Support is then 5.
+
 Two programs can elect the same flavor only if they use the same draw order. So compare the numbers first, then the order, and don't read anything into who won.
 
 **What BetterVoting shows.** On 29 December 2026 it counted all six ballots as abstentions. Its results page says "No votes have been cast", while its [saved result](https://bettervoting.com/API/ElectionResult/2qtyh3) has 0 stars for every flavor and a winner picked by draw, Vanilla. An open change, [pull request #1820](https://github.com/Equal-Vote/bettervoting/pull/1820), would count every ballot that has at least one score. This election can check it.

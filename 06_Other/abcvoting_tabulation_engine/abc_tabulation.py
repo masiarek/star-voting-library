@@ -63,8 +63,8 @@ except Exception:  # pragma: no cover
 DEFAULT_RULES = ("av", "sav", "seqpav", "pav", "seqphragmen")
 
 #: Ballot markers that tabulate as "not approved" (house convention:
-#: blank / race abstention / candidate abstention / spoiled / reissued).
-_ZERO_MARKS = {"", "-", "~", "&", "?", "%", "0"}
+#: blank / race abstention / candidate abstention / invalid line / spoiled / reissued).
+_ZERO_MARKS = {"", "-", "~", "&", "!", "?", "%", "0"}
 
 
 # --------------------------------------------------------------------------- #

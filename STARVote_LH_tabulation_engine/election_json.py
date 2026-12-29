@@ -60,7 +60,7 @@ from result_json import UnsupportedMethod, _expected_winners  # noqa: E402
 
 # The version of the ELECTION CONTRACT, not of the engine, and independent of
 # the result contract's number — the two move for different reasons.
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
 SCHEMA_ID = (
     "https://masiarek.github.io/star-voting-library/"
     "STARVote_LH_tabulation_engine/star_election.schema.json"
@@ -74,13 +74,14 @@ GENERATOR = "starvote_larry_hastings.py --emit-election-json"
 # Making this explicit in the emitted document is half the reason to emit one.
 HOUSE_MAX = 5
 
-# The five markers, by the name a stranger can read. All tabulate as the bottom
+# The six markers, by the name a stranger can read. All tabulate as the bottom
 # of the scale; what they preserve is what the voter DID, which is the subject
 # of several cases here. `-` is a blank and becomes JSON null.
 MARKER_NAMES = {
     "-": None,
     "~": "abstain_race",
     "&": "abstain_candidate",
+    "!": "invalid_line",
     "?": "spoiled",
     "%": "spoiled_reissued",
 }

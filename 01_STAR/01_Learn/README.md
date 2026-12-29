@@ -10,7 +10,7 @@ Everything explaining **STAR** (Score Then Automatic Runoff). New here? Start wi
 
 **Ready for your own poll?** **[BetterVoting, step by step](bettervoting_lessons.md)** — four short videos: make a poll, send it to friends and read the results page.
 
-**[Hands-on](hands_on/README.md):** **[Run a paper-ballot STAR demo](hands_on/running_a_paper_ballot_demo.md)** — print real paper ballots (with a live "scan to vote" QR) from a BetterVoting election, vote, hand-count, and check it against the official tally. [Count a STAR election by hand](hands_on/count_star_by_hand.md) — tally a real election with pencil and paper (add the stars → top two → count the runoff). **Presenting it?** [Teaching STAR Voting](hands_on/teaching_star_voting.md) — the order, the terms, the examples, the misconceptions to head off.
+**[Hands-on](hands_on/README.md):** **[Run a paper-ballot STAR demo](hands_on/running_a_paper_ballot_demo.md)** — print real paper ballots (with a live "scan to vote" QR) from a BetterVoting election, vote, hand-count, and check it against the official tally. [Count a STAR election by hand](hands_on/count_star_by_hand.md) — tally a real election with pencil and paper (add the stars → top two → count the runoff). [STAR ballots with mistakes](hands_on/star_ballots_with_mistakes.md) — eleven marked ballots, and how to count each one. **Presenting it?** [Teaching STAR Voting](hands_on/teaching_star_voting.md) — the order, the terms, the examples, the misconceptions to head off.
 
 ## The count — two rounds
 

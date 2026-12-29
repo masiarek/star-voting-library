@@ -180,6 +180,8 @@ Once the ballots are marked, count via **BetterVoting** — two complementary wa
 
 So *"the voter marked 2, 4 and 5 for one candidate"* → enter `0` for that candidate and log the ballot for review. The ballot itself warns the voter up front (*"two or more bubbles is a spoiled score for that candidate"*), so overvotes should be rare.
 
+**This is a simple rule for a demo.** The STAR specification first asks what the voter meant: a crossed-out mark is ignored, and 1, 2 and 3 filled in a row count as 3. [See eleven ballots with mistakes and how to count each one](star_ballots_with_mistakes.md). In a Library election file, write `!` for a line you can't read, so it isn't mistaken for a blank.
+
 **The OCR tool, respecified in the repo's terms** (the goal, not the letter of the original spec):
 
 1. Read each ballot image; locate the candidate rows and the 0–5 bubble grid.

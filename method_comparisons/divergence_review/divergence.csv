@@ -136,6 +136,7 @@ APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/03b_c3_b3_1_style-protest-vote.yaml,
 APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/03b_c3_b3_2_expand_style-protest-vote.yaml,3,3,Almond,Almond,Almond,Almond,Almond,Choco,Almond,Almond,Almond,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/04b_c4_b3_display-options-all.yaml,4,3,Strawberry,Strawberry,Strawberry,Strawberry,Strawberry,Vanilla,Strawberry,Strawberry,Strawberry,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/bv2182_tg4779_faq_runoff_reversal.yaml,3,10,Almond,Almond,Almond,Almond,Almond,Berry,Berry,Almond,Almond,1,False,False,False
+APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/bv2394_6pd6rk_one_unclear_line.yaml,3,3,Vanilla,Vanilla,Vanilla,Vanilla,Vanilla,Chocolate,Vanilla,Vanilla,Vanilla,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/csv_ambiguity_ex1_c4_b8.yaml,4,8,B,B,B,B,B,A,B,B,B,1,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/cases/same_mean_different_spread_c2_b5.yaml,2,5,Blake,Blake,Blake,Blake,Blake,Alice,Alice,Blake,Blake,0,False,False,False
 APPROVAL_OR_MINOR,01_STAR/02_Examples/runoff_overturns_leader/cases/01a_c3_b3_more-stars-fewer-voters.yaml,3,3,Brownie,Brownie,Brownie,Brownie,Brownie,Almond,Almond,Brownie,Brownie,0,False,False,False

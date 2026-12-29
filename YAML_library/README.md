@@ -113,7 +113,7 @@ expected_winners:       # the answer key: the pytest suite finds this key and ch
 
 - **Row 1 is the candidate names**, comma-separated. There is no separate `candidates:` key — the header row *is* the candidate list. Every voter row must have the same number of columns.
 - **Scores are `0`–`5`.** (Approval ballots take only `0`/`1`. A file whose rows are written as *ranks* instead — `A>C>B` — routes to RCV-IRV automatically.)
-- **Markers** record *why* a score is zero: `-` blank · `~` race abstention · `&` candidate abstention · `?` spoiled · `%` spoiled and re-issued. All five tabulate as 0, but the file remembers the difference — a distinction a flat grid of numbers would flatten away. → [Abstention vs. a zero vs. "None of the Above"](../01_STAR/01_Learn/properties_and_limits/abstention_vs_zero_vs_nota.md)
+- **Markers** record *why* a score is zero: `-` blank · `~` race abstention · `&` candidate abstention · `!` invalid line · `?` spoiled · `%` spoiled and re-issued. All six tabulate as 0, but the file remembers the difference — a distinction a flat grid of numbers would flatten away. → [Abstention vs. a zero vs. "None of the Above"](../01_STAR/01_Learn/properties_and_limits/abstention_vs_zero_vs_nota.md)
 - **Weighted rows** prefix a count: `42 × 0,3,5`. House rule: weights must be **≥ 6**, so a count is never mistaken for a 0–5 score.
 - **`# comments`** are allowed at the end of any row.
 

@@ -141,7 +141,8 @@ A file whose ballots contain ranked `A>C>B` lines routes to RCV-IRV automaticall
   | `-` | blank / left unmarked |
   | `~` | race-level abstention (skipped the whole race) |
   | `&` | candidate-level abstention |
-  | `?` | spoiled ballot |
+  | `!` | invalid line: marks for this candidate that can't be read as one score |
+  | `?` | spoiled ballot (fill the whole row) |
   | `%` | spoiled **and** re-issued |
 
 - **Weighted (grouped) rows**: prefix a count — `42 × 0,3,5` (separators `×`, `:`, `x`, `X`). House rule: weights must be **≥ 6** so a count is never mistaken for a 0–5 score.

@@ -107,7 +107,7 @@ Every election below is a real case file, so each is checkable. The first is sho
 ```json
 {
   "$schema": "https://masiarek.github.io/star-voting-library/STARVote_LH_tabulation_engine/star_election.schema.json",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "source": {
     "file": "09_c4_b100_tennessee-capital.yaml",
     "sha256": "356c519bd232dc0484f1574dffc3be3342083c30ad8b4ddc9d026df82f4c58e1"
@@ -159,6 +159,7 @@ Every election below is a real case file, so each is checkable. The first is sho
 | `-` | `null` | left blank |
 | `~` | `"abstain_race"` | abstained from the whole contest |
 | `&` | `"abstain_candidate"` | abstained on this candidate |
+| `!` | `"invalid_line"` | this candidate's marks can't be read as one score (added in 1.1.0) |
 | `?` | `"spoiled"` | spoiled |
 | `%` | `"spoiled_reissued"` | spoiled and reissued |
 
@@ -459,7 +460,7 @@ Four properties, each earned by something above:
 1. **`Ballots` is an enum at the top, not per row.** A mixed score/ranked ballot set is not *invalid*, it is **unrepresentable** — which is the actual reason to write this in Rust rather than a dynamically-typed language.
 2. **Two arguments, not one.** The signature *is* the config/ballot split, so the production profile needs no new type: the same kernel serves a fixture (both from one document) and a canvass (config approved Monday, ballots arriving Tuesday).
 3. **No parser in the kernel.** `serde` derives only; `serde_json` lives in the harness crate and the WASM shim. This also sidesteps a live ecosystem problem — the cached crate on this machine is literally `serde_yaml-0.9.34+deprecated.crate`, archived upstream in 2024, and its forks are variously maintained. Under [NFR-5](rust_kernel_requirements.md)'s *"dependency budget: `serde` and little else"*, an abandoned YAML parser inside a certification-facing tabulator is real audit surface for no benefit. The kernel never sees YAML.
-4. **A score entry is an enum, not an integer** — `Score(i8) | Blank | Marker(Marker)` — because five markers all tabulate as the bottom of the scale and mean different things, and a type that flattens them has discarded what several cases are *about*.
+4. **A score entry is an enum, not an integer** — `Score(i8) | Blank | Marker(Marker)` — because six markers all tabulate as the bottom of the scale and mean different things, and a type that flattens them has discarded what several cases are *about*.
 
 ---
 
@@ -471,7 +472,7 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py <case.yaml> --em
 
 JSON on stdout and nothing else — no report, no `_tabulated` mirror written as a side effect, the same purity contract `--json` keeps. From Python, `election_json.build(path)` returns the same object as a dict. The builder is [`election_json.py`](../../STARVote_LH_tabulation_engine/election_json.py).
 
-**The point of it is subtraction.** The bespoke ballot DSL — the header row, the `Count:` prefix, the `×`, the `>` rankings, the five markers, the `#,` comments, and the whitespace-alignment rescue that 183 files depend on — now has **exactly one implementation, forever, in Python.** No second engine parses it, in any language. And the document it emits can be hashed, which is the thing `source.sha256` could never do for YAML bytes read by two different parsers.
+**The point of it is subtraction.** The bespoke ballot DSL — the header row, the `Count:` prefix, the `×`, the `>` rankings, the six markers, the `#,` comments, and the whitespace-alignment rescue that 183 files depend on — now has **exactly one implementation, forever, in Python.** No second engine parses it, in any language. And the document it emits can be hashed, which is the thing `source.sha256` could never do for YAML bytes read by two different parsers.
 
 It inherits the result contract's discipline: **it never re-parses a ballot.** Candidates, weights, markers and rank levels all come back from the functions the printed report itself calls — `load_election`, `classify_method`, `parse_ballots_from_string` (whose `display_rows` are what keep a marker visible), and `ballots_for_pairwise` for ranked ballots. A ballot that appears here differently from the report is a bug in the emitter.
 

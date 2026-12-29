@@ -80,6 +80,7 @@ MARKER_MEANINGS = {
     "-": "Blank — no score / voter left the candidate blank",
     "~": "Race-level abstention — voter abstained from the entire race",
     "&": "Candidate-level abstention — explicitly abstained for this candidate",
+    "!": "Invalid line — the marks for this candidate can't be read as one score",
     "?": "Spoiled / voided ballot — overvote, protest mark, or invalid format",
     "%": "Spoiled & re-issued — ballot voided and a replacement was issued",
 }
@@ -87,7 +88,11 @@ MARKER_MEANINGS = {
 # Ballot-level markers apply to the WHOLE ballot, so they may not be mixed with
 # scores — a valid row is the marker in every column (e.g. "~,~,~,~").
 BALLOT_LEVEL_MARKERS = {"~", "?", "%"}
-# The rest (-, &, ^, empty) are per-candidate and may be mixed freely.
+# The rest (-, &, !, empty) are per-candidate and may be mixed freely. `!` is the
+# line-level partner of `?`: 1 and 4 both filled for one candidate spoils that
+# line, not the ballot. It is not an abstention, because the voter did try to
+# score the candidate, so the report keeps it out of the Abs column.
+INVALID_LINE = "!"
 
 
 # ---
@@ -3194,10 +3199,24 @@ def classify_ballot(display_row, candidates=None):
       * cast, equal support (no preference) : every candidate the same score > 0
       * partial — left blank    : some candidates scored, others left blank
                                   ("-,-,1,1"); the blanks count as 0
+      * invalid line            : a "!" on one candidate's line; it counts as 0
+                                  and the other lines still count
     """
     cells = [c.strip() for c in display_row.split(",")]
     digits = [c for c in cells if c.isdigit()]
     nonblank = [c for c in cells if c != ""]
+
+    invalid = [i for i, c in enumerate(cells) if c == INVALID_LINE]
+    if invalid:
+        def _names(idx):
+            if candidates and len(candidates) == len(cells):
+                return ", ".join(candidates[i] for i in idx)
+            return "some candidates"
+
+        blank = [i for i, c in enumerate(cells)
+                 if not c.isdigit() and c != INVALID_LINE]
+        label = f"invalid line — {_names(invalid)} (counts as 0)"
+        return label + (f"; {_names(blank)} left blank" if blank else "")
 
     if not digits:  # no numeric score at all -> an abstention of some kind
         if nonblank and all(c == "~" for c in nonblank):
@@ -3288,6 +3307,7 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
     counts = {c: defaultdict(int) for c in candidates}
     totals = {c: 0 for c in candidates}
     abstain = {c: 0 for c in candidates}
+    invalid = {c: 0 for c in candidates}
 
     if display_rows:
         for row in display_rows:
@@ -3298,6 +3318,8 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
                     s = int(cell)
                     counts[c][s] += 1
                     totals[c] += s
+                elif cell == INVALID_LINE:  # tried to score, can't be read
+                    invalid[c] += 1
                 else:  # blank or a marker -> abstained on this candidate
                     abstain[c] += 1
     else:  # fallback: numeric ballots only (cannot tell blank from explicit 0)
@@ -3313,12 +3335,17 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
     # star values (not candidate numbers / ranks); widen the name column to fit it.
     name_w = max([len("Candidate")] + [len(c) for c in candidates])
     show_abs = any(abstain[c] for c in candidates)
+    show_inv = any(invalid[c] for c in candidates)
+    unscored = {c: abstain[c] + invalid[c] for c in candidates}
+    left_out = " and ".join(name for name, shown in
+                            (("Abs", show_abs), ("Inv", show_inv)) if shown)
 
     # Size every column to its widest value so the headers line up with the data —
     # a count can be 3 digits (e.g. 114), which a fixed width-2 column misaligns.
     cell_w = max([len(str(s)) for s in scores]
                  + [len(str(counts[c][s])) for c in candidates for s in scores])
     abs_w = max([len("Abs")] + [len(str(abstain[c])) for c in candidates])
+    inv_w = max([len("Inv")] + [len(str(invalid[c])) for c in candidates])
     total_w = max([len("Total")] + [len(str(totals[c])) for c in candidates])
 
     lines = ["[Score Distribution] (how many ballots gave each star rating)"]
@@ -3328,6 +3355,8 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
     header = f"{'Candidate':<{name_w}}  {score_cells}"
     if show_abs:
         header += f"  {'Abs':>{abs_w}}"
+    if show_inv:
+        header += f"  {'Inv':>{inv_w}}"
     # Average from an EXACT rational (totals and counts are ints), then round
     # half-up to one decimal — not float division + {:.1f}, which uses
     # round-half-to-EVEN and would print an exact 1.25 as a surprising "1.2".
@@ -3341,7 +3370,7 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
     # With no abstentions the two averages are arithmetically the same number, so
     # one `Avg` column says everything; the second appears only where a blank can
     # actually pull them apart. (Same conditional shape as the Abs column above.)
-    if show_abs:
+    if left_out:
         lines.append(f"{header}  | {'Total':>{total_w}}  {'Avg all':>7}  {'Avg rated':>9}")
     else:
         lines.append(f"{header}  | {'Total':>{total_w}}  {'Avg':>4}")
@@ -3349,19 +3378,25 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
         cells = "  ".join(f"{counts[c][s]:>{cell_w}}" for s in scores)
         if show_abs:
             cells += f"  {abstain[c]:>{abs_w}}"
+        if show_inv:
+            cells += f"  {invalid[c]:>{inv_w}}"
         row = f"{c:<{name_w}}  {cells}  | {totals[c]:>{total_w}}"
-        if show_abs:
+        if left_out:
             row += (f"  {_avg(totals[c], n):>7}"
-                    f"  {_avg(totals[c], n - abstain[c]):>9}")
+                    f"  {_avg(totals[c], n - unscored[c]):>9}")
         else:
             row += f"  {_avg(totals[c], n):>4}"
         lines.append(row)
-    if show_abs:
+    if show_inv:
+        lines.append(
+            "  Inv       = ballots whose line for this candidate can't be read as one"
+            " score. It counts as 0 and is not an abstention.")
+    if left_out:
         lines.append(
             "  Avg all   = Total / all ballots — a blank counts as 0, so this is the"
             " Total the Scoring Round ranks on, per ballot.")
         lines.append(
-            "  Avg rated = Total / the ballots that scored this candidate (Abs excluded)"
+            f"  Avg rated = Total / the ballots that scored this candidate ({left_out} excluded)"
             " — support among voters who had an opinion.")
     return "\n".join(lines)
 
@@ -4061,7 +4096,8 @@ def run_election(
                 # abstention, so it is not counted here.
                 _abs = sum(
                     1 for r in display_rows
-                    if not any(cell.strip().isdigit() for cell in r.split(","))
+                    if not any(cell.strip().isdigit() or cell.strip() == INVALID_LINE
+                               for cell in r.split(","))
                 )
                 if _abs:
                     _n = len(ballots)
@@ -4128,6 +4164,11 @@ def run_election(
                     csv_rows.append(
                         "  ('-' = left blank / abstained; '0' = scored zero — "
                         "both count as 0 stars.)"
+                    )
+                if INVALID_LINE in used_markers:
+                    csv_rows.append(
+                        "  ('!' = invalid line: the marks can't be read as one "
+                        "score. It counts as 0 stars and is not an abstention.)"
                     )
                 text = text + "\n" + "\n".join(csv_rows)
 

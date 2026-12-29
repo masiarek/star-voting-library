@@ -7606,7 +7606,26 @@ SAME_SCORE_SIX_SPEC = {
     "expected": "All six tie at 15 stars, 0-0 one on one and 1 five-star rating. The draw decides both rounds.",
 }
 
+# One paper ballot has 1 and 4 both filled for Mint. BetterVoting takes one score
+# per line, so the line is left blank there (None) and the Library's file says "!".
+ONE_UNCLEAR_LINE_SPEC = {
+    "test_id": "BV2394",
+    "title": "One unclear line on a paper ballot",
+    "description": ("Three friends vote on paper. Gina filled in both 1 and 4 for Mint, and nothing else on the ballot shows "
+                    "which one was meant. Here that line is left blank, so it counts as 0 and Vanilla wins 2-1. Read as a 4, "
+                    "Mint would win 2-1. Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/01_Learn/hands_on/star_ballots_with_mistakes.html#can-one-unclear-line-change-the-winner)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Which flavor should we buy?", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[0, 5, 1], [0, 1, 5], [5, 2, None]]}],
+    "expected": "Vanilla 8, Mint 6, Chocolate 5. Vanilla beats Mint 2-1.",
+}
+
 ELECTIONS: list = []
+# Previously: ONE_UNCLEAR_LINE_SPEC -> BV2394 6pd6rk (2026-12-29). Do not mint it again.
 # Previously: SAME_SCORE_SIX_SPEC -> BV2393 2qtyh3 (2026-12-29). Do not mint it again.
 # Previously: VOTING_STYLES_SPEC -> BV2392 khdkhp (2026-12-28). Do not mint it again.
 # Previously: CHOCOLATE_REST_SPEC -> BV2391 r4pryf (2026-12-28). Do not mint it again.

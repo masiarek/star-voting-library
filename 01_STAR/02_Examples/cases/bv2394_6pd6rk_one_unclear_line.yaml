@@ -1,0 +1,34 @@
+bv_test_id: BV2394
+bv_election_id: 6pd6rk
+bv_results_url: https://bettervoting.com/6pd6rk/results
+election_title: One unclear line on a paper ballot (BV2394, 6pd6rk)
+
+scenario_description: |-
+  Three friends vote on paper. Gina filled in both 1 and 4 for Mint, and nothing else
+  on the ballot shows which one was meant. The "!" below says that this line can't be
+  read as one score. It counts as 0 and it is not an abstention, because Gina did try
+  to score Mint. Gina's other two scores count as usual.
+
+  The reading decides the election. Vanilla and Mint are the finalists either way.
+  Read as 0 or 1, Vanilla wins the runoff 2-1. Read as 4, Mint wins 2-1. So agree on
+  the rule before anyone counts.
+
+  BetterVoting takes one score per line, so Gina's Mint line is blank there. It has
+  the same totals and the same winner.
+
+  Live results (BV2394): https://bettervoting.com/6pd6rk/results
+  Lesson: 01_STAR/01_Learn/hands_on/star_ballots_with_mistakes.md
+
+voting_method: STAR
+num_winners: 1
+
+ballots: |-
+  Chocolate,Vanilla,Mint
+          0,      5,   1   # Leo
+          0,      1,   5   # Mia
+          5,      2,   !   # Gina filled both 1 and 4 for Mint
+
+expected_winners:
+- Vanilla
+
+# file: bv2394_6pd6rk_one_unclear_line.yaml

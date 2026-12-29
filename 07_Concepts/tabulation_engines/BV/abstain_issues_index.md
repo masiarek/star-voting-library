@@ -9,7 +9,7 @@ Concept backbone: [Abstention vs. a zero vs. "None of the Above"](../../../01_ST
 A STAR ballot line can be a **score 0–5** or **blank**. Three things get conflated:
 
 - **explicit `0`** — an active low score ("I reject this candidate"),
-- **blank / `null`** — the voter didn't score that candidate (a per-candidate abstention),
+- **blank / `null`** — the voter didn't score that candidate (it counts as 0; there is no way to abstain on one candidate),
 - **whole-ballot abstention** — the voter expressed no preference at all.
 
 Two policy/plumbing questions run through every ticket: **(a) what counts as an abstention?** and **(b) how is a blank stored/exported so a `0` and a `null` stay distinguishable?**
@@ -19,6 +19,8 @@ Two policy/plumbing questions run through every ticket: **(a) what counts as an 
 **[#884 — Update abstain behavior for STAR](https://github.com/Equal-Vote/bettervoting/issues/884)** is the source of the current behavior: STAR now counts a ballot as an abstention when its marks are **all equal** (all 3s, all 0s, a mix of 0s and nulls…), not only when it's all-null. Implemented via `makeAbstentionTest(markAllEqualAsAbstention=true)` in `Tabulators/Util.ts`. **Adam dissents on the record** ("all threes is not abstain though") — this is the open disagreement most of the UI-mislabel tickets below trace back to.
 
 **The dissent predates the ticket by eighteen months.** [#778 — "YAML File standard"](https://github.com/Equal-Vote/bettervoting/issues/778) (Feb 2025) annotates an all-zero ballot in its worked example with *"this voter marked all candidates as zero (this is not abstention!)"* — the same position, stated before #884 existed and in a ticket about the *file format* rather than the tabulator. Worth citing when the argument comes round again: it isn't a reaction to #884's implementation, it's the prior principle. The LH engine implements that principle — a ballot is an abstention when it is **marked** as one (`~ & ? % -`), never because its scores happen to be equal — and the two rules are put side by side in [Eight lines of CSV, eight questions](../../../YAML_library/csv_ambiguity.md).
+
+**What the specification says.** Rule 1.p of the [technical specifications](https://www.starvoting.org/technical_specifications) (version 1.3) says that on a ballot with several races, a race left blank or given all zeros doesn't count as a vote in that race. That supports the all-zeros part of #884 and goes against the #778 principle above. It doesn't mention all 3s or all 5s, and rule 1.o says equal scores for both finalists mean "the vote was counted".
 
 ## The tickets, by theme
 

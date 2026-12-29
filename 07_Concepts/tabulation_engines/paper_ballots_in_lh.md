@@ -42,7 +42,7 @@ The engine already owns the last line — `eligible_voters` is an *external* num
 
 ### R4 — The two channels do not have the same ballot space
 
-This is the subtle one, and it is specific to this engine. Paper can produce states an online form usually prevents at input: two bubbles filled in one row, an illegible mark, a ballot spoiled and reissued. The engine already has vocabulary for exactly these — `-` blank · `~` race abstention · `&` candidate abstention · `?` spoiled · `%` spoiled+reissued — and it is worth noticing that **that is paper vocabulary**. It exists to record what was physically on a sheet.
+This is the subtle one, and it is specific to this engine. Paper can produce states an online form usually prevents at input: two bubbles filled in one row, an illegible mark, a ballot spoiled and reissued. The engine already has vocabulary for exactly these — `-` blank · `~` race abstention · `&` candidate abstention · `!` invalid line · `?` spoiled · `%` spoiled+reissued — and it is worth noticing that **that is paper vocabulary**. It exists to record what was physically on a sheet.
 
 The consequence for reporting: a hybrid election's marker distribution will be lopsided by channel, and pooling the two invites a wrong inference — *"paper voters are sloppier"* when the truth is that only paper voters **can** be. Requirement: **markers reported per channel, never pooled.**
 

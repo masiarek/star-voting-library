@@ -1500,7 +1500,7 @@ _OTHER_CODEBASE_PATHS = {
 # blank/abstention marker) joined by commas.  Two cells minimum, so an ordinary
 # "5, 4" in prose needs the comma run to look like a ballot before we look further.
 _BALLOT_ROW = re.compile(
-    r"^\s*(?P<row>[-~&?%0-5](?:\s*,\s*[-~&?%0-5])+)\s*(?P<rest>\S.*)$")
+    r"^\s*(?P<row>[-~&!?%0-5](?:\s*,\s*[-~&!?%0-5])+)\s*(?P<rest>\S.*)$")
 
 # The multiplier written on the WRONG side.  Two shapes, both deliberately tight:
 # the rest of the line *opens* with it (`× 5   Andre`, `×3`), or a real `×` glyph

@@ -48,7 +48,7 @@ import re
 from pathlib import Path
 
 GOOD, OK, BAD = 2, 1, 0
-_MARKERS = set("-~&?%")
+_MARKERS = set("-~&!?%")
 
 
 def tabulate_321(ballots, apply_dark_horse=False):

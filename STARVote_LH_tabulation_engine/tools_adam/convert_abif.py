@@ -241,7 +241,7 @@ def _load_ballots_block(yaml_text):
     return [ln[indent:] for ln in block.splitlines()], title
 
 
-_MARKERS = set("-~&?%")
+_MARKERS = set("-~&!?%")
 
 
 def grid_to_abif(yaml_text, operators=False):

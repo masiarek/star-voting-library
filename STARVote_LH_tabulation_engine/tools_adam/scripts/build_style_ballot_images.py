@@ -100,6 +100,12 @@ class Ballot(NamedTuple):
     # the Proportional STAR ones as a running paragraph. That is their choice per
     # ballot, not ours, so it is a per-ballot flag rather than a house style.
     header_bullets: bool = True
+    # Marks that break the one-bubble-per-row rule, for the "ballots with
+    # mistakes" page only: (row, column, kind). "fill" is a further filled
+    # bubble in a row that already has one, "cross" is a pen X over a bubble,
+    # "check" is a pen check mark on an empty bubble. `scores` keeps the first
+    # filled bubble of each row, so every other ballot is drawn as before.
+    slips: tuple[tuple[int, int, str], ...] = ()
 
 
 # Scores are 0-5; None means the row was left blank (which STAR counts as 0, but
@@ -154,6 +160,34 @@ BALLOTS["sample_ballot"] = Ballot(
         "Your full vote goes to the finalist you prefer.",
     ),
 )
+
+# Ballots with mistakes (hands_on/star_ballots_with_mistakes.md). Three rows
+# are enough to show one slip each. The page says how each one is counted; the
+# drawing shows only what the voter put on the paper.
+HANDS_ON_IMG_DIR = REPO_ROOT / "01_STAR" / "01_Learn" / "hands_on" / "img"
+MISTAKES: dict[str, tuple[str, list[int | None], tuple[tuple[int, int, str], ...]]] = {
+    # slug: (title, first filled bubble per row, further marks)
+    "mistake_equal_scores": ("Abby: two equal scores", [5, 5, 2], ()),
+    "mistake_blanks": ("Ben: two blank lines", [4, None, None], ()),
+    "mistake_no_five": ("Cara: no 5 and no 0", [3, 1, 2], ()),
+    "mistake_all_blank": ("Jade: every line blank", [None, None, None], ()),
+    "mistake_all_zeros": ("Kai: 0 for every flavor", [0, 0, 0], ()),
+    "mistake_filled_up_to_three": (
+        "Dan: 1, 2 and 3 filled", [5, 1, 0], ((1, 2, "fill"), (1, 3, "fill"))),
+    "mistake_crossed_out": (
+        "Ella: 4 crossed out", [5, 2, 1], ((2, 4, "fill"), (2, 4, "cross"))),
+    "mistake_check_marks": (
+        "Finn: check marks", [None, None, None],
+        ((0, 0, "check"), (1, 3, "check"), (2, 5, "check"))),
+    "mistake_one_and_four": (
+        "Gina: 1 and 4 filled", [5, 2, 1], ((2, 4, "fill"),)),
+    "mistake_wrong_line": ("Hugo: wrong line", [0, 5, None], ()),
+    "mistake_scale_reversed": ("Ivy: 1 for first choice", [2, 3, 1], ()),
+}
+BALLOTS.update({
+    slug: Ballot(title, FLAVORS[:3], scores, HANDS_ON_IMG_DIR, quoted=False, slips=slips)
+    for slug, (title, scores, slips) in MISTAKES.items()
+})
 
 # Page figures. The Test of Balance pair is one ballot and its exact opposite:
 # every row sums to 5, so the two together move no score total and cancel 1-1 in
@@ -365,6 +399,10 @@ def _cell_to_score(cell: str, max_score: int = MAX_SCORE) -> int | None:
     cell = cell.strip()
     if cell == "" or cell in MARKER_CHARS:
         return None
+    if cell == "!":
+        # The file says the line couldn't be read, not which bubbles were filled,
+        # and an unmarked row would show a blank the voter didn't leave.
+        raise CaseBallotError("an invalid line (!) can't be drawn from the file")
     if not cell.isdigit() or not 0 <= int(cell) <= max_score:
         raise CaseBallotError(f"cell {cell!r} is not a 0–{max_score} score")
     return int(cell)
@@ -664,6 +702,10 @@ def alt_text(ballot: Ballot) -> str:
             for name, i in zip(ballot.cast, ballot.scores)
         ]
         return (f"A grade ballot — {ballot.title}: " + ", ".join(marks) + ".")
+    if ballot.slips:
+        # Say what is on the paper, not what it counts as: the page does that.
+        marks = [f"{name} {_marks_on_row(ballot, r)}" for r, name in enumerate(ballot.cast)]
+        return f"A 0–{ballot.max_score} STAR ballot — {ballot.title}. " + "; ".join(marks) + "."
     marks = [
         f"{name} {score}" if score is not None else f"{name} left blank (counts as 0)"
         for name, score in zip(ballot.cast, ballot.scores)
@@ -683,6 +725,7 @@ RULE = "#95B3D7"          # horizontal rules
 STAR_OUTLINE = "#A9C4D9"  # the star glyphs in the header
 BUBBLE_STROKE = "#595959"
 INK = "#000000"
+PEN = "#1F4FBF"           # a voter's pen: crosses and check marks
 
 FONT = "Arial Black, Arial Bold, Helvetica, sans-serif"
 # The prose blocks of a whole ballot — instructions and method explanation — are
@@ -902,6 +945,40 @@ def star_path(cx: float, cy: float, r: float) -> str:
     return "M" + "L".join(pts) + "Z"
 
 
+def row_fills(ballot: Ballot, row: int) -> set[int]:
+    """Every filled bubble in a row: the score, plus any "fill" slips."""
+    fills = {c for r, c, kind in ballot.slips if r == row and kind == "fill"}
+    if ballot.scores[row] is not None:
+        fills.add(ballot.scores[row])
+    return fills
+
+
+def _marks_on_row(ballot: Ballot, row: int) -> str:
+    """One row of a ballot with slips, in words, for the alt text."""
+    crossed = {c for r, c, kind in ballot.slips if r == row and kind == "cross"}
+    checked = [c for r, c, kind in ballot.slips if r == row and kind == "check"]
+    said = [f"{c} filled" + (" and crossed out" if c in crossed else "")
+            for c in sorted(row_fills(ballot, row))]
+    said += [f"{c} with a check mark" for c in checked]
+    return ", ".join(said) or "left blank"
+
+
+def pen_strokes(ballot: Ballot) -> list[list[tuple[float, float]]]:
+    """The pen lines of the "cross" and "check" slips, as lists of points."""
+    dy = top_block_h(ballot)
+    strokes = []
+    for row, col, kind in ballot.slips:
+        x, y = col_x(col), GRID_TOP + dy + row * ROW_H + ROW_H / 2
+        if kind == "cross":
+            strokes += [[(x - 62, y - 54), (x + 62, y + 54)],
+                        [(x + 62, y - 54), (x - 62, y + 54)]]
+        elif kind == "check":
+            strokes.append([(x - 40, y - 2), (x - 8, y + 34), (x + 58, y - 56)])
+        elif kind != "fill":
+            raise ValueError(f"unknown slip {kind!r}")
+    return strokes
+
+
 def render_range_svg(ballot: Ballot) -> str:
     """The Range / Score ballot — the score grid with no stars on it.
 
@@ -1080,10 +1157,10 @@ def render_svg(ballot: Ballot) -> str:
             f'<text x="{NAME_X}" y="{mid + 22}" font-family="{FONT}" font-size="62" '
             f'font-weight="bold" fill="{INK}">{name}</text>'
         )
-        marked = scores[r]
+        filled = row_fills(ballot, r)
         for i in range(6):
             cx = col_x(i)
-            if marked is not None and i == marked:
+            if i in filled:
                 out.append(f'<ellipse cx="{cx}" cy="{mid}" rx="42" ry="36" fill="{INK}"/>')
             else:
                 out.append(
@@ -1096,6 +1173,12 @@ def render_svg(ballot: Ballot) -> str:
                 )
     bottom = GRID_TOP + dy + len(cast) * ROW_H
     out.append(f'<line x1="0" y1="{bottom}" x2="{W}" y2="{bottom}" stroke="{RULE}" stroke-width="7"/>')
+    for stroke in pen_strokes(ballot):
+        pts = " ".join(f"{x:.0f},{y:.0f}" for x, y in stroke)
+        out.append(
+            f'<polyline points="{pts}" fill="none" stroke="{PEN}" stroke-width="15" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>'
+        )
     for n, line in enumerate(ballot.footer):
         out.append(
             f'<text x="{TITLE_X}" y="{bottom + FTR_GAP + n * FTR_LINE_H}" '
@@ -1330,11 +1413,11 @@ def rasterize(ballot: Ballot, png_path: Path) -> None:
             d.rectangle([0, s(top), s(W), s(top + ROW_H)], fill=ROW_TINT)
         d.line([0, s(top), s(W), s(top)], fill=RULE, width=int(s(7)))
         d.text((s(NAME_X), s(mid + 22)), name, font=f_name, fill=INK, anchor="ls")
-        marked = scores[r]
+        filled = row_fills(ballot, r)
         for i in range(6):
             cx = col_x(i)
             box = [s(cx - 42), s(mid - 36), s(cx + 42), s(mid + 36)]
-            if marked is not None and i == marked:
+            if i in filled:
                 d.ellipse(box, fill=INK)
             else:
                 d.ellipse(box, fill="#FFFFFF", outline=BUBBLE_STROKE, width=int(s(5)))
@@ -1342,6 +1425,10 @@ def rasterize(ballot: Ballot, png_path: Path) -> None:
 
     bottom = GRID_TOP + dy + len(cast) * ROW_H
     d.line([0, s(bottom), s(W), s(bottom)], fill=RULE, width=int(s(7)))
+    for stroke in pen_strokes(ballot):
+        d.line([(s(x), s(y)) for x, y in stroke], fill=PEN, width=int(s(15)), joint="curve")
+        for x, y in (stroke[0], stroke[-1]):  # round pen ends, as in the SVG
+            d.ellipse([s(x - 7.5), s(y - 7.5), s(x + 7.5), s(y + 7.5)], fill=PEN)
     f_ftr = _font(FTR_SIZE * SS, body=True)
     for n, line in enumerate(ballot.footer):
         d.text((s(TITLE_X), s(bottom + FTR_GAP + n * FTR_LINE_H)), line,

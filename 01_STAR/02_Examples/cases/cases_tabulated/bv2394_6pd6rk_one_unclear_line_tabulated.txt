@@ -1,0 +1,122 @@
+======================================================================
+SOURCE FILE:     bv2394_6pd6rk_one_unclear_line.yaml
+TABULATED FILE:  bv2394_6pd6rk_one_unclear_line_tabulated.txt
+======================================================================
+
+bv_test_id: BV2394
+bv_election_id: 6pd6rk
+bv_results_url: https://bettervoting.com/6pd6rk/results
+election_title: One unclear line on a paper ballot (BV2394, 6pd6rk)
+
+scenario_description: |-
+  Three friends vote on paper. Gina filled in both 1 and 4 for Mint, and nothing else
+  on the ballot shows which one was meant. The "!" below says that this line can't be
+  read as one score. It counts as 0 and it is not an abstention, because Gina did try
+  to score Mint. Gina's other two scores count as usual.
+
+  The reading decides the election. Vanilla and Mint are the finalists either way.
+  Read as 0 or 1, Vanilla wins the runoff 2-1. Read as 4, Mint wins 2-1. So agree on
+  the rule before anyone counts.
+
+  BetterVoting takes one score per line, so Gina's Mint line is blank there. It has
+  the same totals and the same winner.
+
+  Live results (BV2394): https://bettervoting.com/6pd6rk/results
+  Lesson: 01_STAR/01_Learn/hands_on/star_ballots_with_mistakes.md
+
+voting_method: STAR
+num_winners: 1
+
+ballots: |-
+  Chocolate,Vanilla,Mint
+          0,      5,   1   # Leo
+          0,      1,   5   # Mia
+          5,      2,   !   # Gina filled both 1 and 4 for Mint
+
+expected_winners:
+- Vanilla
+
+# file: bv2394_6pd6rk_one_unclear_line.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== One unclear line on a paper ballot (BV2394, 6pd6rk) ===
+  Three friends vote on paper. Gina filled in both 1 and 4 for Mint, and nothing else
+  on the ballot shows which one was meant. The "!" below says that this line can't be
+  read as one score. It counts as 0 and it is not an abstention, because Gina did try
+  to score Mint. Gina's other two scores count as usual.
+
+  The reading decides the election. Vanilla and Mint are the finalists either way.
+  Read as 0 or 1, Vanilla wins the runoff 2-1. Read as 4, Mint wins 2-1. So agree on
+  the rule before anyone counts.
+
+  BetterVoting takes one score per line, so Gina's Mint line is blank there. It has
+  the same totals and the same winner.
+
+  Live results (BV2394): https://bettervoting.com/6pd6rk/results
+  Lesson: 01_STAR/01_Learn/hands_on/star_ballots_with_mistakes.md
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |    Chocolate  |  * Vanilla   |   * Mint     |
+-----------------------------------------------------------------
+      Chocolate > |      ---      |  1 - 0 - 2   |  1 - 0 - 2   |
+      * Vanilla > |   2 - 0 - 1   |     ---      |  2 - 0 - 1   |
+         * Mint > |   2 - 0 - 1   |  1 - 0 - 2   |     ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Vanilla — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Chocolate — loses every head-to-head matchup — elected by Choose-One (Plurality), Approval!
+
+[Divergence from STAR]
+  STAR                   = Vanilla
+  Choose-One (Plurality) = Chocolate   (differs from STAR)
+  Approval               = Chocolate   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Chocolate,Vanilla,Mint
+        0,      5,   1
+        0,      1,   5
+        5,      2,   !
+  ('!' = invalid line: the marks can't be read as one score. It counts as 0 stars and is not an abstention.)
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  Inv  | Total  Avg all  Avg rated
+Chocolate  1  0  0  0  0  2    0  |     5      1.7        1.7
+Vanilla    1  0  0  1  1  0    0  |     8      2.7        2.7
+Mint       1  0  0  0  1  0    1  |     6      2.0        3.0
+  Inv       = ballots whose line for this candidate can't be read as one score. It counts as 0 and is not an abstention.
+  Avg all   = Total / all ballots — a blank counts as 0, so this is the Total the Scoring Round ranks on, per ballot.
+  Avg rated = Total / the ballots that scored this candidate (Inv excluded) — support among voters who had an opinion.
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Vanilla       -- 8 -- First place
+   Mint          -- 6 -- Second place
+   Chocolate     -- 5
+ Vanilla and Mint advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 2 -- First place
+   Mint          -- 1
+   Equal Support -- 0
+ Vanilla wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Vanilla 2 (67%)  ·  Mint 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

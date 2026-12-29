@@ -305,7 +305,7 @@
       "oneOf": [
         { "type": "integer" },
         { "type": "null" },
-        { "type": "string", "enum": ["abstain_race", "abstain_candidate", "spoiled", "spoiled_reissued"] }
+        { "type": "string", "enum": ["abstain_race", "abstain_candidate", "invalid_line", "spoiled", "spoiled_reissued"] }
       ]
     },
     "score_row": {
