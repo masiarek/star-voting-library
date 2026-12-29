@@ -70,6 +70,6 @@ export const lessons = {
     title:'Blank grid · Your own group', names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
     shows:'Count one vote per person in your own group.',
     question:'Which flavor does your group pick?',
-    lesson:'Ask each person for one favorite flavor, and check that box. Or paste rows from Google Sheets or Excel, with 1 for the vote.'
+    lesson:'Ask each person for one favorite flavor, and choose it in that person’s row. Or paste rows from Google Sheets or Excel, with 1 for the vote.'
   }
 };

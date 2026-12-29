@@ -465,6 +465,16 @@ def test_plurality():
     assert header.split(",") == rest["names"] and [[int(n == "5") for n in r.split(",")] for r in rows] == rest["rows"]
 
 
+def test_one_vote_has_radio_buttons():
+    """Approval has square check boxes. Plurality takes one choice, so its ballots have radio buttons."""
+    grid, ballot, kinds = [(ROOT / "voting_lab" / name).read_text(encoding="utf8") for name in ("score-grid.mjs", "board.mjs", "ballot-kinds.mjs")]
+    assert "kind.one ? 'radio' : 'checkbox'" in grid
+    assert "kind.one ? {role:'radio'" in ballot
+    assert "one ? 'Choose one for each voter.' : 'Check every choice you like." in kinds
+    assert "marks(true)" in (ROOT / "06_Other/Plurality/voting_lab/play.mjs").read_text(encoding="utf8")
+    assert "marks()" in (ROOT / "04_Approval/02_Examples/voting_lab/play.mjs").read_text(encoding="utf8")
+
+
 def test_shortcut_letters():
     """The ballots pass on only the letters they know, so every key of the page has to be on their list."""
     screen = (ROOT / "voting_lab/one-screen.mjs").read_text(encoding="utf8")

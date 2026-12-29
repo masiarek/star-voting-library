@@ -1,6 +1,6 @@
 // Ballots for the one-screen labs. Rows of scores, ranks or check marks with a name each, blanks included.
 // The STAR Voting Lab in star-secure-spec works the same way (phase1/web/levels.mjs).
-import {scores as scale} from './ballot-kinds.mjs?v=4';
+import {scores as scale} from './ballot-kinds.mjs?v=5';
 
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];
@@ -47,7 +47,7 @@ export function readPaste(text, names, column = 0, kind = scale()) {
     if (bad >= 0) {
       return {error:(voter ?? 'Row '+(r+1))+', '+under[bad]+' is “'+cells[bad].slice(0,20)+'”. '+kind.use+' Nothing was pasted.'};
     }
-    if (kind.one && scores.filter(Boolean).length > 1) return {error:(voter ?? 'Row '+(r+1))+' has more than one check mark. Nothing was pasted.'};
+    if (kind.one && scores.filter(Boolean).length > 1) return {error:(voter ?? 'Row '+(r+1))+' has more than one vote. Nothing was pasted.'};
     rows.push({voter,scores});
   }
   return {start,rows};

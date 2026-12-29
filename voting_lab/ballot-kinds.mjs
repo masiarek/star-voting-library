@@ -47,18 +47,19 @@ export const ranks = choices => ({
   words:'Click a rank, or type in the row above.'
 });
 
-// Check marks. With one, a ballot has room for a single mark.
+// Check marks in square boxes, as many as a voter likes. With one, a ballot has a single vote, so the boxes are radio buttons.
 const yes = new Set(['1','x','✓','✔','yes','true']), no = new Set(['','0','no','false']);
 export const marks = (one = false) => ({
   max:1, name:'ballots', marks:true, one,
-  note:one ? 'Check one choice for each voter.' : 'Check every choice you like. Empty means no.',
-  wrong:'Type 1 or X to check a box.',
-  use:'Use 1 for a check mark, or leave it blank.',
+  note:one ? 'Choose one for each voter.' : 'Check every choice you like. Empty means no.',
+  wrong:one ? 'Type 1 or X to choose.' : 'Type 1 or X to check a box.',
+  use:'Use 1 for a '+(one ? 'vote' : 'check mark')+', or leave it blank.',
   cell:n => n ? 1 : null,
   key:key => yes.has(key.toLowerCase()) ? 1 : key === '0' ? null : undefined,
   read:text => yes.has(text.toLowerCase()) ? 1 : no.has(text.toLowerCase()) ? null : undefined,
-  show:n => n ? '✓' : '',
-  scale:[{value:1,head:'',label:'check mark',text:'✓'}],
+  // The style sheet draws the dot of a radio button.
+  show:n => n && !one ? '✓' : '',
+  scale:[{value:1,head:'',label:one ? 'vote' : 'check mark',text:one ? '' : '✓'}],
   tell:(row,names) => names.filter((_,i) => row[i]).join(' + '),
   random:(names,draw = Math.random) => {
     const first = Math.floor(draw()*names.length);
@@ -66,9 +67,9 @@ export const marks = (one = false) => ({
   },
   every:names => one ? names.map((_,i) => names.map((__,j) => Number(i === j)))
     : names.reduce(rows => rows.flatMap(row => [[...row,1],[...row,0]]),[[]]).filter(row => row.includes(1) && row.includes(0)),
-  keys:[['Click, or Space',one ? 'Check this box, or uncheck it' : 'Check or uncheck this box'],['1 or X',one ? 'Check this box and go to the next voter' : 'Check this box and move to the next one'],['0','Leave it empty and move on']],
-  empty:'Uncheck a box. A row with no check marks isn’t counted',
-  words:'Click a box here, or in the row above.'
+  keys:[['Click, or Space',one ? 'Choose this one instead of the voter’s other choice' : 'Check or uncheck this box'],['1 or X',one ? 'Choose this one and go to the next voter' : 'Check this box and move to the next one'],['0','Leave it empty and move on']],
+  empty:one ? 'Take the vote away. A row without a vote isn’t counted' : 'Uncheck a box. A row with no check marks isn’t counted',
+  words:'Click a '+(one ? 'circle' : 'box')+' here, or in the row above.'
 });
 
 // A random ballot that leaves a clear winner, if one can. isClear tells whether the count needs no tiebreak.

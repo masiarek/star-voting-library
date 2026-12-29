@@ -63,6 +63,11 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .cell:is(:focus,.listed){outline:0;border-color:#096c61;box-shadow:0 0 0 .13rem #096c61}
 button.cell{max-width:2.6rem;font-size:1.25rem;line-height:1;padding:0}
 button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#096c61}
+/* One choice only, so radio buttons. The space beside a circle takes the click too. */
+:is(.cell,.paper td button)[role=radio]{position:relative;width:1.6rem;height:1.6rem;margin:.1rem auto;padding:0;border:2px solid #6f8a8d;border-radius:50%;background:#fff}
+[role=radio]::before{content:'';position:absolute;inset:-.2rem -.7rem}
+:is(.cell,.paper td button)[role=radio][aria-checked=true]{border-color:#096c61}
+[role=radio][aria-checked=true]::after{content:'';position:absolute;inset:0;width:0;height:0;margin:auto;border:.48rem solid #096c61;border-radius:50%}
 .who{border:0;background:none;padding:.1rem .3rem;color:#132f39;text-decoration:underline;text-underline-offset:.15rem}
 .waiting .who{color:#50616b;font-weight:500;font-style:italic;text-decoration:none}
 .vote{font-weight:700;font-size:.9rem;white-space:nowrap}

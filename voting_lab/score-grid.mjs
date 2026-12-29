@@ -1,8 +1,8 @@
 // A table of ballots to type in or paste into, with a total under each choice. ballot-kinds.mjs says what a box can hold.
 // The extra columns show what each ballot does in the count, such as its runoff vote for a seat.
-import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=6';
-import {pickList} from './pick-list.mjs?v=3';
-import {scores as scale} from './ballot-kinds.mjs?v=4';
+import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=7';
+import {pickList} from './pick-list.mjs?v=4';
+import {scores as scale} from './ballot-kinds.mjs?v=5';
 
 export const maxBallots = 100;
 const node = (tag,props = {},...children) => {
@@ -54,7 +54,7 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'b
       row.forEach((score,c) => {
         const cell = kind.marks ? node('button',{className:'cell',type:'button'},kind.show(score))
           : node('input',{className:'cell',type:'text',inputMode:'numeric',autocomplete:'off',value:score ?? ''});
-        if (kind.marks) { cell.setAttribute('role','checkbox'); cell.setAttribute('aria-checked',String(!!score)); }
+        if (kind.marks) { cell.setAttribute('role',kind.one ? 'radio' : 'checkbox'); cell.setAttribute('aria-checked',String(!!score)); }
         cell.setAttribute('aria-label',who[r]+', '+names[c]);
         Object.assign(cell.dataset,{r,c});
         line.append(node('td',{},cell));
@@ -127,15 +127,16 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'b
     at = {row:Math.floor(next/names.length),col:next%names.length};
     focus();
   }
-  // A typed value moves on to the next box. Someone with one check mark is done, so that goes to the next voter.
+  // A typed value moves on to the next box. Someone with one vote is done, so that goes to the next voter.
   function enter(score) {
     setScore(at.row,at.col,score);
     if (kind.one && score) focus(Math.min(at.row+1,rowsNow().rows.length-1),0);
     else step(1);
     typed = true;
   }
+  // A second click takes a check mark away. A radio button stays chosen, and Delete clears it.
   function toggle() {
-    setScore(at.row,at.col,state.ballots[at.row]?.[at.col] ? null : 1);
+    setScore(at.row,at.col,state.ballots[at.row]?.[at.col] && !kind.one ? null : 1);
     focus();
   }
   function paste(text) {

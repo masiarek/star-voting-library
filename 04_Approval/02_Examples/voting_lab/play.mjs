@@ -3,8 +3,8 @@ import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=2';
 import {headline, reportText, story, words} from './report.mjs?v=3';
 import {fits} from './full-report.mjs?v=3';
-import {marks} from '../../../voting_lab/ballot-kinds.mjs?v=4';
-import {bar, h, plural, rule, startLab} from '../../../voting_lab/one-screen.mjs?v=17';
+import {marks} from '../../../voting_lab/ballot-kinds.mjs?v=5';
+import {bar, h, plural, rule, startLab} from '../../../voting_lab/one-screen.mjs?v=18';
 
 const boxes = marks();
 startLab({

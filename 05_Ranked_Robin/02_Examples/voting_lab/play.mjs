@@ -3,8 +3,8 @@ import {lessons as earlier} from './scenarios.mjs?v=3';
 import {count, preference} from './count.mjs?v=3';
 import {duel, half, headline, reportText, story, words} from './report.mjs?v=3';
 import {fits} from './full-report.mjs?v=3';
-import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=4';
-import {bar, el, h, rule, startLab} from '../../../voting_lab/one-screen.mjs?v=17';
+import {ranks} from '../../../voting_lab/ballot-kinds.mjs?v=5';
+import {bar, el, h, rule, startLab} from '../../../voting_lab/one-screen.mjs?v=18';
 
 // The ballots show one matchup at a time. A click on a matchup, or the V key (for versus), shows another.
 let shown = 0;

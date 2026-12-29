@@ -1,5 +1,5 @@
 // Small helpers the one-screen labs share.
-import {scores as scale} from './ballot-kinds.mjs?v=4';
+import {scores as scale} from './ballot-kinds.mjs?v=5';
 
 export const el = id => document.getElementById(id);
 import {reportParts} from './words.mjs?v=3';
@@ -43,15 +43,15 @@ export function star() {
   return svg;
 }
 
-// One voter's ballot, laid out like the paper one. A STAR ballot has stars at the top. A second click clears a score.
+// One voter's ballot, laid out like the paper one. A STAR ballot has stars at the top. A second click clears a score, but a radio button stays chosen.
 export function paper({title,names,scores,color,words,onScore,onClose,kind = scale()}) {
   return h('div',{class:'paper'},
     h('div',{class:'line'},h('h3',{},title),h('button',{class:'small',title:'Hide this ballot (B key)',onclick:onClose},'Close')),
     h('table',{class:kind.marks && 'checks'},kind.marks ? null : h('tr',{},h('td'),kind.scale.map(({head}) => h('th',{},head))),
       kind.stars ? h('tr',{'aria-hidden':'true'},h('td'),kind.scale.map(({value:n}) => h('td',{},h('span',{class:'star'},n ? star() : null,h('b',{},String(n)))))) : null,
       names.map((name,i) => h('tr',{class:kind.stars && 'choice'},h('th',{scope:'row',class:color(names,name)},name),kind.scale.map(({value,label,text}) =>
-        h('td',{},h('button',{'aria-pressed':String(scores[i] === value),'aria-label':name+', '+label,
-          onclick:() => onScore(i,scores[i] === value ? null : value)},text ?? String(value))))))),
+        h('td',{},h('button',{...kind.one ? {role:'radio','aria-checked':String(scores[i] === value)} : {'aria-pressed':String(scores[i] === value)},'aria-label':name+', '+label,
+          onclick:() => onScore(i,scores[i] === value && !kind.one ? null : value)},text ?? String(value))))))),
     h('p',{class:'tip'},words));
 }
 
