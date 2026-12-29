@@ -1,11 +1,11 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
-import {count} from './count.mjs?v=4';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=15';
-import {readReport, reportLink} from './full-report.mjs?v=12';
-import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=13';
+import {count} from './count.mjs?v=5';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=16';
+import {readReport, reportLink} from './full-report.mjs?v=13';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=14';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=6';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=12';
-import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=8';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=13';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=9';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -159,7 +159,7 @@ const equalSwitch = () => el('runoffs').querySelector('.counts button');
 // E takes Equal Support out of the runoff bars, or puts it back. The choice stays for every scenario, and in the address.
 const flipEqual = () => {
   if (document.body.classList.contains('no-graph')) return tell('The graph is hidden. G brings it back.');
-  if (!equalSwitch()) return tell('There is no Equal Support to take out of the bars.');
+  if (!equalSwitch()) return tell(el('runoffs').querySelector('.bar .equal') ? 'Every ballot shows Equal Support there, so the bars have nothing else to show.' : 'No ballot shows Equal Support, so the bars stay as they are.');
   document.body.classList.toggle('equal-out');
   render();
 };

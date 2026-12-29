@@ -1,6 +1,6 @@
 import {lessons} from './scenarios.mjs?v=4';
 import {choiceColor} from '../../../voting_lab/colors.mjs?v=1';
-import {count, finalistTie, share, unit, transcript} from './count.mjs?v=4';
+import {count, finalistTie, share, unit, transcript} from './count.mjs?v=5';
 
 import {el, scenario, add, dialog, download, showView, startLab} from '../../../voting_lab/practice.mjs?v=5';
 
@@ -153,7 +153,7 @@ function filename() {
 }
 
 function isOrder(line) {
-  return line.startsWith('Recorded lot order') || line.startsWith('Column order for practice');
+  return line.startsWith('Still tied. The order drawn in advance') || line.startsWith('Column order for practice');
 }
 
 function textReport(title) {

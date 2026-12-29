@@ -42,6 +42,9 @@ function table(rows) {
   return rows.map(row => '  '+row.map((cell,c) => c < 2 ? String(cell).padStart(widths[c]) : String(cell).padEnd(widths[c])).join('  —  ').trimEnd());
 }
 
+// The draw gets two lines, as in the STAR Voting Lab.
+const told = steps => steps.map(line => line.replace('in advance decides. ','in advance decides.\n'));
+
 // Each runoff vote count comes with its percentage. Star totals don't, because shares of the stars possible
 // don't add up to 100 and look like a mistake. The screen already shows the method, the scenario and the
 // ballots, so the text leaves them out.
@@ -55,7 +58,7 @@ export function reportText(ballots, report) {
       ...(r.seat === 1 ? ['The two choices with the most stars advance.']
         : ['Count the same ballots again without '+names[rounds[r.seat-2].winner]+'.']),
       ...table(r.remaining.map(i => [names[i],scores[i],place(scores,r.remaining,i)]))]);
-    if (r.scoring.length) blocks.push(['[Seat '+r.seat+' · Scoring tiebreak]',...r.scoring]);
+    if (r.scoring.length) blocks.push(['[Seat '+r.seat+' · Scoring tiebreak]',...told(r.scoring)]);
     blocks.push([list(r.pair.map(i => names[i]))+' advance.']);
     blocks.push(['[Seat '+r.seat+' · Automatic runoff]',
       ...(expressed ? [(r.seat === 1 ? 'Each ballot votes for the finalist it scored higher.\n' : '')+'Percent of the '+plural(expressed,'ballot')+' with a preference.'] : []),
@@ -63,7 +66,7 @@ export function reportText(ballots, report) {
       'Equal Support  —  '+r.equal,
       ...(expressed ? ['Majority needed = '+(Math.floor(expressed/2)+1)] : []),
       ...(r.runoff.length ? [] : [r.result])]);
-    if (r.runoff.length) blocks.push(['[Seat '+r.seat+' · Runoff tiebreak]',...r.runoff,r.result]);
+    if (r.runoff.length) blocks.push(['[Seat '+r.seat+' · Runoff tiebreak]',...told(r.runoff),r.result]);
   }
   blocks.push(['[Result]',...rounds.map(r => '  Seat '+r.seat+'  —  '+names[r.winner])]);
   return blocks.map(block => block.join('\n')).join('\n\n')+'\n';

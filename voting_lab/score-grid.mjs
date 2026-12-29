@@ -1,7 +1,7 @@
 // A table of ballots to type in or paste into, with a total under each choice. ballot-kinds.mjs says what a box can hold.
 // The extra columns show what each ballot does in the count, such as its runoff vote for a seat.
 import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=6';
-import {pickList} from './pick-list.mjs?v=2';
+import {pickList} from './pick-list.mjs?v=3';
 import {scores as scale} from './ballot-kinds.mjs?v=4';
 
 export const maxBallots = 100;

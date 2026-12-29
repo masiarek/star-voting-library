@@ -60,6 +60,10 @@ export function paper({title,names,scores,color,words,onScore,onClose,kind = sca
 // The buttons that bring them back are in the part that still shows, or in the empty graph panel.
 // changed runs after each switch, so that the page address can keep the layout.
 export function switches(changed) {
+  // A menu used with the mouse lets go of the keyboard after a choice, so that the one-letter keys work at once.
+  let clicked = null;
+  addEventListener('pointerdown',({target}) => { clicked = target.closest?.('select') ?? null; });
+  addEventListener('change',({target}) => { if (target === clicked) target.blur(); });
   const hidden = document.body.classList, shows = h('div',{id:'shows'});
   const [text,graph] = [['text','text report','T'],['graph','graph','G']].map(([part,name,key]) => {
     const flip = () => {

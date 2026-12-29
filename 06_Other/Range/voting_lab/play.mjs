@@ -1,10 +1,10 @@
 import {lessons, menu} from './lessons.mjs?v=1';
 import {lessons as earlier} from './scenarios.mjs?v=1';
 import {count} from './count.mjs?v=3';
-import {headline, points, reportText, story, words} from './report.mjs?v=4';
-import {fits} from './full-report.mjs?v=4';
+import {headline, points, reportText, story, words} from './report.mjs?v=5';
+import {fits} from './full-report.mjs?v=5';
 import {scores} from '../../../voting_lab/ballot-kinds.mjs?v=4';
-import {bar, h, rule, startLab} from '../../../voting_lab/one-screen.mjs?v=14';
+import {bar, h, rule, startLab} from '../../../voting_lab/one-screen.mjs?v=15';
 
 startLab({
   method:'range', lessons, menu, old:{empty:'blank'}, earlier:Object.keys(earlier),

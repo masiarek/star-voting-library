@@ -11,6 +11,8 @@ export function count({names, lot}, ballots, seats) {
   const rounds = [];
   const summary = (group, metric) => group.map(i => names[i]+' '+metric[i]).join(', ');
 
+  const called = group => new Intl.ListFormat('en').format(group.map(i => names[i]));
+
   // Keep candidates already above the cutoff. Apply each subsequent test
   // only to candidates still tied across the last available place.
   function select(group, places, tests, steps, chosen = []) {
@@ -24,11 +26,13 @@ export function count({names, lot}, ballots, seats) {
       if (chosen.length + group.length === places) return [...chosen,...group];
     }
     group = [...group].sort((a,b) => priority[a]-priority[b]);
-    steps.push({rule:lot ? 'Recorded lot order' : 'Column order for practice', group, values:group.map(i => names[i]).join(' → ')});
-    return [...chosen,...group.slice(0,places-chosen.length)];
+    const first = group.slice(0,places-chosen.length);
+    steps.push({rule:lot ? 'Recorded lot order' : 'Column order for practice', group, values:group.map(i => names[i]).join(' → '),
+      said:lot && 'Still tied. The order drawn in advance decides. '+called(first)+(first.length === 1 ? ' comes' : ' come')+' before '+called(group.slice(first.length))+'.'});
+    return [...chosen,...first];
   }
 
-  const describe = ({rule,values}) => rule+' · '+values;
+  const describe = ({rule,values,said}) => said || rule+' · '+values;
   let remaining = [...ids].sort((a,b) => scores[b]-scores[a]);
   for (let seat=1; ballots.length && seat<=seats; seat++) {
     const scoring = [], scoringSteps = [], runoffSteps = [];

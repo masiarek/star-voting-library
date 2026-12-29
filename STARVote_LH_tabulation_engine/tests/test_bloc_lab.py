@@ -200,7 +200,7 @@ def test_one_screen_report(lessons):
             const other = round.pair.find(c => c !== round.winner);
             assert.equal(story(report)[i].endsWith(item.names[other]+' has more stars.'),report.scores[other] > report.scores[round.winner]);
             assert.ok(text.includes(round.result));
-            for (const line of [...round.scoring,...round.runoff]) assert.ok(text.includes(line));
+            for (const line of [...round.scoring,...round.runoff]) assert.ok(text.replaceAll('\\n',' ').includes(line));
             const votes = item.rows.map(row => seatVote(report,round,row));
             round.pair.forEach((c,k) => assert.equal(votes.filter(vote => vote === item.names[c]).length,round.votes[k]));
             assert.equal(votes.filter(vote => vote === 'Equal').length,round.equal);
