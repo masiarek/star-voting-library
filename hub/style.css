@@ -94,8 +94,12 @@ h1 span svg { position: absolute; width: 105%; height: .19em; bottom: -.05em; le
 .choice input:checked + span { background: var(--green); color: #fff; }
 .choice input:focus-visible + span { outline: 3px solid #146dc0; outline-offset: 2px; }
 /* Room for the longest answer, so the ballot stays still under the pointer. */
-.order { margin-top: 1.4rem; min-height: 4.5em; line-height: 1.5; text-wrap: pretty; }
-@container (max-width: 22rem) { .order { min-height: 7.5em; } }
+.join a { color: var(--green); font-weight: 700; }
+.join p { font-size: .95rem; margin-top: .25rem; color: var(--muted); }
+.feedback { margin-top: 1.4rem; min-height: 8em; line-height: 1.5; text-wrap: pretty; }
+.join { margin-top: .5rem; }
+@media (max-width: 700px) { .friend { display: none; } }
+@container (max-width: 22rem) { .feedback { min-height: 10em; } }
 /* The level pages need a computer screen. A phone gets the Voting Lab. */
 .actions .on-phone, .paths .on-phone { display: none; }
 .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding-top: 2rem; }

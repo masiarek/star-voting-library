@@ -17,9 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://masiarek.github.io/star-voting-library/hub/">
   <link rel="icon" href="star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="directory.js"></script>
-  <script defer src="ballot.js"></script>
+  <script defer src="ballot.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -87,7 +87,13 @@
               <label><input type="radio" name="mint" value="5" aria-label="5 stars"><span>5</span></label>
             </div>
           </div>
-          <p class="order" aria-live="polite">Try it! Click a number to change a score.</p>
+          <div class="feedback">
+            <p class="order" aria-live="polite">Try it! Click a number to change a score.</p>
+            <div class="join" hidden>
+              <a aria-describedby="practice-count">Count my ballot with five friends →</a>
+              <p id="practice-count">Chocolate won 3–2. You’ll be voter 6<span class="friend"> (Finn)</span>. Can your scores change the result?</p>
+            </div>
+          </div>
         </form>
       </div>
     </div>
