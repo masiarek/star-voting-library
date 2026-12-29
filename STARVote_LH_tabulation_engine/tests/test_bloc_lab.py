@@ -205,6 +205,10 @@ def test_one_screen_report(lessons):
             round.pair.forEach((c,k) => assert.equal(votes.filter(vote => vote === item.names[c]).length,round.votes[k]));
             assert.equal(votes.filter(vote => vote === 'Equal').length,round.equal);
             assert.equal(view.seats[i].votes[0].name,item.names[round.winner]);
+            // With Equal Support as a bar, the bars hold every ballot.
+            const {votes:bars,equal} = view.seats[i];
+            assert.ok(Math.abs(bars[0].all.size+bars[1].all.size+(equal?.size ?? 0)-1) < 1e-9);
+            for (const {n,all} of bars) assert.equal(all.size,n/item.rows.length);
           }
           for (const line of view.totals) assert.equal(line.n,report.scores[item.names.indexOf(line.name)]);
         }

@@ -1,11 +1,11 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
 import {count} from './count.mjs?v=4';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=14';
-import {readReport, reportLink} from './full-report.mjs?v=11';
-import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=12';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=15';
+import {readReport, reportLink} from './full-report.mjs?v=12';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=13';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=6';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=11';
-import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=7';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=12';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=8';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -130,7 +130,7 @@ const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
 function bars(ballots, row) {
   const view = glance(report,ballots), {names} = item, color = name => choiceColor(names,name);
   el('key').hidden = !row;
-  if (row) el('key').textContent = 'Outlined: '+nameAt(picked)+'’s runoff votes.';
+  if (row) el('key').textContent = 'Outlined: '+nameAt(picked)+'’s '+(report.rounds.some(round => seatVote(report,round,row) === 'Equal') ? 'ballot in each runoff.' : 'runoff votes.');
   if (!view) {
     el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The bars appear with the first score.'));
     return el('runoffs').replaceChildren();
@@ -138,17 +138,31 @@ function bars(ballots, row) {
   const most = view.totals[0].most;
   el('totals').replaceChildren(h('h2',{},'Star totals'),rule('For each seat, the two choices with the most stars advance. A winner leaves the list.'),h('p',{class:'tip'},'The same for every seat.'),
     ...view.totals.map(line => bar({...line,color:color(line.name),badge:line.seat && 'Seat '+line.seat,caption:plural(line.n,'star')})));
+  // The bars count every ballot, with Equal Support as its own bar, so no ballot seems to be left out.
+  // The switch keeps only the ballots with a preference. Their percentages are the ones in the text report.
+  const every = ballots < 3 ? ['the one ballot','both ballots'][ballots-1] : 'all '+ballots+' ballots', out = document.body.classList.contains('equal-out');
+  const used = !!equalSwitch() && document.activeElement === equalSwitch();
   el('runoffs').replaceChildren(...view.seats.map(({seat,votes,equal,expressed,majority},i) => {
-    const vote = row && seatVote(report,report.rounds[i],row);
+    const vote = row && seatVote(report,report.rounds[i],row), whole = equal && !(expressed && out), all = whole ? ballots : expressed;
+    const even = equal && {name:'Equal Support',caption:(whole ? plural(equal.n,'ballot') : equal.n+' of '+plural(ballots,'ballot'))+' · '+equal.share};
     return h('div',{},h('h2',{},'Seat '+seat+' runoff'),
       rule(i ? 'Count the same ballots again without '+names[report.rounds[i-1].winner]+'.' : 'Each ballot votes for the finalist it scored higher. More votes win the seat.',votes[0].n === votes[1].n),
-      votes.map(line => bar({...line,color:color(line.name),half:!!expressed,mark:vote === line.name ? 1/expressed : 0,
-        caption:plural(line.n,'vote')+(line.share ? ' · '+line.share : '')})),
-      equal && h('p',{class:'equal-line'},h('strong',{},'Equal Support'),h('span',{},plural(equal.n,'ballot')+' · '+equal.share+' of '+ballots)),
-      h('p',{class:'tip'},expressed ? 'Of '+plural(expressed,'ballot')+' with a preference. Majority is '+majority+'.'
-        : 'Every ballot shows Equal Support, so neither finalist gets a vote.'));
-  }));
+      votes.map(line => ({...line,...whole && line.all})).map(line => bar({...line,color:color(line.name),half:expressed/2/all,mark:vote === line.name ? 1/all : 0,caption:plural(line.n,'vote')+' · '+line.share})),
+      whole ? bar({...even,color:'equal',size:equal.size,mark:vote === 'Equal' ? 1/all : 0}) : even && h('p',{class:'equal-line'+(vote === 'Equal' ? ' chosen' : '')},h('strong',{},even.name),h('span',{},even.caption)),
+      h('p',{class:'tip'},!expressed ? 'Every ballot shows Equal Support, so neither finalist gets a vote.'
+        : whole ? 'Majority is '+majority+' of the '+expressed+' with a preference.' : 'Of '+plural(expressed,'ballot')+' with a preference. Majority is '+majority+'.'));
+  }),...view.seats.some(({equal,expressed}) => equal && expressed) ? [h('p',{class:'tip counts'},h('span',{},'Counting '+(out ? 'preferences only' : every)),
+    h('button',{class:'small',title:(out ? 'Put Equal Support back in the bars' : 'Take Equal Support out of the bars')+' (E key)',onclick:flipEqual},out ? every[0].toUpperCase()+every.slice(1) : 'Preferences only'))] : []);
+  if (used) equalSwitch()?.focus();
 }
+const equalSwitch = () => el('runoffs').querySelector('.counts button');
+// E takes Equal Support out of the runoff bars, or puts it back. The choice stays for every scenario, and in the address.
+const flipEqual = () => {
+  if (document.body.classList.contains('no-graph')) return tell('The graph is hidden. G brings it back.');
+  if (!equalSwitch()) return tell('There is no Equal Support to take out of the bars.');
+  document.body.classList.toggle('equal-out');
+  render();
+};
 
 // Every added ballot gets its own story. After other changes, compare the count with the one before them.
 function changed(ballots) {
@@ -245,7 +259,7 @@ addEventListener('keydown',event => {
     if (!event.repeat) move(by);
   }
   // One-letter keys also work in the score boxes. A menu or a name being typed keeps its letters.
-  const press = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
+  const press = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,e:flipEqual,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
   if (press && (target.matches('.cell') || !target.closest('input,select'))) {
     event.preventDefault();
     if (!event.repeat) press();
@@ -270,6 +284,7 @@ if (matchMedia('(max-width:700px)').matches) {
   location.replace(sent?.cells ? reportLink({...sent,title:linked.title.split(' · ')[0]+' · Ballots from a link'}) : 'play-classic.html'+(params.size ? '?'+params : ''));
 } else {
   for (const part of layout.hide) flip[part]();
+  document.body.classList.toggle('equal-out',layout.noEqual);
   open(params.get('scenario'),Number(params.get('seats')) || undefined);
   if (sent?.cells) {
     Object.assign(state,{ballots:sent.cells,voters:sent.voters,seats:sent.seats,linked:true});

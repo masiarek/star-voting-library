@@ -79,7 +79,7 @@ export function glance({names,scores,rounds}, ballots) {
   return {totals,seats:rounds.map(({seat,pair,votes,equal,winner}) => {
     const expressed = ballots-equal;
     return {seat,expressed,majority:Math.floor(expressed/2)+1,
-      votes:[0,1].sort((a,b) => votes[b]-votes[a] || (pair[b] === winner)-(pair[a] === winner)).map(k => ({name:names[pair[k]],n:votes[k],share:expressed ? share(votes[k],expressed) : null,size:expressed ? votes[k]/expressed : 0})),
-      equal:equal ? {n:equal,share:share(equal,ballots)} : null};
+      votes:[0,1].sort((a,b) => votes[b]-votes[a] || (pair[b] === winner)-(pair[a] === winner)).map(k => ({name:names[pair[k]],n:votes[k],share:expressed ? share(votes[k],expressed) : null,size:expressed ? votes[k]/expressed : 0,all:{share:share(votes[k],ballots),size:votes[k]/ballots}})),
+      equal:equal ? {n:equal,share:share(equal,ballots),size:equal/ballots} : null};
   })};
 }

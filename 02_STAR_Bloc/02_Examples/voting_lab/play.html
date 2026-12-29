@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
 <meta name="description" content="Type the scores, choose how many winners, and follow the count for every seat on one screen.">
-<link rel="stylesheet" href="../../../voting_lab/board.css?v=13">
-<link rel="stylesheet" href="play.css?v=4">
+<link rel="stylesheet" href="../../../voting_lab/board.css?v=14">
+<link rel="stylesheet" href="play.css?v=5">
 <script src="../../../voting_lab/fresh.js?v=1"></script>
-<script type="module" src="play.mjs?v=25"></script>
+<script type="module" src="play.mjs?v=26"></script>
 </head>
 <body>
 <header>
@@ -106,7 +106,7 @@
     <li><strong>Count again without the winner.</strong> The star totals stay the same, and the next two choices go to a runoff. Repeat until every seat is filled.</li>
   </ol>
   <p>A <strong>seat column</strong> shows who gets each ballot’s runoff vote for that seat. <strong>Equal</strong> means Equal Support, the same score for both finalists. If there’s a tie, the text report lists each step that breaks it.</p>
-    <p>The page address keeps your ballots, what you hid and whose ballot is open. Bookmark it, or use <strong>Copy link</strong> in the yellow box to save or share them. Whoever opens the link gets their own copy to change.</p>
+    <p>The page address keeps your ballots, what you hid, what the bars count and whose ballot is open. Bookmark it, or use <strong>Copy link</strong> in the yellow box to save or share them. Whoever opens the link gets their own copy to change.</p>
   </div>
   <table>
     <tr><th colspan="2" class="part">Anywhere</th></tr>
@@ -122,6 +122,7 @@
     <tr><th>F</th><td>Open the Full report</td></tr>
     <tr><th>T</th><td>Hide the text report, or bring it back</td></tr>
     <tr><th>G</th><td>Hide the graph, or bring it back. With both hidden, only the ballots show</td></tr>
+    <tr><th>E</th><td>Take Equal Support out of the runoff bars, or put it back</td></tr>
     <tr><th>M</th><td>Open the More menu. M again closes it</td></tr>
     <tr><th>?</th><td>Open this help. Esc closes it</td></tr>
     <tr><th colspan="2" class="part">In the scores</th></tr>
@@ -130,7 +131,7 @@
     <tr><th>Tab, arrows, Enter</th><td>Move between boxes. Enter goes to the next voter, and Esc gets you out</td></tr>
     <tr><th>Delete</th><td>Clear a score. A row with no scores isn’t counted</td></tr>
     <tr><th>Shift and Delete</th><td>Remove this voter’s ballot. Undo brings it back</td></tr>
-    <tr><th>A voter’s name</th><td>Click it to show that voter’s ballot and outline the runoff votes</td></tr>
+    <tr><th>A voter’s name</th><td>Click it to show that voter’s ballot and outline it in each runoff</td></tr>
     <tr><th>Paste</th><td>Fill in rows copied from Google Sheets or Excel</td></tr>
     <tr><th>Cmd or Ctrl and Z</th><td>Undo. With Shift, bring it back</td></tr>
   </table>

@@ -5,8 +5,14 @@
 #seats{width:3.9rem}
 .cell{max-width:3.3rem}
 #why span{display:block}
-#runoffs{display:grid;gap:.8rem}
-#runoffs .tip{margin-top:.55rem}
+#runoffs{display:grid;gap:.55rem}
+#runoffs .tip{margin-top:.35rem}
+#runoffs .counts{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;margin:-.3rem 0 0}
+.no-text #runoffs .counts{margin-top:-.5rem}
+/* Equal Support has the only gray bar. */
+#runoffs .bar .equal{--fill:#a9b4b8;--ink:#132f39}
+#runoffs .bar strong.equal{color:#596975}
+.equal-line.chosen{outline:.18rem solid #ffca47;outline-offset:.25rem;border-radius:.2rem}
 #key{position:sticky;bottom:0}
 .bar{margin-top:.45rem}
 .track{height:.85rem}

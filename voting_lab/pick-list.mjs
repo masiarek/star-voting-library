@@ -1,7 +1,7 @@
 // A right click on a score box opens a list of everything the box can hold, best at the top. A click picks.
 // So do a digit, and the arrows with Enter. Esc or a click anywhere else closes the list.
 // The STAR Voting Lab has the same list (star-secure-spec/phase1/web/pick-list.mjs). Keep the two in step.
-import {star} from './board.mjs?v=11';
+import {star} from './board.mjs?v=12';
 
 const node = (tag,props = {},...children) => {
   const made = Object.assign(document.createElement(tag),props);

@@ -2,13 +2,13 @@
 // Each Lab brings its scenarios, its kind of ballot, its count and its words. This file does the rest:
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
-import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from './board.mjs?v=12';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from './board.mjs?v=13';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=6';
 import {clearBallot} from './ballot-kinds.mjs?v=4';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=11';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=12';
 import {added, stepOf, stories} from './steps.mjs?v=2';
 import {readReport, reportLink} from './report-link.mjs?v=4';
-import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from './lab-link.mjs?v=7';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from './lab-link.mjs?v=8';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
 const methods = [

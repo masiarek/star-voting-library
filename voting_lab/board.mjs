@@ -21,14 +21,16 @@ export const paintReport = (box, text, names, color) => box.replaceChildren(...r
 // What the bars count, in the words of the text report. It shows only while that report is hidden.
 export const rule = (text, tied) => h('p',{class:'rule'},text+(tied ? ' It’s a tie, so a tiebreak decides.' : ''));
 
-// A plain bar with its numbers printed. The chosen voter's vote in a runoff or matchup is outlined at the end.
+// A plain bar with its numbers printed. half is where the dashed line stands, as a share of the track. The chosen voter's vote in a runoff or matchup is outlined at the end.
 export function bar({name,color,size,badge,half,mark = 0,caption}) {
   const fill = h('b',{class:color}), part = h('i');
   fill.style.width = (size*100).toFixed(3)+'%';
   part.style.width = size ? (mark/size*100).toFixed(3)+'%' : '0';
   if (mark) fill.append(part);
+  const line = half ? h('u') : null;
+  if (line) line.style.left = (half*100).toFixed(3)+'%';
   return h('div',{class:'bar'},h('p',{},h('strong',{class:color},name,badge ? h('em',{},badge) : null),h('span',{},caption)),
-    h('div',{class:'track','aria-hidden':'true'},fill,half ? h('u') : null));
+    h('div',{class:'track','aria-hidden':'true'},fill,line));
 }
 
 // A star like the ones at the top of a BetterVoting ballot.

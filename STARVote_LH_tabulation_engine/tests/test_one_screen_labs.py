@@ -45,8 +45,8 @@ SCRIPT = """
       assert.deepEqual([read.names,read.lot ?? null,read.max ?? null,read.cells,read.voters],[item.names,item.lot ?? null,item.max ?? null,rows,voters]);
       assert.equal(link.includes('voter='),!!given);
       // The layout comes back too: what was hidden, and the open ballot by its place.
-      for (const hide of [[],['text'],['graph'],['text','graph']]) for (const ballot of [-1,0,6])
-        assert.deepEqual(linkedLayout('?scenario=x'+layoutLink({contains:name => hide.includes(name.slice(3))},ballot)),{hide,ballot});
+      for (const hide of [[],['text'],['graph'],['text','graph']]) for (const ballot of [-1,0,6]) for (const noEqual of [false,true])
+        assert.deepEqual(linkedLayout('?scenario=x'+layoutLink({contains:name => name === 'equal-out' ? noEqual : hide.includes(name.slice(3))},ballot)),{hide,noEqual,ballot});
       // Copy link brings the same ballots back, and only into the scenario they came from.
       const open = (hash,to = item,most = 100) => linkedBallots(hash,given => readReport(given,fits),to,most), none = {ballots:[],voters:[]};
       const saved = ballotsHash(reportLink({...item,title:item.title,cells:rows,voters,bv:'abc123'}),rows,voters,none), back = open(saved);

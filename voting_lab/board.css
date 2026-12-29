@@ -141,7 +141,7 @@ body:not(.no-text) .rule{display:none}
 .track{position:relative;height:1rem;margin-top:.15rem;background:#e8edec;border-radius:0 .25rem .25rem 0}
 .track b{position:relative;display:block;height:100%;background:var(--fill,currentColor);border-radius:0 .25rem .25rem 0;transition:width .35s ease-out}
 .track i{position:absolute;right:0;top:0;bottom:0;min-width:.45rem;border:.18rem solid var(--mark,#ffca47);box-shadow:0 0 0 1px #132f39,inset 0 0 0 1px #132f39;border-radius:0 .25rem .25rem 0}
-.track u{position:absolute;left:50%;top:-.2rem;bottom:-.2rem;border-left:2px dashed #132f39}
+.track u{position:absolute;top:-.2rem;bottom:-.2rem;border-left:2px dashed #132f39}
 .bar small{display:block;font-size:.85rem;color:#50616b;text-align:right}
 .cut{border-top:2px dashed #9fb4b6;margin-top:.8rem;padding-top:.15rem;font-size:.85rem;color:#50616b}
 .equal-line{margin:.7rem 0;flex-wrap:wrap;row-gap:0}
