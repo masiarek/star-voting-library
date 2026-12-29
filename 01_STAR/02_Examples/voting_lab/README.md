@@ -58,16 +58,16 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 
 Eight friends score the same five flavors, each in a different way. All eight ballots are allowed. The Lab hides the text report and the graph here, and explains the open ballot in plain words.
 
-| Voter | Chocolate | Vanilla | Mint | Strawberry | Coffee | Voting style | What the ballot says |
-|---|:--:|:--:|:--:|:--:|:--:|---|---|
-| Abby | 5 | 4 | 0 | 4 | 1 | [Nuanced](../../01_Learn/voting_styles/nuanced.md) | Loves Chocolate, likes Vanilla and Strawberry equally, and does not want Mint |
-| Ben | 4 | 5 | 0 | 0 | 0 | [Decent Backup](../../01_Learn/voting_styles/decent_backup.md) | Loves Vanilla, and would be happy with Chocolate |
-| Cara | 0 | 1 | 5 | 0 | 0 | [Not Much of a Backup](../../01_Learn/voting_styles/not_much_of_a_backup.md) | Loves Mint, and has a small preference for Vanilla over the rest |
-| Dan | 5 | 5 | 0 | 5 | 5 | [Anyone But…](../../01_Learn/voting_styles/anyone_but.md) | Anything but Mint |
-| Ella | 0 | 0 | 0 | 5 | 0 | [Traditional](../../01_Learn/voting_styles/traditional.md) | Only Strawberry |
-| Finn | 3 | 4 | 1 | 2 | 5 | [Ranked](../../01_Learn/voting_styles/ranked.md) | Coffee first, then Vanilla, Chocolate, Strawberry and Mint |
-| Gwen | 2 | 3 | 3 | 2 | 3 | [Compressed Middle](../../01_Learn/voting_styles/compressed_middle.md) | No favorite, and nothing to avoid |
-| Hugo | 3 | 3 | 3 | 3 | 3 | [Null Ballot](../../01_Learn/voting_styles/null_ballot.md) | No preference at all |
+| Voter | Chocolate | Vanilla | Mint | Strawberry | Coffee | Voting style |
+|---|:--:|:--:|:--:|:--:|:--:|---|
+| Abby | 5 | 4 | 0 | 4 | 1 | [Nuanced](../../01_Learn/voting_styles/nuanced.md) |
+| Ben | 4 | 5 | 0 | 0 | 0 | [Decent Backup](../../01_Learn/voting_styles/decent_backup.md) |
+| Cara | 0 | 1 | 5 | 0 | 0 | [Not Much of a Backup](../../01_Learn/voting_styles/not_much_of_a_backup.md) |
+| Dan | 5 | 5 | 0 | 5 | 5 | [Anyone But…](../../01_Learn/voting_styles/anyone_but.md) |
+| Ella | 0 | 0 | 0 | 5 | 0 | [Traditional](../../01_Learn/voting_styles/traditional.md) |
+| Finn | 3 | 4 | 1 | 2 | 5 | [Ranked](../../01_Learn/voting_styles/ranked.md) |
+| Gwen | 2 | 3 | 3 | 2 | 3 | [Compressed Middle](../../01_Learn/voting_styles/compressed_middle.md) |
+| Hugo | 3 | 3 | 3 | 3 | 3 | [Null Ballot](../../01_Learn/voting_styles/null_ballot.md) |
 
 **For students**
 
@@ -78,6 +78,7 @@ Eight friends score the same five flavors, each in a different way. All eight ba
 **For teachers**
 
 - **Why this example.** People should be able to read a ballot before they watch a count. There is nothing to add up here.
+- **Abby's ballot.** Abby likes Chocolate best and Mint least. Vanilla and Strawberry have the same score, 4.
 - **Ask.** "Who has a favorite, and who doesn't?" Gwen gives three flavors the same top score, and Hugo gives every flavor the same.
 - **Allowed is not the same as recommended.** Ella has nothing to say if Strawberry misses the runoff, and Hugo's ballot can't change who wins the runoff. Each style's page says what it gains and what it gives up.
 - **The scores don't show why.** Ella may dislike the other four flavors or may not know them. Ask people before you guess.
