@@ -275,7 +275,7 @@ export function startLab(lab) {
   const holds = lab.kind(lessons[first]);
   const line = ([name,text]) => h('tr',{},h('th',{},name),h('td',{},text)), part = text => h('tr',{},h('th',{colspan:2,class:'part'},text));
   el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
-    ['B','Show the ballot of the voter you’re on, or hide it'],['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link that opens the Lab just as you see it'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['?','Open this list. ? again or Esc closes it']].map(line),
+    ['B','Show the ballot of the voter you’re on, or hide it'],['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link that opens the Lab just as you see it'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['Esc','Clear the yellow notice, or close the open ballot'],['?','Open this list. ? again or Esc closes it']].map(line),
     part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],['Shift and Delete','Remove this voter’s ballot. Undo brings it back'],
     ['A voter’s name','Click it to show that voter’s ballot'],['Paste','Fill in rows copied from Google Sheets or Excel'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
   keyButtons(el('how'),{...letters,'←':() => move(-1),'→':() => move(1),'↑':() => undo() || nothing('↑','There’s nothing to undo.'),
@@ -284,6 +284,12 @@ export function startLab(lab) {
     if (document.querySelector('dialog[open]')) return;
     if (state && (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); (event.shiftKey ? redo : undo)(); }
     if (event.key === 'Escape') {
+      // A yellow notice goes first. The next Esc closes the open ballot.
+      if (message?.why) {
+        event.preventDefault();
+        message = null;
+        return showNote();
+      }
       if (picked !== null) { picked = null; render(); }
       else if (document.activeElement.matches('.cell')) document.activeElement.blur();
     }

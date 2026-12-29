@@ -289,6 +289,12 @@ addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
   if (state && (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); (event.shiftKey ? redo : undo)(); }
   if (event.key === 'Escape') {
+    // A yellow notice goes first. The next Esc closes the open ballot.
+    if (message?.box) {
+      event.preventDefault();
+      message = null;
+      return showNote();
+    }
     if (picked !== null) { picked = null; render(); }
     else if (document.activeElement.matches('.cell')) document.activeElement.blur();
   }

@@ -496,6 +496,7 @@ def test_keys_in_the_list_are_buttons():
     assert letters == {name.lower() for name in re.findall(r"<tr><th>([A-Z?])</th>", page)}
     for code in (screen, bloc):
         assert all(f"nothing('{key}'," in code for key in "CF↑↓"), "a silent key looks broken"
+        assert re.search(r"'Escape'\) \{[^}]*message\?\.(box|why)\) \{[^}]*showNote\(\)", code), "Esc clears the notice"
     assert bloc.count("return nothing('E',") == 2
 
 
