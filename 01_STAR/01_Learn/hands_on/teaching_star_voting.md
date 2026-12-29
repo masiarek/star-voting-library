@@ -4,7 +4,7 @@
 
 **Level: reference · for presenters**
 
-**Short on time?** Use the timed script in [STAR training · 10 and 30 minutes](star_training.md). **Presenting on a big screen?** Follow [STAR Voting, level by level](star_levels.md), one idea and one question at a time.
+**Want a ready-made lesson?** Pick from [seven ice cream challenges](lesson_plans.md), each with a goal and a test. **Short on time?** Use the script in [STAR training · 10 and 30 minutes](star_training.md). **Presenting on a big screen?** Follow [STAR Voting, level by level](star_levels.md), one idea and one question at a time. **On a video call?** Use the [45-minute plan](video_call_training.md). **Need paper?** [Print practice ballots](star_training_print.html), four to a sheet.
 
 ## Where to start depends on who's in the room
 
@@ -44,6 +44,25 @@ Everything else (criteria, comparisons, theory) is optional depth for the audien
 | **Vote-splitting / [spoiler](../../../07_Concepts/topics/spoiler_effect.md)** | "The problem STAR solves — where similar candidates split support and the wrong one wins." |
 
 *Reach for these only with an audience that wants depth:* [Condorcet winner](../../../07_Concepts/topics/condorcet/README.md), [monotonicity](../properties_and_limits/STAR_monotonicity.md), [summability](../properties_and_limits/STAR_summability.md), the [honest limits](../properties_and_limits/STAR_honest_limits.md). **Skip them for a first-timer** — they're 201/301, not the on-ramp.
+
+## Which tool, and when
+
+**Use the interactive pages, not slides.** People click, guess and change the winner themselves. A slide can't do that.
+
+**Only have time for one?** Use the [10-minute script](star_training.md). It needs a few paper ballots and one screen.
+
+| When you want to… | Use | Good to know |
+|---|---|---|
+| show the ballot for the first time | [Level 1](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1) | One ballot and four short rules. Nothing else competes for attention. |
+| let everyone vote without a phone | [Paper ballots](star_training_print.html) | People can keep their ballot and take it home. |
+| explain the count to a room | [The nine levels](star_levels.md) | One step at a time on a big screen. The next step stays hidden, so people can guess. |
+| let the count grow, or answer "what if?" | [The Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&hide=text,graph) | Add one friend at a time. Change a score and the winner changes at once. Practice only: nobody votes from their own phone. |
+| decide something for real | [BetterVoting](https://bettervoting.com) | Everyone votes on their own phone, and the results stay online. Make the poll before the talk. |
+| rest your voice, or send something home | [Short videos](lesson_plans.md#all-the-videos) | Pause them and ask for a guess. |
+
+**The short path:** level 1, the Lab, BetterVoting, then [our groups](star_training.md#stop-4-go-further). The [training script](star_training.md) follows it stop by stop. With more time, pick from the [lesson plans](lesson_plans.md).
+
+**No internet, or a group that expects a deck?** The campaign's [Presentation Kit](https://www.starvoting.org/presentation_kit) has a full slide deck and a 15-minute presentation with a script.
 
 ## Which example, and when
 

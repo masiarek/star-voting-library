@@ -44,6 +44,8 @@ Chocolate and Vanilla have the most stars, so they go to the runoff. **Chocolate
 
 For a class, a club or a friend. You don't have to be an expert.
 
+**Start with the [teaching guide](01_STAR/01_Learn/hands_on/teaching_star_voting.md).** It helps you choose what to say first, pick an example and prepare for the usual questions. Then pick from the **[lesson plans](01_STAR/01_Learn/hands_on/lesson_plans.md)**, seven ice cream challenges with goals and tests, or use one of these:
+
 <div class="library-routes" markdown="1">
 
 - **[Level by level](01_STAR/01_Learn/hands_on/star_levels.md)**<br>
