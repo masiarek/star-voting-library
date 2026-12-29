@@ -1,7 +1,8 @@
 // A table of ballots to type in or paste into, with a total under each choice. ballot-kinds.mjs says what a box can hold.
 // The extra columns show what each ballot does in the count, such as its runoff vote for a seat.
-import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=5';
-import {scores as scale} from './ballot-kinds.mjs?v=3';
+import {castBallots, nextVoter, pasteRows, readPaste} from './ballots.mjs?v=6';
+import {pickList} from './pick-list.mjs?v=1';
+import {scores as scale} from './ballot-kinds.mjs?v=4';
 
 export const maxBallots = 100;
 const node = (tag,props = {},...children) => {
@@ -12,10 +13,15 @@ const node = (tag,props = {},...children) => {
 
 // commit(change) saves the ballots for Undo, runs the change and draws the page again.
 // letters are the keys this grid leaves to the page.
-export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'ncdrfghlmt?'}) {
+export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'bncdrfghlmt?'}) {
   let names = [], titles = '', state, kind = scale(), at = {row:0,col:0}, typed = false;
   const head = node('tr'), body = node('tbody'), sums = node('tr');
   box.append(node('table',{},node('thead',{},head),body,node('tfoot',{},sums)));
+  // Everything a box can hold, best at the top.
+  const options = () => {
+    const all = kind.scale.map(({value,head,label}) => ({value,text:String(value),stars:kind.stars ? value : 0,note:head,label}));
+    return [...(kind.scale[0].head === 'Best' ? all : all.reverse()),{value:null,text:'Blank',note:kind.blank}];
+  };
   const rowsNow = () => state.ballots.length < maxBallots
     ? {rows:[...state.ballots,names.map(() => null)],who:[...state.voters,nextVoter(state.voters,names)]} : {rows:state.ballots,who:state.voters};
 
@@ -37,9 +43,11 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
         ...columns.map(({title}) => node('th',{scope:'col',className:'about'},title)),node('th',{},node('span',{className:'unseen'},'Remove')));
     }
     const {rows,who} = rowsNow(), counted = castBallots(state).at;
+    // An open ballot is the row in use, also when it came from a link.
+    if (picked !== null && !inGrid) at = {row:picked,col:0};
     at.row = Math.min(at.row,rows.length-1);
     body.replaceChildren(...rows.map((row,r) => {
-      const name = node('button',{className:'who',tabIndex:-1,title:'Show this ballot'},who[r]);
+      const name = node('button',{className:'who',tabIndex:-1,title:'Show this ballot (B key)'},who[r]);
       const line = node('tr',{className:(counted.includes(r) ? '' : 'waiting')+(picked === r ? ' picked' : '')},node('td',{},name));
       name.dataset.pick = r;
       name.setAttribute('aria-pressed',String(picked === r));
@@ -178,6 +186,16 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
     }
     if (remove !== undefined) removeBallot(Number(remove));
   });
+  // A right click lists what the box can hold. With Shift, the browser shows its own menu.
+  box.addEventListener('contextmenu',event => {
+    if (kind.marks || !event.target.matches('.cell') || event.shiftKey) return;
+    event.preventDefault();
+    const row = Number(event.target.dataset.r), col = Number(event.target.dataset.c);
+    focus(row,col);
+    const {rows,who} = rowsNow();
+    pickList(body.children[row].querySelectorAll('.cell')[col],{label:who[row]+', '+names[col],now:rows[row][col] ?? null,options:options(),
+      pick:score => setScore(row,col,score),leave:() => focus(row,col)});
+  });
   box.addEventListener('keydown',event => {
     const {key} = event, after = typed;
     if (event.ctrlKey || event.metaKey || event.altKey || !event.target.matches('.cell')) return;
@@ -199,10 +217,9 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'n
     else if (key === 'Enter') focus(Math.min(at.row+1,last),0);
     else if (key === 'Delete' || key === 'Backspace' && (state.ballots[at.row]?.[at.col] ?? null) !== null) setScore(at.row,at.col,null);
     else if (key === 'Backspace') step(-1);
-    else if (key.toLowerCase() === 'b') onPick(at.row);
     else if (/^\d$/.test(key)) tell(kind.wrong,true);
     else if (key.length !== 1 || letters.includes(key.toLowerCase())) return; // The page's own shortcuts.
     event.preventDefault();
   });
-  return {draw, paste, setScore, nextBlank, duplicate, end};
+  return {draw, paste, setScore, nextBlank, duplicate, end, row:() => at.row};
 }

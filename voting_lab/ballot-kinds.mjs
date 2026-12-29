@@ -7,7 +7,7 @@ const pick = (list,draw) => list[Math.floor(draw()*list.length)];
 // Scores from 0 to max. unit names one point, such as a star.
 export const scores = (max = 5, unit = 'star') => ({
   max, name:'scores', stars:unit === 'star',
-  note:max+' is best and 0 is worst. A blank counts as 0.',
+  note:max+' is best and 0 is worst. A blank counts as 0.', blank:'counts as 0',
   wrong:'Scores go from 0 to '+max+'.',
   use:'Use 0 to '+max+', or leave it blank.',
   cell:n => n,
@@ -18,7 +18,7 @@ export const scores = (max = 5, unit = 'star') => ({
   tell:row => row.map(n => n ?? '–').join(' · '),
   random:(names,draw = Math.random) => names.map(() => Math.floor(draw()*(max+1))),
   every:names => names.reduce(rows => rows.flatMap(row => range(0,max).map(n => [...row,n])),[[]]),
-  keys:[['0 to '+max,'Score this box and move to the next one']],
+  keys:[['0 to '+max,'Score this box and move to the next one'],['Right click','Pick the score from a list']],
   empty:'Clear a score. A row with no scores isn’t counted',
   words:'Click a score, or type in the row above.'
 });
@@ -26,7 +26,7 @@ export const scores = (max = 5, unit = 'star') => ({
 // Ranks from 1 to the number of choices. Several choices can share a rank.
 export const ranks = choices => ({
   max:choices, name:'ranks',
-  note:'1 is best. Equal ranks are fine. A blank ranks last.',
+  note:'1 is best. Equal ranks are fine. A blank ranks last.', blank:'ranks last',
   wrong:'Ranks go from 1 to '+choices+'.',
   use:'Use 1 to '+choices+', or leave it blank.',
   cell:n => n || null,
@@ -42,7 +42,7 @@ export const ranks = choices => ({
     return row;
   },
   every:names => names.reduce(rows => rows.flatMap(row => range(1,choices).filter(n => !row.includes(n)).map(n => [...row,n])),[[]]),
-  keys:[['1 to '+choices,'Rank this box and move to the next one'],['0','Leave it blank and move on']],
+  keys:[['1 to '+choices,'Rank this box and move to the next one'],['Right click','Pick the rank from a list'],['0','Leave it blank and move on']],
   empty:'Clear a rank. A row with no ranks isn’t counted',
   words:'Click a rank, or type in the row above.'
 });

@@ -60,7 +60,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 #grid tr.picked td:first-child{box-shadow:inset .25rem 0 #dc8615}
 .cell{display:block;width:100%;max-width:3.8rem;height:1.8rem;margin:0 auto;padding:0;border:1px solid #9fb4b6;border-radius:.35rem;background:#fff;color:#132f39;font:700 1.1rem system-ui;text-align:center;caret-color:transparent}
 .cell::selection{background:transparent}
-.cell:focus{outline:0;border-color:#096c61;box-shadow:0 0 0 .13rem #096c61}
+.cell:is(:focus,.listed){outline:0;border-color:#096c61;box-shadow:0 0 0 .13rem #096c61}
 button.cell{max-width:2.6rem;font-size:1.25rem;line-height:1;padding:0}
 button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#096c61}
 .who{border:0;background:none;padding:.1rem .3rem;color:#132f39;text-decoration:underline;text-underline-offset:.15rem}
@@ -79,6 +79,19 @@ button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#09
 .spare{visibility:hidden}
 .lesson button{border-color:#deb979;background:#fffcf6;color:#614212;font-size:.92rem;padding:.25rem .7rem}
 .lesson p button{font-size:inherit;padding:0 .5rem;border-radius:.4rem}
+/* The list a right click opens on a score box. */
+.picks{position:fixed;z-index:5;display:grid;min-width:12rem;padding:.3rem;border:1px solid #9fb4b6;border-radius:.6rem;background:#fff;box-shadow:0 .4rem 1.4rem #102d3840;outline:0}
+.picks button{display:grid;grid-template-columns:1.1rem auto 1fr auto;align-items:center;gap:.45rem;width:100%;padding:.22rem .6rem .22rem .35rem;border:0;border-radius:.35rem;background:none;color:#132f39;text-align:left}
+.picks button::before{content:""}
+.picks button[aria-checked=true]::before{content:"✓";font-weight:700}
+.picks button:last-child{margin-top:.3rem}
+.picks button:focus{background:#103c3c;color:#fff;outline:0}
+.picks b{font-variant-numeric:tabular-nums}
+.picks span{display:flex;gap:.05rem}
+.picks svg{height:1.05rem;fill:#ffca47;stroke:#103c3c;stroke-width:2.4;stroke-linejoin:round}
+.picks small{color:#50616b}
+.picks button:focus small{color:inherit}
+@media (forced-colors:active){.picks button:focus{outline:2px solid Highlight}}
 .paper{border:2px solid #dc8615}
 .paper table{table-layout:fixed}
 .paper td,.paper th{padding:.1rem;text-align:center;font-size:.85rem}
@@ -127,11 +140,7 @@ body:not(.no-text) .rule{display:none}
 .bar.out p *{color:#50616b}
 .track{position:relative;height:1rem;margin-top:.15rem;background:#e8edec;border-radius:0 .25rem .25rem 0}
 .track b{position:relative;display:block;height:100%;background:var(--fill,currentColor);border-radius:0 .25rem .25rem 0;transition:width .35s ease-out}
-.track i{position:absolute;right:0;top:0;bottom:0;min-width:.45rem;border:.18rem solid var(--mark,#ffca47);box-shadow:0 0 0 1px #132f39,inset 0 0 0 1px #132f39;border-radius:0 .25rem .25rem 0;container-type:inline-size;display:grid;place-items:center;overflow:hidden;font-style:normal}
-.track i > span{display:none;white-space:nowrap;line-height:1;font-size:.76rem;font-weight:700;color:var(--ink,#fff)}
-@container (min-width:.8rem){.track i > span{display:block}}
-.track .whose{display:none;color:inherit;font-weight:inherit}
-@container (min-width:5rem){.track .whose{display:inline}}
+.track i{position:absolute;right:0;top:0;bottom:0;min-width:.45rem;border:.18rem solid var(--mark,#ffca47);box-shadow:0 0 0 1px #132f39,inset 0 0 0 1px #132f39;border-radius:0 .25rem .25rem 0}
 .track u{position:absolute;left:50%;top:-.2rem;bottom:-.2rem;border-left:2px dashed #132f39}
 .bar small{display:block;font-size:.85rem;color:#50616b;text-align:right}
 .cut{border-top:2px dashed #9fb4b6;margin-top:.8rem;padding-top:.15rem;font-size:.85rem;color:#50616b}

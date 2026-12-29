@@ -1,11 +1,11 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
 import {count} from './count.mjs?v=4';
 import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=14';
-import {readReport, reportLink} from './full-report.mjs?v=10';
-import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=11';
-import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=5';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=10';
-import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=6';
+import {readReport, reportLink} from './full-report.mjs?v=11';
+import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=12';
+import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=6';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=11';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=7';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -123,20 +123,21 @@ function render() {
     onScore:(i,score) => grid.setScore(picked,i,score), onClose:() => { picked = null; render(); }}));
   if (used) el('side').querySelector('[aria-label="'+CSS.escape(used)+'"]')?.focus();
 }
+// B shows the ballot of the row in use, or hides the open one.
+const flipBallot = () => { picked = picked === null ? grid.row() : null; render(); };
 const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
 
 function bars(ballots, row) {
   const view = glance(report,ballots), {names} = item, color = name => choiceColor(names,name);
   el('key').hidden = !row;
-  if (row) el('key').textContent = 'Outlined: '+nameAt(picked)+'’s part of each star total, and '+nameAt(picked)+'’s runoff votes.';
+  if (row) el('key').textContent = 'Outlined: '+nameAt(picked)+'’s runoff votes.';
   if (!view) {
     el('totals').replaceChildren(h('h2',{},'Star totals'),h('p',{class:'tip'},'The bars appear with the first score.'));
     return el('runoffs').replaceChildren();
   }
   const most = view.totals[0].most;
   el('totals').replaceChildren(h('h2',{},'Star totals'),rule('For each seat, the two choices with the most stars advance. A winner leaves the list.'),h('p',{class:'tip'},'The same for every seat.'),
-    ...view.totals.map(line => bar({...line,color:color(line.name),badge:line.seat && 'Seat '+line.seat,
-      mark:row ? row[names.indexOf(line.name)]/most : 0,own:row && [nameAt(picked),row[names.indexOf(line.name)]],caption:plural(line.n,'star')})));
+    ...view.totals.map(line => bar({...line,color:color(line.name),badge:line.seat && 'Seat '+line.seat,caption:plural(line.n,'star')})));
   el('runoffs').replaceChildren(...view.seats.map(({seat,votes,equal,expressed,majority},i) => {
     const vote = row && seatVote(report,report.rounds[i],row);
     return h('div',{},h('h2',{},'Seat '+seat+' runoff'),
@@ -244,7 +245,7 @@ addEventListener('keydown',event => {
     if (!event.repeat) move(by);
   }
   // One-letter keys also work in the score boxes. A menu or a name being typed keeps its letters.
-  const press = {n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
+  const press = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
   if (press && (target.matches('.cell') || !target.closest('input,select'))) {
     event.preventDefault();
     if (!event.repeat) press();

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloc STAR · STAR Voting Lab</title>
 <meta name="description" content="Type the scores, choose how many winners, and follow the count for every seat on one screen.">
-<link rel="stylesheet" href="../../../voting_lab/board.css?v=12">
-<link rel="stylesheet" href="play.css?v=3">
+<link rel="stylesheet" href="../../../voting_lab/board.css?v=13">
+<link rel="stylesheet" href="play.css?v=4">
 <script src="../../../voting_lab/fresh.js?v=1"></script>
-<script type="module" src="play.mjs?v=24"></script>
+<script type="module" src="play.mjs?v=25"></script>
 </head>
 <body>
 <header>
@@ -113,6 +113,7 @@
     <tr><th>← and →</th><td>Previous or next scenario</td></tr>
     <tr><th>↓</th><td>Add the yellow box’s next ballot, or bring back what you undid</td></tr>
     <tr><th>↑</th><td>Undo</td></tr>
+    <tr><th>B</th><td>Show the ballot of the voter you’re on, or hide it</td></tr>
     <tr><th>N</th><td>Go to the next blank ballot</td></tr>
     <tr><th>D</th><td>Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end</td></tr>
     <tr><th>R</th><td>Add a random ballot</td></tr>
@@ -125,10 +126,11 @@
     <tr><th>?</th><td>Open this help. Esc closes it</td></tr>
     <tr><th colspan="2" class="part">In the scores</th></tr>
     <tr><th>0 to 5</th><td>Score this box and move to the next one</td></tr>
+    <tr><th>Right click</th><td>Pick the stars from a list</td></tr>
     <tr><th>Tab, arrows, Enter</th><td>Move between boxes. Enter goes to the next voter, and Esc gets you out</td></tr>
     <tr><th>Delete</th><td>Clear a score. A row with no scores isn’t counted</td></tr>
     <tr><th>Shift and Delete</th><td>Remove this voter’s ballot. Undo brings it back</td></tr>
-    <tr><th>B, or a voter’s name</th><td>Show that voter’s ballot and mark it in the bars</td></tr>
+    <tr><th>A voter’s name</th><td>Click it to show that voter’s ballot and outline the runoff votes</td></tr>
     <tr><th>Paste</th><td>Fill in rows copied from Google Sheets or Excel</td></tr>
     <tr><th>Cmd or Ctrl and Z</th><td>Undo. With Shift, bring it back</td></tr>
   </table>

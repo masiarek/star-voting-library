@@ -1,5 +1,5 @@
 // Small helpers the one-screen labs share.
-import {scores as scale} from './ballot-kinds.mjs?v=3';
+import {scores as scale} from './ballot-kinds.mjs?v=4';
 
 export const el = id => document.getElementById(id);
 import {reportParts} from './words.mjs?v=3';
@@ -21,10 +21,9 @@ export const paintReport = (box, text, names, color) => box.replaceChildren(...r
 // What the bars count, in the words of the text report. It shows only while that report is hidden.
 export const rule = (text, tied) => h('p',{class:'rule'},text+(tied ? ' It’s a tie, so a tiebreak decides.' : ''));
 
-// A plain bar with its numbers printed. The chosen voter's part is outlined at the end. own is what the box says,
-// such as ["Cara",5]. CSS leaves out the name, or both, when the box is too small.
-export function bar({name,color,size,badge,half,mark = 0,own,caption}) {
-  const fill = h('b',{class:color}), part = h('i',{},own ? h('span',{},own[0].length < 9 ? h('span',{class:'whose'},own[0]+' ') : null,String(own[1])) : null);
+// A plain bar with its numbers printed. The chosen voter's vote in a runoff or matchup is outlined at the end.
+export function bar({name,color,size,badge,half,mark = 0,caption}) {
+  const fill = h('b',{class:color}), part = h('i');
   fill.style.width = (size*100).toFixed(3)+'%';
   part.style.width = size ? (mark/size*100).toFixed(3)+'%' : '0';
   if (mark) fill.append(part);
@@ -45,7 +44,7 @@ export function star() {
 // One voter's ballot, laid out like the paper one. A STAR ballot has stars at the top. A second click clears a score.
 export function paper({title,names,scores,color,words,onScore,onClose,kind = scale()}) {
   return h('div',{class:'paper'},
-    h('div',{class:'line'},h('h3',{},title),h('button',{class:'small',onclick:onClose},'Close')),
+    h('div',{class:'line'},h('h3',{},title),h('button',{class:'small',title:'Hide this ballot (B key)',onclick:onClose},'Close')),
     h('table',{class:kind.marks && 'checks'},kind.marks ? null : h('tr',{},h('td'),kind.scale.map(({head}) => h('th',{},head))),
       kind.stars ? h('tr',{'aria-hidden':'true'},h('td'),kind.scale.map(({value:n}) => h('td',{},h('span',{class:'star'},n ? star() : null,h('b',{},String(n)))))) : null,
       names.map((name,i) => h('tr',{class:kind.stars && 'choice'},h('th',{scope:'row',class:color(names,name)},name),kind.scale.map(({value,label,text}) =>
