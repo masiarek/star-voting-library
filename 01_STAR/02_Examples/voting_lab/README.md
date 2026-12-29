@@ -20,7 +20,7 @@ Can a flavor get the most stars and still lose? Use these invented elections to 
 
 In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it scored higher. An equal score gives neither a vote. The finalist with more votes wins.
 
-**Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. In Chocolate against the rest, a majority splits its votes four ways. In Guess the winner, six friends vote one at a time and the winner changes every time. Then count Your turn alone.
+**Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Voting styles reads eight ballots, one at a time. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. In Chocolate against the rest, a majority splits its votes four ways. In Guess the winner, six friends vote one at a time and the winner changes every time. Then count Your turn alone.
 
 **Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Ice cream party splits the chocolate fans between four favorites. In Love or hate, STAR misses the majority's favorite. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. In Fruit, two tied leaders both advance. The nine ice cream ties that follow show each step of the tie rule, and end with the worst case, where every step ties. The last five, Breakfast, Gelato, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
 
@@ -41,7 +41,7 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 - **What you see.** Abby gives Chocolate 5 stars, Vanilla 2 and Mint 0. The stars go into each flavor's total. Then the ballot becomes one vote for the finalist with the higher score.
 - **Guess first.** Add Ben, Cara, Dan and Ella one at a time. Before each one, say who will win.
 - **Try it.** When everyone is in, change Abby's scores to your own. Can you change the winner?
-- **No wrong way to fill it in.** Score only your favorite, give two flavors the same score or leave one blank. [Level 2](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=2) ends with nine voting styles to flip through, and the [gallery](../../01_Learn/voting_styles/README.md) has all thirteen.
+- **No wrong way to fill it in.** Score only your favorite, give two flavors the same score or leave one blank. [Voting styles](#voting-styles), the next scenario, explains eight ballots in plain words. [Level 2](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=2) ends with nine voting styles to flip through, and the [gallery](../../01_Learn/voting_styles/README.md) has all thirteen.
 
 **For teachers**
 
@@ -49,6 +49,40 @@ In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add ea
 - **Ask.** "Where do the stars go, and where does the one vote go?" Abby's vote goes to Chocolate.
 - **What happens.** The runoff goes 1–0, 2–0, 2–1, 3–1 and 3–2. These are the same five ballots as Five friends below.
 - **In Abby's place.** The other four split 2–2. If Chocolate and Vanilla are the finalists, the one you score higher wins. If you score them the same, Vanilla wins on total stars.
+
+## Voting styles
+
+**What can one ballot say?**
+
+[Try Voting styles in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=styles) · [All thirteen styles](../../01_Learn/voting_styles/README.md) · [Full count](cases/cases_pages/bv2392_khdkhp_lab_voting_styles.md) · [BetterVoting results](https://bettervoting.com/khdkhp/results)
+
+Eight friends score the same five flavors, each in a different way. All eight ballots are allowed. The Lab hides the text report and the graph here, and explains the open ballot in plain words.
+
+| Voter | Chocolate | Vanilla | Mint | Strawberry | Coffee | Voting style | What the ballot says |
+|---|:--:|:--:|:--:|:--:|:--:|---|---|
+| Abby | 5 | 4 | 0 | 4 | 1 | [Nuanced](../../01_Learn/voting_styles/nuanced.md) | Loves Chocolate, likes Vanilla and Strawberry equally, and does not want Mint |
+| Ben | 4 | 5 | 0 | 0 | 0 | [Decent Backup](../../01_Learn/voting_styles/decent_backup.md) | Loves Vanilla, and would be happy with Chocolate |
+| Cara | 0 | 1 | 5 | 0 | 0 | [Not Much of a Backup](../../01_Learn/voting_styles/not_much_of_a_backup.md) | Loves Mint, and has a small preference for Vanilla over the rest |
+| Dan | 5 | 5 | 0 | 5 | 5 | [Anyone But…](../../01_Learn/voting_styles/anyone_but.md) | Anything but Mint |
+| Ella | 0 | 0 | 0 | 5 | 0 | [Traditional](../../01_Learn/voting_styles/traditional.md) | Only Strawberry |
+| Finn | 3 | 4 | 1 | 2 | 5 | [Ranked](../../01_Learn/voting_styles/ranked.md) | Coffee first, then Vanilla, Chocolate, Strawberry and Mint |
+| Gwen | 2 | 3 | 3 | 2 | 3 | [Compressed Middle](../../01_Learn/voting_styles/compressed_middle.md) | No favorite, and nothing to avoid |
+| Hugo | 3 | 3 | 3 | 3 | 3 | [Null Ballot](../../01_Learn/voting_styles/null_ballot.md) | No preference at all |
+
+**For students**
+
+- **Look for.** What does Abby like best? What does Abby like least? Which two flavors does Abby support equally?
+- **Try it.** Press the down arrow to go from voter to voter. Look at the ballot first and say it in your own words. Then read the explanation.
+- **Your turn.** After Hugo comes a blank ballot. Score the flavors your way. Which style is it?
+
+**For teachers**
+
+- **Why this example.** People should be able to read a ballot before they watch a count. There is nothing to add up here.
+- **Ask.** "Who has a favorite, and who doesn't?" Gwen gives three flavors the same top score, and Hugo gives every flavor the same.
+- **Allowed is not the same as recommended.** Ella has nothing to say if Strawberry misses the runoff, and Hugo's ballot can't change who wins the runoff. Each style's page says what it gains and what it gives up.
+- **The scores don't show why.** Ella may dislike the other four flavors or may not know them. Ask people before you guess.
+- **When you want the count.** Press **T** and **G** to bring back the text report and the graph. Vanilla has 25 stars and Chocolate has 22, and Vanilla wins the runoff 4–1 with three ballots of Equal Support.
+- **If you compare with BetterVoting.** It counts Hugo's ballot as an abstention and leaves it out, so its totals are 3 stars lower. [Why they differ](../../../07_Concepts/tabulation_engines/bettervoting_and_the_engine.md). The winner is the same.
 
 ## Five friends
 

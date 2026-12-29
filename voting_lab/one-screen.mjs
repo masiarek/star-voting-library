@@ -5,7 +5,7 @@
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from './board.mjs?v=14';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=6';
 import {clearBallot} from './ballot-kinds.mjs?v=4';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=13';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=14';
 import {added, stepOf, stories} from './steps.mjs?v=2';
 import {readReport, reportLink} from './report-link.mjs?v=4';
 import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from './lab-link.mjs?v=9';

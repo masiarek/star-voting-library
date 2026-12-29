@@ -221,5 +221,7 @@ export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'b
     else if (key.length !== 1 || letters.includes(key.toLowerCase())) return; // The page's own shortcuts.
     event.preventDefault();
   });
-  return {draw, paste, setScore, nextBlank, duplicate, end, row:() => at.row};
+  // Another voter's row is chosen without the cursor.
+  const show = row => body.children[row]?.scrollIntoView({block:'nearest'});
+  return {draw, show, paste, setScore, nextBlank, duplicate, end, row:() => at.row};
 }

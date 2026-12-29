@@ -1,0 +1,28 @@
+election_title: BV2392 — Voting styles — eight friends, eight ways to fill out a ballot
+
+bv_test_id: BV2392
+bv_election_id: khdkhp
+bv_results_url: https://bettervoting.com/khdkhp/results
+
+scenario_description: |-
+  What can one ballot say?
+  Eight friends score the same five flavors, each in a different way. All eight ballots are allowed. The ballots are Abby (Nuanced), Ben (Decent Backup), Cara (Not Much of a Backup), Dan (Anyone But…), Ella (Traditional), Finn (Ranked), Gwen (Compressed Middle) and Hugo (Null Ballot), in that order.
+  Vanilla gets 25 stars and Chocolate 22. Vanilla wins the runoff 4–1, and three ballots show Equal Support.
+  BetterVoting counts Hugo's ballot, with 3 stars for every flavor, as an abstention and leaves it out. Its totals are 3 stars lower for each flavor, Vanilla 22 and Chocolate 19. The winner is the same.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry,Coffee
+  5,4,0,4,1
+  4,5,0,0,0
+  0,1,5,0,0
+  5,5,0,5,5
+  0,0,0,5,0
+  3,4,1,2,5
+  2,3,3,2,3
+  3,3,3,3,3
+
+expected_winners: [Vanilla]
+
+# file: bv2392_khdkhp_lab_voting_styles.yaml

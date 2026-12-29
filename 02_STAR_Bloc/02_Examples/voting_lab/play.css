@@ -16,3 +16,5 @@
 #key{position:sticky;bottom:0}
 .bar{margin-top:.45rem}
 .track{height:.85rem}
+/* The plain words say what the line under the ballot says. */
+.no-graph.no-text .paper .tip{display:none}

@@ -7573,7 +7573,24 @@ CHOCOLATE_REST_SPEC = {
                  "STAR: Vanilla 20, Chocolate 16, Mint 14, Strawberry 13, Coffee 10. Vanilla wins 4-3."),
 }
 
+# One ballot at a time: what does it say? Eight styles from the Library's gallery, one ballot each.
+VOTING_STYLES_SPEC = {
+    "test_id": "BV2392",
+    "title": "Voting styles — eight friends, eight ways to fill out a ballot",
+    "description": ("Eight friends score the same five flavors in eight different ways. All eight ballots are allowed. Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/02_Examples/voting_lab/index.html#voting-styles)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Give each flavor 0 to 5 stars", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint", "Strawberry", "Coffee"],
+               "ballots": [[5, 4, 0, 4, 1], [4, 5, 0, 0, 0], [0, 1, 5, 0, 0], [5, 5, 0, 5, 5],
+                           [0, 0, 0, 5, 0], [3, 4, 1, 2, 5], [2, 3, 3, 2, 3], [3, 3, 3, 3, 3]]}],
+    "expected": "Vanilla 25, Chocolate 22, Strawberry 21, Coffee 17, Mint 12. Vanilla wins 4-1 with 3 Equal Support.",
+}
+
 ELECTIONS: list = []
+# Previously: VOTING_STYLES_SPEC -> BV2392 khdkhp (2026-12-28). Do not mint it again.
 # Previously: CHOCOLATE_REST_SPEC -> BV2391 r4pryf (2026-12-28). Do not mint it again.
 # Previously: ICE_CREAM_WORST_CASE -> BV2390 m3y2xp (2026-12-28). Do not mint it again.
 # Previously: ICE_CREAM_TIES -> BV2383 x23x27, BV2384 qbhqy4, BV2385 tjdb3d, BV2386 36k7rd, BV2387 p679mw, BV2388 32drvg, BV2389 k47mvm (2026-12-28). Do not mint them again.

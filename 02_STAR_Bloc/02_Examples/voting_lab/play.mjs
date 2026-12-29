@@ -4,7 +4,8 @@ import {glance, headline, reportText, seatVote, seatWords, story} from './report
 import {readReport, reportLink} from './full-report.mjs?v=13';
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=14';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=6';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=13';
+import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=1';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=14';
 import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=9';
 
 const params = new URLSearchParams(location.search);
@@ -122,7 +123,27 @@ function render() {
     words:row ? seatWords(report,row) : 'Click a score, or type in the row above.',
     onScore:(i,score) => grid.setScore(picked,i,score), onClose:() => { picked = null; render(); }}));
   if (used) el('side').querySelector('[aria-label="'+CSS.escape(used)+'"]')?.focus();
+  drawWords(!!row);
 }
+// With the text and the graph hidden, the open ballot is explained in plain words in the empty space.
+function drawWords(counted) {
+  const {names} = item, inUse = el('words').contains(document.activeElement);
+  if (picked === null) return el('words').replaceChildren(h('p',{},state.ballots.length ? 'Choose a voter’s name to read that ballot in plain words.' : 'Score a ballot to read it in plain words.'));
+  const votes = counted ? report.rounds.map(round => ({label:'Seat '+round.seat+' vote',pair:round.pair.map(i => names[i])})) : [];
+  const next = picked < state.ballots.length && h('button',{id:'next-voter',title:'Read the next ballot (down arrow key)',onclick:() => read(1)},'Next voter · '+nameAt(picked+1));
+  el('words').replaceChildren(...ballotInWords({h, color:choiceColor, names, votes, scores:state.ballots[picked] ?? names.map(() => null), who:nameAt(picked)}),...next ? [next] : []);
+  if (inUse) el('words').querySelector('#next-voter')?.focus();
+}
+// The next or the previous voter, up to the blank row for one more.
+function read(by) {
+  const to = picked+by;
+  if (to < 0 || to > Math.min(state.ballots.length,maxBallots-1)) return false;
+  picked = to;
+  render();
+  grid.show(to);
+  return true;
+}
+const reading = () => picked !== null && ['no-text','no-graph'].every(name => document.body.classList.contains(name));
 // B shows the ballot of the row in use, or hides the open one.
 const flipBallot = () => { picked = picked === null ? grid.row() : null; render(); };
 const nameAt = row => state.voters[row] ?? nextVoter(state.voters,item.names);
@@ -253,7 +274,7 @@ addEventListener('keydown',event => {
   }
   // The grid has already used the arrows that move between score boxes.
   if (!state || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey && event.key.length > 1) return;
-  const by = {ArrowLeft:-1,ArrowRight:1}[event.key], back = {ArrowUp:undo,ArrowDown:forward}[event.key], {target} = event, text = el('text');
+  const by = {ArrowLeft:-1,ArrowRight:1}[event.key], back = {ArrowUp:reading() ? () => read(-1) : undo,ArrowDown:reading() ? () => read(1) : forward}[event.key], {target} = event, text = el('text');
   if (by && !target.closest('input,select:not(#scenario)')) {
     event.preventDefault();
     if (!event.repeat) move(by);
