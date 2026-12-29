@@ -23,6 +23,7 @@ const methods = [
 const together = {
   friends:{star:'surprise',approval:'friends',robin:'friends',range:'friends',plurality:'friends'},
   chocolate:{star:'chocolate',bloc:'chocolate',robin:'chocolate',plurality:'chocolate'},
+  rest:{star:'rest',plurality:'rest'},
   lunch:{star:'lunch',range:'lunch'}, dessert:{star:'dessert',range:'dessert'}
 };
 

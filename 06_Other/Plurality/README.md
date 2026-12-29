@@ -8,8 +8,9 @@ Choose-One (also **Plurality**, **First-Past-The-Post**, or just "the ballot you
 
 1. [Five friends](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=friends) give Vanilla a majority. Then two more friends join.
 2. [Chocolate](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=chocolate) has seven people. Vanilla gets three votes and each chocolate gets two. Move both Dark votes to Milk. Vanilla keeps all three votes and loses 4–3. This is **vote splitting**. Two similar choices divide the support that could have put one of them ahead.
-3. [Lunch](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=lunch) is the tie below.
-4. The [blank grid](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=blank) is for your own group. Check or paste the votes.
+3. [Chocolate against the rest](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=rest) has seven friends and five flavors. Three love Chocolate and the other four each love a different flavor. Chocolate wins 3–1–1–1–1 ([full count](cases/cases_pages/bv2391_r4pryf_lab_chocolate_rest_plurality.md)). [With stars](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=rest), the same voters elect Vanilla 4–3.
+4. [Lunch](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=lunch) is the tie below.
+5. The [blank grid](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=blank) is for your own group. Check or paste the votes.
 
 [Open the same seven voters in Single Winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=chocolate). Their separate ratings show that all four chocolate fans prefer either chocolate to Vanilla. Milk and Dark advance, then Milk wins 4–2 with one equal rating. You couldn’t tell that from the first choices alone.
 

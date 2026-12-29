@@ -1,0 +1,52 @@
+======================================================================
+SOURCE FILE:     bv2391_r4pryf_lab_chocolate_rest_plurality.yaml
+TABULATED FILE:  bv2391_r4pryf_lab_chocolate_rest_plurality_tabulated.txt
+======================================================================
+
+election_title: BV2391 — Chocolate against the rest — the Plurality count
+
+bv_test_id: BV2391
+bv_election_id: r4pryf
+bv_results_url: https://bettervoting.com/r4pryf/results
+
+scenario_description: |-
+  Can the biggest group win against a majority?
+  Three of seven friends love Chocolate. The other four each love a different flavor, so they split their votes. Chocolate wins 3–1–1–1–1 with fewer than half of the votes.
+  This is race 1 of the election on BetterVoting. Race 2 asks the same seven voters for 0 to 5 stars, and Vanilla wins the STAR runoff 4–3.
+
+voting_method: Plurality
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry,Coffee
+  1,0,0,0,0
+  1,0,0,0,0
+  1,0,0,0,0
+  0,1,0,0,0
+  0,0,1,0,0
+  0,0,0,1,0
+  0,0,0,0,1
+
+expected_winners: [Chocolate]
+
+# file: bv2391_r4pryf_lab_chocolate_rest_plurality.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Choose-One / Plurality Voting Method (single winner) ---
+ Tabulating 7 ballots.
+
+                   Chocolate  Vanilla   Mint  Strawberry  Coffee 
+                       X         -       -        -         -    
+                       X         -       -        -         -    
+                       X         -       -        -         -    
+                       -         X       -        -         -    
+                       -         -       X        -         -    
+                       -         -       -        X         -    
+                       -         -       -        -         X    
+
+  Count the marks:  Chocolate 3 · Vanilla 1 · Mint 1 · Strawberry 1 · Coffee 1
+
+Winner — Choose-One / Plurality Voting Method (single winner)
+ Chocolate   (3 of 7 marks)

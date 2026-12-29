@@ -1,0 +1,27 @@
+election_title: BV2391 — Chocolate against the rest — the STAR count
+
+bv_test_id: BV2391
+bv_election_id: r4pryf
+bv_results_url: https://bettervoting.com/r4pryf/results
+
+scenario_description: |-
+  Can the biggest group win against a majority?
+  Three friends love Chocolate. The other four each love a different flavor. The ballots are Abby, Ben, Cara, Dan, Ella, Finn and Gwen, in that order. With one vote each, Chocolate wins 3–1–1–1–1.
+  Here they give each flavor 0 to 5 stars. Vanilla gets 20 stars, Chocolate 16, Mint 14, Strawberry 13 and Coffee 10. All four who do not love Chocolate scored Vanilla above it, so Vanilla wins the runoff 4–3.
+  This is race 2 of the election on BetterVoting. Race 1 is the same seven voters with Plurality.
+
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry,Coffee
+  5,1,0,2,0
+  5,2,1,0,0
+  5,0,1,0,2
+  0,5,4,3,1
+  0,4,5,1,2
+  1,4,2,5,0
+  0,4,1,2,5
+
+expected_winners: [Vanilla]
+
+# file: bv2391_r4pryf_lab_chocolate_rest_star.yaml

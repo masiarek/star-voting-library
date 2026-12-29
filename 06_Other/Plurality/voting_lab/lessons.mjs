@@ -5,7 +5,7 @@ import {pageOf} from '../../../voting_lab/steps.mjs?v=2';
 
 // Pets left the menu. A link to it still opens.
 export const menu = {
-  'Basics': ['friends','chocolate','blank'],
+  'Basics': ['friends','chocolate','rest','blank'],
   'Ties': ['lunch']
 };
 const from = (key,words) => {
@@ -39,6 +39,19 @@ export const lessons = {
       text:'Milk has 4 votes and Vanilla still has 3. The Dark fans had to give up their first choice for that. This problem is called vote splitting.'}],
     more:['What vote splitting does ↗','../../../07_Concepts/topics/spoiler_effect.html']
   }),
+  rest:{
+    title:'Chocolate against the rest', names:['Chocolate','Vanilla','Mint','Strawberry','Coffee'],
+    rows:[[1,0,0,0,0],[1,0,0,0,0],[1,0,0,0,0],[0,1,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1]],
+    lot:['Chocolate','Coffee','Strawberry','Mint','Vanilla'],
+    source:'cases/bv2391_r4pryf_lab_chocolate_rest_plurality', bv:'r4pryf', race:1, closed:true,
+    page:pageOf('cases/bv2391_r4pryf_lab_chocolate_rest_plurality'),
+    shows:'See one group beat a majority that splits its votes.',
+    question:'Did most friends vote for Chocolate?',
+    lesson:'No. Chocolate has 3 of 7 votes. The other four friends each love a different flavor, so they split their votes 1–1–1–1. What if all four vote for Vanilla?',
+    steps:[{label:'All four for Vanilla',change:[[4,2,0],[4,1,1],[5,3,0],[5,1,1],[6,4,0],[6,1,1]],title:'Vanilla wins',
+      text:'Vanilla has 4 votes and Chocolate has 3. Three friends had to give up their favorite for that. With stars, they don’t have to.'}],
+    more:['Same voters in STAR ↗','https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=rest']
+  },
   lunch:from('lunch',{
     title:'Lunch · Two leaders',
     shows:'See a tie, and what this ballot can’t tell you.',

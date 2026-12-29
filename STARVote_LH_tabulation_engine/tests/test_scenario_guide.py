@@ -8,7 +8,7 @@ README = Path(__file__).resolve().parents[2] / "01_STAR/02_Examples/voting_lab/R
 
 def test_every_scenario_has_a_student_part_and_a_teacher_part():
     sections = re.split(r"(?m)^## ", README.read_text(encoding="utf8"))[1:]
-    assert len(sections) == 28
+    assert len(sections) == 29
     for section in sections:
         name = section.split("\n", 1)[0]
         _, students, teachers = re.split(r"(?m)^\*\*For (?:students|teachers)\*\*$", section)

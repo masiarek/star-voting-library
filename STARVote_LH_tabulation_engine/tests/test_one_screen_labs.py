@@ -437,6 +437,7 @@ def one_vote(rng, item):
 PLURALITY = {
     "friends": [("Vanilla", {"Vanilla": 3}), ("Vanilla", {"Vanilla": 3, "Chocolate": 3}), ("Chocolate", {"Chocolate": 4, "Vanilla": 3})],
     "chocolate": [("Vanilla", {"Vanilla": 3, "Milk": 2, "Dark": 2}), ("Milk", {"Milk": 4, "Vanilla": 3})],
+    "rest": [("Chocolate", {"Chocolate": 3}), ("Vanilla", {"Vanilla": 4, "Chocolate": 3})],
     "lunch": [("Sushi", {"Sushi": 2, "Tacos": 2}), ("Tacos", {"Tacos": 3})],
     "pets": [("Dog", {"Dog": 9}), ("Fish", {"Fish": 9, "Dog": 7})],
     "blank": [],
@@ -445,14 +446,23 @@ PLURALITY = {
 
 def test_plurality():
     told = check("plurality", PLURALITY, check_plurality, made_up(one_vote, 24))
-    case = yaml.safe_load((ROOT / "method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_plurality.yaml").read_text(encoding="utf8"))
-    header, *rows = [line.split("#")[0].strip() for line in case["ballots"].splitlines()]
-    friends = told["friends"]["item"]
-    assert header.split(",") == friends["names"] and [list(map(int, r.split(","))) for r in rows] == friends["rows"]
-    export = json.loads((ROOT / "method_comparisons/ice_cream/cases/bv2307_qfd68v_bv_export.json").read_text(encoding="utf8"))
-    race = export["Election"]["races"][friends["race"]-1]
-    labels = {c["candidate_id"]: c["candidate_name"] for c in race["candidates"]}
-    assert race["voting_method"] == "Plurality" and friends["lot"] == [labels[k] for k in export["Results"][friends["race"]-1]["perm"]]
+
+    def same_as(key, case, export):
+        item = told[key]["item"]
+        header, *rows = [line.split("#")[0].strip() for line in yaml.safe_load((ROOT / case).read_text(encoding="utf8"))["ballots"].splitlines()]
+        assert header.split(",") == item["names"] and [list(map(int, r.split(","))) for r in rows] == item["rows"]
+        saved = json.loads((ROOT / export).read_text(encoding="utf8"))
+        race = saved["Election"]["races"][item["race"]-1]
+        labels = {c["candidate_id"]: c["candidate_name"] for c in race["candidates"]}
+        assert race["voting_method"] == "Plurality" and item["lot"] == [labels[k] for k in saved["Results"][item["race"]-1]["perm"]]
+        return item
+
+    same_as("friends", "method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_plurality.yaml", "method_comparisons/ice_cream/cases/bv2307_qfd68v_bv_export.json")
+    stars = "01_STAR/02_Examples/voting_lab/cases/"
+    rest = same_as("rest", "06_Other/Plurality/cases/bv2391_r4pryf_lab_chocolate_rest_plurality.yaml", stars+"bv2391_r4pryf_bv_export.json")
+    # Each vote is the flavor with 5 stars on the same friend's STAR ballot.
+    header, *rows = yaml.safe_load((ROOT / stars / "bv2391_r4pryf_lab_chocolate_rest_star.yaml").read_text(encoding="utf8"))["ballots"].splitlines()
+    assert header.split(",") == rest["names"] and [[int(n == "5") for n in r.split(",")] for r in rows] == rest["rows"]
 
 
 def test_shortcut_letters():
@@ -546,6 +556,7 @@ def test_linked_pages_exist():
             cwd=lab, capture_output=True, text=True, check=True).stdout)
         links += re.findall(r'href="(\.\./[^"#?]+\.html)', text)
         assert links
-        for link in links:
+        # The same voters in the STAR Lab are on another site.
+        for link in [link for link in links if not link.startswith("https://masiarek.github.io/star-secure-spec/")]:
             target = (lab / link.partition("#")[0]).resolve()
             assert any(page.is_file() for page in (target, target.with_suffix(".md"), target.with_name("README.md") if target.name == "index.html" else target)), (lab.parent.name, link)

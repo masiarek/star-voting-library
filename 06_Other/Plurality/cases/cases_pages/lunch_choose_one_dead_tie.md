@@ -89,3 +89,5 @@ python STARVote_LH_tabulation_engine/starvote_larry_hastings.py 06_Other/Plurali
 - [Ties & tie-breaking (topic hub)](../../../../07_Concepts/topics/ties/README.md)
 - [The Library's STAR tie rule, step by step](../../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md)
 - [Glossary](../../../../07_Concepts/GLOSSARY.md) · [all cases by method](../../../../07_Concepts/YAML_test_case_index/README.md)
+
+More cases in this set: [bv2391_r4pryf_lab_chocolate_rest_plurality](bv2391_r4pryf_lab_chocolate_rest_plurality.md)

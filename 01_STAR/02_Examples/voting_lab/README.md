@@ -20,7 +20,7 @@ Can a flavor get the most stars and still lose? Use these invented elections to 
 
 In **STAR (Score Then Automatic Runoff)**, give each choice 0 to 5 stars. Add each column to find the two finalists. Each ballot gives one vote to the finalist it scored higher. An equal score gives neither a vote. The finalist with more votes wins.
 
-**Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. In Guess the winner, six friends vote one at a time and the winner changes every time. Then count Your turn alone.
+**Start with the basics.** Predict the winner, change one ballot and follow the text report and the bars. Start here follows one ballot and adds four friends. Five friends shows the complete count. Ice cream shows why the second round matters, and Chocolate shows what choosing one leaves out. In Chocolate against the rest, a majority splits its votes four ways. In Guess the winner, six friends vote one at a time and the winner changes every time. Then count Your turn alone.
 
 **Go further when a question comes up.** In Nine friends, a flavor that few put first wins. Six flavors has more choices, so more favorites miss the runoff. Ice cream party splits the chocolate fans between four favorites. In Love or hate, STAR misses the majority's favorite. Lunch and Dessert keep the totals fixed. Puzzle asks you to build your own surprise. In Fruit, two tied leaders both advance. The nine ice cream ties that follow show each step of the tie rule, and end with the worst case, where every step ties. The last five, Breakfast, Gelato, Snacks, Sorbet and Pets, are extra practice. They’re no longer in the Lab’s menu, but their links here still open them.
 
@@ -118,6 +118,38 @@ Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in 
 - **Ask.** "Why doesn't Vanilla win?" With one choice each, it does, 3–2–2. With stars, Milk gets 20, Dark 18 and Vanilla 15, because all four chocolate fans score both chocolates above Vanilla. Two Vanilla fans prefer Milk to Dark and one scores them equally, so Milk wins 4–2.
 - **Answers.** After one new ballot, Milk and Vanilla tie at 20 stars and tie again 4–4 in the runoff. Vanilla wins on five-star ratings, 4–2. After two, Vanilla wins the runoff 5–4.
 - **Go bigger.** [100 voters and three chocolates](../../../method_comparisons/split_voting/_main/_main_pages/02_icecream_chocolate_split.md) splits 66 chocolate fans 24–22–20, so Vanilla wins Plurality with 34. See [vote splitting](../../../method_comparisons/split_voting/README.md) for smaller and larger examples.
+
+## Chocolate against the rest
+
+**Can the biggest group win against a majority?**
+
+[Try it in STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=rest) · [Try it in Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/voting_lab/play.html?scenario=rest) · [Full STAR count](cases/cases_pages/bv2391_r4pryf_lab_chocolate_rest_star.md) · [Full Plurality count](../../../06_Other/Plurality/cases/cases_pages/bv2391_r4pryf_lab_chocolate_rest_plurality.md) · [BetterVoting results, both races](https://bettervoting.com/r4pryf/results)
+
+The same seven friends vote both ways. Each one's 5 stars are that friend's vote in Plurality.
+
+| Voter | Chocolate | Vanilla | Mint | Strawberry | Coffee | Plurality vote | STAR runoff vote |
+|---|:--:|:--:|:--:|:--:|:--:|---|---|
+| Abby | **5** | 1 | 0 | 2 | 0 | Chocolate | Chocolate |
+| Ben | **5** | 2 | 1 | 0 | 0 | Chocolate | Chocolate |
+| Cara | **5** | 0 | 1 | 0 | 2 | Chocolate | Chocolate |
+| Dan | 0 | **5** | 4 | 3 | 1 | Vanilla | Vanilla |
+| Ella | 0 | 4 | **5** | 1 | 2 | Mint | Vanilla |
+| Finn | 1 | 4 | 2 | **5** | 0 | Strawberry | Vanilla |
+| Gwen | 0 | 4 | 1 | 2 | **5** | Coffee | Vanilla |
+| **Total** | 16 | 20 | 14 | 13 | 10 | Chocolate wins 3–1–1–1–1 | Vanilla wins 4–3 |
+
+**For students**
+
+- **Look for.** Three friends love Chocolate, and four would rather have something else. Who wins with one vote each? Who wins with stars?
+- **Try it.** Add a fourth Chocolate fan, then a fifth. When does Chocolate win, and why?
+
+**For teachers**
+
+- **Why this example.** Four of the seven friends agree that they'd rather not have Chocolate, but they don't agree on a favorite. With one vote each, they split 1–1–1–1 and Chocolate wins with 3 of 7. This is vote splitting.
+- **Ask.** "What did the four friends do differently in STAR?" They didn't give up their favorites. They also gave Vanilla 4 stars, so Vanilla reached the runoff and got all four of their votes.
+- **Is Vanilla a fluke?** No. Vanilla beats every other flavor one on one: Chocolate 4–3, Mint 5–2, Strawberry 4–2 and Coffee 5–2.
+- **The limit.** STAR reduces vote splitting only when people score more than their favorite. [Open the ballots with the four friends scoring only one flavor each](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=rest#rows=51020.52100.50102.05000.00500.00050.00005&choice=Chocolate&choice=Vanilla&choice=Mint&choice=Strawberry&choice=Coffee&draw=2.1.3.0.4). Chocolate wins again, 3–1. Ella, Finn and Gwen scored both finalists 0, so their ballots count as Equal Support.
+- **Answers.** After one new ballot, the runoff ties 4–4 and Chocolate wins on total stars, 21–20. After two, Chocolate has a majority and wins 5–4. It would win with Plurality too.
 
 ## Guess the winner
 

@@ -7552,7 +7552,29 @@ ICE_CREAM_WORST_CASE = [
                    "every-step-ties", [[5, 0, 0], [0, 5, 0], [0, 0, 5]],
                    "All tie at 5 stars, 1-1 one on one and 1 five-star rating. The draw decides both rounds."),
 ]
+# One bloc against everybody else. The same seven ballots counted twice, first by favorites only.
+CHOCOLATE_REST_SPEC = {
+    "test_id": "BV2391",
+    "title": "Chocolate against the rest — vote splitting with seven friends",
+    "description": ("Three friends love Chocolate. The other four each love a different flavor. Made-up ballots, counted twice. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/02_Examples/voting_lab/index.html#chocolate-against-the-rest)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Pick one flavor (Plurality)", "method": "Plurality", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint", "Strawberry", "Coffee"],
+               "ballots": [[1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0],
+                           [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]},
+              {"title": "Give each flavor 0 to 5 stars (STAR)", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint", "Strawberry", "Coffee"],
+               "ballots": [[5, 1, 0, 2, 0], [5, 2, 1, 0, 0], [5, 0, 1, 0, 2], [0, 5, 4, 3, 1],
+                           [0, 4, 5, 1, 2], [1, 4, 2, 5, 0], [0, 4, 1, 2, 5]]}],
+    "expected": ("Plurality: Chocolate 3, the others 1 each. Chocolate wins. "
+                 "STAR: Vanilla 20, Chocolate 16, Mint 14, Strawberry 13, Coffee 10. Vanilla wins 4-3."),
+}
+
 ELECTIONS: list = []
+# Previously: CHOCOLATE_REST_SPEC -> BV2391 r4pryf (2026-12-28). Do not mint it again.
 # Previously: ICE_CREAM_WORST_CASE -> BV2390 m3y2xp (2026-12-28). Do not mint it again.
 # Previously: ICE_CREAM_TIES -> BV2383 x23x27, BV2384 qbhqy4, BV2385 tjdb3d, BV2386 36k7rd, BV2387 p679mw, BV2388 32drvg, BV2389 k47mvm (2026-12-28). Do not mint them again.
 # Previously: [THREE_FRIENDS_CIRCLE_SPEC]   # BV2375 -> 2cyyxj (2026-12-23). Do not mint it again.

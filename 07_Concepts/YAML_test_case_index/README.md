@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**759 election files** (633 single-winner, 126 multi-winner) across 18 method(s).
+**761 election files** (635 single-winner, 126 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 343 |
+| STAR | 344 |
 | RCV-IRV (Hare) | 62 |
 | Ranked Robin (RCV-RR / Copeland) | 110 |
 | Approval | 33 |
@@ -26,12 +26,12 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | BLOC STAR | 44 |
 | CAV | 1 |
 | IRV | 43 |
-| PLURALITY | 41 |
+| PLURALITY | 42 |
 | RANGE | 4 |
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (343)
+## STAR  (344)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -95,6 +95,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2379_2j69cf_lab_ice_cream_party`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2379_2j69cf_lab_ice_cream_party.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2379 — Ice cream party — vote splitting with seven flavors → _Chocolate Chip_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2379_2j69cf_lab_ice_cream_party.yaml) |
 | [`bv2380_2gv4by_lab_love_or_hate`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2380_2gv4by_lab_love_or_hate.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2380 — Love it or hate it — does the majority's favorite win? → _Vanilla_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2380_2gv4by_lab_love_or_hate.yaml) |
 | [`bv2381_y2qtch_lab_guess_the_winner`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2381_y2qtch_lab_guess_the_winner.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2381 — Guess the winner — six ballots that keep changing the result → _Mint_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2381_y2qtch_lab_guess_the_winner.yaml) |
+| [`bv2391_r4pryf_lab_chocolate_rest_star`](../../01_STAR/02_Examples/voting_lab/cases/cases_pages/bv2391_r4pryf_lab_chocolate_rest_star.md) | `01_STAR/02_Examples/voting_lab/cases/` | 1 | BV2391 — Chocolate against the rest — the STAR count → _Vanilla_ | [`.yaml`](../../01_STAR/02_Examples/voting_lab/cases/bv2391_r4pryf_lab_chocolate_rest_star.yaml) |
 | [`bv2219_36f4v2_equal_opposite_base`](../../01_STAR/03_Criteria/equal_and_opposite/cases/cases_pages/bv2219_36f4v2_equal_opposite_base.md) | `01_STAR/03_Criteria/equal_and_opposite/cases/` | 1 | Equal & opposite — the base election (Comet wins) → _Comet_ | [`.yaml`](../../01_STAR/03_Criteria/equal_and_opposite/cases/bv2219_36f4v2_equal_opposite_base.yaml) |
 | [`bv2220_q8q9m7_equal_opposite_plus_cancel`](../../01_STAR/03_Criteria/equal_and_opposite/cases/cases_pages/bv2220_q8q9m7_equal_opposite_plus_cancel.md) | `01_STAR/03_Criteria/equal_and_opposite/cases/` | 1 | Equal & opposite — add two mirror ballots, Comet still wins → _Comet_ | [`.yaml`](../../01_STAR/03_Criteria/equal_and_opposite/cases/bv2220_q8q9m7_equal_opposite_plus_cancel.yaml) |
 | [`bv2206_7mckyg_fbc_honest_tepid_consensus`](../../01_STAR/03_Criteria/favorite_betrayal/cases/cases_pages/bv2206_7mckyg_fbc_honest_tepid_consensus.md) | `01_STAR/03_Criteria/favorite_betrayal/cases/` | 1 | Favorite betrayal in STAR (1 of 2) — honest ballots: the tepid consensus misses the runoff → _Clover_ | [`.yaml`](../../01_STAR/03_Criteria/favorite_betrayal/cases/bv2206_7mckyg_fbc_honest_tepid_consensus.yaml) |
@@ -811,7 +812,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2336_f9gtmw_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · RCV-IRV · left to right within ties · Nine candidates — A or F depending on the order within ties → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_irv.yaml) |
 | [`bv2336_f9gtmw_irv_seeded`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_irv_seeded.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · RCV-IRV · seeded order within ties · Nine candidates — A or F depending on the order within ties → _F_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_irv_seeded.yaml) |
 
-## PLURALITY  (41)
+## PLURALITY  (42)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -819,6 +820,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv15_4h89vj_plurality_abstain`](../../01_STAR/04_Real_Elections/pet_real_bv_election/cases/cases_pages/bv15_4h89vj_plurality_abstain.md) | `01_STAR/04_Real_Elections/pet_real_bv_election/cases/` | 1 | BV15 — Plurality + abstentions: the turnout undercount (Andre/Blake, 12 ballots) → _Andre_ | [`.yaml`](../../01_STAR/04_Real_Elections/pet_real_bv_election/cases/bv15_4h89vj_plurality_abstain.yaml) |
 | [`bv2130_bvhchj_party_plurality`](../../03_STAR_PR/02_Examples/cases/cases_pages/bv2130_bvhchj_party_plurality.md) | `03_STAR_PR/02_Examples/cases/` | 1 | BV2130 — Presidential Board: party alignment (Plurality) → _Democrat_ | [`.yaml`](../../03_STAR_PR/02_Examples/cases/bv2130_bvhchj_party_plurality.yaml) |
 | [`bv2342_h78yqh_choose_one`](../../04_Approval/02_Examples/cases/cases_pages/bv2342_h78yqh_choose_one.md) | `04_Approval/02_Examples/cases/` | 1 | Choose-One — which flavor is your favorite? → _Chocolate_ | [`.yaml`](../../04_Approval/02_Examples/cases/bv2342_h78yqh_choose_one.yaml) |
+| [`bv2391_r4pryf_lab_chocolate_rest_plurality`](../../06_Other/Plurality/cases/cases_pages/bv2391_r4pryf_lab_chocolate_rest_plurality.md) | `06_Other/Plurality/cases/` | 1 | BV2391 — Chocolate against the rest — the Plurality count → _Chocolate_ | [`.yaml`](../../06_Other/Plurality/cases/bv2391_r4pryf_lab_chocolate_rest_plurality.yaml) |
 | [`lunch_choose_one_dead_tie`](../../06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.md) | `06_Other/Plurality/cases/` | 1 | Team lunch on a choose-one ballot — a dead tie (BV2257, q2rkfm) → _Sushi_ | [`.yaml`](../../06_Other/Plurality/cases/lunch_choose_one_dead_tie.yaml) |
 | [`BV_Library_plurality_single_winner`](../../method_comparisons/BV_Library/cases/cases_pages/BV_Library_plurality_single_winner.md) | `method_comparisons/BV_Library/cases/` | 1 | BV parity — Plurality (choose-one): most first-marks wins → _Dave_ | [`.yaml`](../../method_comparisons/BV_Library/cases/BV_Library_plurality_single_winner.yaml) |
 | [`bv2144_mxfmhm_plurality`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2144_mxfmhm_plurality.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Felsenthal Ex.1 — Choose-One (Plurality): the absolute loser wins → _Ana_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/bv2144_mxfmhm_plurality.yaml) |
