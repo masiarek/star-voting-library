@@ -160,9 +160,9 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 [Open level 5](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=5) · [Watch: Can I give two choices the same score?](https://youtu.be/1IhxOR76O8A)
 
-**What it teaches.** The same score for both finalists helps them equally. In the runoff, that ballot is happy with either one.
+**What it teaches.** Equal scores mean no preference in the runoff. The stars still count in the scoring round, for both finalists.
 
-**What you see.** Press Space to add six ballots, one at a time, and watch the totals grow. Then each ballot goes into one of three boxes: Chocolate, Equal Support or Strawberry. The flavors that are out turn gray, so only two scores are left to compare.
+**What you see.** Press Space to add six ballots, one at a time, and watch the totals grow. Then each ballot goes into one of three boxes: Chocolate, Equal Support or Strawberry. The flavors that are out turn gray, so only two scores are left to compare. Finn's ballot comes last and has a step of its own. The next one shows the winner.
 
 **Why this example.** Finn gives 5 stars to both finalists, Chocolate and Strawberry. That leaves five votes, and Strawberry wins 3–2. Chocolate has more stars, 22 to 20, so this example also repeats level 4. It's the first one with four flavors.
 
