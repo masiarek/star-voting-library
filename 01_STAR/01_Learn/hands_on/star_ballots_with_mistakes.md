@@ -106,6 +106,8 @@ Voters never see these characters. They're for our [election files](../../../YAM
 | Marks you can't read as one score | `!` | `?` on every line |
 | Spoiled, and the voter got a new ballot | | `%` on every line |
 
+Our reports list spoiled ballots apart from abstentions. If a ballot has no line anyone can read, the whole ballot is spoiled.
+
 There's also `&`, for practice rules that let a voter abstain on one choice.
 
 ## Still open

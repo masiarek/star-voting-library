@@ -44,7 +44,7 @@ import starvote_larry_hastings as w  # noqa: E402
 #   major — a field removed or its meaning changed (old readers break).
 # A stored fixture must keep validating across a minor bump; that is the whole
 # point of publishing a number here.
-SCHEMA_VERSION = "1.2.0"   # 1.2.0: the Automatic Runoff's rungs are reported too
+SCHEMA_VERSION = "1.3.0"   # 1.3.0: a spoiled ballot is `spoiled`, not an abstention
 SCHEMA_ID = (
     "https://masiarek.github.io/star-voting-library/"
     "STARVote_LH_tabulation_engine/star_result.schema.json"
@@ -316,12 +316,13 @@ def _build_score(el, cls):
 
 
 def _build_approval(el, cls):
-    candidates, ballots, _ = w.parse_ballots_from_string(el["ballots"])
+    candidates, ballots, rows = w.parse_ballots_from_string(el["ballots"])
     t = w.approval_tally(candidates, ballots, seats=el["seats"] or 1,
-                         priority=el.get("lot_numbers"))
+                         priority=el.get("lot_numbers"), display_rows=rows)
     rounds = {
         "approval": _score_rows(t["counts"], candidates),
         "abstentions": t["abstentions"],
+        "spoiled": t["spoiled"],
     }
     tiebreaks = []
     seats, ranked, counts = t["seats"], t["ranked"], t["counts"]
@@ -358,6 +359,7 @@ def _build_plurality(el, cls):
             "variant": t["variant"],
             "votes_per_voter": t["votes_per_voter"],
             "abstentions": t["abstain"],
+            "spoiled": t["spoiled"],
         }
         ties = []
         if t["cutoff_lot_tie"]:
@@ -379,8 +381,9 @@ def _build_plurality(el, cls):
         "votes": _score_rows(t["votes"], t["candidates"]),
         "variant": "Choose-One / Plurality",
         "votes_per_voter": 1,
-        "overvotes": len(t["overvotes"]),   # spoiled: marked more than one
+        "overvotes": len(t["overvotes"]),   # marked more than one, so not counted
         "blanks": len(t["blanks"]),
+        "spoiled": len(t["spoiled"]),       # no mark that can be read
     }
     ties = []
     if len(t["tied_at_top"]) > 1:

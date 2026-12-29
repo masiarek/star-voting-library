@@ -1,8 +1,9 @@
-"""An invalid line (`!`) and the page of STAR ballots with mistakes.
+"""Invalid lines (`!`), spoiled ballots (`?`, `%`) and the page about them.
 
 `!` says that one candidate's marks can't be read as one score, such as 1 and 4
 both filled. It adds 0 stars like a blank, but the voter did try to score that
-candidate, so no report may call it an abstention.
+candidate, so no report may call it an abstention. The same goes for a whole
+ballot nobody can read (`?`) and for one that was replaced (`%`).
 """
 
 import contextlib
@@ -23,6 +24,7 @@ if str(ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ENGINE_DIR))
 
 import election_json  # noqa: E402
+import result_json  # noqa: E402
 import starvote_larry_hastings as engine  # noqa: E402
 
 
@@ -72,9 +74,56 @@ def test_a_ballot_of_invalid_lines_is_not_reported_as_an_abstention():
     assert "1 of 3 ballots is marked as an abstention" in _count("0,5,1\n0,1,5\n-,-,-\n")
 
 
+@pytest.mark.parametrize("rows, note", [
+    ("?,?,?\n", "Note: 1 of 3 ballots is spoiled."),
+    ("%,%,%\n", "Note: 1 of 3 ballots is spoiled."),
+    ("!,!,!\n", "Note: 1 of 3 ballots is spoiled."),
+    ("!,-,-\n", "Note: 1 of 3 ballots is spoiled."),
+    ("?,?,?\n%,%,%\n", "Note: 2 of 4 ballots are spoiled."),
+    ("~,~,~\n?,?,?\n", "Note: 1 of 4 ballots is marked as an abstention, and 1 is spoiled."),
+    ("~,~,~\n-,-,-\n?,?,?\n%,%,%\n",
+     "Note: 2 of 6 ballots are marked as abstentions, and 2 are spoiled."),
+    ("-,-,-\n", "Note: 1 of 3 ballots is marked as an abstention."),
+])
+def test_spoiled_ballots_are_counted_apart_from_abstentions(rows, note):
+    report = _count("0,5,1\n0,1,5\n" + rows)
+    assert f"Tabulating {2 + rows.count(chr(10))} ballots. {note}\n" in report
+
+
+def test_the_score_table_keeps_spoiled_ballots_out_of_the_abstentions():
+    mint = _distribution(_count("0,5,1\n0,1,5\n?,?,?\n%,%,%\n~,~,~\n"))
+    assert (mint["Abs"], mint["Inv"], mint["Total"]) == ("1", "2", "6")
+
+
+@pytest.mark.parametrize("method, seats, counted", [
+    ("Approval", 1, "abstentions"), ("Plurality", 1, "blanks"), ("Plurality", 2, "abstentions")])
+def test_approval_and_choose_one_count_them_apart_too(tmp_path, method, seats, counted):
+    path = tmp_path / "spoiled.yaml"
+    path.write_text(f"voting_method: {method}\nnum_winners: {seats}\nballots: |-\n"
+                    "  A,B,C\n  1,0,0\n  1,0,0\n  0,1,0\n  0,0,0\n  -,-,-\n  ?,?,?\n")
+    rounds = result_json.build(path)["rounds"]
+    assert (rounds[counted], rounds["spoiled"]) == (2, 1)
+
+    text = "A,B,C\n1,0,0\n1,0,0\n0,1,0\n0,0,0\n-,-,-\n?,?,?\n"
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        if method == "Approval":
+            engine.tabulate_approval(text)
+        elif seats == 1:
+            engine.run_plurality_single(text)
+        else:
+            engine.run_plurality_multi(text, num_winners=2)
+    expected = {("Approval", 1): ("Abstentions: 2 of 6", "Spoiled: 1 of 6"),
+                ("Plurality", 1): ("(2 ballot(s) marked nobody.)", "(1 ballot(s) spoiled"),
+                ("Plurality", 2): ("2 abstained; 1 spoiled",)}[method, seats]
+    for phrase in expected:
+        assert phrase in out.getvalue()
+
+
 def test_reports_without_an_invalid_line_do_not_change():
     report = _count("0,5,1\n0,1,5\n5,2,-\n")
     assert "Inv" not in report and "(Abs excluded)" in report
+    assert "poiled" not in report
 
 
 @pytest.mark.parametrize("mint, winner", [("!", "Vanilla"), ("0", "Vanilla"), ("1", "Vanilla"),

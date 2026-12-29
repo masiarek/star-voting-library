@@ -64,7 +64,7 @@ expected_winners: [B]
 
 Nothing was added to the *tally* — every marker still counts as zero, and the winner is the same. What was added is the file's ability to **say what it is**: the method, the seats, the candidate names, the tie-break order, and one marker per cell recording why that cell is a zero. The `#` comments survive in the file, so a row explains itself where it sits.
 
-Run it, and the count comes out with the intent intact — note the abstention line:
+Run it, and the count comes out with the intent intact — note the line that starts with "Tabulating":
 
 <!-- report:csv_ambiguity_ex1_c4_b8 -->
 ```text
@@ -75,7 +75,7 @@ Run it, and the count comes out with the intent intact — note the abstention l
 --- STAR Voting Method (single winner) ---
 
 [STAR Voting]
- Tabulating 8 ballots. Note: 2 of 8 ballots are marked as abstentions.
+ Tabulating 8 ballots. Note: 1 of 8 ballots is marked as an abstention, and 1 is spoiled.
 A,B,C,D
 0,1,0,0
 ~,~,~,~
@@ -86,6 +86,7 @@ A,B,C,D
 0,0,0,0
 0,-,0,-
   ('-' = left blank / abstained; '0' = scored zero — both count as 0 stars.)
+  ('?' = spoiled ballot. It counts as 0 stars and is not an abstention.)
 
 [STAR Voting: Scoring Round]
  The two highest-scoring candidates advance to the next round.
@@ -141,7 +142,7 @@ A,B,C,D
 ```
 <!-- /report -->
 
-**2 of 8** — the race abstention and the spoiled ballot. The all-zero ballot on line 7 stayed in the count, which is what its voter asked for.
+**One abstention and one spoiled ballot.** They're listed apart, because the voter on line 5 did mark the ballot and nobody could read it. The all-zero ballot on line 7 stayed in the count, which is what its voter asked for.
 
 → The runnable file: [`csv_ambiguity_ex1_c4_b8.md`](../01_STAR/02_Examples/cases/cases_pages/csv_ambiguity_ex1_c4_b8.md) · [`.yaml`](../01_STAR/02_Examples/cases/csv_ambiguity_ex1_c4_b8.yaml)
 
@@ -153,8 +154,8 @@ Line 7 carries a claim in its comment — *"this voter marked all candidates as 
 |---|---|:-:|
 | `~,~,~,~` (race abstention) | marker | **yes** |
 | `&,&,&,&` (candidate abstention) | marker | **yes** |
-| `?,?,?,?` (spoiled) | marker | **yes** |
-| `%,%,%,%` (spoiled and re-issued) | marker | **yes** |
+| `?,?,?,?` (spoiled) | marker | no, reported as spoiled |
+| `%,%,%,%` (spoiled and re-issued) | marker | no, reported as spoiled |
 | `-,-,-,-` (all blank) | marker | **yes** |
 | `0,0,0,0` (real zeros) | scores | no |
 | `3,3,3,3` · `5,5,5,5` (all-equal scores) | scores | no |
@@ -190,7 +191,7 @@ And the retired `^` marker has a [deliberately-broken fixture](2_negative/neg_ma
 Error: STAR ballots use scores 0..5 (blank or a marker counts as 0).
   Offending ballot(s)  [Austin,Boston,Cairo]:
     ballot 1: 5, ^, 2   (invalid: Boston=^)
-  Accepted marks: 0..5, blank, or a marker (-, ~, &, ?, %).
+  Accepted marks: 0..5, blank, or a marker (-, ~, &, !, ?, %).
 ```
 
 **One idea from the sketch had no home anywhere — so it was filed upstream.** `race abstention allowed:` and `candidate abstention allowed:` describe what the *rules of the election* permit, not what a voter did. This library records the ballot rather than the rulebook, so there's no key for it here; BetterVoting has no field for it either, which means an export can't distinguish *"nobody abstained"* from *"abstaining was impossible."* Filed 2026-08-06 as **[#1485 — Record the abstention policy on the race](https://github.com/Equal-Vote/bettervoting/issues/1485)**, scoped to the recording side because [#699](https://github.com/Equal-Vote/bettervoting/issues/699) already holds the admin-setting half. Report archived at [`bv_github_issue_abstention_policy.md`](../07_Concepts/tabulation_engines/BV/bv_github_issue_abstention_policy.md).

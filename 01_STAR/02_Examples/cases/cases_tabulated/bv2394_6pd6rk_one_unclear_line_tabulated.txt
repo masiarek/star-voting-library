@@ -94,7 +94,7 @@ Candidate  5  4  3  2  1  0  Inv  | Total  Avg all  Avg rated
 Chocolate  1  0  0  0  0  2    0  |     5      1.7        1.7
 Vanilla    1  0  0  1  1  0    0  |     8      2.7        2.7
 Mint       1  0  0  0  1  0    1  |     6      2.0        3.0
-  Inv       = ballots whose line for this candidate can't be read as one score. It counts as 0 and is not an abstention.
+  Inv       = ballots with an invalid line for this candidate, or spoiled as a whole. They count as 0 and are not abstentions.
   Avg all   = Total / all ballots — a blank counts as 0, so this is the Total the Scoring Round ranks on, per ballot.
   Avg rated = Total / the ballots that scored this candidate (Inv excluded) — support among voters who had an opinion.
 

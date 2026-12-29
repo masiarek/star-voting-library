@@ -67,7 +67,7 @@ Legend: For - Equal Support - Against
   Approval = A   (differs from STAR)
 
 --- STAR Voting Method (single winner) ---
- Tabulating 8 ballots. Note: 2 of 8 ballots are marked as abstentions.
+ Tabulating 8 ballots. Note: 1 of 8 ballots is marked as an abstention, and 1 is spoiled.
 A,B,C,D
 0,1,0,0
 ~,~,~,~
@@ -78,16 +78,18 @@ A,B,C,D
 0,0,0,0
 0,-,0,-
   ('-' = left blank / abstained; '0' = scored zero — both count as 0 stars.)
+  ('?' = spoiled ballot. It counts as 0 stars and is not an abstention.)
 
 [Score Distribution] (how many ballots gave each star rating)
                 Score
-Candidate  5  4  3  2  1  0  Abs  | Total  Avg all  Avg rated
-A          0  0  0  0  0  6    2  |     0      0.0        0.0
-B          0  0  0  0  3  2    3  |     3      0.4        0.6
-C          0  0  0  0  1  5    2  |     1      0.1        0.2
-D          0  0  0  0  1  2    5  |     1      0.1        0.3
+Candidate  5  4  3  2  1  0  Abs  Inv  | Total  Avg all  Avg rated
+A          0  0  0  0  0  6    1    1  |     0      0.0        0.0
+B          0  0  0  0  3  2    2    1  |     3      0.4        0.6
+C          0  0  0  0  1  5    1    1  |     1      0.1        0.2
+D          0  0  0  0  1  2    4    1  |     1      0.1        0.3
+  Inv       = ballots with an invalid line for this candidate, or spoiled as a whole. They count as 0 and are not abstentions.
   Avg all   = Total / all ballots — a blank counts as 0, so this is the Total the Scoring Round ranks on, per ballot.
-  Avg rated = Total / the ballots that scored this candidate (Abs excluded) — support among voters who had an opinion.
+  Avg rated = Total / the ballots that scored this candidate (Abs and Inv excluded) — support among voters who had an opinion.
 
 Scoring Round
  The two highest-scoring candidates advance to the next round.

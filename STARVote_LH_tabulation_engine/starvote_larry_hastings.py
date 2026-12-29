@@ -93,6 +93,9 @@ BALLOT_LEVEL_MARKERS = {"~", "?", "%"}
 # line, not the ballot. It is not an abstention, because the voter did try to
 # score the candidate, so the report keeps it out of the Abs column.
 INVALID_LINE = "!"
+# Marks nobody can read, on one line or on the whole ballot. The voter did turn
+# in a marked ballot, so no report may call it an abstention.
+UNREADABLE_MARKERS = {INVALID_LINE, "?", "%"}
 
 
 # ---
@@ -1981,13 +1984,25 @@ def _approval_raw_problems(ballots_text):
     return headers, problems
 
 
-def approval_tally(candidates, ballots, seats=1, priority=None):
+def has_unreadable_mark(display_row):
+    """True when a line, or the whole ballot, is marked invalid or spoiled.
+
+    A ballot with nothing to count is an ABSTENTION when the voter marked nothing
+    and SPOILED when this is true. Every tally below splits the two here.
+    """
+    return any(cell.strip() in UNREADABLE_MARKERS
+               for cell in display_row.split(","))
+
+
+def approval_tally(candidates, ballots, seats=1, priority=None,
+                   display_rows=None):
     """The Approval count itself — no printing.
 
     Any non-zero mark is one approval; the `seats` most-approved candidates
     win, ties broken by `priority` (the published lot order, else CSV column
     order). Shared with `result_json.py` so the machine-readable result cannot
-    drift from the printed one.
+    drift from the printed one. `display_rows` keeps the original markers; without
+    them a spoiled ballot can't be told from one that approved no one.
     """
     counts = {c: sum(1 for b in ballots if b.get(c, 0) > 0) for c in candidates}
     order = [c for c in (priority or candidates) if c in candidates]
@@ -2000,12 +2015,15 @@ def approval_tally(candidates, ballots, seats=1, priority=None):
     winners = ranked[:seats]
 
     total = len(ballots)
-    abstentions = sum(1 for b in ballots
-                      if all(b.get(c, 0) == 0 for c in candidates))
+    none_approved = [i for i, b in enumerate(ballots)
+                     if all(b.get(c, 0) == 0 for c in candidates)]
+    spoiled = sum(1 for i in none_approved
+                  if display_rows and has_unreadable_mark(display_rows[i]))
     return {
         "counts": counts, "order": order, "ranked": ranked,
         "seats": seats, "winners": winners,
-        "total": total, "abstentions": abstentions,
+        "total": total, "abstentions": len(none_approved) - spoiled,
+        "spoiled": spoiled,
     }
 
 
@@ -2044,18 +2062,22 @@ def tabulate_approval(ballots_text, seats=1, priority=None, options=None):
         print("Error: No valid ballots found in input.\n       Separate columns with commas (recommended), tabs, or consistent spaces —\n       e.g. a header 'A, B, C' then rows like '5, 4, 0'. Other delimiters (like\n       '|' or ';') aren't supported, and every row needs the same number of\n       values as the header.")
         sys.exit(1)
 
-    t = approval_tally(candidates, ballots, seats=seats, priority=priority)
+    t = approval_tally(candidates, ballots, seats=seats, priority=priority,
+                       display_rows=display_rows)
     counts, order, ranked = t["counts"], t["order"], t["ranked"]
     seats, winners = t["seats"], t["winners"]
-    total, abstentions = t["total"], t["abstentions"]
+    total, abstentions, spoiled = t["total"], t["abstentions"], t["spoiled"]
     label = "single winner" if seats == 1 else f"{seats} winners"
 
     print(f"\n{COLOR_HEADER}--- Approval Voting ({label}) ---{COLOR_RESET}")
     print(f" Tabulating {total} ballots (any non-zero score = approval).")
     if abstentions:
-        cast = total - abstentions
+        cast = total - abstentions - spoiled
         print(f" Abstentions: {abstentions} of {total} ballots approved no one "
               f"({cast} ballot{'' if cast == 1 else 's'} cast an approval).")
+    if spoiled:
+        print(f" Spoiled: {spoiled} of {total} ballots had no approval that could "
+              "be read. This is not an abstention.")
 
     # Echo the ballots (same options the STAR / Ranked Robin paths honor):
     # collapse_ballots — default ON, "N × ballot"; OFF — one row per voter.
@@ -2643,7 +2665,7 @@ def plurality_single_tally(ballots_text, lot_numbers=None):
     ballot marking two candidates is an OVERVOTE and counts for nobody. Shared
     with `result_json.py` so the machine-readable result says the same.
     """
-    candidates, ballots, _ = parse_ballots_from_string(ballots_text)
+    candidates, ballots, display_rows = parse_ballots_from_string(ballots_text)
     priority = [c for c in (lot_numbers or candidates) if c in candidates]
     for c in candidates:
         if c not in priority:
@@ -2654,7 +2676,9 @@ def plurality_single_tally(ballots_text, lot_numbers=None):
     # the row weights on top of that.
     marks = [[c for c in candidates if b.get(c, 0) > 0] for b in ballots]
     over = [i for i, m in enumerate(marks) if len(m) > 1]      # overvote -> spoiled
-    blank = [i for i, m in enumerate(marks) if not m]
+    none = [i for i, m in enumerate(marks) if not m]
+    spoiled = [i for i in none if has_unreadable_mark(display_rows[i])]
+    blank = [i for i in none if i not in set(spoiled)]
     votes = {c: sum(1 for m in marks if len(m) == 1 and m[0] == c)
              for c in candidates}
     n = len(ballots)
@@ -2663,7 +2687,7 @@ def plurality_single_tally(ballots_text, lot_numbers=None):
     tied = [c for c in order if votes[c] == top]
     return {
         "candidates": candidates, "ballots": ballots, "priority": priority,
-        "marks": marks, "overvotes": over, "blanks": blank,
+        "marks": marks, "overvotes": over, "blanks": blank, "spoiled": spoiled,
         "votes": votes, "n": n, "order": order,
         "tied_at_top": tied,
         "winner": (tied[0] if len(tied) == 1 else min(tied, key=priority.index))
@@ -2678,7 +2702,7 @@ def plurality_multi_tally(ballots_text, lot_numbers=None, num_winners=2):
     spoils an overvote): the ballot styles differ, the tally does not, so the
     variant is identified from votes-per-voter rather than counted differently.
     """
-    candidates, ballots, _ = parse_ballots_from_string(ballots_text)
+    candidates, ballots, display_rows = parse_ballots_from_string(ballots_text)
     priority = [c for c in (lot_numbers or candidates) if c in candidates]
     for c in candidates:
         if c not in priority:
@@ -2688,7 +2712,10 @@ def plurality_multi_tally(ballots_text, lot_numbers=None, num_winners=2):
     num_winners = max(1, min(int(num_winners or 1), len(candidates)))
     winners = order[:num_winners]
     n = len(ballots)
-    abstain = sum(1 for b in ballots if not any(b.get(c, 0) > 0 for c in candidates))
+    none = [i for i, b in enumerate(ballots)
+            if not any(b.get(c, 0) > 0 for c in candidates)]
+    spoiled = sum(1 for i in none if has_unreadable_mark(display_rows[i]))
+    abstain = len(none) - spoiled
     cutoff_lot_tie = (num_winners < len(candidates)
                       and votes[order[num_winners - 1]] == votes[order[num_winners]])
 
@@ -2708,7 +2735,7 @@ def plurality_multi_tally(ballots_text, lot_numbers=None, num_winners=2):
     return {
         "candidates": candidates, "ballots": ballots, "priority": priority,
         "votes": votes, "order": order, "num_winners": num_winners,
-        "winners": winners, "n": n, "abstain": abstain,
+        "winners": winners, "n": n, "abstain": abstain, "spoiled": spoiled,
         "cutoff_lot_tie": cutoff_lot_tie, "votes_per_voter": k,
         "variant": variant,
     }
@@ -2768,6 +2795,9 @@ def run_plurality_single(ballots_text, file_path=None, lot_numbers=None,
              + " · ".join(f"{c} {votes[c]}" for c in order))
     if blank:
         L.append(f"  ({len(blank)} ballot(s) marked nobody.)")
+    if t["spoiled"]:
+        L.append(f"  ({len(t['spoiled'])} ballot(s) spoiled — no mark that can be "
+                 f"read; not counted.)")
     if over:
         L.append(f"  ({len(over)} ballot(s) marked more than one candidate — "
                  f"an overvote, which spoils a choose-one ballot; not counted.)")
@@ -2827,7 +2857,8 @@ def run_plurality_multi(ballots_text, file_path=None, lot_numbers=None,
     L = [banner,
          f" Tabulating {n} ballots ("
          + (f"{k} vote{'s' if k and k > 1 else ''}/voter" if k else "mixed votes/voter")
-         + (f"; {abstain} abstained" if abstain else "") + ").", "",
+         + (f"; {abstain} abstained" if abstain else "")
+         + (f"; {t['spoiled']} spoiled" if t["spoiled"] else "") + ").", "",
          f"{vline} (most votes fill the seats):"]
     for c in order:
         tag = "  <- Elected" if c in winners else ""
@@ -3194,7 +3225,8 @@ def classify_ballot(display_row, candidates=None):
     fully-scored preference ballot. Buckets:
       * abstention — whole race : explicit race-abstention mark (e.g. "~,~,~")
       * abstention — left blank : every candidate blank, no score ("-,-,-")
-      * spoiled ballot          : full row of a spoiled marker ("?" / "%")
+      * spoiled ballot          : full row of a spoiled marker ("?" / "%"), or
+                                  a "!" on a ballot with no score that can be read
       * cast, no support        : has scores, but none above 0 ("0,0,0", "-,-,-,0")
       * cast, equal support (no preference) : every candidate the same score > 0
       * partial — left blank    : some candidates scored, others left blank
@@ -3207,6 +3239,8 @@ def classify_ballot(display_row, candidates=None):
     nonblank = [c for c in cells if c != ""]
 
     invalid = [i for i, c in enumerate(cells) if c == INVALID_LINE]
+    if invalid and not digits:  # nothing on the ballot can be counted
+        return "spoiled ballot"
     if invalid:
         def _names(idx):
             if candidates and len(candidates) == len(cells):
@@ -3286,7 +3320,8 @@ def print_marker_legend(used, caption="(these all count as score 0)"):
 def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
     """Return the per-candidate score-distribution block as a string (or "" if
     there's nothing to show): how many ballots gave each score value, plus an Abs
-    (abstained / left blank) bucket so a blank is not conflated with an explicit 0.
+    (abstained / left blank) bucket so a blank is not conflated with an explicit 0,
+    and an Inv bucket (invalid line or spoiled ballot) so neither is an abstention.
 
     Averages: when NO ballot abstained there is only one possible mean, printed as
     `Avg`. When some did, the two readings diverge and BOTH are printed (with a
@@ -3318,7 +3353,7 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
                     s = int(cell)
                     counts[c][s] += 1
                     totals[c] += s
-                elif cell == INVALID_LINE:  # tried to score, can't be read
+                elif cell in UNREADABLE_MARKERS:  # marked, but can't be read
                     invalid[c] += 1
                 else:  # blank or a marker -> abstained on this candidate
                     abstain[c] += 1
@@ -3389,8 +3424,8 @@ def format_score_counts(candidates, ballots, max_score=5, display_rows=None):
         lines.append(row)
     if show_inv:
         lines.append(
-            "  Inv       = ballots whose line for this candidate can't be read as one"
-            " score. It counts as 0 and is not an abstention.")
+            "  Inv       = ballots with an invalid line for this candidate, or spoiled"
+            " as a whole. They count as 0 and are not abstentions.")
     if left_out:
         lines.append(
             "  Avg all   = Total / all ballots — a blank counts as 0, so this is the"
@@ -4093,19 +4128,22 @@ def run_election(
                 # for any candidate — i.e. entirely blank / abstention markers
                 # (e.g. "~,~,~" or "-,-,-"). An explicit all-zeros ballot
                 # ("0,0,0") is a cast ballot that supports no one, NOT an
-                # abstention, so it is not counted here.
-                _abs = sum(
-                    1 for r in display_rows
-                    if not any(cell.strip().isdigit() or cell.strip() == INVALID_LINE
-                               for cell in r.split(","))
-                )
+                # abstention, so it is not counted here. A ballot nobody can read
+                # ("?,?,?") is spoiled: also not an abstention, and named apart.
+                _unscored = [r for r in display_rows
+                             if not any(cell.strip().isdigit()
+                                        for cell in r.split(","))]
+                _spoiled = sum(1 for r in _unscored if has_unreadable_mark(r))
+                _abs = len(_unscored) - _spoiled
+                _n = len(ballots)
+                _is = "is" if _spoiled == 1 else "are"
                 if _abs:
-                    _n = len(ballots)
-                    if _abs == 1:
-                        text += f" Note: 1 of {_n} ballots is marked as an abstention."
-                    else:
-                        text += (f" Note: {_abs} of {_n} ballots are marked as "
-                                 f"abstentions.")
+                    text += (f" Note: 1 of {_n} ballots is marked as an abstention"
+                             if _abs == 1 else
+                             f" Note: {_abs} of {_n} ballots are marked as abstentions")
+                    text += f", and {_spoiled} {_is} spoiled." if _spoiled else "."
+                elif _spoiled:
+                    text += f" Note: {_spoiled} of {_n} ballots {_is} spoiled."
 
                 # Echo keeps original markers (display_rows), faithful to source,
                 # followed by a legend for any markers used. Each column is padded
@@ -4169,6 +4207,16 @@ def run_election(
                     csv_rows.append(
                         "  ('!' = invalid line: the marks can't be read as one "
                         "score. It counts as 0 stars and is not an abstention.)"
+                    )
+                if "?" in used_markers:
+                    csv_rows.append(
+                        "  ('?' = spoiled ballot. It counts as 0 stars and is "
+                        "not an abstention.)"
+                    )
+                if "%" in used_markers:
+                    csv_rows.append(
+                        "  ('%' = spoiled ballot, replaced by a new one. It counts "
+                        "as 0 stars and is not an abstention.)"
                     )
                 text = text + "\n" + "\n".join(csv_rows)
 

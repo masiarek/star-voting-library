@@ -89,7 +89,7 @@
     },
     "rounds": {
       "type": "object",
-      "description": "The count itself. Which keys appear is fixed by election.family: score -> scoring (+ finalists/runoff for single-winner STAR); approval -> approval, abstentions; plurality -> votes, variant, votes_per_voter; ranked_robin -> record, smith_set; irv/stv -> irv_rounds, elimination_order (+ quota for STV).",
+      "description": "The count itself. Which keys appear is fixed by election.family: score -> scoring (+ finalists/runoff for single-winner STAR); approval -> approval, abstentions, spoiled; plurality -> votes, variant, votes_per_voter, spoiled; ranked_robin -> record, smith_set; irv/stv -> irv_rounds, elimination_order (+ quota for STV).",
       "properties": {
         "scoring": { "$ref": "#/$defs/tally" },
         "finalists": {
@@ -140,7 +140,15 @@
           "description": "Single-winner Choose-One only: ballots marking more than one candidate, which count for nobody."
         },
         "blanks": { "type": "integer" },
-        "abstentions": { "type": "integer" },
+        "abstentions": {
+          "type": "integer",
+          "description": "Ballots with no mark to count, where the voter marked nothing. A ballot nobody can read is in `spoiled` instead (since 1.3.0)."
+        },
+        "spoiled": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Approval and plurality: ballots with no mark to count because the marks can't be read (`!`, `?` or `%` in the file). Not an abstention, and not an overvote."
+        },
         "undervotes": { "type": "integer" },
         "record": {
           "type": "array",

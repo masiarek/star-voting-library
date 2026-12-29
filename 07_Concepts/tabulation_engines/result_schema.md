@@ -25,7 +25,7 @@ Here is a whole result, for the [Tennessee capital](../../01_STAR/02_Examples/ca
 ```json title="Abridged for the lesson — the pairwise matrix is omitted"
 {
   "$schema": "https://masiarek.github.io/star-voting-library/STARVote_LH_tabulation_engine/star_result.schema.json",
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "source": {
     "file": "09_c4_b100_tennessee-capital.yaml",
     "sha256": "356c519bd232dc0484f1574dffc3be3342083c30ad8b4ddc9d026df82f4c58e1"
@@ -102,8 +102,8 @@ Point 3 is scoped to the method on purpose. A Bloc STAR count has no Automatic R
 | `family` | Methods | `rounds` keys |
 |---|---|---|
 | `score` | STAR, Bloc STAR, `sss`, `rrv`, `allocated` | `scoring`; plus `finalists` + `runoff` for single-winner STAR |
-| `approval` | Approval, Approval_Multi_Winner | `approval`, `abstentions` |
-| `plurality` | Choose-One, SNTV, Block, Limited | `votes`, `variant`, `votes_per_voter`, `overvotes` / `abstentions` |
+| `approval` | Approval, Approval_Multi_Winner | `approval`, `abstentions`, `spoiled` |
+| `plurality` | Choose-One, SNTV, Block, Limited | `votes`, `variant`, `votes_per_voter`, `overvotes` + `blanks` / `abstentions`, `spoiled` |
 | `ranked_robin` | Ranked Robin / RCV-RR / Copeland | `record`, `smith_set` |
 | `irv` | RCV-IRV | `irv_rounds`, `elimination_order`, `ballot_source` |
 | `stv` | STV | the above, plus `quota` |
@@ -129,6 +129,8 @@ These are the ones worth reading before you conclude your engine is wrong. Each 
 **1.1.0 (2026-08-21)** was the first bump. `tiebreaks[]` gained the optional `round` field — the additive half — and, the half that matters, the score path began reporting the **lot** rung at all. Before it, the only tie the builder could see was the finalists ladder that `resolve_finalists()` replays for single-winner STAR, so a Bloc or PR seat bought by lot, and a single-winner Automatic Runoff bought by lot, both emitted `tiebreaks: []` — which point 4 above defines as the positive claim that the ballots alone decided. **23 cases in this library made that claim falsely**, among them `lot_tiebreak_published_order.yaml` and the whole [dead-rung set](../../01_STAR/03_Criteria/tie_break_dead_rung/README.md), whose entire subject is the lot. Any result captured before that date is stale rather than divergent, exactly like the Ranked Robin fixtures above: re-emit it before reading a difference as a disagreement.
 
 **1.2.0 (2026-08-21)** closed the other half of the same gap, the same week and for the same reason. 1.1.0 taught the builder to see the **lot**; it still could not see a runoff tie that a *deterministic* rung resolved, because those fire no lot event and `resolve_finalists()` replays the other ladder. So an election whose printed report says in full *"Automatic Runoff Round: First tiebreaker — the highest-scoring candidate wins"* emitted `tiebreaks: []`. **16 committed cases did that** — among them [`bv830_vb3xv2_no_condorcet_tie_score`](../../01_STAR/03_Criteria/tie_break_ladder/bv830_vb3xv2_no_condorcet_tie_score.md) and `tie_break_04_runoff_five_star_breaks`, files *named for the rung the JSON did not mention*. The fix is the mirror of the one that already existed: `resolve_runoff()` replays STAR's second ladder — preference round, then total score, then the scale-maximum count, then the lot — through starvote's own round functions, so the replay cannot disagree with the count. Twelve of the sixteen were `rung: "score"`, four `"five-star"`. Found by [the coarse-ballot tie sweep](../topics/ties/coarse_ballots_and_the_tie_ladder.md), which is the kind of thing a contract this claim-heavy needs pointed at it.
+
+**1.3.0 (2026-12-29)** added `spoiled` to the approval and plurality rounds. Before it, a ballot marked `?` or `%` (nobody could read it, or it was replaced) was counted under `abstentions` or `blanks`, although that voter did mark a ballot. Those two keys now hold only ballots where the voter marked nothing to count. No case in this library changed its numbers: none of the approval or plurality files has such a ballot.
 
 `source.sha256` hashes the exact bytes counted. Two results are comparable only when it matches; it is what stops a stale fixture from being read as a disagreement.
 

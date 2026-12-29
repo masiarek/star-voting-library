@@ -145,7 +145,7 @@ The count, step by step — the rounds and how the winner is reached:
 --- STAR Voting Method (single winner) ---
 
 [STAR Voting]
- Tabulating 47 ballots. Note: 2 of 47 ballots are marked as abstentions.
+ Tabulating 47 ballots. Note: 1 of 47 ballots is marked as an abstention, and 1 is spoiled.
 Count × Aaron,Beth,Caleb,Dana
     2 ×     5,   5,    0,   5
     2 ×     2,   5,    3,   4
@@ -189,6 +189,7 @@ Count × Aaron,Beth,Caleb,Dana
     1 ×     4,   5,    3,   2
     1 ×     0,   2,    2,   3
   ('-' = left blank / abstained; '0' = scored zero — both count as 0 stars.)
+  ('?' = spoiled ballot. It counts as 0 stars and is not an abstention.)
 
 [STAR Voting: Scoring Round]
  The two highest-scoring candidates advance to the next round.
@@ -235,13 +236,14 @@ Legend: For - Equal Support - Against
 
 [Score Distribution] (how many ballots gave each star rating)
                    Score
-Candidate   5   4   3   2   1   0  Abs  | Total  Avg all  Avg rated
-Aaron      13   6   3   4   3  13    5  |   109      2.3        2.6
-Beth       15   5   5   5   0  13    4  |   120      2.6        2.8
-Caleb      12   5   6   6   3  11    4  |   113      2.4        2.6
-Dana       12   4   7   7   1  12    4  |   112      2.4        2.6
+Candidate   5   4   3   2   1   0  Abs  Inv  | Total  Avg all  Avg rated
+Aaron      13   6   3   4   3  13    4    1  |   109      2.3        2.6
+Beth       15   5   5   5   0  13    3    1  |   120      2.6        2.8
+Caleb      12   5   6   6   3  11    3    1  |   113      2.4        2.6
+Dana       12   4   7   7   1  12    3    1  |   112      2.4        2.6
+  Inv       = ballots with an invalid line for this candidate, or spoiled as a whole. They count as 0 and are not abstentions.
   Avg all   = Total / all ballots — a blank counts as 0, so this is the Total the Scoring Round ranks on, per ballot.
-  Avg rated = Total / the ballots that scored this candidate (Abs excluded) — support among voters who had an opinion.
+  Avg rated = Total / the ballots that scored this candidate (Abs and Inv excluded) — support among voters who had an opinion.
 ```
 
 Everything in one file: the [`_tabulated` mirror](../cases_tabulated/04_c4_b47_noise-soup_tabulated.txt) (regenerated on every run; every analysis forced on).
