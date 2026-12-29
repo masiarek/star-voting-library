@@ -21,11 +21,11 @@ End every part with a question that only the next website can answer. Say it bef
 
 | From | Say | Click |
 |---|---|---|
-| Practice ballot | "What happens if one friend changes one score?" | On the last step of level 4, **STAR Voting Lab ↗** |
-| STAR Voting Lab | "These are practice ballots. Now let's ask real people." | **More**, then **BetterVoting.com ↗** |
-| BetterVoting | "We've used three websites. How do you find them again?" | Open the [Hub](https://masiarek.github.io/star-voting-library/hub/) |
+| Practice ballot | "What happens if one friend changes one score?" | After <a href="https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=4" target="_blank" rel="noopener noreferrer">Level 4</a>, open <a href="https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first" target="_blank" rel="noopener noreferrer">Five friends in the STAR Voting Lab ↗</a>. |
+| STAR Voting Lab | "These are practice ballots. Now let's ask real people." | **More**, then <a href="https://bettervoting.com/" target="_blank" rel="noopener noreferrer">BetterVoting.com ↗</a>. |
+| BetterVoting | "We've used three websites. How do you find them again?" | Open the <a href="https://masiarek.github.io/star-voting-library/hub/" target="_blank" rel="noopener noreferrer">STAR Voting Hub ↗</a>. |
 
-Leave the old tab open. You can go back to it when someone asks a question.
+These links open in new tabs. Keep this script open so you can return to it between activities.
 
 ## 1. Practice ballot: score and count
 
@@ -50,7 +50,7 @@ Leave the old tab open. You can go back to it when someone asks a question.
 
 ## 2. STAR Voting Lab: change the winner
 
-**Open** [the Lab at Five friends](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first). These are the same five ballots.
+**Open** [the Lab at Five friends](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first). This brings back the first group from Level 4, where Chocolate won.
 
 | Click | Say |
 |---|---|
