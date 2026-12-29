@@ -1,7 +1,7 @@
 // Copy link. A Lab's own address keeps changed ballots, so a saved link, a bookmark or a reload brings them
 // back. The part after the # is a Full report link without its title, and it stays in the browser.
 // The STAR Voting Lab in star-secure-spec works the same way (phase1/web/lab-link.mjs).
-import {voterNames} from './ballots.mjs?v=7';
+import {voterNames} from './ballots.mjs?v=8';
 import {h} from './board.mjs?v=15';
 
 const same = (a,b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);

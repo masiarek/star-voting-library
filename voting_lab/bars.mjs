@@ -5,7 +5,7 @@
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];
 
-export {choiceColor} from './colors.mjs?v=1';
+export {choiceColor} from './colors.mjs?v=2';
 
 // Moving a node in the page normally stops its motion. Newer browsers can keep it.
 const place = (box,node,next) => node.parentNode === box && box.moveBefore ? box.moveBefore(node,next) : box.insertBefore(node,next);

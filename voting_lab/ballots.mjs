@@ -5,7 +5,7 @@ import {scores as scale} from './ballot-kinds.mjs?v=5';
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];
 
-export {choiceColor} from './colors.mjs?v=1';
+export {choiceColor} from './colors.mjs?v=2';
 
 // The next free name. A voter never shares a name with a candidate.
 export function nextVoter(voters, candidates = []) {

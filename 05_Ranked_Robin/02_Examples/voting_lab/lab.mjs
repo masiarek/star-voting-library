@@ -1,6 +1,6 @@
 import {add,el,params} from '../../../voting_lab/practice.mjs?v=5';
 import {startNumbers,bar} from '../../../voting_lab/numbers.mjs?v=6';
-import {choiceColor} from '../../../voting_lab/colors.mjs?v=1';
+import {choiceColor} from '../../../voting_lab/colors.mjs?v=2';
 import {lessons} from './scenarios.mjs?v=3';
 import {count,transcript,preference,instantRunoff,comparison} from './count.mjs?v=3';
 

@@ -1,12 +1,13 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
 import {count} from './count.mjs?v=5';
 import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=16';
-import {readReport, reportLink} from './full-report.mjs?v=14';
+import {readReport, reportLink} from './full-report.mjs?v=15';
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=15';
-import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=7';
+import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=8';
 import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=1';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=15';
-import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=10';
+import {keyButtons, notice} from '../../../voting_lab/key-buttons.mjs?v=1';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=16';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=11';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -70,9 +71,16 @@ function tell(text, bad = false) {
   message = {text,bad};
   showNote();
 }
+// A key that can't change anything says so beside what it would have changed.
+function nothing(name, why, box = 'note') {
+  message = {name,why,box};
+  showNote();
+}
 function showNote() {
-  el('note').textContent = message?.text ?? '5 is best and 0 is worst. A blank counts as 0.';
+  el('runoffs').querySelector('.nothing')?.remove();
+  el('note').textContent = message?.box === 'note' ? '' : message?.text ?? '5 is best and 0 is worst. A blank counts as 0.';
   el('note').classList.toggle('bad',!!message?.bad);
+  if (message?.box) notice(el(message.box),message.name,message.why);
 }
 
 const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, onPick:row => { picked = picked === row ? null : row; render(); },
@@ -102,6 +110,7 @@ function render() {
   el('undo').disabled = !state.past.length;
   el('add-random').disabled = state.ballots.length >= maxBallots;
   el('copy').disabled = !ballots.length;
+  if (message?.box) message = null;
   showNote();
   el('result').textContent = headline(report);
   el('why').replaceChildren(...(ballots.length ? story(report) : ['Type a score to start.']).map(line => h('span',{},line)));
@@ -179,8 +188,9 @@ function bars(ballots, row) {
 const equalSwitch = () => el('runoffs').querySelector('.counts button');
 // E takes Equal Support out of the runoff bars, or puts it back. The choice stays for every scenario, and in the address.
 const flipEqual = () => {
-  if (document.body.classList.contains('no-graph')) return tell('The graph is hidden. G brings it back.');
-  if (!equalSwitch()) return tell(el('runoffs').querySelector('.bar .equal') ? 'Every ballot shows Equal Support there, so the bars have nothing else to show.' : 'No ballot shows Equal Support, so the bars stay as they are.');
+  if (document.body.classList.contains('no-graph')) return nothing('E','The graph is hidden. G brings it back.');
+  if (!equalSwitch()) return nothing('E',!el('runoffs').firstChild ? 'There’s no runoff to show yet.' : el('runoffs').querySelector('.bar .equal') ? 'Every ballot shows Equal Support there, so the bars have nothing else to show.'
+    : 'No ballot gives two finalists the same score, so there’s no Equal Support to take out.','runoffs');
   document.body.classList.toggle('equal-out');
   render();
 };
@@ -264,7 +274,17 @@ el('copy').onclick = async () => {
     tell('Copied '+plural(at.length,'ballot')+'. Paste into Google Sheets or Excel.');
   } catch { tell('This browser did not allow copying.',true); }
 };
-const flip = switches(() => { if (state) showAddress(address()); });
+const flip = switches(() => {
+  if (message?.box) { message = null; showNote(); }
+  if (state) showAddress(address());
+});
+// Up and down go through the changes. With a ballot in plain words, they go from voter to voter.
+const up = () => reading() ? read(-1) : undo(), down = () => reading() ? read(1) : forward();
+// The one-letter keys. A key without anything to do says so.
+const press = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,e:flipEqual,m:more,r:() => el('add-random').click(),c:() => el('copy').disabled ? nothing('C','There are no ballots to copy yet.') : el('copy').click(),l:copyAddress,f:() => el('full').hidden ? nothing('F','There are no ballots to report yet.') : el('full').click(),'?':() => el('help').click()};
+keyButtons(el('how'),{...press,'←':() => move(-1),'→':() => move(1),
+  '↑':() => up() || nothing('↑',reading() ? 'This is the first voter.' : 'There’s nothing to undo.'),
+  '↓':() => down() || nothing('↓',reading() ? 'This is the last voter.' : 'There’s nothing to bring back, and no ballot to add.')});
 addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
   if (state && (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); (event.shiftKey ? redo : undo)(); }
@@ -274,16 +294,16 @@ addEventListener('keydown',event => {
   }
   // The grid has already used the arrows that move between score boxes.
   if (!state || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey && event.key.length > 1) return;
-  const by = {ArrowLeft:-1,ArrowRight:1}[event.key], back = {ArrowUp:reading() ? () => read(-1) : undo,ArrowDown:reading() ? () => read(1) : forward}[event.key], {target} = event, text = el('text');
+  const by = {ArrowLeft:-1,ArrowRight:1}[event.key], back = {ArrowUp:up,ArrowDown:down}[event.key], {target} = event, text = el('text');
   if (by && !target.closest('input,select:not(#scenario)')) {
     event.preventDefault();
     if (!event.repeat) move(by);
   }
   // One-letter keys also work in the score boxes. A menu or a name being typed keeps its letters.
-  const press = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,e:flipEqual,m:more,r:() => el('add-random').click(),c:() => el('copy').click(),l:copyAddress,f:() => { if (!el('full').hidden) el('full').click(); },'?':() => el('help').click()}[event.key.toLowerCase()];
-  if (press && (target.matches('.cell') || !target.closest('input,select'))) {
+  const run = press[event.key.toLowerCase()];
+  if (run && (target.matches('.cell') || !target.closest('input,select'))) {
     event.preventDefault();
-    if (!event.repeat) press();
+    if (!event.repeat) run();
   }
   // Up and down keep scrolling the text report after a click in it, and the page in a window too small for the whole Lab.
   const long = box => box.scrollHeight > box.clientHeight+1, scrolls = long(document.documentElement) || target === text && long(text);

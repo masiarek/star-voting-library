@@ -480,10 +480,23 @@ def test_shortcut_letters():
     screen = (ROOT / "voting_lab/one-screen.mjs").read_text(encoding="utf8")
     bloc = (ROOT / "02_STAR_Bloc/02_Examples/voting_lab/play.mjs").read_text(encoding="utf8")
     grid = (ROOT / "voting_lab/score-grid.mjs").read_text(encoding="utf8")
-    for page, keys, listed in ((screen, r"const letters = \{(.*?)\n", r"letters:'([^']+)'"), (bloc, r"const press = \{(.*?)\}\[event", None)):
+    for page, keys, listed in ((screen, r"const letters = \{(.*?)\n", r"letters:'([^']+)'"), (bloc, r"const press = \{(.*?)\};\n", None)):
         used = set(re.findall(r"(?:^|,)'?([a-z?])'?:", re.search(keys, page)[1]))
         passed = re.search(listed, page)[1] if listed else re.search(r"letters = '([^']+)'", grid)[1]
         assert {"l", "c", "?"} <= used and used == set(passed)
+
+
+def test_keys_in_the_list_are_buttons():
+    """How to play lists every key, and a click there does what the key does. A key with nothing to do says why."""
+    screen = (ROOT / "voting_lab/one-screen.mjs").read_text(encoding="utf8")
+    folder = ROOT / "02_STAR_Bloc/02_Examples/voting_lab"
+    bloc, page = (folder / "play.mjs").read_text(encoding="utf8"), (folder / "play.html").read_text(encoding="utf8")
+    assert "keyButtons(el('how'),{...letters," in screen and "keyButtons(el('how'),{...press," in bloc
+    letters = set(re.findall(r"(?:^|,)'?([a-z?])'?:", re.search(r"const press = \{(.*?)\};\n", bloc)[1])) - {"h"}
+    assert letters == {name.lower() for name in re.findall(r"<tr><th>([A-Z?])</th>", page)}
+    for code in (screen, bloc):
+        assert all(f"nothing('{key}'," in code for key in "CF↑↓"), "a silent key looks broken"
+    assert bloc.count("return nothing('E',") == 2
 
 
 def test_report_names_keep_to_columns():

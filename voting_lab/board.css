@@ -186,6 +186,17 @@ dialog th,dialog td{padding:.3rem .8rem .3rem 0;text-align:left;border-bottom:1p
 dialog th{color:#132f39;font-weight:700;white-space:nowrap}
 dialog .part{padding-top:.8rem;color:#176452;font-size:1.15rem}
 dialog tr:first-child .part{padding-top:0}
+/* A key in How to play is also a button, and so is the text beside it. */
+.key{min-width:2.1rem;padding:.1rem .5rem;border-bottom-width:3px;border-radius:.4rem;font-size:1rem;color:#132f39}
+.press{cursor:pointer}
+.press:hover{background:#eff9f9}
+.press:hover .key{border-color:#096c61;color:#096c61}
+.part small{margin-left:.5rem;color:#50616b;font-size:.92rem;font-weight:500}
+/* A key that changed nothing says why. */
+.nothing{display:block;grid-column:1/-1;margin-top:.6rem;padding:.45rem .7rem;border-left:.35rem solid #df8514;border-radius:.4rem;background:#fff1c9;color:#3f2f12;font-size:1rem;line-height:1.35}
+#note .nothing{margin-top:0}
+@media (prefers-reduced-motion:no-preference){.nothing{animation:notice .7s}}
+@keyframes notice{from{background:#ffc23d}}
 @media (max-width:1100px),(max-height:560px){
  html{font-size:15px}
  body{height:auto}

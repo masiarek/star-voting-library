@@ -1,4 +1,4 @@
-import {readReport, yamlReport} from './full-report.mjs?v=14';
+import {readReport, yamlReport} from './full-report.mjs?v=15';
 import {parts} from '../../../voting_lab/yaml.mjs?v=3';
 
 const el = id => document.getElementById(id);
