@@ -98,7 +98,7 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 **What it teaches.** Add the stars each choice gets. The two highest totals go to the runoff, and they're called the finalists.
 
-### Five friends: which two go through?
+### Five friends: which two advance?
 
 **Why this example.** You can add five ballots in your head. Chocolate gets 17 stars, Vanilla 15 and Mint 8, so there is no tie to explain yet. Mint is out, and it's Dan's favorite. Level 4 comes back to Dan.
 
@@ -110,7 +110,7 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 - **Abby's place matters.** The other four split 2–2, so a newcomer who takes Abby's place can decide the winner.
 - **Choosing one would tie.** Chocolate and Vanilla are each the favorite of two friends, and Mint is Dan's. With stars, Dan's ballot settles it.
 
-**Ask a group.** "Which two go through?" If someone says that Chocolate has won, tell them there's one more step.
+**Ask a group.** "Which two will advance to the runoff?" If someone says that Chocolate has won, tell them there's one more step.
 
 **On your own.** Click a name to open that ballot, and change scores until Mint is a finalist. What is the smallest number of scores you have to change? Two.
 

@@ -110,7 +110,7 @@ The poll stays open, so votes from earlier groups stay in the count. For a count
 | Pause at | Ask |
 |---|---|
 | 0:16 | "That's Abby's ballot. What would yours be?" |
-| 0:38 | "Chocolate 17, Vanilla 15, Mint 8. Which two go on?" |
+| 0:38 | "Chocolate 17, Vanilla 15, Mint 8. Which two advance?" |
 | 1:07 | "Compare Chocolate and Vanilla on each ballot. Who wins?" |
 | 1:18 | "What if you gave both finalists the same score?" |
 

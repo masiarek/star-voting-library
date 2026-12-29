@@ -112,7 +112,7 @@ Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in 
 
 **For teachers**
 
-- **Why this example.** You can add five ballots in your head, and there's no tie to explain. Read [why the friends have these scores](../../01_Learn/hands_on/star_levels.md#five-friends-which-two-go-through).
+- **Why this example.** You can add five ballots in your head, and there's no tie to explain. Read [why the friends have these scores](../../01_Learn/hands_on/star_levels.md#five-friends-which-two-advance).
 - **Why all five ballots are already in.** Start here added the same five one at a time, so people have watched the count grow. Now they see the finished count at once, and Mint is out. That raises the question about Dan. For a group that hasn't seen Start here, open that one first.
 - **Ask.** "Dan's favorite is out. Did Dan's ballot count?" Yes. Dan gave Chocolate 4 stars and Vanilla 1, so Dan's vote goes to Chocolate, which wins 3–2. Without Dan, the runoff ties 2–2 and Vanilla wins on total stars, 14 to 13.
 - **Answers.** The sixth ballot takes the finalists to 22 and 20 stars. It shows Equal Support, so neither gets its vote and the runoff stays 3–2. With only 4 stars for Vanilla, the vote goes to Chocolate, which wins 4–2.
