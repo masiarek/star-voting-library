@@ -112,7 +112,7 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 **Ask a group.** "Which two will advance to the runoff?" If someone says that Chocolate has won, tell them there's one more step.
 
-**On your own.** Click a name to open that ballot, and change scores until Mint is a finalist. What is the smallest number of scores you have to change? Two.
+**On your own.** Click a name to open that ballot. Its stars light up in each bar and in the sum below it. Then change scores until Mint is a finalist. What is the smallest number of scores you have to change? Two.
 
 ### Breakfast: what if two choices tie for one spot?
 
