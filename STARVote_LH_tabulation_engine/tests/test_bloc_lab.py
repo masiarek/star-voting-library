@@ -200,7 +200,11 @@ def test_one_screen_report(lessons):
             const other = round.pair.find(c => c !== round.winner);
             assert.equal(story(report)[i].endsWith(item.names[other]+' has more stars.'),report.scores[other] > report.scores[round.winner]);
             assert.ok(text.includes(round.result));
-            for (const line of [...round.scoring,...round.runoff]) assert.ok(text.replaceAll('\\n',' ').includes(line));
+            // The screen says what each tie step found. The matchups, one by one, are in the Full report only.
+            const steps = text.split('\\n\\n').filter(block => block.startsWith('[Seat '+round.seat+' ·') && block.includes('tiebreak]')).join('\\n');
+            assert.equal(steps.includes('Scoring tiebreak]'),round.scoring.length > 0);
+            assert.equal(steps.includes('Runoff tiebreak]'),round.runoff.length > 0);
+            assert.ok(!/ vs /.test(steps),steps);
             const votes = item.rows.map(row => seatVote(report,round,row));
             round.pair.forEach((c,k) => assert.equal(votes.filter(vote => vote === item.names[c]).length,round.votes[k]));
             assert.equal(votes.filter(vote => vote === 'Equal').length,round.equal);
@@ -212,6 +216,13 @@ def test_one_screen_report(lessons):
           }
           for (const line of view.totals) assert.equal(line.n,report.scores[item.names.indexOf(line.name)]);
         }
+        // A tie on the screen. One line if everybody stays tied, a row for each choice if a step separates them.
+        const tie = (names,rows,lot) => reportText(rows,count({names,lot},rows,2)).split('\\n\\n').find(block => block.startsWith('[Seat 1 · Scoring tiebreak]')).split('\\n').slice(1);
+        assert.deepEqual(tie(['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],[[3,3,3,3,3,0]],['Fudge','Mint','Berry','Rocky','Dark','Vanilla']),
+          ['Five choices tie at 3 stars for two spots.','One on one · Nobody lost a matchup.','Five-star ratings · 0 each.','Still tied. The order drawn in advance decides.','Fudge and Mint come before Rocky, Dark, and Vanilla.']);
+        assert.deepEqual(tie(['Chocolate','Vanilla','Mint'],[[0,1,1],[0,2,1],[5,4,3],[5,3,5]],['Chocolate','Vanilla','Mint']),
+          ['Three choices tie at 10 stars for two spots.','One on one · Fewer matchups lost is better.','      Vanilla  —    0  —  Advances','    Chocolate  —    1  —  Still tied','         Mint  —    1  —  Still tied',
+            'One on one again · The choice with more votes advances.','         Mint  —    2  —  Advances','    Chocolate  —    1  —  Out','Equal Support  —    1']);
         console.log('true');
     """)
 

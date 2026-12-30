@@ -1,3 +1,5 @@
+import {tieOpening} from '../../../voting_lab/tie-text.mjs?v=1';
+
 // Teaching model for complete, equally weighted 0–5 practice ballots.
 // Candidate indices always refer to the original columns, even in later seats.
 export function count({names, lot}, ballots, seats) {
@@ -20,10 +22,14 @@ export function count({names, lot}, ballots, seats) {
       const slots = places - chosen.length;
       const sorted = [...group].sort((a,b) => metric[b] - metric[a]);
       const cutoff = metric[sorted[slots-1]];
-      steps.push({rule, group, values:summary(group,metric)});
-      chosen.push(...sorted.filter(i => metric[i] > cutoff));
+      const step = {rule, group, values:summary(group,metric)}, above = sorted.filter(i => metric[i] > cutoff);
+      steps.push(step);
+      chosen.push(...above);
       group = sorted.filter(i => metric[i] === cutoff);
-      if (chosen.length + group.length === places) return [...chosen,...group];
+      // The same step as numbers, for the short text report (tie-text.mjs).
+      const settled = chosen.length+group.length === places;
+      step.told = {kind:rule === 'Total stars' ? 'stars' : 'fives', group:step.group, values:metric, through:settled ? [...above,...group] : above, out:sorted.filter(i => metric[i] < cutoff)};
+      if (settled) return [...chosen,...group];
     }
     group = [...group].sort((a,b) => priority[a]-priority[b]);
     const first = group.slice(0,places-chosen.length);
@@ -39,7 +45,9 @@ export function count({names, lot}, ballots, seats) {
     const guaranteed = remaining.filter(i => scores[i] > scores[remaining[1]]);
     const tied = remaining.filter(i => scores[i] === scores[remaining[1]]);
     let pair = remaining.slice(0,2);
+    let opening = null;
     if (guaranteed.length + tied.length > 2) {
+      opening = tieOpening(tied.length,2-guaranteed.length,scores[remaining[1]]);
       scoring.push('Tie for '+(guaranteed.length?'one finalist spot':'two finalist spots')+' at '+unit(scores[remaining[1]],'star')+'.');
       // The Library's rule. Whoever lost the most matchups drops out, and those
       // still tied are compared again. A drawn matchup is a loss for neither.
@@ -53,15 +61,20 @@ export function count({names, lot}, ballots, seats) {
         const lost = ids.map(i => group.filter(j => over[j][i] > over[i][j]).length);
         const most = Math.max(...group.map(i => lost[i])), better = group.filter(i => lost[i] < most);
         const step = {rule:'Matchups lost', group, values:summary(group,lost), out:[]};
+        // With two left, the votes say more than who lost.
+        const [a,b] = group, votes = ids.map(i => i === a ? over[a][b] : over[b][a]);
+        step.told = group.length === 2 ? {kind:'votes',group,values:votes,equal:ballots.length-over[a][b]-over[b][a]} : {kind:'lost',group,values:lost};
         scoringSteps.push(step);
         scoring.push(describe(step));
         if (!better.length) break;
         if (through.length+better.length >= places) {
-          step.out = group.filter(i => lost[i] === most);
+          step.out = step.told.out = group.filter(i => lost[i] === most);
+          if (through.length+better.length === places) step.told.through = better;
           scoring.push('Eliminated · '+step.out.map(i => names[i]).join(', '));
           group = better;
         } else {
           through.push(...better);
+          step.told.through = better;
           scoring.push(better.map(i => names[i]).join(', ')+' advances with fewer losses.');
           group = group.filter(i => lost[i] === most);
         }
@@ -81,7 +94,7 @@ export function count({names, lot}, ballots, seats) {
     const runoff = runoffSteps.map(describe);
     const reason = ['', ' on total stars', ' on five-star ratings', lot ? ' by lot' : ' by column order'][runoff.length];
     const result = names[winner]+' wins seat '+seat+reason+'.';
-    rounds.push({seat,remaining,pair,votes:[x,y],equal,winner,scoring,scoringSteps,runoff,result});
+    rounds.push({seat,remaining,pair,votes:[x,y],equal,winner,opening,scoring,scoringSteps,runoff,runoffSteps,result});
     remaining = remaining.filter(i => i !== winner);
   }
   return {names,lot:order,recordedDraw:Boolean(lot),scores,fives,over,rounds,seats};
