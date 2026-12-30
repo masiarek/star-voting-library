@@ -75,6 +75,9 @@ export function startLab(lab) {
     lab.opened?.(item);
     render();
   }
+  // An empty grid is ready for typing. The left and right arrows would then move between its boxes instead of the
+  // scenarios, so open() doesn't do this.
+  const startTyping = () => { if (key === 'blank' && !castBallots(state).ballots.length) grid.nextBlank(); };
   // Somebody who opens a link hasn't changed anything yet.
   const shared = () => !!state.linked && !state.past.length;
   const saved = () => structuredClone({ballots:state.ballots,voters:state.voters});
@@ -203,7 +206,7 @@ export function startLab(lab) {
     };
     const button = !steps.length || n < 0 ? null
       : now ? h('button',{id:'try',class:'adds',title:'Take this step (down arrow key)','aria-label':text,'aria-keyshortcuts':'ArrowDown',disabled:state.ballots.length+added(now.add).length > maxBallots,onclick:take},inside)
-      : h('button',{id:'try',title:'Next scenario (right arrow key)','aria-label':'Next scenario',onclick:() => move(1)},inside);
+      : h('button',{id:'try',title:'Next scenario (right arrow key)','aria-label':'Next scenario',onclick:() => { move(1); startTyping(); }},inside);
     return h('div',{class:'lesson'},h('div',{class:'line'},stack(0,(props,text) => h('h3',props,text)),button),
       stack(1,(props,text) => h('p',props,text,' ',own && !props.class && linkButton(copyAddress),' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
   }
@@ -225,7 +228,7 @@ export function startLab(lab) {
   el('scenario').onchange = () => open(el('scenario').value);
   el('previous').onclick = () => move(-1);
   el('next').onclick = () => move(1);
-  el('reset').onclick = () => { if (start()) tell('Back to the starting ballots. Undo brings yours back.'); };
+  el('reset').onclick = () => { if (start()) tell('Back to the starting ballots. Undo brings yours back.'); startTyping(); };
   el('undo').onclick = undo;
   el('help').onclick = () => el('how').showModal();
   // Every scenario with what it shows. A choice opens here, and the ballots of the others stay as they are.
@@ -235,6 +238,7 @@ export function startLab(lab) {
       event.preventDefault();
       open(name);
       el('lessons').close();
+      startTyping();
     };
     el('sequence').replaceChildren(h('tr',{},['Scenario','What it shows','Choices','Ballots'].map(text => h('th',{scope:'col'},text))),
       ...Object.entries(menu).flatMap(([label,names]) => [h('tr',{},h('th',{class:'group',colspan:4,scope:'colgroup'},label)),...names.map(name => {
@@ -270,6 +274,8 @@ export function startLab(lab) {
     if (message?.why) { message = null; showNote(); }
     if (state) showAddress(address());
   });
+  // A menu used with the mouse has just let go of the keyboard (see switches in board.mjs).
+  addEventListener('change',({target}) => { if (target.matches('select') && document.activeElement === document.body) startTyping(); });
   const letters = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),c:() => el('copy').disabled ? nothing('C','There are no ballots to copy yet.') : el('copy').click(),l:copyAddress,f:() => el('full').hidden ? nothing('F','There are no ballots to report yet.') : el('full').click(),'?':() => el('help').click(),
     ...Object.fromEntries(Object.entries(keys).map(([letter,{run}]) => [letter,run]))};
   const holds = lab.kind(lessons[first]);
@@ -336,6 +342,7 @@ export function startLab(lab) {
     } else if (sent) tell(sent.error,true);
     picked = sent?.error ? null : view.at[layout.ballot] ?? null;
     if (picked !== null) render();
+    startTyping();
   }
   // Until here, an error makes the page get a new copy of itself. See fresh.js.
   window.started = true;

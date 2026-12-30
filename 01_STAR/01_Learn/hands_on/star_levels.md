@@ -49,7 +49,7 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 
 **What it teaches.** Give each choice 0 to 5 stars. Two choices can have the same score, and a blank counts as 0.
 
-**What you see.** First, only the ballot. Four short rules stand above it, and three lines about the count below, as on a printed ballot. Press Space for things to try and four real polls. Once the ballot has a score, three small links lead to equal scores (level 5), blank or 0 (level 2) and finalists (level 3). They stay hidden until then, so nothing competes with the first look.
+**What you see.** First, only the ballot. Four short rules stand above it, and three lines about the count below, as on a printed ballot. Press Space for things to try and four real polls. Once the ballot has a score, three small links lead to equal scores (level 5), blank or 0 (level 2) and finalists (level 3). A fourth opens [Start here](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one) in the Lab, which shows what one ballot does. They all stay hidden until then, so nothing competes with the first look.
 
 **Why this example.** Most people know at once which ice cream they like, and nobody has to talk about politics. Three flavors are enough for a favorite, a middle choice and a last choice.
 
