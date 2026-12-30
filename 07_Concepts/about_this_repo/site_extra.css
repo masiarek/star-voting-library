@@ -172,7 +172,7 @@
   margin: 0.3rem 1rem 0.6rem 0;
 }
 
-/* Reporting proposals. Keep short numeric columns together on desktop,
+/* Worked STAR and Bloc STAR counts. Keep short numeric columns together on desktop,
    and keep each row's label in view when a phone needs to scroll. */
 article.md-typeset:has(#star-audit) table:not([class]) :is(td, th) {
   min-width: 0;
@@ -188,7 +188,4 @@ article.md-typeset:has(#star-audit) table:not([class]) :is(td, th):first-child {
 }
 article.md-typeset:has(#star-audit) table:not([class]) thead {
   color: var(--md-typeset-a-color);
-}
-article.md-typeset:has(#what-bettervoting-already-does-well) table:not([class]) th:first-child {
-  min-width: 0;
 }

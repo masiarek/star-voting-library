@@ -39,7 +39,7 @@ The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_
 
 ## When every ballot is Same Score for All
 
-[Read this result five ways](../reporting/report_targets.md#star-summary) or [check both tiebreaks](../reporting/report_targets.md#star-audit).
+[Read this result five ways](../reporting/draw_and_close_seat.md#star-summary) or [check both tiebreaks](../reporting/draw_and_close_seat.md#star-audit).
 
 Nobody would run this election for real. People who write or check counting software will, because the right answer is known before anyone counts.
 

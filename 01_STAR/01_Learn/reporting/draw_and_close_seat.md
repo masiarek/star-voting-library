@@ -1,6 +1,6 @@
-# STAR and Bloc STAR reports for five audiences
+# A STAR win by draw and a close Bloc STAR seat
 
-**Proposals for discussion** · [120 reporting ideas](reporting_ideas.md) · [BetterVoting comparison](reporting_ideas.md#what-bettervoting-already-does-well) · [Issue 75](https://github.com/masiarek/star-voting-library/issues/75)
+**Two practice results for five audiences** · [One election, eight views](reporting_a_star_result.md) · [BetterVoting comparison](reporting_diff_BV_LH.md#six-ballots-and-no-votes-for-either-finalist) · [Discussion](https://github.com/masiarek/star-voting-library/issues/75)
 
 Can a flavor win with zero runoff votes? Can six votes decide a seat on 31 ballots? Choose a question below. Use these two synthetic elections to test the Library’s [existing report styles](report_styles.html). The five rows show how much detail [different readers need](reporting_formats.md#who-needs-which-evidence).
 
@@ -16,7 +16,7 @@ Can a flavor win with zero runoff votes? Can six votes decide a seat on 31 ballo
 
 ## STAR summary
 
-**Example · Vanilla wins by draw.** All six flavors had 15 stars. Vanilla and Fudge tied 0–0 with 6 Equal Support because everyone scored both finalists equally. The order drawn in advance put Vanilla first.
+**Example · Vanilla wins by the draw.** All six flavors had 15 stars. Vanilla and Fudge tied 0–0 with 6 Equal Support because everyone scored both finalists equally. The order drawn in advance put Vanilla first.
 
 [Six flavors · BV2393](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2393_2qtyh3_six_flavors_same_score.md) · [Read the numbers](#star-standard)
 
@@ -66,7 +66,7 @@ A ballot gives one runoff vote to the finalist it scored higher. Here neither fi
 
 ## STAR audit
 
-**BV2393 · Six flavors · 6 ballots · 1 seat · Vanilla by lot**
+**BV2393 · Six flavors · 6 ballots · 1 seat · Vanilla by the draw**
 
 [Ballots](#star-detailed) · [Compare BetterVoting’s two downloads](reporting_diff_BV_LH.md#six-ballots-and-no-votes-for-either-finalist) · [Original long text report](../../03_Criteria/tie_break_ladder/cases/cases_tabulated/bv2393_2qtyh3_six_flavors_same_score_tabulated.txt) · [Engine files](#star-data)
 
@@ -102,11 +102,15 @@ A ballot gives one runoff vote to the finalist it scored higher. Here neither fi
 
 <!-- /sample -->
 
-**Two places in the runoff.** Read the criteria left to right. The first three leave all six tied. Losses count head-to-head defeats. Fives count ballots that gave a choice five stars. The draw column shows the saved order, with 1 first.
+**Two places in the runoff.** Apply [the Library’s STAR tie rule](../Tie_Breaking_STAR/tie_breaking.md#the-tie-steps-in-both-rounds). The S steps choose the finalists. The R steps settle a tied runoff.
+
+- **S1 · One on one.** Every comparison is a tie. All six flavors have zero losses.
+- **S2 · Five-star ratings.** Each flavor has one five. They still tie.
+- **S3 · A draw.** The saved order puts Vanilla first and Fudge second. Those two advance.
 
 <!-- sample:star-draw -->
 
-| Flavor | Stars | Losses | Fives | Draw position | Outcome |
+| Flavor | Stars | S1 · Losses | S2 · Fives | S3 · Draw position | Outcome |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Vanilla | 15 | 0 | 1 | 1 | Advances |
 | Fudge | 15 | 0 | 1 | 2 | Advances |
@@ -117,16 +121,16 @@ A ballot gives one runoff vote to the finalist it scored higher. Here neither fi
 
 <!-- /sample -->
 
-**One winner.** Compare the two finalists on each ballot, then apply the runoff tiebreaks in order. Each finalist has zero runoff votes. All six ballots show Equal Support.
+**One winner.** The finalists tie 0–0 with 6 Equal Support. Compare the two finalists at each remaining step of the Library’s rule.
 
 <!-- sample:star-finish -->
 
 | Check | Vanilla | Fudge | Outcome |
 | --- | ---: | ---: | --- |
 | Runoff votes | 0 | 0 | Tie |
-| Stars | 15 | 15 | Tie |
-| Five-star ratings | 1 | 1 | Tie |
-| Draw position | 1 | 2 | Vanilla wins |
+| R1 · Total stars | 15 | 15 | Tie |
+| R2 · Five-star ratings | 1 | 1 | Tie |
+| R3 · A draw | 1 | 2 | Vanilla wins |
 
 <!-- /sample -->
 
@@ -279,4 +283,4 @@ python3 STARVote_LH_tabulation_engine/starvote_larry_hastings.py --json 02_STAR_
 
 Validate the result against the linked schema and compare the fields above. A matching count shows what follows from those inputs. It cannot establish who cast a ballot, whether a ballot went missing or how the draw was conducted.
 
-[Reporting home](README.md) · [Report gallery](report_styles.html) · [Discussion ideas](reporting_ideas.md)
+[Reporting home](README.md) · [Report gallery](report_styles.html) · [Compare the eight views](reporting_a_star_result.md)

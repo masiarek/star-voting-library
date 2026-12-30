@@ -31,13 +31,13 @@ In [BV2393, Six flavors](https://bettervoting.com/2qtyh3/results), six friends e
 |---|---|
 | BetterVoting · Download CSV | Six submitted ballots and 36 marks. One row each of all fives, fours, threes, twos, ones and zeros. No blank cells in the six score columns. |
 | BetterVoting · Download JSON | Six entries under `Ballots`. In the first result, `summaryData` reports 6 abstentions and 0 tallied ballots. Every flavor has 0 stars. The `elected` list still names Vanilla. |
-| [Library count of the same scores](report_targets.md#star-audit) | All six rows count. Each flavor has 15 stars and one five. Vanilla and Fudge tie 0–0 with 6 Equal Support. The recorded draw order selects the finalists and then Vanilla. |
+| [Library count of the same scores](draw_and_close_seat.md#star-audit) | All six rows count. Each flavor has 15 stars and one five. Vanilla and Fudge tie 0–0 with 6 Equal Support. The recorded draw order selects the finalists and then Vanilla. |
 
 **A clearer message for this BetterVoting count** would be “Six ballots were submitted. This count treated all six as abstentions because each ballot scored every choice equally. No ballots remained in the tally.” A results page should explain whether a name in the export represents a declared winner when no ballots remain.
 
-**Try the check.** Download both files from the result above. Compare the CSV row count with the length of `Ballots` in the JSON. Then add `nAbstentions` and `nTallyVotes` in the first result. Here 6 + 0 accounts for the six submissions. Next, [add the scores in any column](report_targets.md#star-detailed). The difference comes from which rows each count includes. Matching winner names alone would miss it.
+**Try the check.** Download both files from the result above. Compare the CSV row count with the length of `Ballots` in the JSON. Then add `nAbstentions` and `nTallyVotes` in the first result. Here 6 + 0 accounts for the six submissions. Next, [add the scores in any column](draw_and_close_seat.md#star-detailed). The difference comes from which rows each count includes. Matching winner names alone would miss it.
 
-[BetterVoting’s export guide](https://docs.bettervoting.com/help/exporting_your_data.html) · [What to show on the first screen](reporting_ideas.md#what-bettervoting-already-does-well)
+[BetterVoting’s export guide](https://docs.bettervoting.com/help/exporting_your_data.html) · [How BetterVoting presents results](reporting_BV/README.md#what-bettervoting-already-does-well)
 
 ## Why "no preference" ≠ "abstention"
 

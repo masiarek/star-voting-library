@@ -1,7 +1,6 @@
 """Keep the proposed report tables, machine downloads and group examples in agreement."""
 import itertools
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -18,9 +17,6 @@ EXAMPLES = REPORTS / "report_examples"
 def test_report_targets_current():
     subprocess.run([sys.executable, str(ENGINE / "tools_adam/scripts/build_report_targets.py"),
                     "--check"], check=True)
-    ideas = (REPORTS / "reporting_ideas.md").read_text(encoding="utf-8")
-    assert re.findall(r"^\| ([A-T][1-6]) \|", ideas, re.M) == [
-        letter + n for letter in "ABCDEFGHIJKLMNOPQRST" for n in "123456"]
 
 
 def test_published_examples():
@@ -53,7 +49,18 @@ const view = read("report_breakdowns.js");
 const tests = JSON.parse(process.argv[2]);
 const context = {tests,window:{addEventListener(){}}};
 console.log(JSON.stringify(vm.runInNewContext(data + "\n" + view +
-    "\ntests.map(([k,s,v]) => [elections[k].seats[s],group(elections[k],s,v)])",context)));
+    `
+tests.map(([k,s,v]) => {
+        const data = elections[k], seat = data.seats[s], rows = group(data,s,v);
+        const colors = data.names.map(name => palette[name]);
+        if (!colors.every(Boolean) || new Set(colors).size !== colors.length) throw Error("color mapping");
+        if (!reconciles(data,seat.votes,rows)) throw Error("totals");
+        const result = [seat, rows];
+        rows[0].votes[0]++;
+        if (reconciles(data,seat.votes,rows)) throw Error("inconsistent votes accepted");
+        rows[0].votes[0]--;
+        return result;
+    })`,context)));
 """
     cases = [
         ("star", 0, ["Vanilla", "Fudge"], [0, 0, 6], [15]*6),

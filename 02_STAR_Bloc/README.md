@@ -2,7 +2,7 @@
 
 *Score every candidate 0–5, exactly as in single-winner STAR. Then run that entire count once per seat.*
 
-**How can 6 votes win a seat on 31 ballots?** [See all three runoffs together](../01_STAR/01_Learn/reporting/report_targets.md#bloc-standard), [compare districts and voting rooms](../01_STAR/01_Learn/reporting/report_breakdowns.html#bloc-2-district) or [explore Bloc STAR reporting ideas](../01_STAR/01_Learn/reporting/reporting_ideas.md#bloc-star).
+**How can 6 votes win a seat on 31 ballots?** [See all three runoffs together](../01_STAR/01_Learn/reporting/draw_and_close_seat.md#bloc-standard), [compare districts and voting rooms](../01_STAR/01_Learn/reporting/report_breakdowns.html#bloc-2-district) or [follow the same ballots through three seats](../01_STAR/01_Learn/reporting/draw_and_close_seat.md#bloc-detailed).
 
 **[Try Bloc STAR in the Voting Lab](02_Examples/voting_lab/play.html)**. Ballots, count and bars share one screen. Change **Winners** and each seat gets its own runoff column. The **Method** menu also opens [Single Winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html) and [Approval Voting](../04_Approval/02_Examples/voting_lab/play.html).
 
