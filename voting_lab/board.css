@@ -122,6 +122,7 @@ button.cell[aria-checked=true]{background:#e2f3ef;border-color:#096c61;color:#09
 #report a{color:#086859;font-size:.92rem;font-weight:600;white-space:nowrap}
 #why{margin:.1rem 0 .6rem;color:#445660}
 pre{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.855rem/1.38 ui-monospace,Menlo,Consolas,monospace}
+pre .draw{background:#fff}pre .draw:not([class*=choice]){font-weight:400}
 /* The bars are a second look at the same numbers. */
 #glance{position:relative;overflow:auto;gap:1.1rem}
 /* The T and G keys. */
