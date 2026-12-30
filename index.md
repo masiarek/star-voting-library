@@ -19,7 +19,7 @@ hide:
 
 <div class="star-hero-img" markdown="1">
 
-<img src="hub/ballot.svg" width="540" height="354" alt="Abby’s STAR ballot for ice cream. Chocolate gets 5 stars, Vanilla 2 and Mint 0.">
+<a class="star-hero-ballot" href="https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1"><img src="hub/ballot.svg" width="540" height="354" alt="Abby’s STAR ballot for ice cream. Chocolate gets 5 stars, Vanilla 2 and Mint 0."><span>Score your own ballot →</span></a>
 
 <details>
 <summary>This is Abby’s ballot. If Chocolate and Vanilla are the finalists, who gets Abby’s runoff vote?</summary>

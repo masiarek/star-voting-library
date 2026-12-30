@@ -101,6 +101,21 @@
   width: 100%;
   height: auto;
 }
+/* People click a ballot that looks clickable, so the picture opens the one in level 1. */
+.star-hero-ballot {
+  display: block;
+  text-align: center;
+}
+.md-typeset .star-hero-ballot span {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+.star-hero-ballot:hover img {
+  transform: translateY(-0.1rem);
+}
 .star-hero-img details {
   font-size: 0.88em;
   border-color: var(--md-typeset-a-color);
