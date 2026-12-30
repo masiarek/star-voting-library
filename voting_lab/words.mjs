@@ -14,10 +14,12 @@ export function lines(rows) {
   return rows.map((_,r) => ('  '+columns.map(cells => cells[r]).join('  —  ')).replace(/[ —]+$/,''));
 }
 // A text report in pieces, each with its class. Section names stand out. In a row with columns a choice's name
-// has the color of its bar, and sentences stay plain. The STAR Lab uses the same rule (phase1/web/charts.mjs).
+// has the color of its bar, and sentences stay plain. The draw order is the one line of a tie that doesn't come
+// from the ballots, so it has a band behind it. The STAR Lab uses the same rules (phase1/web/charts.mjs).
 export function reportParts(text, names, color) {
   const exact = [...names].sort((a,b) => b.length-a.length).map(name => name.replace(/[\\^$.*+?()[\]{}|]/g,'\\$&'));
   const choice = new RegExp('(?<![\\p{L}\\p{N}])('+exact.join('|')+')(?![\\p{L}\\p{N}])','u');
   return text.split(/(\n)/).flatMap(line => /^\[.+\]$/.test(line) ? [[line,'section']]
+    : line.startsWith('Draw · ') ? line.split(new RegExp(choice,'gu')).map((part,i) => [part,i%2 ? 'draw '+color(names,part) : 'draw'])
     : line.includes('  —  ') ? line.split(choice).map((part,i) => [part,i%2 ? color(names,part) : '']) : [[line,'']]).filter(([part]) => part);
 }

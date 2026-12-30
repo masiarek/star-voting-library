@@ -2,8 +2,8 @@
 import {scores as scale} from './ballot-kinds.mjs?v=5';
 
 export const el = id => document.getElementById(id);
-import {reportParts} from './words.mjs?v=3';
-export {plural, share} from './words.mjs?v=3';
+import {reportParts} from './words.mjs?v=4';
+export {plural, share} from './words.mjs?v=4';
 
 export function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);

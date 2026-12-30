@@ -1,6 +1,6 @@
 // One Bloc STAR count as a headline, a text report and a few plain bars.
 import {tieText} from '../../../voting_lab/tie-text.mjs?v=1';
-import {plural, share} from '../../../voting_lab/words.mjs?v=3';
+import {plural, share} from '../../../voting_lab/words.mjs?v=4';
 
 const list = names => new Intl.ListFormat('en').format(names);
 const reason = round => round.result.split('wins seat '+round.seat)[1].slice(0,-1);
