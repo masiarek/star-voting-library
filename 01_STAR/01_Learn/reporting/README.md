@@ -6,6 +6,7 @@
 
 | What brings you here? | Start here |
 |---|---|
+| Compare STAR and Bloc STAR | [A win by draw and a close seat](draw_and_close_seat.md) · [By district, voting room or mode](report_breakdowns.html#bloc-2-district) |
 | See a result | [Seven views of an election](report_styles.html#case=lunch&style=story) · [Read a result step by step](reporting_a_star_result.md) |
 | Bring my own file | [Validate and preview](report_styles.html#upload=1&style=audit) · [Inputs, downloads and missing features](reporting_formats.md) |
 | Verify a count | [Audit the ice cream election](report_styles.html#case=ice-cream&style=audit) · [Try accepted and rejected files](samples/README.md) |

@@ -2,11 +2,23 @@
 
 **Level: reference · deep dive**
 
-**One line:** BetterVoting (bettervoting.com) shows a **live, visual** result — interactive bar/pie charts plus "Race Details" tables — for the same STAR election the LH engine prints as text. Same method, same winner; a friendlier, less exhaustive view.
+BetterVoting shows star totals and runoff votes side by side. Open Race Details for the numbers, then use Download to check the ballots and the result. The [six-flavor example](../reporting_diff_BV_LH.md#six-ballots-and-no-votes-for-either-finalist) shows why those checks matter.
 
 → Hub: [STAR Reporting](../README.md) · **panel by panel: [How to read a BetterVoting results page](../../../../07_Concepts/tabulation_engines/BV/reading_a_bv_results_page.md)** · the mapping in full: [BetterVoting and the LH engine](../../../../07_Concepts/tabulation_engines/bettervoting_and_the_engine.md) · the percentages: [Runoff percentages](../../the_count/runoff_percentages.md).
 
 ---
+
+## What BetterVoting already does well
+
+The [ice cream result](https://bettervoting.com/77qq74/results) shows how the star leader can lose. Chocolate leads 18–15 on stars. Vanilla wins the runoff 3–2. Seeing the rounds side by side makes the reversal easy to explain. Race Details also gives both percentage bases. The [CSV and JSON downloads](https://docs.bettervoting.com/help/exporting_your_data.html) let a reader check the marks and the count.
+
+Three changes would help readers with less familiar results. These are proposals based on public examples checked on 30 December 2026.
+
+| Reader’s question | What we saw | What would help |
+|---|---|---|
+| Did anyone submit a ballot? | [The six-flavor page](https://bettervoting.com/2qtyh3/results) says no votes were cast. Its [downloads](../reporting_diff_BV_LH.md#six-ballots-and-no-votes-for-either-finalist) show six submissions and six abstentions. | Show submissions, the number tallied and the reasons for exclusions. Show Equal Support separately for counted ballots. |
+| How did the whole committee win? | The [four-seat example](https://bettervoting.com/8h3yrx/results) names the winners, then uses numbered pages for the individual counts. | Put [one row per seat](../draw_and_close_seat.md#bloc-standard) above the charts. Show both finalists, votes and Equal Support. |
+| Where did the votes come from? | [Voter groups](https://docs.bettervoting.com/help/voter_groups.html) control which races a voter sees. The CSV has a `voter_group` column. We could not verify separate district, room and mode filters on these public pages. | Keep those three dimensions separate. [Compare fictional groups](../report_breakdowns.html#bloc-2-district) and check that every table adds to the same total. |
 
 ## What BetterVoting shows
 

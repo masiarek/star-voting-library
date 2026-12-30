@@ -171,3 +171,21 @@
   width: min(6.5rem, 28%);
   margin: 0.3rem 1rem 0.6rem 0;
 }
+
+/* Worked STAR and Bloc STAR counts. Keep short numeric columns together on desktop,
+   and keep each row's label in view when a phone needs to scroll. */
+article.md-typeset:has(#star-audit) table:not([class]) :is(td, th) {
+  min-width: 0;
+  padding: .48rem .52rem;
+  font-variant-numeric: tabular-nums;
+}
+article.md-typeset:has(#star-audit) table:not([class]) :is(td, th):first-child {
+  font-weight: 600;
+  position: sticky;
+  left: 0;
+  background: var(--md-default-bg-color);
+  border-right: 1px solid var(--md-default-fg-color--lightest);
+}
+article.md-typeset:has(#star-audit) table:not([class]) thead {
+  color: var(--md-typeset-a-color);
+}

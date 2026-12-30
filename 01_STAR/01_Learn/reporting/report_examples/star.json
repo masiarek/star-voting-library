@@ -1,0 +1,309 @@
+{
+  "$schema": "https://masiarek.github.io/star-voting-library/STARVote_LH_tabulation_engine/star_result.schema.json",
+  "schema_version": "1.3.0",
+  "source": {
+    "file": "bv2393_2qtyh3_six_flavors_same_score.yaml",
+    "sha256": "a1d90b57a9a4140f9baad1094daea4d97dcb4c30f9d79706cdd82b41a34d2af1"
+  },
+  "election": {
+    "title": "Six flavors, Same Score for All (BV2393, 2qtyh3)",
+    "declared_method": "STAR",
+    "method": "star",
+    "family": "score",
+    "seats": 1,
+    "candidates": [
+      "Dark",
+      "Rocky",
+      "Fudge",
+      "Vanilla",
+      "Mint",
+      "Strawberry"
+    ],
+    "ballots_cast": 6,
+    "max_score": 5,
+    "lot_order": [
+      "Vanilla",
+      "Fudge",
+      "Dark",
+      "Rocky",
+      "Strawberry",
+      "Mint"
+    ]
+  },
+  "result": {
+    "winners": [
+      "Vanilla"
+    ],
+    "expected_winners": [
+      "Vanilla"
+    ],
+    "matches_expected": true
+  },
+  "rounds": {
+    "scoring": [
+      {
+        "candidate": "Dark",
+        "value": 15
+      },
+      {
+        "candidate": "Rocky",
+        "value": 15
+      },
+      {
+        "candidate": "Fudge",
+        "value": 15
+      },
+      {
+        "candidate": "Vanilla",
+        "value": 15
+      },
+      {
+        "candidate": "Mint",
+        "value": 15
+      },
+      {
+        "candidate": "Strawberry",
+        "value": 15
+      }
+    ],
+    "finalists": [
+      "Vanilla",
+      "Fudge"
+    ],
+    "runoff": {
+      "finalists": [
+        {
+          "candidate": "Vanilla",
+          "preferred_by": 0
+        },
+        {
+          "candidate": "Fudge",
+          "preferred_by": 0
+        }
+      ],
+      "equal_support": 6,
+      "decided_voters": 0,
+      "ballots_cast": 6,
+      "majority": 0,
+      "tied": true
+    }
+  },
+  "tiebreaks": [
+    {
+      "stage": "finalists",
+      "tied": [
+        "Dark",
+        "Fudge",
+        "Mint",
+        "Rocky",
+        "Strawberry",
+        "Vanilla"
+      ],
+      "at": 15,
+      "rung": "lot",
+      "advanced": [
+        "Fudge",
+        "Vanilla"
+      ],
+      "eliminated": [
+        "Dark",
+        "Mint",
+        "Rocky",
+        "Strawberry"
+      ]
+    },
+    {
+      "stage": "winner",
+      "tied": [
+        "Fudge",
+        "Vanilla"
+      ],
+      "at": 0,
+      "rung": "lot",
+      "advanced": [
+        "Vanilla"
+      ],
+      "eliminated": [
+        "Fudge"
+      ]
+    }
+  ],
+  "engine": {
+    "name": "starvote_larry_hastings",
+    "starvote_version": "2.1.6"
+  },
+  "pairwise": {
+    "candidates": [
+      "Dark",
+      "Rocky",
+      "Fudge",
+      "Vanilla",
+      "Mint",
+      "Strawberry"
+    ],
+    "prefer": {
+      "Dark": {
+        "Rocky": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Fudge": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Vanilla": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Mint": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Strawberry": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        }
+      },
+      "Rocky": {
+        "Dark": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Fudge": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Vanilla": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Mint": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Strawberry": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        }
+      },
+      "Fudge": {
+        "Dark": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Rocky": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Vanilla": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Mint": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Strawberry": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        }
+      },
+      "Vanilla": {
+        "Dark": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Rocky": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Fudge": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Mint": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Strawberry": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        }
+      },
+      "Mint": {
+        "Dark": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Rocky": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Fudge": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Vanilla": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Strawberry": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        }
+      },
+      "Strawberry": {
+        "Dark": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Rocky": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Fudge": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Vanilla": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        },
+        "Mint": {
+          "for": 0,
+          "equal_support": 6,
+          "against": 0
+        }
+      }
+    }
+  }
+}

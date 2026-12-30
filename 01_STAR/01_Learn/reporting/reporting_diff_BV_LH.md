@@ -23,6 +23,22 @@
 
 The whole gap is one rule: **BetterVoting files a flat ballot (every candidate scored the same) as an *abstention* and drops it; the LH engine counts it as a cast ballot and, in the runoff, as Equal Support.** `92 + 6 = 98`; the dropped flat ballots included an all-5s and an all-4s vote, whose `5 + 4 = 9` stars are exactly the per-candidate score-total gap.
 
+## Six ballots and no votes for either finalist
+
+In [BV2393, Six flavors](https://bettervoting.com/2qtyh3/results), six friends each gave the same score to every flavor. What does **zero** mean on this results page? On 30 December 2026, the page showed “No votes have been cast”. Its two downloads tell us more.
+
+| Where to look | What we found |
+|---|---|
+| BetterVoting · Download CSV | Six submitted ballots and 36 marks. One row each of all fives, fours, threes, twos, ones and zeros. No blank cells in the six score columns. |
+| BetterVoting · Download JSON | Six entries under `Ballots`. In the first result, `summaryData` reports 6 abstentions and 0 tallied ballots. Every flavor has 0 stars. The `elected` list still names Vanilla. |
+| [Library count of the same scores](draw_and_close_seat.md#star-audit) | All six rows count. Each flavor has 15 stars and one five. Vanilla and Fudge tie 0–0 with 6 Equal Support. The recorded draw order selects the finalists and then Vanilla. |
+
+**A clearer message for this BetterVoting count** would be “Six ballots were submitted. This count treated all six as abstentions because each ballot scored every choice equally. No ballots remained in the tally.” A results page should explain whether a name in the export represents a declared winner when no ballots remain.
+
+**Try the check.** Download both files from the result above. Compare the CSV row count with the length of `Ballots` in the JSON. Then add `nAbstentions` and `nTallyVotes` in the first result. Here 6 + 0 accounts for the six submissions. Next, [add the scores in any column](draw_and_close_seat.md#star-detailed). The difference comes from which rows each count includes. Matching winner names alone would miss it.
+
+[BetterVoting’s export guide](https://docs.bettervoting.com/help/exporting_your_data.html) · [How BetterVoting presents results](reporting_BV/README.md#what-bettervoting-already-does-well)
+
 ## Why "no preference" ≠ "abstention"
 
 A ballot that scores everyone the same is a **cast vote** with no preference between the finalists — that's **Equal Support**, which is correctly *neutral in the runoff denominator* but still **counts in the score round**. An **abstention** is a ballot with no score recorded at all (a blank). Folding the first into the second mislabels engaged voters and makes published score totals miss a hand count. (Terms: [`GLOSSARY`](../../../07_Concepts/GLOSSARY.md) · the denominator: [Runoff percentages](../the_count/runoff_percentages.md).)
@@ -40,7 +56,7 @@ The cleanest proof is the 3-candidate case shown both ways:
 
 ## Same numbers, different words
 
-With the same two finalists, the two reports never disagree on the runoff numbers — they just **name and format** them differently, because one is a visual table and the other is a text audit report.
+When the same two finalists advance, setting aside a ballot that scores everyone equally leaves the two finalists’ vote totals unchanged. It can change the Equal Support count and the share of all tallied ballots. Check the denominator before comparing percentages.
 
 | BetterVoting (Race Details column) | LH engine (the runoff line) | What it is |
 |---|---|---|

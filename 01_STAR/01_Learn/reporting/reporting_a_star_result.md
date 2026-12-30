@@ -6,6 +6,8 @@ Six friends scored four ice cream flavors. **Strawberry won.** This page reports
 
 [Which view when?](#which-view-when) · [The eight views](#the-eight-views) · [Traps](#traps) · [Checklist](#before-you-share-a-result) · [Your turn](#your-turn)
 
+For a result decided by a draw, [follow six ballots through a 0–0 runoff](draw_and_close_seat.md#star-standard). For a committee, [read all three seats in one table](draw_and_close_seat.md#bloc-standard).
+
 ## Which view when?
 
 Start from the question people are asking.
