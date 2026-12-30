@@ -23,6 +23,9 @@ const fresh = () => {
   for (const _ of item.rows) voters.push(nextVoter(voters,item.names));
   return {ballots:item.rows.map(row => [...row]),voters,seats:item.seats};
 };
+// An empty grid is ready for typing. The left and right arrows would then move between its boxes instead of the
+// scenarios, so open() doesn't do this.
+const startTyping = () => { if (key === 'blank' && !castBallots(state).ballots.length) grid.nextBlank(); };
 function open(name, seats) {
   key = Object.hasOwn(lessons,name) ? name : 'first';
   item = lessons[key];
@@ -231,7 +234,7 @@ const move = by => { const {options,selectedIndex:i} = el('scenario'); open(opti
 el('scenario').onchange = () => open(el('scenario').value);
 el('previous').onclick = () => move(-1);
 el('next').onclick = () => move(1);
-el('reset').onclick = () => { if (start()) tell('Back to the starting ballots. Undo brings your scores back.'); };
+el('reset').onclick = () => { if (start()) tell('Back to the starting ballots. Undo brings your scores back.'); startTyping(); };
 el('seats').onchange = () => commit(now => { now.seats = Number(el('seats').value); });
 el('undo').onclick = undo;
 el('help').onclick = () => el('how').showModal();
@@ -242,6 +245,7 @@ el('guide').onclick = () => {
     event.preventDefault();
     open(name);
     el('lessons').close();
+    startTyping();
   };
   el('sequence').replaceChildren(h('tr',{},['Scenario','What it shows','Choices','Ballots','Winners'].map(text => h('th',{scope:'col'},text))),
     ...Object.entries(groups).flatMap(([label,keys]) => [h('tr',{},h('th',{class:'group',colspan:5,scope:'colgroup'},label)),...keys.map(name => {
@@ -278,6 +282,8 @@ const flip = switches(() => {
   if (message?.box) { message = null; showNote(); }
   if (state) showAddress(address());
 });
+// A menu used with the mouse has just let go of the keyboard (see switches in board.mjs).
+addEventListener('change',({target}) => { if (target.matches('select') && document.activeElement === document.body) startTyping(); });
 // Up and down go through the changes. With a ballot in plain words, they go from voter to voter.
 const up = () => reading() ? read(-1) : undo(), down = () => reading() ? read(1) : forward();
 // The one-letter keys. A key without anything to do says so.
@@ -339,6 +345,7 @@ if (matchMedia('(max-width:700px)').matches) {
   } else if (sent) tell(sent.error,true);
   picked = sent?.error ? null : castBallots(state).at[layout.ballot] ?? null;
   if (picked !== null) render();
+  startTyping();
 }
 // Until here, an error makes the page get a new copy of itself. See voting_lab/fresh.js.
 window.started = true;
