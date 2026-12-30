@@ -2,7 +2,7 @@
 
 **Proposals for discussion** · [120 reporting ideas](reporting_ideas.md) · [BetterVoting comparison](reporting_ideas.md#what-bettervoting-already-does-well) · [Issue 75](https://github.com/masiarek/star-voting-library/issues/75)
 
-Can a flavor win with zero runoff votes? Can six votes decide a seat on 31 ballots? Choose a question below. Each column tells one election’s story at five levels of detail. Both elections use synthetic ballots.
+Can a flavor win with zero runoff votes? Can six votes decide a seat on 31 ballots? Choose a question below. Use these two synthetic elections to test the Library’s [existing report styles](report_styles.html). The five rows show how much detail [different readers need](reporting_formats.md#who-needs-which-evidence).
 
 | Audience | [Single-winner STAR](../STAR_start_here.md) · Six flavors | [Bloc STAR](../../../02_STAR_Bloc/README.md) · Three seats |
 |---|---|---|
@@ -16,7 +16,7 @@ Can a flavor win with zero runoff votes? Can six votes decide a seat on 31 ballo
 
 ## STAR summary
 
-**Vanilla wins by lot.** Every one of the six friends gave Vanilla and Fudge the same score on their own ballot. With the runoff tied 0–0, the order drawn in advance put Vanilla first.
+**Example · Vanilla wins by draw.** All six flavors had 15 stars. Vanilla and Fudge tied 0–0 with 6 Equal Support because everyone scored both finalists equally. The order drawn in advance put Vanilla first.
 
 [Six flavors · BV2393](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2393_2qtyh3_six_flavors_same_score.md) · [Read the numbers](#star-standard)
 
@@ -52,9 +52,9 @@ A ballot gives one runoff vote to the finalist it scored higher. Here neither fi
 
 <!-- /sample -->
 
-1. **Down a column.** Every flavor gets 5 + 4 + 3 + 2 + 1 + 0 = 15 stars. Each has one five-star rating. No flavor beats another in a head-to-head comparison. The first two in the saved order advance.
+1. **Down a column.** Every flavor gets 5 + 4 + 3 + 2 + 1 + 0 = 15 stars. One voter gave each flavor five stars. No flavor beats another in a head-to-head comparison. The first two in the saved order advance.
 2. **Across a row.** Abby gave Fudge five stars too. Her two fives help both totals and give neither finalist an advantage in the runoff. Finn marked two zeros for the same pair. Both ballots count as Equal Support in this example.
-3. **Read the outcome.** All six ballots treat the finalists equally. After the 0–0 tie, scores and five-star ratings still match. Vanilla comes before Fudge in the saved order, so Vanilla wins.
+3. **Read the outcome.** All six ballots treat the finalists equally. After the 0–0 tie, the total stars and the number of fives still match. Vanilla comes before Fudge in the saved order, so Vanilla wins.
 
 **Try a prediction.** If Fudge and Vanilla exchanged places in the draw, which numbers would change?
 
@@ -68,7 +68,7 @@ A ballot gives one runoff vote to the finalist it scored higher. Here neither fi
 
 **BV2393 · Six flavors · 6 ballots · 1 seat · Vanilla by lot**
 
-[Ballots](#star-detailed) · [Original long text report](../../03_Criteria/tie_break_ladder/cases/cases_tabulated/bv2393_2qtyh3_six_flavors_same_score_tabulated.txt) · [Engine files](#star-data)
+[Ballots](#star-detailed) · [Compare BetterVoting’s two downloads](reporting_diff_BV_LH.md#six-ballots-and-no-votes-for-either-finalist) · [Original long text report](../../03_Criteria/tie_break_ladder/cases/cases_tabulated/bv2393_2qtyh3_six_flavors_same_score_tabulated.txt) · [Engine files](#star-data)
 
 **Input check.** All 36 marks are integers from 0 through 5. All six rows count in this Library example. Finn’s six explicit zeros are present. Excluding that row would leave every total unchanged but reduce Equal Support from six to five. Record this choice when comparing implementations.
 
@@ -102,7 +102,7 @@ A ballot gives one runoff vote to the finalist it scored higher. Here neither fi
 
 <!-- /sample -->
 
-**Two places in the runoff.** Read the criteria left to right. The first three leave all six tied. Losses count head-to-head defeats. Fives count five-star ratings. The draw column shows the saved order, with 1 first.
+**Two places in the runoff.** Read the criteria left to right. The first three leave all six tied. Losses count head-to-head defeats. Fives count ballots that gave a choice five stars. The draw column shows the saved order, with 1 first.
 
 <!-- sample:star-draw -->
 
@@ -151,7 +151,7 @@ The YAML file holds the election and its answer key. The JSON records what the e
 
 ## Bloc summary
 
-**Croissant, Almond and Brioche won the three seats.** All 31 ballots counted for every seat. The closest runoff was Almond’s 6–5 win over Brioche. Twenty ballots scored those two equally.
+**Example · Croissant, Almond and Brioche won the three seats.** All 31 ballots counted for every seat. The closest runoff was Almond’s 6–5 win over Brioche. Twenty ballots scored those two equally.
 
 [Three seats · 31 ballots](../../../02_STAR_Bloc/02_Examples/bloc_shapes/cases/cases_pages/bloc_equal_support_seat.md) · [Read the seat results](#bloc-standard)
 
@@ -279,4 +279,4 @@ python3 STARVote_LH_tabulation_engine/starvote_larry_hastings.py --json 02_STAR_
 
 Validate the result against the linked schema and compare the fields above. A matching count shows what follows from those inputs. It cannot establish who cast a ballot, whether a ballot went missing or how the draw was conducted.
 
-[Reporting home](README.md) · [Seven other report styles](report_styles.html) · [Discussion ideas](reporting_ideas.md)
+[Reporting home](README.md) · [Report gallery](report_styles.html) · [Discussion ideas](reporting_ideas.md)

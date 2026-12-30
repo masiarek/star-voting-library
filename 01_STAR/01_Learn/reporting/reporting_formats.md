@@ -113,6 +113,8 @@ For [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) (ins
 | Researcher or campaign analyst | Score distribution, all pairs and method comparisons | Distinguish measured marks from assumed approval thresholds and inferred rankings. Do not generalize from one example. |
 | Accessibility reviewer or archivist | Text record, labelled tables and printable view | Check the reading order without colors, verify the download names and retain a dated copy of the source. |
 
+**Try two checks.** Can a voter explain [how Vanilla won a 0–0 runoff](report_targets.md#star-summary)? Can a reviewer account for [all 31 ballots in each of three seats](report_targets.md#bloc-audit)? Compare the short answer with the supporting numbers in each example.
+
 ## More than the winner
 
 - **Audit the runoff.** Each finalist’s votes plus Equal Support must account for every counted ballot. Give both [percentage denominators](../the_count/runoff_percentages.md). When nobody expressed a preference, the share between finalists is undefined. Show a dash and explain why.
