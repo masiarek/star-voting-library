@@ -219,7 +219,10 @@ def test_one_screen_report(lessons):
         // A tie on the screen. One line if everybody stays tied, a row for each choice if a step separates them.
         const tie = (names,rows,lot) => reportText(rows,count({names,lot},rows,2)).split('\\n\\n').find(block => block.startsWith('[Seat 1 · Scoring tiebreak]')).split('\\n').slice(1);
         assert.deepEqual(tie(['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],[[3,3,3,3,3,0]],['Fudge','Mint','Berry','Rocky','Dark','Vanilla']),
-          ['Five choices tie at 3 stars for two spots.','One on one · Nobody lost a matchup.','Five-star ratings · 0 each.','Still tied. The order drawn in advance decides.','Fudge and Mint come before Rocky, Dark, and Vanilla.']);
+          ['Five choices tie at 3 stars for two spots.','One on one · Nobody lost a matchup.','Five-star ratings · 0 each.','Still tied. The order drawn in advance decides.','Draw order · Fudge, Mint, Berry, Rocky, Dark, Vanilla.','Fudge and Mint come before Rocky, Dark, and Vanilla.']);
+        // Four draws in this count, and the order is printed once.
+        const same = {names:['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],lot:['Fudge','Mint','Berry','Rocky','Dark','Vanilla']}, all = reportText([[3,3,3,3,3,0]],count(same,[[3,3,3,3,3,0]],2));
+        assert.deepEqual([all.split('in advance decides').length-1,all.split('Draw order ·').length-1],[4,1]);
         assert.deepEqual(tie(['Chocolate','Vanilla','Mint'],[[0,1,1],[0,2,1],[5,4,3],[5,3,5]],['Chocolate','Vanilla','Mint']),
           ['Three choices tie at 10 stars for two spots.','One on one · Fewer matchups lost is better.','      Vanilla  —    0  —  Advances','    Chocolate  —    1  —  Still tied','         Mint  —    1  —  Still tied',
             'One on one again · The choice with more votes advances.','         Mint  —    2  —  Advances','    Chocolate  —    1  —  Out','Equal Support  —    1']);

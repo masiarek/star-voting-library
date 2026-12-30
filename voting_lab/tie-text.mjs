@@ -17,12 +17,13 @@ export const tieOpening = (tied, places, stars) => {
 };
 
 // A step has the choices still in the tie (group), a number for each (values, by choice), and what it settled.
+// A draw brings its own words (said), and the first one in a report the whole order too.
 // `through` got a place and `out` is out. Anybody else is still tied. A runoff step names 1st and 2nd instead.
 export function tieText(names, steps) {
   const width = Math.max('Equal Support'.length,...names.map(name => name.length)), seen = new Set();
   const row = (...cells) => [cells[0].padStart(width),...cells.slice(1)].join('  —  ');
-  return steps.flatMap(({kind,group,values,equal = 0,through = [],out = [],runoff,said}) => {
-    if (said) return said;
+  return steps.flatMap(({kind,group,values,equal = 0,through = [],out = [],runoff,said,order}) => {
+    if (said) return order ? [said[0],'Draw order · '+order.join(', ')+'.',...said.slice(1)] : said;
     const again = seen.has(label[kind]);
     seen.add(label[kind]);
     if (group.every(i => values[i] === values[group[0]])) return [label[kind]+(again ? ' again' : '')+' · '+each[kind](values[group[0]],equal)+'.'];
