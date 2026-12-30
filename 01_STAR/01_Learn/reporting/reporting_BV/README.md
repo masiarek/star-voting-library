@@ -17,7 +17,7 @@ Three changes would help readers with less familiar results. These are proposals
 | Reader’s question | What we saw | What would help |
 |---|---|---|
 | Did anyone submit a ballot? | [The six-flavor page](https://bettervoting.com/2qtyh3/results) says no votes were cast. Its [downloads](../reporting_diff_BV_LH.md#six-ballots-and-no-votes-for-either-finalist) show six submissions and six abstentions. | Show submissions, the number tallied and the reasons for exclusions. Show Equal Support separately for counted ballots. |
-| How did the whole committee win? | The [four-seat example](https://bettervoting.com/8h3yrx/results) names the winners, then uses numbered pages for the individual counts. | Put [one row per seat](../draw_and_close_seat.md#bloc-standard) above the charts. Show both finalists, votes and Equal Support. |
+| How did the whole committee win? | The [four-seat example](https://bettervoting.com/8h3yrx/results) names the winners, then uses numbered pages for the charts. All four counts appear together in text under Race Details → Stats for Nerds → Tabulation Steps. | Put [one row per seat](../draw_and_close_seat.md#bloc-standard) above the charts. Show both finalists, votes and Equal Support. |
 | Where did the votes come from? | [Voter groups](https://docs.bettervoting.com/help/voter_groups.html) control which races a voter sees. The CSV has a `voter_group` column. We could not verify separate district, room and mode filters on these public pages. | Keep those three dimensions separate. [Compare fictional groups](../report_breakdowns.html#bloc-2-district) and check that every table adds to the same total. |
 
 ## What BetterVoting shows
