@@ -2,6 +2,8 @@
 
 *Score every candidate 0–5, exactly as in single-winner STAR. Then run that entire count once per seat.*
 
+**How can 6 votes win a seat on 31 ballots?** [See all three runoffs together](../01_STAR/01_Learn/reporting/report_targets.md#bloc-standard), [compare districts and voting rooms](../01_STAR/01_Learn/reporting/report_breakdowns.html#bloc-2-district) or [explore Bloc STAR reporting ideas](../01_STAR/01_Learn/reporting/reporting_ideas.md#bloc-star).
+
 **[Try Bloc STAR in the Voting Lab](02_Examples/voting_lab/play.html)**. Ballots, count and bars share one screen. Change **Winners** and each seat gets its own runoff column. The **Method** menu also opens [Single Winner STAR](https://masiarek.github.io/star-secure-spec/phase1/play.html) and [Approval Voting](../04_Approval/02_Examples/voting_lab/play.html).
 
 <img src="01_Learn/img/ballot_bloc_star.png" width="460" alt="A Bloc STAR ballot. Heading: Bloc STAR Voting. Above the race: This election will elect 3 winners. Instructions: give your favorite candidate five stars; give your last choice zero stars or leave them blank; equal scores are allowed; score other candidates as desired. A 0-5 grid with one row per candidate, marked Andre 5, Blake 0, Carmen 1, David 4, Ella 4. Below the grid: This election will use Bloc STAR Voting to elect 3 winners. In Bloc STAR Voting, the two highest scoring candidates are finalists and your vote goes to the finalist you prefer. The finalist preferred by the most voters wins. This process repeats until all seats have been filled.">

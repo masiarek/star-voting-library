@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR results by district, voting room and mode</title>
+<style>
+:root{--ink:#162f38;--sub:#405d64;--accent:#00665f;--rule:#d3dfdf;--soft:#e8f3ee;--first:#057669;--second:#ae4c20;--equal:#aab9c3}
+*{box-sizing:border-box}
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fbfaf6;margin:0}
+main,nav{width:min(100% - 40px,1040px);margin:auto}
+header{background:var(--ink);color:white}
+nav,.row{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+nav{padding:15px 0;font-size:15px}
+nav a{color:inherit}
+nav a:first-child{margin-right:auto;font-weight:700;text-decoration:none}
+nav span{color:#ffd062;margin-right:6px}
+main{padding:32px 0}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{text-wrap:balance;font:700 clamp(36px,5vw,54px)/1.09 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+h2{font-size:1.2rem;line-height:1.3}
+#intro{color:var(--sub);max-width:74ch}
+.eyebrow, label{font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.controls{margin:24px 0;gap:12px 22px;align-items:flex-end}
+label{display:grid;gap:4px;flex:1 1 auto}
+button,select{font:600 16px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:white;border:1px solid #95aaad;border-radius:7px;padding:11px 13px;min-height:45px;cursor:pointer}
+select{width:100%;appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg width='14' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 2l6 6 6-6' stroke='%23162f38' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
+[hidden],.hint{display:none}
+#stars th:first-child{position:sticky;left:0;background:white;border-right:1px solid var(--rule)}
+#stars tfoot th:first-child{background:#f1f6f5}
+#stars th:first-child,.detail{white-space:normal}
+button:hover,select:hover{background-color:var(--soft)}
+:focus-visible{outline:3px solid #986400;outline-offset:3px}
+section{border:1px solid var(--rule);background:white;border-radius:12px;overflow:hidden;margin:18px 0}
+.top{padding:20px 22px;background:#f1f6f5;justify-content:space-between}
+#views{display:flex;gap:5px;flex-wrap:wrap}
+#views button{font-size:15px;padding:8px 13px;min-height:42px;border-color:transparent;background:transparent}
+#views button[aria-pressed=true]{background:var(--ink);color:white}
+#views button:hover{border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}
+th,td{padding:13px 16px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child{text-align:left;padding-left:22px}
+thead{color:var(--sub);font-size:.88rem}
+tfoot{background:#f1f6f5;font-weight:750}
+.bar{display:flex;min-width:160px;height:15px;overflow:hidden;border-radius:3px}
+.bar i:nth-child(1),.key:nth-child(2)::before{background:var(--first)}
+.bar i:nth-child(2),.key:nth-child(3)::before{background:var(--second)}
+.bar i:nth-child(3),.key:nth-child(4)::before{background:var(--equal)}
+.key::before{content:"";display:inline-block;height:10px;width:10px;margin-right:6px;border-radius:2px}
+.note{padding:16px 22px;font-size:.96rem}
+#check{color:var(--accent);font-weight:650}
+#check.error{color:#a31d14}
+footer{font-size:.93rem;color:var(--sub);margin-top:24px}
+footer p{margin:12px 0}
+#csv{background:var(--accent);color:white;border-color:var(--accent)}
+#csv:disabled{opacity:.5;cursor:default}
+@media screen and (max-width:840px){
+.hint{display:block;font-size:14px;color:var(--sub)}#stars th:first-child{min-width:96px;max-width:134px}.chart{display:none}body{font-size:16px}th,td,th:first-child{padding:12px}.top,.note{padding:15px}}
+@media(max-width:590px){main,nav{width:calc(100% - 24px)}nav{gap:6px 14px;font-size:14px}nav a:first-child{width:100%}main{padding-top:20px}
+.controls{gap:10px}label{width:100%}.row{gap:10px}#views{width:100%}#views button{flex:auto;font-size:14px;padding:6px}
+#runoff{font-size:14px}#runoff th,#runoff td{white-space:normal;padding:11px 4px}
+#runoff th:first-child{padding-left:9px;max-width:28vw}#runoff th:last-child,#runoff td:last-child{padding-right:8px}
+#runoff thead{font-size:clamp(11px,3.4vw,14px);line-height:1.3}.key::before{display:none}.top,.note{padding:12px}
+}
+@media print{body{background:white;font-size:10pt}nav,.controls,#views,footer a,footer .row,.chart{display:none}main{width:100%;padding:0}section{break-inside:avoid}.scroll{overflow:visible}h1{font-size:24pt}th,td,th:first-child,.top,.note{padding:5px;white-space:normal}thead{font-size:9pt}#stars th:first-child{position:static}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Library"><a href="index.html"><span aria-hidden="true">★</span> STAR Voting Reporting</a><a href="report_targets.html">Five audiences</a><a href="reporting_ideas.html">Discussion ideas</a></nav></header>
+<main>
+<noscript>Turn on JavaScript to switch tables, or <a href="report_targets.html">read both counts in full</a>.</noscript>
+<div id="headline" aria-live="polite" aria-atomic="true">
+<p class="eyebrow" id="scope">Synthetic examples</p>
+<h1 id="winner">Results by district, voting room and mode</h1>
+<p id="intro"></p>
+</div>
+<div class="row controls">
+<label>Election<select id="method"><option value="star">STAR · Six flavors</option><option value="bloc" selected>Bloc STAR · Three seats</option></select></label>
+<label id="seat-picker">Runoff<select id="seat"></select></label>
+<button type="button" id="print">Print</button>
+<button type="button" id="csv" disabled>Save table as CSV</button>
+</div>
+<section aria-labelledby="runoff-title">
+<div class="top row"><h2 id="runoff-title">Runoff votes</h2>
+<div role="group" aria-label="Group results by" id="views">
+<button type="button" data-view="district">District</button>
+<button type="button" data-view="room">Voting room</button>
+<button type="button" data-view="mode">Mode</button>
+<button type="button" data-view="all">All three</button>
+</div></div>
+<div class="scroll"><table aria-labelledby="runoff-title" id="runoff"></table></div>
+<p class="note" id="meaning"></p>
+</section>
+<section aria-labelledby="scoring-title">
+<div class="top row"><h2 id="scoring-title">Stars by district</h2><span class="hint">Scroll across for all star totals →</span></div>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="scoring-title"><table aria-labelledby="scoring-title" id="stars"></table></div>
+<p class="note" id="lesson"></p>
+</section>
+<p id="check" role="status"></p>
+<footer>
+<p>These are fictional groups in one shared contest. Each table counts each ballot once. A mailed ballot belongs to a district and has no voting room. Early and election day mean voting in person.</p>
+<p>These tiny groups are for practice. Real breakdowns need a privacy review, including what someone could infer by subtracting one published total from another.</p>
+<div class="row"><a id="audit" href="report_targets.html#bloc-audit">Check the count</a><a href="../properties_and_limits/STAR_summability.html">Why totals add up</a><a href="https://github.com/masiarek/star-voting-library/issues/75">Discuss this proposal</a></div>
+</footer>
+</main>
+<script src="report_examples/groups.js"></script>
+<script src="report_breakdowns.js"></script>
+</body>
+</html>

@@ -24,6 +24,9 @@ Find the page for the job: read a result, understand a number, convert a file or
 
 | Page | What you get |
 |---|---|
+| [Five audiences for STAR and Bloc STAR](report_targets.md) | Ten proposed reports, with [the full six-flavor count](../../03_Criteria/tie_break_ladder/cases/cases_tabulated/bv2393_2qtyh3_six_flavors_same_score_tabulated.txt) and [the three-seat count](../../../02_STAR_Bloc/02_Examples/bloc_shapes/cases/cases_tabulated/bloc_equal_support_seat_tabulated.txt) |
+| [By district, voting room or mode](report_breakdowns.html#bloc-2-district) | Interactive totals, all three seats, print and CSV |
+| [120 reporting ideas](reporting_ideas.md) | Questions for discussion and a comparison with BetterVoting |
 | [One election explained eight ways](reporting_a_star_result.md) | The same result from one sentence to the full ballots, and who each view suits |
 | [Before you share a result](reporting_a_star_result.md#before-you-share-a-result) | A short checklist |
 | [Final, or so far?](README.md#final-or-so-far) | What to write while voting is still open |

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://masiarek.github.io/star-voting-library/STARVote_LH_tabulation_engine/star_result.schema.json",
+  "schema_version": "1.3.0",
+  "source": {
+    "file": "bloc_equal_support_seat.yaml",
+    "sha256": "91f786ac2db4709232ef2e8473100a28ceddf7caeb52431e1e61c7897a70693b"
+  },
+  "election": {
+    "title": "Bloc STAR — a seat decided by 11 voters out of 31",
+    "declared_method": "Bloc STAR",
+    "method": "bloc_star",
+    "family": "score",
+    "seats": 3,
+    "candidates": [
+      "Almond",
+      "Brioche",
+      "Croissant",
+      "Danish",
+      "Eclair"
+    ],
+    "ballots_cast": 31,
+    "max_score": 5,
+    "lot_order": null
+  },
+  "result": {
+    "winners": [
+      "Croissant",
+      "Almond",
+      "Brioche"
+    ],
+    "expected_winners": [
+      "Croissant",
+      "Almond",
+      "Brioche"
+    ],
+    "matches_expected": true
+  },
+  "rounds": {
+    "scoring": [
+      {
+        "candidate": "Croissant",
+        "value": 133
+      },
+      {
+        "candidate": "Almond",
+        "value": 120
+      },
+      {
+        "candidate": "Brioche",
+        "value": 117
+      },
+      {
+        "candidate": "Danish",
+        "value": 20
+      },
+      {
+        "candidate": "Eclair",
+        "value": 11
+      }
+    ]
+  },
+  "tiebreaks": [],
+  "engine": {
+    "name": "starvote_larry_hastings",
+    "starvote_version": "2.1.6"
+  },
+  "pairwise": {
+    "candidates": [
+      "Almond",
+      "Brioche",
+      "Croissant",
+      "Danish",
+      "Eclair"
+    ],
+    "prefer": {
+      "Almond": {
+        "Brioche": {
+          "for": 6,
+          "equal_support": 20,
+          "against": 5
+        },
+        "Croissant": {
+          "for": 6,
+          "equal_support": 0,
+          "against": 25
+        },
+        "Danish": {
+          "for": 31,
+          "equal_support": 0,
+          "against": 0
+        },
+        "Eclair": {
+          "for": 31,
+          "equal_support": 0,
+          "against": 0
+        }
+      },
+      "Brioche": {
+        "Almond": {
+          "for": 5,
+          "equal_support": 20,
+          "against": 6
+        },
+        "Croissant": {
+          "for": 5,
+          "equal_support": 0,
+          "against": 26
+        },
+        "Danish": {
+          "for": 31,
+          "equal_support": 0,
+          "against": 0
+        },
+        "Eclair": {
+          "for": 31,
+          "equal_support": 0,
+          "against": 0
+        }
+      },
+      "Croissant": {
+        "Almond": {
+          "for": 25,
+          "equal_support": 0,
+          "against": 6
+        },
+        "Brioche": {
+          "for": 26,
+          "equal_support": 0,
+          "against": 5
+        },
+        "Danish": {
+          "for": 31,
+          "equal_support": 0,
+          "against": 0
+        },
+        "Eclair": {
+          "for": 31,
+          "equal_support": 0,
+          "against": 0
+        }
+      },
+      "Danish": {
+        "Almond": {
+          "for": 0,
+          "equal_support": 0,
+          "against": 31
+        },
+        "Brioche": {
+          "for": 0,
+          "equal_support": 0,
+          "against": 31
+        },
+        "Croissant": {
+          "for": 0,
+          "equal_support": 0,
+          "against": 31
+        },
+        "Eclair": {
+          "for": 20,
+          "equal_support": 0,
+          "against": 11
+        }
+      },
+      "Eclair": {
+        "Almond": {
+          "for": 0,
+          "equal_support": 0,
+          "against": 31
+        },
+        "Brioche": {
+          "for": 0,
+          "equal_support": 0,
+          "against": 31
+        },
+        "Croissant": {
+          "for": 0,
+          "equal_support": 0,
+          "against": 31
+        },
+        "Danish": {
+          "for": 11,
+          "equal_support": 0,
+          "against": 20
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,8 @@
 
 | What brings you here? | Start here |
 |---|---|
+| Compare STAR and Bloc STAR | [Five audiences, two worked counts](report_targets.md) · [By district, voting room or mode](report_breakdowns.html#bloc-2-district) |
+| Explore proposals | [120 reporting ideas](reporting_ideas.md) · [What BetterVoting already does well](reporting_ideas.md#what-bettervoting-already-does-well) |
 | See a result | [Seven views of an election](report_styles.html#case=lunch&style=story) · [Read a result step by step](reporting_a_star_result.md) |
 | Bring my own file | [Validate and preview](report_styles.html#upload=1&style=audit) · [Inputs, downloads and missing features](reporting_formats.md) |
 | Verify a count | [Audit the ice cream election](report_styles.html#case=ice-cream&style=audit) · [Try accepted and rejected files](samples/README.md) |
