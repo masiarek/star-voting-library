@@ -1,5 +1,5 @@
 import {el, scenario, add, dialog, download, showView, startLab} from './practice.mjs?v=5';
-import {choiceColor, drawBars, voterNames} from './bars.mjs?v=3';
+import {choiceColor, drawBars, voterNames} from './bars.mjs?v=4';
 
 // Approval permits independent checks. Plurality uses one radio group per
 // ballot, including an explicit blank option for clearing a vote.
