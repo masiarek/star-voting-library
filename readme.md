@@ -12,14 +12,12 @@ Explore STAR Voting with practice ballots and counts you can check by hand.
 
 <div class="star-practice" markdown="1">
 
+- **[Meet the ballot](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1)**<br>
+  New to STAR? Start here. Score one ballot, then go on level by level.
 - **[STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first)**<br>
-  Practice on your own. Change a score and watch the count update.
-- **[STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/)**<br>
-  Practice together. Start a poll or join with a room code.
+  Then see five friends' ballots counted. Change a score and watch the count update.
 
 </div>
-
-**New to STAR?** Start with [level 1, Meet the ballot](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1).
 <!-- --8<-- [end:what-this-is] -->
 
 <!-- --8<-- [start:below-hero] -->
@@ -63,7 +61,7 @@ For a class, a club or a friend. You don't have to be an expert.
 
 </div>
 
-[Vote and count on paper](01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md) · [See all teaching guides](01_STAR/01_Learn/hands_on/README.md)
+[Vote and count on paper](01_STAR/01_Learn/hands_on/running_a_paper_ballot_demo.md) · [Vote together in a STAR Voting Room](https://star-voting-room.mobileoleander3.chatgpt.site/) · [See all teaching guides](01_STAR/01_Learn/hands_on/README.md)
 
 ## What's in the library?
 
