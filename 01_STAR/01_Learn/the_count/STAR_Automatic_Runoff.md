@@ -18,6 +18,8 @@ New to the runoff? Before the details below, watch what STAR does to a **single*
 
 The key move is in Round 2. Round 1 adds up how many stars you gave. Round 2 asks only **which finalist you scored higher**, and your ballot becomes one vote for that finalist. A 5-vs-2 and a 5-vs-0 count exactly the same there.
 
+**See this ballot in a full count.** [Open Abby's ballot in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&hide=text,graph), then add her four friends one at a time and watch the totals change. BetterVoting counted the same five ballots: [see the results](https://bettervoting.com/37w3yf/results). Chocolate wins the runoff 3–2, and one of those three votes is Abby's.
+
 What if the ballot gives both finalists the **same** score? Then neither one is higher, so the ballot adds no vote to either. It counts as [Equal Support](../../../07_Concepts/GLOSSARY.md), and its stars still counted in Round 1.
 
 | Chocolate | Vanilla | This ballot in the runoff |
