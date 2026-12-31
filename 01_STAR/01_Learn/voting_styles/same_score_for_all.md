@@ -71,7 +71,7 @@ Two programs can elect the same flavor only if they use the same draw order. So 
 
 **What BetterVoting shows.** On 29 December 2026 it counted all six ballots as abstentions. Its results page says "No votes have been cast", while its [saved result](https://bettervoting.com/API/ElectionResult/2qtyh3) has 0 stars for every flavor and a winner picked by draw, Vanilla. An open change, [pull request #1820](https://github.com/Equal-Vote/bettervoting/pull/1820), would count every ballot that has at least one score. This election can check it.
 
-BV2393: [BetterVoting result](https://bettervoting.com/2qtyh3/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2393_2qtyh3_six_flavors_same_score.md) · [full report in the Lab, with a different draw order](https://masiarek.github.io/star-secure-spec/phase1/report.html#title=Blank+grid+%C2%B7+Your+own+group&rows=555555.444444.333333.222222.111111.000000&choice=Dark&choice=Rocky&choice=Fudge&choice=Vanilla&choice=Mint&choice=Strawberry&draw=2.4.5.1.0.3)
+BV2393: [BetterVoting result](https://bettervoting.com/2qtyh3/results) · [full count](../../03_Criteria/tie_break_ladder/cases/cases_pages/bv2393_2qtyh3_six_flavors_same_score.md) · [step by step in the Lab, with a different draw order](https://masiarek.github.io/star-secure-spec/phase1/report-style.html#title=Blank+grid+%C2%B7+Your+own+group&rows=555555.444444.333333.222222.111111.000000&choice=Dark&choice=Rocky&choice=Fudge&choice=Vanilla&choice=Mint&choice=Strawberry&draw=2.4.5.1.0.3)
 
 ## Related
 
