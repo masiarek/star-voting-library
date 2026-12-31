@@ -55,10 +55,10 @@ A presentation deck for STAR's second step, built to **scale 101 → 201 → 301
 
 - Without a runoff, the smart move is to score only your favorite **5** and everyone else **0** — any in-between score just helps a rival.
 - If everyone does that, the 0–5 ballot collapses to 0s and 5s — that's **Approval voting.**
-- STAR's runoff removes that incentive: it only asks *which finalist you scored higher*, so your honest **3s and 4s still do real work.**
+- STAR's runoff takes away much of that incentive: it only asks *which finalist you scored higher*, so your honest **3s and 4s still do real work.**
 - **The runoff is what lets STAR keep an expressive ballot people can use honestly.**
 
-> Notes: The "strategic scoring degenerates to Approval" argument. Powerful with a technical crowd; for a public crowd, the one-liner is "you never have to exaggerate." Glossary: [Approval](../../../07_Concepts/GLOSSARY.md).
+> Notes: The "strategic scoring degenerates to Approval" argument. Powerful with a technical crowd; for a public crowd, the one-liner is "your honest 3s and 4s still count." Don't promise that exaggerating never helps: it can still carry more weight in the Scoring Round ([honest limits](../properties_and_limits/STAR_honest_limits.md#5-strategic-scoring-normalization)). Glossary: [Approval](../../../07_Concepts/GLOSSARY.md).
 
 ---
 
@@ -67,7 +67,7 @@ A presentation deck for STAR's second step, built to **scale 101 → 201 → 301
 - For each ballot, compare **the two finalists' scores on that ballot:**
   - scored one **higher** → a full vote **For** that finalist;
   - scored them the **same** → **Equal Support** (no preference between these two).
-- Finalist with more votes wins. Losers of the score round get **no** second count.
+- Finalist with more votes wins. Candidates outside the top two are **not** in the runoff.
 - The result names all three buckets, then states the decisive split.
 
 > Notes: "Equal Support" gets a full slide later (slide 13). Flag it here, don't dwell. Concept: [What the round does](STAR_Automatic_Runoff.md#what-the-round-does).
@@ -167,9 +167,9 @@ A presentation deck for STAR's second step, built to **scale 101 → 201 → 301
 
 ## 16 · Variations to know
 
-- **Exact tie in the runoff** → even split → **tie-break ladder** (Scoring Round, then a documented lot). On a true 50/50 the % line is suppressed.
+- **Exact tie in the runoff** → even split → the **tie steps**: total stars, then five-star ratings, then a draw. On a true 50/50 the % line is suppressed.
 - **Two candidates** → the Scoring Round is a formality; the runoff *is* the election.
-- **Everyone gives everyone 5** → all Equal Support → tie → ladder decides (the silly case).
+- **Everyone gives everyone 5** → all Equal Support → every step ties → a draw decides (the silly case).
 
 > Notes: Keep this brisk — it's the "edge cases exist and are handled" slide. Detail: [Variations](STAR_Automatic_Runoff.md#variation-2-exact-ties).
 
@@ -189,7 +189,7 @@ A presentation deck for STAR's second step, built to **scale 101 → 201 → 301
 ## 18 · What the runoff buys you
 
 - A **majority-backed** winner — beats the runner-up among voters with a preference.
-- **Honest scoring is safe** — no reward for exaggerating; the 0–5 ballot doesn't degrade to Approval.
+- **Honest scoring works** — much less reward for exaggerating, so voters have good reason to use the whole 0–5 scale.
 - **Resists intensity capture and center squeeze** — a loud minority can't win on volume; a broadly-acceptable middle candidate isn't eliminated early (unlike **IRV**).
 - Still **simple** — two steps, easy to hand-count.
 
