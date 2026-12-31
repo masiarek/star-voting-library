@@ -47,6 +47,9 @@ loads a plain repo file (`mkdocs_hooks.py`) with no dependency and no lock churn
 It already carries the sidebar acronym casing (`rr_tiebreaks` → "RR tiebreaks"),
 which is fixed at build time precisely *because* renaming the folder would move
 permanent URLs.
+It also adds the blank line Python-Markdown needs before a list written straight
+under a paragraph (`separate_lists`), so the site shows a list wherever GitHub does.
+Nested items under `1.` still need **four** spaces; three makes them siblings.
 **Sidebar reading order lives there too** — `NAV_ORDER` in `mkdocs_hooks.py`,
 keyed by folder path, listing children by on-disk name. Auto-nav is
 alphabetical, which for a *lesson* folder is actively wrong (`01_Learn` opened

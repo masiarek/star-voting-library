@@ -563,12 +563,61 @@ def on_nav(nav, config, files):
     return nav
 
 
+_FENCE = re.compile(r"\s*(`{3,}|~{3,})")
+_QUOTE = re.compile(r"(?:> ?)*")
+_ANY_ITEM = re.compile(r"\s*(?:[-*+]|\d+[.)])\s+\S")
+_INTERRUPTING_ITEM = re.compile(r" {0,3}(?:[-*+]|1[.)])\s+\S")
+_ISSUE_NUMBER_ITEM = re.compile(r"\A(\s*(?:[-*+]|\d+[.)])\s+)#(?=\d)")
+_NOT_PROSE = re.compile(r" {4}|\t|\s*[<|]|!!!|\?\?\?")
+
+
+def separate_lists(markdown: str) -> str:
+    """Put the blank line Python-Markdown needs before a list that directly
+    follows a paragraph line.
+
+    GitHub starts a list there. Python-Markdown does not: it prints the whole
+    list as one run-on paragraph. Pages here are written and read on GitHub, so
+    the fault never showed in review, and 42 published pages had it (found
+    2026-12-31). Same rule as GitHub: a bullet, or a numbered item that starts
+    at 1, may interrupt a paragraph. Code fences are left alone.
+
+    An item that opens with an issue number ("1. #1052 ...") gets its `#`
+    escaped, because Python-Markdown would make it a top-level heading.
+    """
+    out, fence, in_prose, at_start, last_quote = [], None, False, True, ""
+    for line in markdown.split("\n"):
+        quote = _QUOTE.match(line).group(0)
+        text = line[len(quote):]
+        mark = _FENCE.match(text)
+        if fence:
+            if mark and set(text.strip()) == {fence[0]} and len(text.strip()) >= len(fence):
+                fence = None
+            at_start = True
+        elif mark:
+            fence, at_start = mark.group(1), True
+        elif not text.strip() or text.startswith("#"):
+            at_start = True
+        elif at_start or quote.strip() != last_quote:
+            in_prose = not (_ANY_ITEM.match(text) or _NOT_PROSE.match(text))
+            at_start = False
+        elif in_prose and _INTERRUPTING_ITEM.match(text):
+            out.append(quote.rstrip())
+            in_prose = False
+        last_quote = quote.strip()
+        if not fence:
+            line = quote + _ISSUE_NUMBER_ITEM.sub(r"\1\\#", text, count=1)
+        out.append(line)
+    return "\n".join(out)
+
+
 def on_page_markdown(markdown, page, config, files):
     # Material has its own search index, separate from the web sitemap.
     # The homepage already includes the README. Both files remain linkable.
     src = page.file.src_uri
     if src in NOINDEX_PAGES or src == "readme.md":
         page.meta.setdefault("search", {})["exclude"] = True
+
+    markdown = separate_lists(markdown)
 
     # Some source files end in a filename marker. Keep the old fragment,
     # without adding a spurious second H1 to the article, TOC and search.
