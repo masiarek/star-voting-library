@@ -39,7 +39,7 @@ The thirteen ballots in this gallery are also [one election](../../02_Examples/c
 
 Take Hugo’s ballot away and nothing that decides the election moves. The finalists are the same, Mint still wins and the runoff is still **6–1**. Every total drops by 3 stars, Mint from 55 to 52 and Chocolate from 29 to 26, and Equal Support drops from 6 to 5.
 
-You can see that second count on BetterVoting. It treats Hugo’s ballot as an abstention and leaves it out, so its results page shows 52, 26 and 5.
+You can see that second count on BetterVoting. It treats Hugo’s ballot as an abstention and leaves it out, so its results page shows 52 stars for Mint and 26 for Chocolate. Its runoff percentages come from the other 12 ballots: Mint 50%, Chocolate 8% and Equal Support 42%.
 
 ## When every ballot is Same Score for All
 
