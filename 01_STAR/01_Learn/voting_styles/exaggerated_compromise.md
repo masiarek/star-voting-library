@@ -2,7 +2,7 @@
 
 **Level: 101 · for voters**
 
-*Your favorite gets a 5. So does the candidate you'd honestly rate a 3 — because you're afraid your favorite can't win and you want insurance.*
+*Your favorite gets a 5. So does the candidate you'd honestly score a 3 — because you're afraid your favorite can't win and you want insurance.*
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
@@ -26,9 +26,13 @@ So the strategic advice STAR actually supports is narrow and easy to remember: *
 
 (The deeper version of this worry — whether STAR ever *rewards* betraying your favorite — is its own topic: [favorite betrayal](../properties_and_limits/favorite_betrayal_voting_301.md), and [STAR's honest limits](../properties_and_limits/STAR_honest_limits.md).)
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, this row is `5,1,5,2,0` — Clara the real favorite, Alice the fearful 5. The scoring round produced exactly the feared matchup: **Clara 21, Alice 15**, the two finalists. And so the ballot arrived at the Clara-versus-Alice runoff as Equal Support, with nothing to say about the only question it had been worrying about all along. Clara won regardless — the cost here wasn't the result, it was the vote this voter gave away for free.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Leo’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+The matchup Leo feared is the one that happened: Mint against Chocolate. Leo gave both 5 stars, so the ballot shows Equal Support and has no say between them.
+
+**The two extra stars made that matchup.** Chocolate took second place by one star, 29 to Strawberry’s 28. With the honest 3, Chocolate has 27 and Strawberry goes to the runoff instead. Leo then has a full vote for Mint, 5 to 2. Mint wins either way, so what Leo gave away was the vote.
 
 ## Related
 

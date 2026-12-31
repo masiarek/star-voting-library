@@ -21,11 +21,13 @@
 
 There barely is one — that's the point of this page sitting beside the others. This ballot maximizes what the count can hear from you: full weight at the top, real distinctions where you feel them, none where you don't. The one consequence worth knowing: any two candidates you scored *equally* are an [Equal Support](../../../07_Concepts/GLOSSARY.md) pair if they both reach the [runoff](../the_count/STAR_Automatic_Runoff.md) — you told the count you're happy either way, and it takes you at your word. That's not a flaw; it's your tie, honored.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the nuanced row is `3,4,0,3,1,5` — full range, with an honest 3–3 tie for two mid-field candidates. Bianca (4) and Frank (5) became the finalists, and the ballot's runoff vote went to Frank — this voter's true favorite — by the 5-over-4 gap. Every distinction it recorded got used; the one tie it declared was between two candidates who didn't make the final anyway.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Abby’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Abby scored Mint 5 and Chocolate 1, so the runoff vote goes to Mint, Abby’s favorite. The tie at 4 between Vanilla and Lemon cost nothing, because neither one reached the runoff. The four stars still counted for each of them in the scoring round.
 
 ## Related
 
 - [Ranked](ranked.md) — what this ballot looks like when you *don't* allow yourself ties
-- [Scores vs. Ranks](../../../07_Concepts/scores_and_ranks/scores_vs_ranks.md) — why ratings carry more honest information than forced rankings
+- [Scores vs. Ranks](../../../07_Concepts/scores_and_ranks/scores_vs_ranks.md) — why scores carry more honest information than forced rankings

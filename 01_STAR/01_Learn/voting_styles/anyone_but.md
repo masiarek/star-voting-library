@@ -21,9 +21,11 @@
 
 Against Vanilla, this ballot is maximal: every rival gets full scoring help, and in any Vanilla-versus-anything [runoff](../the_count/STAR_Automatic_Runoff.md), your whole vote lands on the other flavor. The cost cuts the other way: if Vanilla *misses* the final — partly thanks to ballots like yours — the runoff is between two of your identical 5s, and yours is an [Equal Support](../../../07_Concepts/GLOSSARY.md) ballot with no say between them. You also boosted candidates you may only tepidly accept on equal footing with ones you genuinely like. If you can feel *any* daylight between the acceptables, score it — a 5-4-4-3 "anyone but" keeps all the stopping power and adds a voice in the aftermath.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the anyone-but row is `5,5,0,5,5,5` — anyone but Chris. It worked: Chris finished dead last with zero points. And then the finalists were two of the ballot's own 5s, so it watched the final as Equal Support — the exact aftermath scenario above, caught live.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Dan’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+It worked: Vanilla finished last with 16 stars. Then the finalists were two of Dan’s own 5s, Mint and Chocolate, so the ballot shows Equal Support. That is the cost described above. With Mint at 5 and the other three at 4, Vanilla would still have finished last and Dan would have had a full vote for Mint.
 
 ## Related
 

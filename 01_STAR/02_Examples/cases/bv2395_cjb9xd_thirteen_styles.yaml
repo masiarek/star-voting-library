@@ -1,0 +1,48 @@
+bv_test_id: BV2395
+bv_election_id: cjb9xd
+bv_results_url: https://bettervoting.com/cjb9xd/results
+election_title: Thirteen voting styles, one election (BV2395, cjb9xd)
+
+scenario_description: |-
+  Thirteen friends score the same five flavors, each in a different voting style.
+  All thirteen ballots are allowed. Each one is the ballot pictured on its style's
+  own page. A "-" is a line the voter left blank, and it counts as 0.
+
+  Mint gets 55 stars and Chocolate 29, one more than Strawberry. In the runoff Mint
+  has 6 votes, Chocolate has 1 and 6 ballots show Equal Support. Those six voters
+  gave both finalists the same score, so other people chose between the two.
+
+  Gwen's scores are only 2s and 3s. The 3 for Chocolate over the 2 for Mint is a
+  full vote, and it is the only one Chocolate gets.
+
+  Hugo's ballot has 3 stars for every flavor. BetterVoting treats it as an
+  abstention and leaves it out, so its totals are 3 stars lower for each flavor.
+  The finalists, the winner and the 6-1 runoff are the same, with 5 Equal Support.
+
+  Live results (BV2395): https://bettervoting.com/cjb9xd/results
+  Lesson: 01_STAR/01_Learn/voting_styles/README.md
+
+voting_method: STAR
+num_winners: 1
+lot_numbers: [Mint, Lemon, Vanilla, Chocolate, Strawberry]  # BetterVoting's recorded draw order; STAR needs no draw here
+
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry,Lemon
+          1,      4,   5,         -,    4   # Abby: Nuanced
+          -,      -,   5,         -,    4   # Ben: Decent Backup
+          -,      -,   5,         -,    1   # Cara: Not Much of a Backup
+          5,      -,   5,         5,    5   # Dan: Anyone But… Vanilla
+          -,      -,   5,         -,    -   # Ella: Traditional
+          2,      4,   5,         3,    1   # Finn: Ranked
+          3,      3,   2,         2,    2   # Gwen: Compressed Middle
+          3,      3,   3,         3,    3   # Hugo: Same Score for All
+          -,      -,   5,         3,    -   # Iris: Partial Ballot
+          5,      -,   5,         5,    -   # Jack: Partisan
+          5,      0,   5,         5,    0   # Kim: Approval-style
+          5,      1,   5,         2,    0   # Leo: Exaggerated Compromise
+          -,      1,   -,         -,    -   # Mia: Protest Vote
+
+expected_winners:
+- Mint
+
+# file: bv2395_cjb9xd_thirteen_styles.yaml

@@ -26,7 +26,7 @@ Follow the examples roughly in this order. The levels (101 → 201 → 301) matc
 
 1. **The ballot and the two rounds.** Five coworkers, three lunches — the compromise everyone likes wins, shown on real BetterVoting results → [the team-lunch example](02_Examples/cases/cases_pages/bv2184_fyy886_lunch_vote.md). *(The running example paired with [STAR — start here](01_Learn/STAR_start_here.md).)*
 2. **The broad compromise, again.** A second three-candidate case to make the pattern stick → [three candidates](02_Examples/cases/cases_pages/02a_c3_b1_three-candidates.md).
-3. **How you're allowed to vote.** Bullet votes, equal scores, low-score "protest" ballots, the eight-style gallery → [ballot styles](02_Examples/cases/cases_pages/03a_c3_b3_style-bullet-vote.md).
+3. **How you're allowed to vote.** Bullet votes, equal scores, low-score "protest" ballots: thirteen styles, each with a picture → [voting styles](01_Learn/voting_styles/README.md).
 4. **The headline lesson — top scorer ≠ winner.** STAR's single most important behavior, as a 3→9-candidate progression with a control case → **[Runoff Reversal](02_Examples/runoff_overturns_leader/README.md)**.
 5. **The spoiler, in numbers.** Vote-splitting and the compromise winner → [the vote-splitting scenarios](02_Examples/README.md) · cross-method: [the split-voting set](../method_comparisons/split_voting/README.md).
 

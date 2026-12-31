@@ -7624,7 +7624,46 @@ ONE_UNCLEAR_LINE_SPEC = {
     "expected": "Vanilla 8, Mint 6, Chocolate 5. Vanilla beats Mint 2-1.",
 }
 
+# The style gallery as one election (2026-12-31): each ballot is the one pictured on its style page, so the
+# reader meets one cast from top to bottom. A blank line is None. The first eight friends keep the style they have in BV2392.
+THIRTEEN_STYLES_SPEC = {
+    "test_id": "BV2395",
+    "title": "Thirteen voting styles — thirteen friends, one election",
+    "description": ("Thirteen friends score the same five flavors, each in a different voting style. All thirteen ballots are "
+                    "allowed. Mint and Chocolate reach the runoff, and Mint wins 6-1 with 6 Equal Support. Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/01_Learn/voting_styles/index.html#all-thirteen-ballots-in-one-election)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Which flavor should we buy?", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint", "Strawberry", "Lemon"],
+               "ballots": [[1, 4, 5, None, 4], [None, None, 5, None, 4], [None, None, 5, None, 1],
+                           [5, None, 5, 5, 5], [None, None, 5, None, None], [2, 4, 5, 3, 1],
+                           [3, 3, 2, 2, 2], [3, 3, 3, 3, 3], [None, None, 5, 3, None],
+                           [5, None, 5, 5, None], [5, 0, 5, 5, 0], [5, 1, 5, 2, 0],
+                           [None, 1, None, None, None]]}],
+    "expected": "Mint 55, Chocolate 29, Strawberry 28, Lemon 20, Vanilla 16. Mint wins 6-1 with 6 Equal Support. "
+                "BetterVoting leaves out the 3,3,3,3,3 ballot, so its totals are 3 stars lower.",
+}
+
+# What if everyone votes Traditional? BV2256 again, with flavors for the choices instead of people.
+EVERYONE_TRADITIONAL_SPEC = {
+    "test_id": "BV2396",
+    "title": "Everyone votes Traditional — three friends, one mark each",
+    "description": ("Three friends each give one flavor 5 stars and leave the other four lines blank. The scoring round only counts "
+                    "favorites, and three flavors finish with 0 stars. Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/01_Learn/voting_styles/traditional.html#what-if-everyone-voted-this-way)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Which flavor should we buy?", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint", "Strawberry", "Lemon"],
+               "ballots": [[None, None, 5, None, None], [None, 5, None, None, None], [None, 5, None, None, None]]}],
+    "expected": "Vanilla 10, Mint 5, the others 0. Vanilla wins 2-1.",
+}
+
 ELECTIONS: list = []
+# Previously: THIRTEEN_STYLES_SPEC -> BV2395 cjb9xd, EVERYONE_TRADITIONAL_SPEC -> BV2396 6mx8jy (2026-12-31). Do not mint them again.
 # Previously: ONE_UNCLEAR_LINE_SPEC -> BV2394 6pd6rk (2026-12-29). Do not mint it again.
 # Previously: SAME_SCORE_SIX_SPEC -> BV2393 2qtyh3 (2026-12-29). Do not mint it again.
 # Previously: VOTING_STYLES_SPEC -> BV2392 khdkhp (2026-12-28). Do not mint it again.
