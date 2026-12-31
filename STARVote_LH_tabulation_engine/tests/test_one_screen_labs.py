@@ -475,6 +475,31 @@ def test_one_vote_has_radio_buttons():
     assert "marks()" in (ROOT / "04_Approval/02_Examples/voting_lab/play.mjs").read_text(encoding="utf8")
 
 
+def test_paste():
+    """Rows come from a spreadsheet, from the keyboard or from a report, where a dash is a blank."""
+    script = r"""
+        import assert from 'node:assert/strict';
+        import {readPaste} from './ballots.mjs';
+        import {marks, ranks, scores} from './ballot-kinds.mjs';
+        const names = ['Chocolate','Vanilla','Mint'];
+        const read = (text,kind,at) => { const {rows,error} = readPaste(text,names,at,kind); return error ?? rows.map(({voter,scores}) => (voter ? voter+' ' : '')+scores.map(n => n ?? '-').join('')); };
+        for (const [text,wanted,kind] of [
+          ['5\t4\t1\r\n3\t\t0\r\n',['541','3-0']],['5,4,1\n3,,0',['541','3-0']],['5 4 1\n3 2 0',['541','320']],
+          [' 1      1      -',['11-']],['5\t-\t1',['5-1']],['  –  4  1\n  3  -  —',['-41','3--']],
+          [' Chocolate  Vanilla  Mint\n         5        -     1',['5-1']],['Maria  0  5  2\nJo Lee  1  -  3',['Maria 052','Jo Lee 1-3']],
+          ['Voter  Chocolate  Vanilla  Mint  Runoff vote\nMaria  0  5  -  Vanilla\nTotal  0  5  0',['Maria 05-']],
+          ['Maria\t0\t5\t-\tVanilla',['Maria 05-']],
+          ['1 2 -',['12-'],ranks(3)],['1\t\t1\n-\t1\t-',['1-1','-1-'],marks()],['Ann\tx\t\tx',['Ann 1-1'],marks()],['- 1 -',['-1-'],marks(true)],
+          ['- - -','There is nothing to paste.'],['5 -1 2','Row 1, Vanilla is “-1”. Use 0 to 5, or leave it blank. Nothing was pasted.'],
+          ['1 2 3 4 5','That is 5 columns, but only 3 fit here. Nothing was pasted.'],
+          ['1 1 -','Row 1 has more than one vote. Nothing was pasted.',marks(true)]
+        ]) assert.deepEqual(read(text,kind),wanted,text);
+        assert.deepEqual(read('4 -',scores(),1),['4-']);
+    """
+    run = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT / "voting_lab", capture_output=True, text=True)
+    assert not run.returncode, run.stderr[-3000:]
+
+
 def test_shortcut_letters():
     """The ballots pass on only the letters they know, so every key of the page has to be on their list."""
     screen = (ROOT / "voting_lab/one-screen.mjs").read_text(encoding="utf8")

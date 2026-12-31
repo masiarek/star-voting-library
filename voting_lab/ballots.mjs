@@ -1,6 +1,7 @@
 // Ballots for the one-screen labs. Rows of scores, ranks or check marks with a name each, blanks included.
 // The STAR Voting Lab in star-secure-spec works the same way (phase1/web/levels.mjs).
 import {scores as scale} from './ballot-kinds.mjs?v=5';
+import {plainTable} from './paste-text.mjs?v=1';
 
 export const voterNames = ['Abby','Ben','Cara','Dan','Ella','Finn','Gwen','Hugo','Iris','Jack','Kate','Leo','Mona',
   'Nick','Olga','Paul','Quinn','Ruth','Sam','Tess','Uma','Vic','Wes','Xena','Yuri','Zoe'];
@@ -21,17 +22,15 @@ export function castBallots({ballots,voters}) {
   return {at, ballots:at.map(i => ballots[i].map(score => score ?? 0)), voters:at.map(i => voters[i])};
 }
 
-// Scores copied from a spreadsheet, or typed with commas or spaces. A heading row with these
+// Scores copied from a spreadsheet or a report, or typed with commas or spaces. A heading row with these
 // choices and a first column of names are both optional. One bad cell stops the whole paste.
 export function readPaste(text, names, column = 0, kind = scale()) {
-  const lines = text.replace(/\r\n?/g,'\n').split('\n');
-  while (lines.length && !lines.at(-1).trim()) lines.pop();
-  if (!lines.length) return {error:'There is nothing to paste.'};
-  const split = text.includes('\t') ? line => line.split('\t') : /[,;]/.test(text) ? line => line.split(/[,;]/)
-    : /^[\d\s]+$/.test(text) ? line => line.trim().split(/ +/) : line => [line];
-  const table = lines.map(line => split(line).map(cell => cell.trim()));
+  const plain = plainTable(text), table = plain.split('\n').map(line => line.split('\t'));
+  if (!plain) return {error:'There is nothing to paste.'};
   let width = Math.max(...table.map(row => row.length));
   while (width > names.length+1 && table.every(row => !row[width-1])) width--;
+  // Ballots from a report without their heading. The last column has runoff votes, not scores.
+  if (width === names.length+2 && table.every(row => !/^\d+$/.test(row[width-1] ?? '') && (!row[width-1] || kind.read(row[width-1]) === undefined))) width--;
   // A full row starts at the first choice, wherever the cursor is.
   const named = width === names.length+1 ? 1 : 0, start = width >= names.length ? 0 : column;
   const under = names.slice(start,start+width-named);
