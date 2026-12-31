@@ -1,6 +1,6 @@
 // The Full report. One Range count as a YAML file, with every number the Lab has.
 import {count} from './count.mjs?v=3';
-import {headline, star, story} from './report.mjs?v=6';
+import {headline, star, story} from './report.mjs?v=7';
 import {election, headToHead, names as list, numbers, percent, sameBallots, say, scores, steps, table, word} from '../../../voting_lab/yaml.mjs?v=3';
 
 export const fits = (cells, names, max = 5) => cells.some(value => value !== null) && cells.every(value => value === null || Number.isInteger(value) && value >= 0 && value <= max);

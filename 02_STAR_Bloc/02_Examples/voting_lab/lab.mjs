@@ -1,6 +1,6 @@
 import {lessons} from './scenarios.mjs?v=4';
 import {choiceColor} from '../../../voting_lab/colors.mjs?v=3';
-import {count, finalistTie, share, unit, transcript} from './count.mjs?v=7';
+import {count, finalistTie, share, unit, transcript} from './count.mjs?v=8';
 
 import {el, scenario, add, dialog, download, showView, startLab} from '../../../voting_lab/practice.mjs?v=5';
 

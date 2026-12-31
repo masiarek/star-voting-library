@@ -28,7 +28,7 @@ export function tieText(names, steps) {
   const row = (...cells) => [cells[0].padStart(width),...cells.slice(1)].join('  —  ');
   return steps.flatMap(({kind,group,values,equal = 0,through = [],out = [],runoff,said,order}) => {
     if (said) return order ? [said[0],'Draw · '+order.join(', ')+'.',...said.slice(1)] : said;
-    const again = seen.has(label[kind]), title = again ? 'Again, only the '+spell(group.length)+' still tied' : label[kind];
+    const again = seen.has(label[kind]), title = again ? 'Again, the '+spell(group.length)+' still tied' : label[kind];
     seen.add(label[kind]);
     if (group.every(i => values[i] === values[group[0]])) return [title+' · '+each[kind](values[group[0]],equal)+'.'];
     const better = kind === 'lost' ? (a,b) => values[a]-values[b] : (a,b) => values[b]-values[a];

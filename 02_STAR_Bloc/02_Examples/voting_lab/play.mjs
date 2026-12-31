@@ -1,7 +1,7 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
-import {count} from './count.mjs?v=7';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=18';
-import {readReport, reportLink} from './full-report.mjs?v=19';
+import {count} from './count.mjs?v=8';
+import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=19';
+import {readReport, reportLink} from './full-report.mjs?v=20';
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=16';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=10';
 import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=2';
