@@ -18,7 +18,10 @@ A few friends pick one ice cream to share. Each lesson takes one question, shows
 
 The seven lessons show an earlier look of the Lab. The ballots and the counts are the same.
 
-**Extra lesson.** [What if three choices tie?](https://youtu.be/kToWqOlHixs) Three flavors get six stars each, and only two can go to the runoff. One tie rule elects Vanilla and another elects Mint. Then [try the same ballots](Tie_Breaking_STAR/tie_cases.html#BV2382).
+**Extra lessons**
+
+- [What if three choices tie?](https://youtu.be/kToWqOlHixs) Three flavors get six stars each, and only two can go to the runoff. One tie rule elects Vanilla and another elects Mint. Then [try the same ballots](Tie_Breaking_STAR/tie_cases.html#BV2382).
+- [One runoff, two percentages. Why?](https://youtu.be/gCBYJ9jmSp8) Strawberry won with 60%. Or was it 75%? Both are right, because each percentage counts a different group of ballots. Then [open the same ballots in the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=blank&choices=4&hide=text#rows=5203.2105.3045.1354.4204&choice=Chocolate&choice=Vanilla&choice=Mint&choice=Strawberry&draw=2.1.0.3) and press **E**.
 
 ## Training videos
 
@@ -125,6 +128,16 @@ Abby, Ben and Cara give Chocolate, Vanilla and Mint six stars each. Comparing th
 **Question to discuss.** Which rule would you choose for your group, and when would you tell the voters?
 
 **Keep reading.** [Three flavors tie: which rule decides?](Tie_Breaking_STAR/three_way_tie_rules.md) · [How ties are broken in STAR](Tie_Breaking_STAR/README.md) · [BetterVoting results](https://bettervoting.com/xx2f34/results)
+
+## Extra: One runoff, two percentages. Why?
+
+**[Watch the extra lesson](https://youtu.be/gCBYJ9jmSp8)**
+
+Strawberry gets 3 runoff votes, Chocolate gets 1, and Ella shows Equal Support. Of all 5 ballots, Strawberry has 60%. Of the 4 ballots with a preference, Strawberry has 75%. The votes never change. Only the group does.
+
+**Question to discuss.** Which of the two percentages would you show first, and why?
+
+**Keep reading.** [Percent of whom?](the_count/runoff_percentages.md#the-short-version-percent-of-whom) · [The full count](../02_Examples/cases/cases_pages/bv2372_tkp82b_strawberry_joins.md) · [BetterVoting results](https://bettervoting.com/tkp82b/results)
 
 ## Teaching with the videos
 
