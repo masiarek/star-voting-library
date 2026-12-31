@@ -8,6 +8,33 @@
 
 ---
 
+## The short version: percent of whom?
+
+Five friends vote on ice cream, and Strawberry and Chocolate reach the runoff.
+
+- Ben, Cara and Dan scored Strawberry higher. That is **3 votes** for Strawberry.
+- Abby scored Chocolate higher. That is **1 vote** for Chocolate.
+- Ella gave both 4 stars. That is **Equal Support**, so neither finalist gets a vote from her.
+
+<img src="../img/runoff_same_votes_two_pies.svg" width="640" alt="The same runoff drawn as two pies. All 5 ballots: Strawberry 60%, Chocolate 20%, Equal Support 20%. Only the 4 ballots with a preference: Strawberry 75%, Chocolate 25%.">
+
+| In the runoff | Votes | Of all 5 ballots | Of the 4 with a preference |
+|---|--:|--:|--:|
+| **Strawberry** (winner) | 3 | 60% | **75%** |
+| Chocolate | 1 | 20% | 25% |
+| **Equal Support** | 1 | 20% | not in this group |
+
+**The votes never change. Only the group does.** Each pie answers its own question:
+
+- **All the ballots:** what did everyone say? Ella has a slice here.
+- **Only the ballots with a preference:** of the friends who prefer one finalist, how many prefer Strawberry? This is the share that shows a majority.
+
+Both pies always have the same winner, because 3 votes are more than 1 in either group. So when you see a runoff percentage, ask **"percent of whom?"**
+
+**Try it.** [Open these five ballots in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=blank&choices=4&hide=text#rows=5203.2105.3045.1354.4204&choice=Chocolate&choice=Vanilla&choice=Mint&choice=Strawberry&draw=2.1.0.3) and press **E** to switch between the two pies.
+
+**Watch it.** [How do I read the results?](https://youtu.be/N2P2y3Dboo0?t=33) explains this same runoff on BetterVoting in less than a minute. The poll is [public](https://bettervoting.com/tkp82b/results), and so is [its full count](../../02_Examples/cases/cases_pages/bv2372_tkp82b_strawberry_joins.md).
+
 ## The example (the Dog/Cat race, 455 voters)
 
 Seven candidates, Dog wins. The Scoring Round adds every star and takes the top two — **Dog (1798)** and **Cat (1741)** — as Finalists. The Automatic Runoff then compares *only those two*, giving each ballot's full vote to whichever of Dog/Cat it scored higher. (Live, interactive version of the screenshots below: [bettervoting.com/pet/results](https://bettervoting.com/pet/results).)

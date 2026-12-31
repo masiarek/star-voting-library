@@ -1,13 +1,13 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
 import {count} from './count.mjs?v=6';
 import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=17';
-import {readReport, reportLink} from './full-report.mjs?v=17';
+import {readReport, reportLink} from './full-report.mjs?v=18';
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=16';
-import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=9';
+import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=10';
 import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=2';
 import {keyButtons, notice} from '../../../voting_lab/key-buttons.mjs?v=1';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=17';
-import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=12';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=18';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=13';
 
 const params = new URLSearchParams(location.search);
 const lessons = {...examples, blank:{title:'Blank grid · Your own group', seats:2, names:['Chocolate','Vanilla','Mint','Strawberry'], rows:[],
@@ -177,7 +177,7 @@ function bars(ballots, row) {
   const used = !!equalSwitch() && document.activeElement === equalSwitch();
   el('runoffs').replaceChildren(...view.seats.map(({seat,votes,equal,expressed,majority},i) => {
     const vote = row && seatVote(report,report.rounds[i],row), whole = equal && !(expressed && out), all = whole ? ballots : expressed;
-    const even = equal && {name:'Equal Support',caption:(whole ? plural(equal.n,'ballot') : equal.n+' of '+plural(ballots,'ballot'))+' · '+equal.share};
+    const even = equal && {name:'Equal Support',caption:plural(equal.n,'ballot')+' · '+(whole ? equal.share : 'no bar')};
     return h('div',{},h('h2',{},'Seat '+seat+' runoff'),
       rule(i ? 'Count the same ballots again without '+names[report.rounds[i-1].winner]+'.' : 'Each ballot votes for the finalist it scored higher. More votes win the seat.',votes[0].n === votes[1].n),
       votes.map(line => ({...line,...whole && line.all})).map(line => bar({...line,color:color(line.name),half:expressed/2/all,mark:vote === line.name ? 1/all : 0,caption:plural(line.n,'vote')+' · '+line.share})),
@@ -185,7 +185,8 @@ function bars(ballots, row) {
       h('p',{class:'tip'},!expressed ? 'Every ballot shows Equal Support, so neither finalist gets a vote.'
         : whole ? 'Majority is '+majority+' of the '+expressed+' with a preference.' : 'Of '+plural(expressed,'ballot')+' with a preference. Majority is '+majority+'.'));
   }),...view.seats.some(({equal,expressed}) => equal && expressed) ? [h('p',{class:'tip counts'},h('span',{},'Counting '+(out ? 'preferences only' : every)),
-    h('button',{class:'small',title:(out ? 'Put Equal Support back in the bars' : 'Take Equal Support out of the bars')+' (E key)',onclick:flipEqual},out ? every[0].toUpperCase()+every.slice(1) : 'Preferences only'))] : []);
+    h('button',{class:'small',title:(out ? 'Put Equal Support back in the bars' : 'Take Equal Support out of the bars')+' (E key)',onclick:flipEqual},out ? every[0].toUpperCase()+every.slice(1) : 'Preferences only'),
+    h('a',{href:'../../../01_STAR/01_Learn/the_count/runoff_percentages.html#the-short-version-percent-of-whom',target:'_blank',rel:'noopener',title:'The same votes as a share of every ballot, and of the ballots with a preference'},'Why two percentages? ↗'))] : []);
   if (used) equalSwitch()?.focus();
 }
 const equalSwitch = () => el('runoffs').querySelector('.counts button');

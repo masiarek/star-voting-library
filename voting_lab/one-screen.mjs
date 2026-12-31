@@ -3,13 +3,13 @@
 // the menus, the grid, the keys, Undo and the yellow box. The Bloc STAR Lab has its own copy in play.mjs,
 // because it also has a number of winners.
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from './board.mjs?v=15';
-import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=9';
+import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=10';
 import {clearBallot} from './ballot-kinds.mjs?v=5';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=17';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=18';
 import {keyButtons, notice} from './key-buttons.mjs?v=1';
 import {added, stepOf, stories} from './steps.mjs?v=2';
-import {readReport, reportLink} from './report-link.mjs?v=7';
-import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from './lab-link.mjs?v=12';
+import {readReport, reportLink} from './report-link.mjs?v=8';
+import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from './lab-link.mjs?v=13';
 
 const library = path => new URL('../'+path+'play.html',import.meta.url).href;
 const methods = [
@@ -283,7 +283,7 @@ export function startLab(lab) {
   el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
     ['B','Show the ballot of the voter you’re on, or hide it'],['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link that opens the Lab just as you see it'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['Esc','Clear the yellow notice, or close the open ballot'],['?','Open this list. ? again or Esc closes it']].map(line),
     part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],['Shift and Delete','Remove this voter’s ballot. Undo brings it back'],
-    ['A voter’s name','Click it to show that voter’s ballot'],['Paste','Fill in rows copied from Google Sheets or Excel'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
+    ['A voter’s name','Click it to show that voter’s ballot'],['Paste','Fill in rows copied from Google Sheets, Excel or a report'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
   keyButtons(el('how'),{...letters,'←':() => move(-1),'→':() => move(1),'↑':() => undo() || nothing('↑','There’s nothing to undo.'),
     '↓':() => forward() || nothing('↓','There’s nothing to bring back, and no next step.')});
   addEventListener('keydown',event => {
