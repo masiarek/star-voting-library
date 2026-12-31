@@ -10,13 +10,27 @@
 
 ---
 
-## First, the whole idea on one ballot
+## First, the whole idea on one ballot { #first-the-whole-idea-on-one-ballot }
 
 New to the runoff? Before the buckets and denominators below, just watch what STAR does to a **single** ballot — read once to help pick the finalists, then again as one vote between them:
 
-<img src="../img/runoff_one_ballot_two_rounds.svg" width="640" alt="One ballot, two rounds. Caroline's ballot scores Choco 5, Vanilla 3, Almond 0. Round 1 (Scoring Round): her stars are added to each flavor's total — Choco +5, Vanilla +3, Almond +0 — and the two highest overall, Choco and Vanilla, become the finalists. Round 2 (Automatic Runoff): only the two finalists matter; she scored Choco higher than Vanilla (5 &gt; 3), so her whole ballot becomes a single vote for Choco. In the runoff her 5 and 3 collapse to one vote, for whichever finalist she preferred.">
+<img src="../img/runoff_one_ballot_ice_cream.svg" width="640" alt="One ballot, two rounds. Abby’s ballot scores Chocolate 5, Vanilla 2, Mint 0. Round 1 (Scoring Round): the stars are added to each flavor’s total: Chocolate +5, Vanilla +2, Mint +0. The two highest overall, Chocolate and Vanilla, become the finalists. Round 2 (Automatic Runoff): only the two finalists matter. Abby scored Chocolate higher than Vanilla (5 &gt; 2), so the whole ballot becomes a single vote for Chocolate.">
 
-The key move is in Round 2: your scores **shrink to a single vote** for whichever finalist you scored higher — a 5-vs-3 and a 5-vs-0 count exactly the same there. Size chose the finalists; direction chooses the winner. Everything below is the precise version of that.
+The key move is in Round 2: your scores **shrink to a single vote** for whichever finalist you scored higher — a 5-vs-2 and a 5-vs-0 count exactly the same there. Size chose the finalists; direction chooses the winner.
+
+What if the ballot gives both finalists the **same** score? Then neither one is higher, so the ballot adds no vote to either. It counts as [Equal Support](../../../07_Concepts/GLOSSARY.md), and its stars still counted in Round 1.
+
+| Chocolate | Vanilla | This ballot in the runoff |
+|:--:|:--:|---|
+| 5 | 2 | One vote for Chocolate |
+| 1 | 2 | One vote for Vanilla |
+| 4 | 4 | Equal Support: no vote for either |
+
+If every ballot scores the two finalists the same, the runoff is 0 to 0, and the [tie-break steps](../Tie_Breaking_STAR/tie_breaking.md) decide.
+
+**Try it:** guess who wins a runoff in [Level 4](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=4), then see what equal scores do in [Level 5](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=5).
+
+Everything below is the precise version of that.
 
 ---
 
