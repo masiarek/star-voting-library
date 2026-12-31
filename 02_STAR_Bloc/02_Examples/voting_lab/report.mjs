@@ -1,5 +1,5 @@
 // One Bloc STAR count as a headline, a text report and a few plain bars.
-import {tieText} from '../../../voting_lab/tie-text.mjs?v=2';
+import {tieText} from '../../../voting_lab/tie-text.mjs?v=3';
 import {plural, share} from '../../../voting_lab/words.mjs?v=4';
 
 const list = names => new Intl.ListFormat('en').format(names);

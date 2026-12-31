@@ -227,7 +227,7 @@ def test_one_screen_report(lessons):
         assert.deepEqual([all.split('in advance decides').length-1,all.split('Draw ·').length-1],[4,1]);
         assert.deepEqual(tie(['Chocolate','Vanilla','Mint'],[[0,1,1],[0,2,1],[5,4,3],[5,3,5]],['Chocolate','Vanilla','Mint']),
           ['Three choices tie at 10 stars for two spots.','One on one · Fewer matchups lost is better.','      Vanilla  —    0 lost  —  Advances','    Chocolate  —    1 lost  —  Still tied','         Mint  —    1 lost  —  Still tied',
-            'Again, only the two still tied · More votes is better.','         Mint  —    2  —  Advances','    Chocolate  —    1  —  Out','Equal Support  —    1']);
+            'Again, the two still tied · More votes is better.','         Mint  —    2  —  Advances','    Chocolate  —    1  —  Out','Equal Support  —    1']);
         console.log('true');
     """)
 
