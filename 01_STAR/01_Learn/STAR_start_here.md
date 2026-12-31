@@ -90,7 +90,7 @@ So your scores do two jobs: their *size* helps pick the two finalists, and then,
 
 And notice how Sofia's story ends: her runoff vote went to Sushi, and Sushi still lost the final, 2 to 3. She wasn't cheated — she was **outvoted**, fair and square. Meanwhile the 3 stars she gave Pizza had already done real work in Round 1, helping the option she was happy with reach the final at all. That's an honest ballot doing exactly what it should: full say in who the finalists are, one equal vote between them.
 
-Why not just add up the stars and stop? Because then you'd be tempted to game it — give your favorite 5 and everyone else 0, so your ballot "shouts" loudest. The runoff quietly removes that temptation: in the final, your big scores and small scores count the same (one vote for whichever finalist you preferred). So **an honest score is also the smart score** — you never have to exaggerate or hold back.
+Why not just add up the stars and stop? Because then you'd be tempted to game it — give your favorite 5 and everyone else 0, so your ballot "shouts" loudest. The runoff takes away much of that temptation: in the final, your big scores and small scores count the same (one vote for whichever finalist you preferred). So **an honest score is usually the smart score too**.
 
 One nuance you can now name: if you score the **two finalists** the *same*, your ballot counts as **"no preference"** between them (this tool calls it **Equal Support**) — a 5/5 means "either is great," a 0/0 means "I dislike both equally." Either way your scores still counted fully in Round 1, where they helped choose the finalists.
 

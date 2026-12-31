@@ -150,7 +150,7 @@ Pacing target: ~25–30 min. Each segment can also stand alone as a short clip.
 
 **Adam:** Three:
 1. **It doesn't count all your rankings.** RCV-IRV only ever looks at your top *remaining* choice each round. If your favorite is eliminated, your next choice is counted — but only sometimes, depending on the order of elimination. Lots of marked rankings are simply never read.
-2. **[Exhausted ballots](../../../06_Other/RCV_IRV/concepts/RCV_IRV_exhausted_ballots.md).** When your ranked candidates are all eliminated, your ballot is discarded. On average around 10–11% of ballots aren't counted in the deciding round of competitive races, so the "majority winner" is often a majority of *remaining* ballots, not of voters.
+2. **[Exhausted ballots](../../../06_Other/RCV_IRV/concepts/RCV_IRV_exhausted_ballots.md).** When your ranked candidates are all eliminated, your ballot has no say in the final round. [A study of four local US elections](https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/e/1083/files/2014/12/ElectoralStudies-2fupfhd.pdf#page=7) found from 9.6% to 27.1% of ballots exhausted, so the "majority winner" is often a majority of *remaining* ballots, not of voters.
 3. **[Center squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md).** A broadly-liked moderate can be eliminated early precisely because few people rank them *first* — and the polarizing candidate the majority actually opposed wins. That's the spoiler effect sneaking back in.
 
 **Larry:** Do you have a real election, not a thought experiment?
@@ -170,7 +170,7 @@ Pacing target: ~25–30 min. Each segment can also stand alone as a short clip.
 | | Choose-One | RCV (IRV) | STAR |
 |---|---|---|---|
 | Spoiler / vote-splitting? | Yes | Yes, with 3+ viable | **No** |
-| Wasted / exhausted ballots? | Yes | Yes (~11% avg) | **No** |
+| Wasted / exhausted ballots? | Yes | Yes (9.6–27.1% in four elections studied) | **No** |
 | Summable / local tally? | Yes | **No** | **Yes** |
 | Accuracy (voter satisfaction) | ~72–86% | ~80–91% | **~91–98%** |
 | Strategy incentive | strong | weak | **lowest** |

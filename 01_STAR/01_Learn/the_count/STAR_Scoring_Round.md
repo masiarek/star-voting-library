@@ -42,7 +42,7 @@ Essentially **yes — Round 1 *is* a Range / Score election.** You score every c
 - **Range voting stops here** and crowns the **highest total**. The scoring round *is* the whole election.
 - **STAR doesn't.** The top two totals are only **Finalists**; the [Automatic Runoff](STAR_Automatic_Runoff.md) then elects the majority-preferred one.
 
-That second step isn't a formality — it changes **how you should vote.** In pure Range, your ballot has the most leverage if you give only 5s and 0s (any middle score just helps a rival's total catch yours), so Range rewards **min/max "bullet" voting** and, if everyone does it, collapses toward [Approval](../../../04_Approval/01_Learn/approval_voting.md). STAR's runoff removes that reward: since the runoff only asks *which finalist you scored higher*, your honest 3s and 4s keep their meaning and you never have to exaggerate. So the scoring round is Range's **expressive half**; the runoff is what lets voters *use* that expressiveness honestly — [STAR's hybrid nature](STAR_hybrid_nature.md).
+That second step isn't a formality — it changes **how you should vote.** In pure Range, your ballot has the most leverage if you give only 5s and 0s (any middle score just helps a rival's total catch yours), so Range rewards **min/max "bullet" voting** and, if everyone does it, collapses toward [Approval](../../../04_Approval/01_Learn/approval_voting.md). STAR's runoff takes away much of that reward: since the runoff only asks *which finalist you scored higher*, your honest 3s and 4s keep their meaning. So the scoring round is Range's **expressive half**; the runoff is what lets voters *use* that expressiveness honestly — [STAR's hybrid nature](STAR_hybrid_nature.md).
 
 ## Ties in the scoring round
 
