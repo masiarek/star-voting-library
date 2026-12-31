@@ -205,6 +205,19 @@ NAV_ORDER: dict[str, list[str]] = {
         "reference",
         "STAR_history.md",
     ],
+    # Round 1 before Round 2: alphabetical order put the runoff, and even its
+    # slide outline, ahead of the scoring round. The slides go last because
+    # they are for presenters. `SPINE_BREAK` comes first so that nothing here
+    # is numbered: "1." and "2." would prefix the pages' own <title>s.
+    "01_STAR/01_Learn/the_count": [
+        SPINE_BREAK,
+        "STAR_Scoring_Round.md",
+        "STAR_Automatic_Runoff.md",
+        "STAR_hybrid_nature.md",
+        "STAR_second_round_FAQ.md",
+        "runoff_percentages.md",
+        "STAR_Automatic_Runoff_slides.md",
+    ],
     # The Bloc lesson tree. Spine: the count → the sweep that defines the
     # method → the surprise that is NOT the sweep → how a tie travels between
     # seats. Then the shelf: the family comparison, the limits, the glossary.
