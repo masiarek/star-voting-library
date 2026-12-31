@@ -33,7 +33,7 @@ Both pies always have the same winner, because 3 votes are more than 1 in either
 
 **Try it.** [Open these five ballots in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=blank&choices=4&hide=text#rows=5203.2105.3045.1354.4204&choice=Chocolate&choice=Vanilla&choice=Mint&choice=Strawberry&draw=2.1.0.3) and press **E** to switch between the two pies.
 
-**Watch it.** [One runoff, two percentages. Why?](https://youtu.be/gCBYJ9jmSp8) shows these five ballots and both pies in 80 seconds. [How do I read the results?](https://youtu.be/N2P2y3Dboo0?t=33) explains the same runoff on BetterVoting. The poll is [public](https://bettervoting.com/tkp82b/results), and so is [its full count](../../02_Examples/cases/cases_pages/bv2372_tkp82b_strawberry_joins.md).
+**Watch it.** [Why does one runoff have two percentages?](https://youtu.be/vTPYRq_rFbk) explains it in 80 seconds, with three flavors and [five other ballots](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=blank&choices=3&hide=text#rows=520.510.405.254.440&choice=Chocolate&choice=Vanilla&choice=Mint&draw=2.1.0). [An earlier version](https://youtu.be/gCBYJ9jmSp8) shows the five ballots on this page. [How do I read the results?](https://youtu.be/N2P2y3Dboo0?t=33) explains the same runoff on BetterVoting. The poll is [public](https://bettervoting.com/tkp82b/results), and so is [its full count](../../02_Examples/cases/cases_pages/bv2372_tkp82b_strawberry_joins.md).
 
 ## The example (the Dog/Cat race, 455 voters)
 
