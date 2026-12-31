@@ -6,7 +6,7 @@ import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=10';
 import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=2';
 import {keyButtons, notice} from '../../../voting_lab/key-buttons.mjs?v=1';
-import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=18';
+import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=19';
 import {ballotsHash, compared, copyLink, fromLink, layoutLink, linkButton, linkedBallots, linkedLayout, showAddress} from '../../../voting_lab/lab-link.mjs?v=13';
 
 const params = new URLSearchParams(location.search);
@@ -218,8 +218,9 @@ function lesson(ballots) {
     stack(1,(props,text) => h('p',props,text,' ',own && !props.class && linkButton(copyAddress),' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
 }
 
+const edited = () => JSON.stringify(state.ballots) !== JSON.stringify(item.rows) || state.seats !== item.seats;
 const start = () => {
-  if (JSON.stringify(state.ballots) === JSON.stringify(item.rows) && state.seats === item.seats) return false;
+  if (!edited()) return false;
   picked = null;
   commit(now => Object.assign(now,fresh()));
   return true;
@@ -288,7 +289,7 @@ addEventListener('change',({target}) => { if (target.matches('select') && docume
 // Up and down go through the changes. With a ballot in plain words, they go from voter to voter.
 const up = () => reading() ? read(-1) : undo(), down = () => reading() ? read(1) : forward();
 // The one-letter keys. A key without anything to do says so.
-const press = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,e:flipEqual,m:more,r:() => el('add-random').click(),c:() => el('copy').disabled ? nothing('C','There are no ballots to copy yet.') : el('copy').click(),l:copyAddress,f:() => el('full').hidden ? nothing('F','There are no ballots to report yet.') : el('full').click(),'?':() => el('help').click()};
+const press = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,e:flipEqual,m:more,r:() => el('add-random').click(),s:() => edited() ? el('reset').click() : nothing('S',key === 'blank' ? 'The grid is already empty.' : 'These are already the starting ballots.'),c:() => el('copy').disabled ? nothing('C','There are no ballots to copy yet.') : el('copy').click(),l:copyAddress,f:() => el('full').hidden ? nothing('F','There are no ballots to report yet.') : el('full').click(),'?':() => el('help').click()};
 keyButtons(el('how'),{...press,'←':() => move(-1),'→':() => move(1),
   '↑':() => up() || nothing('↑',reading() ? 'This is the first voter.' : 'There’s nothing to undo.'),
   '↓':() => down() || nothing('↓',reading() ? 'This is the last voter.' : 'There’s nothing to bring back, and no ballot to add.')});

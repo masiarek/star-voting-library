@@ -13,7 +13,7 @@ const node = (tag,props = {},...children) => {
 
 // commit(change) saves the ballots for Undo, runs the change and draws the page again.
 // letters are the keys this grid leaves to the page.
-export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'bncderfghlmt?'}) {
+export function scoreGrid(box, {commit, tell, onPick, onRow, color, letters = 'bncderfghlmst?'}) {
   let names = [], titles = '', state, kind = scale(), at = {row:0,col:0}, typed = false;
   const head = node('tr'), body = node('tbody'), sums = node('tr');
   box.append(node('table',{},node('thead',{},head),body,node('tfoot',{},sums)));
