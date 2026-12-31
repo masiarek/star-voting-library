@@ -52,71 +52,85 @@ Start with [a strong second choice](decent_backup.md) and [a slight preference](
 
 **What if every score is the same?** Each choice gains the same number of stars and the ballot expresses no preference between any pair. A blank row in these examples gives that choice 0. See [how blanks are recorded](#blanks-and-what-they-mean).
 
-## The gallery, run as real elections
+## All thirteen ballots in one election
 
-The styles above aren't hypothetical — they're two tabulatable elections, split so each one keeps a single cast of candidates. They are separate elections from the sample ballots, and their candidates are people. The first eight styles run together below; the last five have their own race, linked at the end of this section.
+Thirteen friends each cast one of the ballots above. That is a whole election, and you can count it: [full count](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) · [BetterVoting results ↗](https://bettervoting.com/cjb9xd/results) (Test ID BV2395). A “–” is a line left blank, and it counts as 0.
 
-One ballot per style, six candidates (**Allen, Bianca, Chris, Desi, Edith, Frank**): [reader page](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) · [`03c_c6_b8_style-gallery.yaml`](../../02_Examples/cases/03c_c6_b8_style-gallery.yaml).
+| Voter | Style | Chocolate | Vanilla | Mint | Strawberry | Lemon | Runoff vote |
+|---|---|--:|--:|--:|--:|--:|---|
+| Abby | [Nuanced](nuanced.md) | 1 | 4 | 5 | – | 4 | Mint |
+| Ben | [Decent Backup](decent_backup.md) | – | – | 5 | – | 4 | Mint |
+| Cara | [Not Much of a Backup](not_much_of_a_backup.md) | – | – | 5 | – | 1 | Mint |
+| Dan | [Anyone But…](anyone_but.md) | 5 | – | 5 | 5 | 5 | Equal Support |
+| Ella | [Traditional](traditional.md) | – | – | 5 | – | – | Mint |
+| Finn | [Ranked](ranked.md) | 2 | 4 | 5 | 3 | 1 | Mint |
+| Gwen | [Compressed Middle](compressed_middle.md) | 3 | 3 | 2 | 2 | 2 | Chocolate |
+| Hugo | [Same Score for All](same_score_for_all.md) | 3 | 3 | 3 | 3 | 3 | Equal Support |
+| Iris | [Partial Ballot](partial_ballot.md) | – | – | 5 | 3 | – | Mint |
+| Jack | [Partisan](partisan.md) | 5 | – | 5 | 5 | – | Equal Support |
+| Kim | [Approval-style](approval_style.md) | 5 | 0 | 5 | 5 | 0 | Equal Support |
+| Leo | [Exaggerated Compromise](exaggerated_compromise.md) | 5 | 1 | 5 | 2 | 0 | Equal Support |
+| Mia | [Protest Vote](protest_vote.md) | – | 1 | – | – | – | Equal Support |
+| **Total stars** | | **29** | **16** | **55** | **28** | **20** | **Mint 6, Chocolate 1** |
 
-| Style | Allen | Bianca | Chris | Desi | Edith | Frank |
-|---|--:|--:|--:|--:|--:|--:|
-| Traditional | 0 | 5 | 0 | 0 | 0 | 0 |
-| Decent Backup | 0 | 5 | 0 | 0 | 0 | 4 |
-| Not Much of a Backup | 0 | 5 | 0 | 0 | 0 | 1 |
-| Partisan | 5 | 5 | 0 | 0 | 0 | 5 |
-| Ranked | 2 | 5 | 0 | 3 | 1 | 4 |
-| Nuanced | 3 | 4 | 0 | 3 | 1 | 5 |
-| Anyone But… | 5 | 5 | 0 | 5 | 5 | 5 |
-| Protest Vote | 0 | 0 | 0 | 0 | 0 | 1 |
+**Mint wins the runoff 6–1.** The other six ballots show [Equal Support](../../../07_Concepts/GLOSSARY.md), and there are three reasons:
 
-Bianca and Frank reach the runoff on scores; Bianca wins it 4–2, with the Partisan and Anyone-But voters counted as Equal Support (they scored both finalists 5):
+- **Dan, Jack, Kim and Leo** gave both finalists 5 stars.
+- **Hugo** gave every flavor the same score.
+- **Mia** gave both finalists 0.
 
-<!-- report:03c_c6_b8_style-gallery -->
+<!-- report:bv2395_cjb9xd_thirteen_styles -->
 ```text
 --- STAR Voting Method (single winner) ---
 
 [STAR Voting]
- Tabulating 8 ballots.
-Allen,Bianca,Chris,Desi,Edith,Frank
-    0,     5,    0,   0,    0,    0
-    0,     5,    0,   0,    0,    4
-    0,     5,    0,   0,    0,    1
-    5,     5,    0,   0,    0,    5
-    2,     5,    0,   3,    1,    4
-    3,     4,    0,   3,    1,    5
-    5,     5,    0,   5,    5,    5
-    0,     0,    0,   0,    0,    1
+ Tabulating 13 ballots.
+Chocolate,Vanilla,Mint,Strawberry,Lemon
+        1,      4,   5,         -,    4
+        -,      -,   5,         -,    4
+        -,      -,   5,         -,    1
+        5,      -,   5,         5,    5
+        -,      -,   5,         -,    -
+        2,      4,   5,         3,    1
+        3,      3,   2,         2,    2
+        3,      3,   3,         3,    3
+        -,      -,   5,         3,    -
+        5,      -,   5,         5,    -
+        5,      0,   5,         5,    0
+        5,      1,   5,         2,    0
+        -,      1,   -,         -,    -
+  ('-' = left blank / abstained; '0' = scored zero — both count as 0 stars.)
 
 [STAR Voting: Scoring Round]
  The two highest-scoring candidates advance to the next round.
-   Bianca        -- 34 -- First place
-   Frank         -- 25 -- Second place
-   Allen         -- 15
-   Desi          -- 11
-   Edith         --  7
-   Chris         --  0
- Bianca and Frank advance.
+   Mint          -- 55 -- First place
+   Chocolate     -- 29 -- Second place
+   Strawberry    -- 28
+   Lemon         -- 20
+   Vanilla       -- 16
+ Mint and Chocolate advance.
 
 [STAR Voting: Automatic Runoff Round]
  The candidate preferred in the most head-to-head matchups wins.
-   Bianca        -- 4 -- First place
-   Frank         -- 2
-   Equal Support -- 2
- Bianca wins.
+   Mint          -- 6 -- First place
+   Chocolate     -- 1
+   Equal Support -- 6
+ Mint wins.
    Runoff math:
-     8  ballots cast
-   − 2  Equal Support (no preference between the two finalists)
-     ─
-     6  voters with a preference  (majority = 4)
-           Bianca 4 (67%)  ·  Frank 2 (33%)
+     13  ballots cast
+   −  6  Equal Support (no preference between the two finalists)
+     ──
+      7  voters with a preference  (majority = 4)
+           Mint 6 (86%)  ·  Chocolate 1 (14%)
 
 [STAR Voting: Winner — STAR Voting Method (single winner)]
- Bianca
+ Mint
 ```
 <!-- /report -->
-Full report: [`03c_c6_b8_style-gallery_tabulated.txt`](../../02_Examples/cases/cases_tabulated/03c_c6_b8_style-gallery_tabulated.txt).
 
-**The other five styles** — Partial Ballot, Exaggerated Compromise, Approval-style, Compressed Middle, Same Score for All — run as their own race, five candidates (**Alice, Bruno, Clara, Diego, Erin**): [reader page](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) · [`03d_c5_b5_style-gallery-five-more.yaml`](../../02_Examples/cases/03d_c5_b5_style-gallery-five-more.yaml). It's the awkward counterpart to the one above: **three of its five ballots land as Equal Support**, so the race is settled by the two voters who left themselves something to say — and deleting the ballot with the same score for all changes the finalists, the winner and both runoff tallies not at all.
+**BetterVoting’s totals are 3 stars lower for each flavor.** It treats Hugo’s ballot as an abstention and leaves it out. The finalists, the winner and the 6–1 runoff are the same, with 5 Equal Support. See [Same Score for All](same_score_for_all.md).
+
+**Meet eight of these friends in the Lab.** In [Voting styles](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=styles) they keep the same styles and choose different flavors. Choose a voter’s name to read the ballot in words.
 
 ## Is that all of them?
 
@@ -159,7 +173,7 @@ Contrast RCV-IRV: skipped or repeated rankings are, in many jurisdictions, ballo
 - [Equally Weighted Vote](../properties_and_limits/equally_weighted_vote.md) — why no style out-muscles another
 - [STAR's honest limits](../properties_and_limits/STAR_honest_limits.md) — what a backup score does and doesn't risk
 - [Curriculum 101.3 — How you're allowed to vote](../../../07_Concepts/CURRICULUM.md) — this page's slot in the learning path
-- Small demos: [`03a` bullet vote](../../02_Examples/cases/03a_c3_b3_style-bullet-vote.yaml) · [`03b` protest vote](../../02_Examples/cases/03b_c3_b3_1_style-protest-vote.yaml) · [`03c` the eight-style gallery](../../02_Examples/cases/03c_c6_b8_style-gallery.yaml) · [`03d` the five more](../../02_Examples/cases/03d_c5_b5_style-gallery-five-more.yaml)
+- Small demos: [`03a` bullet vote](../../02_Examples/cases/03a_c3_b3_style-bullet-vote.yaml) · [`03b` protest vote](../../02_Examples/cases/03b_c3_b3_1_style-protest-vote.yaml) · two older galleries with people as candidates, [eight styles](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) and [five more](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md)
 
 ## Learn more
 

@@ -33,9 +33,13 @@ If the feeling behind it is sincere — you really are content with all of them 
 
 If instead the feeling is "none of these deserve my support," the [Protest Vote](protest_vote.md) records displeasure in a way the count can actually hear.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the ballot is `3,3,3,3,3`. Delete that voter entirely and the election is unchanged where it matters: the same two finalists, the same winner, the same runoff tally of **Clara 2, Alice 0**. The only movement is that every score total drops by the same 3 — Clara 21 → 18, Alice 15 → 12 — and the Equal Support count falls from 3 to 2, since that ballot is no longer there. Nothing that decides anything moves at all.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Hugo’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Take Hugo’s ballot away and nothing that decides the election moves. The finalists are the same, Mint still wins and the runoff is still **6–1**. Every total drops by 3 stars, Mint from 55 to 52 and Chocolate from 29 to 26, and Equal Support drops from 6 to 5.
+
+You can see that second count on BetterVoting. It treats Hugo’s ballot as an abstention and leaves it out, so its results page shows 52, 26 and 5.
 
 ## When every ballot is Same Score for All
 

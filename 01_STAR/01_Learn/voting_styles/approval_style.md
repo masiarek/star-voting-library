@@ -26,9 +26,11 @@ This ballot is loud in the first round and silent in the second. In the **scorin
 
 The fix costs nothing and requires no strategy: keep the threshold, but break the tie at the top. Give your genuine favorite the 5 and your next-best approved candidate a 4. Every candidate you approve of still gets near-maximum scoring-round weight, and now the runoff has something to work with. That single point is the difference between voting in the final and watching it.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the approval-style row is `5,0,5,0,0` — Alice and Clara above the line, Bruno, Diego and Erin below it. Both of this ballot's 5s became the finalists, so it sat out the Clara-versus-Alice runoff as Equal Support: the two candidates it had done the most to promote were the two it then had nothing to say about.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Kim’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Two of Kim’s three 5s, Mint and Chocolate, are the finalists. Kim did as much as one ballot can to send them there, and then had nothing to say between them. With Mint at 5 and the other two at 4, the finalists would have been the same and Kim’s ballot would have been a full vote for Mint.
 
 A whole election of these ballots has its own case: [STAR à la Approval](../../02_Examples/cases/cases_pages/star_ala_approval.md), where every voter scores only 0 or 5 and the scoring round becomes a plain approval count.
 

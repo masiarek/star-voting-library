@@ -116,6 +116,10 @@ class Ballot(NamedTuple):
 # titles rust and left-aligned, some black and centred; "Not much of a backup"
 # in sentence case against "Decent Backup" in title case), and the marks below
 # are transcribed from those originals.
+#
+# The thirteen ballots below are also one election, BV2395
+# (01_STAR/02_Examples/cases/bv2395_cjb9xd_thirteen_styles.yaml), and the style
+# pages say so. Change a score here and the picture no longer matches the count.
 STYLES: dict[str, tuple[str, list[int | None]]] = {
     # slug: (title shown on the ballot, scores in FLAVORS order)
     "style_traditional": ("Traditional", [None, None, 5, None, None]),
@@ -127,7 +131,7 @@ STYLES: dict[str, tuple[str, list[int | None]]] = {
     "style_approval_style": ("Approval-style", [5, 0, 5, 5, 0]),
     "style_ranked": ("Ranked", [2, 4, 5, 3, 1]),
     "style_nuanced": ("Nuanced", [1, 4, 5, None, 4]),
-    "style_compressed_middle": ("Compressed Middle", [3, 2, 3, 3, 2]),
+    "style_compressed_middle": ("Compressed Middle", [3, 3, 2, 2, 2]),
     "style_same_score_for_all": ("Same Score for All", [3, 3, 3, 3, 3]),
     "style_anyone_but": ("Anyone But…", [5, None, 5, 5, 5]),
     "style_protest_vote": ("Protest Vote", [None, 1, None, None, None]),

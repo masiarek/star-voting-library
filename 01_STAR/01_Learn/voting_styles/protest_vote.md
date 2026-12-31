@@ -14,16 +14,20 @@
 
 ## When it fits
 
-- You genuinely rate the whole field near zero and want the count to hear that — low scores from voters like you visibly drag down every candidate's average.
+- You genuinely score the whole field near zero and want the count to hear that — low scores from voters like you visibly drag down every candidate's average.
 - You refuse to pretend enthusiasm, but you still have a worst-case you'd like to avoid — the 1 handles that without endorsing anyone.
 
 ## The trade-off, honestly
 
 The protest is real but quiet. In the scoring round this ballot spends one point of the twenty-five it could carry, so it barely moves who the finalists are. Its strength arrives later: in any Vanilla-versus-anything [runoff](../the_count/STAR_Automatic_Runoff.md), the 1-over-0 gap is a **full vote** for Vanilla — runoff votes don't care how big the gap is, only which way it points. And if Vanilla isn't in the final, the ballot is [Equal Support](../../../07_Concepts/GLOSSARY.md) between two 0s — an abstention you chose. A protest ballot counts; it just counts the way a whisper counts.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the protest row is `0,0,0,0,0,1` — one star for Frank, nothing for anyone else. Frank made the final, so this near-silent ballot cast a full runoff vote for him (he lost the runoff 4–2, but the vote was heard). The dedicated small demo of a protest ballot deciding a race outright: [reader page](../../02_Examples/cases/cases_pages/03b_c3_b3_1_style-protest-vote.md) · [`03b_c3_b3_1_style-protest-vote.yaml`](../../02_Examples/cases/03b_c3_b3_1_style-protest-vote.yaml).
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Mia’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Mia’s one star goes to Vanilla, and Vanilla finishes last with 16. The finalists both have 0 on this ballot, so it shows Equal Support.
+
+In a different race the same mark can decide the winner. See [low-score ballots](../../02_Examples/cases/cases_pages/03b_c3_b3_1_style-protest-vote.md), a three-ballot election where every voter gives a single 1.
 
 ## Related
 

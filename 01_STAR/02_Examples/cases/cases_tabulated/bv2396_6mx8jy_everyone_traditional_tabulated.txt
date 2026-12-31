@@ -1,0 +1,119 @@
+======================================================================
+SOURCE FILE:     bv2396_6mx8jy_everyone_traditional.yaml
+TABULATED FILE:  bv2396_6mx8jy_everyone_traditional_tabulated.txt
+======================================================================
+
+bv_test_id: BV2396
+bv_election_id: 6mx8jy
+bv_results_url: https://bettervoting.com/6mx8jy/results
+election_title: Everyone votes Traditional (BV2396, 6mx8jy)
+
+scenario_description: |-
+  Three friends score five flavors. Each gives one flavor 5 stars and leaves the
+  other four lines blank, and a blank line counts as 0.
+
+  The scoring round only counts favorites: Vanilla has 10 stars, Mint 5 and the
+  other three 0. The runoff adds nothing new, because nobody said anything about
+  a second choice. Vanilla wins 2-1.
+
+  All three ballots are allowed and count in full. They just say very little. A
+  voter with a second choice can show it: if both reach the runoff, the ballot
+  still goes to the favorite.
+
+  Live results (BV2396): https://bettervoting.com/6mx8jy/results
+  Lesson: 01_STAR/01_Learn/voting_styles/traditional.md
+
+voting_method: STAR
+num_winners: 1
+
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry,Lemon
+          -,      -,   5,         -,    -   # Abby: "Mint. Period."
+          -,      5,   -,         -,    -   # Ben: "Vanilla. Period."
+          -,      5,   -,         -,    -   # Cara: "Vanilla. Period."
+
+expected_winners:
+- Vanilla
+
+# file: bv2396_6mx8jy_everyone_traditional.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Everyone votes Traditional (BV2396, 6mx8jy) ===
+  Three friends score five flavors. Each gives one flavor 5 stars and leaves the
+  other four lines blank, and a blank line counts as 0.
+
+  The scoring round only counts favorites: Vanilla has 10 stars, Mint 5 and the
+  other three 0. The runoff adds nothing new, because nobody said anything about
+  a second choice. Vanilla wins 2-1.
+
+  All three ballots are allowed and count in full. They just say very little. A
+  voter with a second choice can show it: if both reach the runoff, the ballot
+  still goes to the favorite.
+
+  Live results (BV2396): https://bettervoting.com/6mx8jy/results
+  Lesson: 01_STAR/01_Learn/voting_styles/traditional.md
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                   |    Chocolate   |  * Vanilla    |    * Mint     |   Strawberry  |     Lemon     |
+-----------------------------------------------------------------------------------------------------
+       Chocolate > |      ---       |  0 - 1 - 2    |  0 - 2 - 1    |  0 - 3 - 0    |  0 - 3 - 0    |
+       * Vanilla > |   2 - 1 - 0    |     ---       |  2 - 0 - 1    |  2 - 1 - 0    |  2 - 1 - 0    |
+          * Mint > |   1 - 2 - 0    |  1 - 0 - 2    |     ---       |  1 - 2 - 0    |  1 - 2 - 0    |
+      Strawberry > |   0 - 3 - 0    |  0 - 1 - 2    |  0 - 2 - 1    |     ---       |  0 - 3 - 0    |
+           Lemon > |   0 - 3 - 0    |  0 - 1 - 2    |  0 - 2 - 1    |  0 - 3 - 0    |     ---       |
+
+[Condorcet Winner]
+  Condorcet Winner: Vanilla — matches the STAR winner
+
+[Condorcet Loser]
+  No strict Condorcet loser; jointly weak Condorcet losers: Chocolate, Strawberry, Lemon (winless — pairwise ties)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Count × Chocolate,Vanilla,Mint,Strawberry,Lemon
+    2 ×         -,      5,   -,         -,    -
+    1 ×         -,      -,   5,         -,    -
+  ('-' = left blank / abstained; '0' = scored zero — both count as 0 stars.)
+
+[Score Distribution] (how many ballots gave each star rating)
+                 Score
+Candidate   5  4  3  2  1  0  Abs  | Total  Avg all  Avg rated
+Chocolate   0  0  0  0  0  0    3  |     0      0.0        0.0
+Vanilla     2  0  0  0  0  0    1  |    10      3.3        5.0
+Mint        1  0  0  0  0  0    2  |     5      1.7        5.0
+Strawberry  0  0  0  0  0  0    3  |     0      0.0        0.0
+Lemon       0  0  0  0  0  0    3  |     0      0.0        0.0
+  Avg all   = Total / all ballots — a blank counts as 0, so this is the Total the Scoring Round ranks on, per ballot.
+  Avg rated = Total / the ballots that scored this candidate (Abs excluded) — support among voters who had an opinion.
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Vanilla       -- 10 -- First place
+   Mint          --  5 -- Second place
+   Chocolate     --  0
+   Lemon         --  0
+   Strawberry    --  0
+ Vanilla and Mint advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 2 -- First place
+   Mint          -- 1
+   Equal Support -- 0
+ Vanilla wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Vanilla 2 (67%)  ·  Mint 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

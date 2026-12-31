@@ -6,17 +6,17 @@
 
 ← One of thirteen [voting styles](README.md). Every style is legal and counted; this page is what this one means, when it fits, and what it trades away.
 
-<img src="img/style_compressed_middle.png" width="420" alt="A STAR ballot with all scores in a narrow band: Chocolate 3, Vanilla 2, Mint 3, Strawberry 3, Lemon 2 — no 5s and no 0s.">
+<img src="img/style_compressed_middle.png" width="420" alt="A STAR ballot with all scores in a narrow band: Chocolate 3, Vanilla 3, Mint 2, Strawberry 2, Lemon 2 — no 5s and no 0s.">
 
 ## What this ballot says
 
-**"They're all roughly fine. I lean slightly toward Chocolate, Mint and Strawberry, but nothing here excites or alarms me."** It's the ballot of a voter with real but small preferences, who declines to manufacture larger ones.
+**"They're all roughly fine. I lean slightly toward Chocolate and Vanilla, but nothing here excites or alarms me."** It's the ballot of a voter with real but small preferences, who declines to manufacture larger ones.
 
 ## When it fits
 
 - The race genuinely is low-stakes to you, or the field is genuinely uniform — a slate of similar, competent people.
 - You dislike the feeling that scoring is shouting, and you'd rather your ballot said something proportionate.
-- You're rating on an absolute scale by instinct ("nobody here is a 5") rather than relative to the field.
+- You're scoring on an absolute scale by instinct ("nobody here is a 5") rather than relative to the field.
 
 ## The trade-off, honestly
 
@@ -30,9 +30,14 @@ Two consequences worth knowing. First, this is not a weak ballot; it's a ballot 
 
 The one thing to avoid is compressing so far that the band collapses. A ballot where every candidate has the *same* score stops saying anything at all — that's [Same Score for All](same_score_for_all.md), one step past this one.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the compressed row is `2,2,3,2,3` — a single point between best and worst. It barely moved the scoring round. But in the Clara-versus-Alice runoff, its 3-over-2 was one of only **two** full votes cast out of five ballots (the other three were Equal Support) — so the quietest ballot in the election turned out to be half the decisive margin.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Gwen’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Gwen’s widest gap is one star, and it counts in both rounds.
+
+- **Scoring round:** Gwen gives Chocolate 3 and Strawberry 2. Chocolate takes second place by exactly one star, 29 to 28.
+- **Runoff:** 3 for Chocolate over 2 for Mint is a **full vote**, and the only one Chocolate gets. It weighs the same as a 5 over a 0 on someone else’s ballot.
 
 ## Related
 

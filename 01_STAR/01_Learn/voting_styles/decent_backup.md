@@ -21,9 +21,13 @@
 
 Giving Lemon 4 leaves Mint’s 5 unchanged. Those four points could put Lemon into the top two, which can change who wins. If Mint and Lemon both reach the [automatic runoff](../the_count/STAR_Automatic_Runoff.md), your ballot backs Mint because 5 is higher than 4. Other voters could still elect Lemon. [Explore the trade-off](../properties_and_limits/STAR_honest_limits.md).
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the decent-backup row is `0,5,0,0,0,4` — Bianca 5, Frank 4. Both of this voter's picks became the finalists: the 4 helped Frank get there, the 5-vs-4 gap sent the ballot's full runoff vote to Bianca, and Bianca won. One ballot, both jobs done, nothing sacrificed.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Ben’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Ben’s 4 for Lemon didn’t take anything from Mint. Lemon finished fourth with 20 stars, so the backup wasn’t needed, and Ben’s full runoff vote went to Mint.
+
+In the Lab’s [Voting styles example](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=styles) the backup matters more. There Ben gives Vanilla 5 and Chocolate 4, and both reach the runoff. The 4 is what gets Chocolate there, with 22 stars to Strawberry’s 21. Ben’s vote still goes to Vanilla, the winner ([full count](../../02_Examples/voting_lab/cases/cases_pages/bv2392_khdkhp_lab_voting_styles.md)).
 
 ## Related
 

@@ -21,9 +21,11 @@
 
 Two edges, both by your own choice. If the [runoff](../the_count/STAR_Automatic_Runoff.md) is **your slate versus outside** — the fight this ballot was built for — your full vote lands on your candidate, every time. But if **two of your own 5s become the finalists**, your ballot is [Equal Support](../../../07_Concepts/GLOSSARY.md): you said "no preference between them," so the choice among your teammates is made by voters who *did* express one. Same on the other side — two blanks in the final means you've no say at all. Equal scores are never discarded (they helped decide *who* made the final); they just decline the last question.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the partisan row is `5,5,0,0,0,5` — a three-candidate slate. Two of the slate's own 5s (Bianca and Frank) became the finalists, so this ballot sat the runoff out as Equal Support — precisely the "teammates in the final" edge case above, caught live in a six-candidate race.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Jack’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Two of Jack’s three 5s, Mint and Chocolate, are the finalists. The ballot shows Equal Support, the “teammates in the final” case above. Jack helped send both there and left the choice between them to the other voters.
 
 ## Related
 

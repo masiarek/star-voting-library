@@ -28,9 +28,11 @@ That's not a flaw to be fixed — a score has to be *some* number, and there's n
 
 This library's YAML files keep the distinction visible even though the arithmetic doesn't — `-` for a blank, `~` for a race abstention, `&` for a candidate abstention. All three tabulate as 0 and all three are [reported separately](../../../07_Concepts/topics/ballot_and_terminology_basics.md), so a reader can always see which zeros were opinions and which were silences.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [five-more election](../../02_Examples/cases/cases_pages/03d_c5_b5_style-gallery-five-more.md) is a separate election, with people as candidates. There, the partial row is `-,-,5,3,-` — Clara 5, Diego 3, and blanks for Alice, Bruno and Erin. Alice went on to become a **finalist**, losing the runoff to Clara. This ballot contributed a 0 to Alice's score total and then cast a full runoff vote against her — all from a voter whose actual opinion of Alice was that they had never heard of her. The ballot did no harm to its own goals (Clara won), but it's a clean illustration of a blank doing real work.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Iris’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Iris left Chocolate blank and Chocolate became a **finalist**. The blank added 0 to Chocolate’s total. Then it counted against Chocolate in the runoff, as a full vote for Mint, 5 to 0. Iris never said Chocolate was bad, only left the line empty. The ballot did Iris no harm, because Mint won. It shows how much work a blank can do.
 
 ## Related
 

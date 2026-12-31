@@ -1,0 +1,33 @@
+bv_test_id: BV2396
+bv_election_id: 6mx8jy
+bv_results_url: https://bettervoting.com/6mx8jy/results
+election_title: Everyone votes Traditional (BV2396, 6mx8jy)
+
+scenario_description: |-
+  Three friends score five flavors. Each gives one flavor 5 stars and leaves the
+  other four lines blank, and a blank line counts as 0.
+
+  The scoring round only counts favorites: Vanilla has 10 stars, Mint 5 and the
+  other three 0. The runoff adds nothing new, because nobody said anything about
+  a second choice. Vanilla wins 2-1.
+
+  All three ballots are allowed and count in full. They just say very little. A
+  voter with a second choice can show it: if both reach the runoff, the ballot
+  still goes to the favorite.
+
+  Live results (BV2396): https://bettervoting.com/6mx8jy/results
+  Lesson: 01_STAR/01_Learn/voting_styles/traditional.md
+
+voting_method: STAR
+num_winners: 1
+
+ballots: |-
+  Chocolate,Vanilla,Mint,Strawberry,Lemon
+          -,      -,   5,         -,    -   # Abby: "Mint. Period."
+          -,      5,   -,         -,    -   # Ben: "Vanilla. Period."
+          -,      5,   -,         -,    -   # Cara: "Vanilla. Period."
+
+expected_winners:
+- Vanilla
+
+# file: bv2396_6mx8jy_everyone_traditional.yaml

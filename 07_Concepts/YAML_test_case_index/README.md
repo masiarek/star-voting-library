@@ -8,11 +8,11 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**764 election files** (638 single-winner, 126 multi-winner) across 18 method(s).
+**766 election files** (640 single-winner, 126 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 347 |
+| STAR | 349 |
 | RCV-IRV (Hare) | 62 |
 | Ranked Robin (RCV-RR / Copeland) | 110 |
 | Approval | 33 |
@@ -31,7 +31,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (347)
+## STAR  (349)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -58,6 +58,8 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2372_tkp82b_strawberry_joins`](../../01_STAR/02_Examples/cases/cases_pages/bv2372_tkp82b_strawberry_joins.md) | `01_STAR/02_Examples/cases/` | 1 | BV2372 — Which ice cream should we share? — Strawberry joins the list → _Strawberry_ | [`.yaml`](../../01_STAR/02_Examples/cases/bv2372_tkp82b_strawberry_joins.yaml) |
 | [`bv2373_b7m6kv_three_flavors`](../../01_STAR/02_Examples/cases/cases_pages/bv2373_b7m6kv_three_flavors.md) | `01_STAR/02_Examples/cases/` | 1 | BV2373 — Which ice cream should we share? — Three flavors, one quick poll → _Chocolate_ | [`.yaml`](../../01_STAR/02_Examples/cases/bv2373_b7m6kv_three_flavors.yaml) |
 | [`bv2394_6pd6rk_one_unclear_line`](../../01_STAR/02_Examples/cases/cases_pages/bv2394_6pd6rk_one_unclear_line.md) | `01_STAR/02_Examples/cases/` | 1 | One unclear line on a paper ballot (BV2394, 6pd6rk) → _Vanilla_ | [`.yaml`](../../01_STAR/02_Examples/cases/bv2394_6pd6rk_one_unclear_line.yaml) |
+| [`bv2395_cjb9xd_thirteen_styles`](../../01_STAR/02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) | `01_STAR/02_Examples/cases/` | 1 | Thirteen voting styles, one election (BV2395, cjb9xd) → _Mint_ | [`.yaml`](../../01_STAR/02_Examples/cases/bv2395_cjb9xd_thirteen_styles.yaml) |
+| [`bv2396_6mx8jy_everyone_traditional`](../../01_STAR/02_Examples/cases/cases_pages/bv2396_6mx8jy_everyone_traditional.md) | `01_STAR/02_Examples/cases/` | 1 | Everyone votes Traditional (BV2396, 6mx8jy) → _Vanilla_ | [`.yaml`](../../01_STAR/02_Examples/cases/bv2396_6mx8jy_everyone_traditional.yaml) |
 | [`csv_ambiguity_ex1_c4_b8`](../../01_STAR/02_Examples/cases/cases_pages/csv_ambiguity_ex1_c4_b8.md) | `01_STAR/02_Examples/cases/` | 1 | The eight ambiguous CSV lines, disambiguated (BV issue #778 ex1) → _B_ | [`.yaml`](../../01_STAR/02_Examples/cases/csv_ambiguity_ex1_c4_b8.yaml) |
 | [`display_options_demo`](../../01_STAR/02_Examples/cases/cases_pages/display_options_demo.md) | `01_STAR/02_Examples/cases/` | 1 | Display options demo → _Don_ | [`.yaml`](../../01_STAR/02_Examples/cases/display_options_demo.yaml) |
 | [`equal_support_runoff_demo`](../../01_STAR/02_Examples/cases/cases_pages/equal_support_runoff_demo.md) | `01_STAR/02_Examples/cases/` | 1 | Equal Support — counted in both rounds, neutral only in the tie-break → _A_ | [`.yaml`](../../01_STAR/02_Examples/cases/equal_support_runoff_demo.yaml) |

@@ -21,9 +21,13 @@
 
 The low score is honest, and honesty is the point — but know what it buys. A 1 barely helps Lemon *reach* the runoff; if your real opinion is "it'd be clearly better than the rest," an under-scored backup can watch a flavor you like even less take the second finalist slot instead. The runoff preference (1 over 0) only matters if Lemon gets there. Score the gap you actually feel: a 1 that means "barely tolerable" is perfect; a 1 that secretly means "pretty good, but I'm playing it cool" mostly just mutes your own voice.
 
-## This exact style in a real election
+## This ballot, counted
 
-The runnable [style-gallery election](../../02_Examples/cases/cases_pages/03c_c6_b8_style-gallery.md) is a separate election, with people as candidates. There, the weak-backup row is `0,5,0,0,0,1` — Bianca 5, Frank 1. Bianca and Frank became the two finalists anyway, and the ballot's runoff vote went to Bianca (5 over 1), who won. Same runoff behavior as the decent backup — the difference was all in the scoring round, where this ballot gave Frank one point instead of four.
+The thirteen ballots in this gallery are also [one election](../../02_Examples/cases/cases_pages/bv2395_cjb9xd_thirteen_styles.md) ([BetterVoting results ↗](https://bettervoting.com/cjb9xd/results)). The ballot pictured above is Cara’s. Mint and Chocolate reach the runoff, and Mint wins 6–1 with 6 Equal Support.
+
+Cara’s runoff vote goes to Mint, 5 to 0. Lemon gets one star from this ballot, where a decent backup would send four, and finishes fourth.
+
+In the Lab’s [Voting styles example](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=styles) that single star does a bigger job. There Cara gives Mint 5 and Vanilla 1, and Mint misses the runoff. The finalists are Vanilla and Chocolate, so 1 to 0 is a **full vote** for Vanilla, the winner ([full count](../../02_Examples/voting_lab/cases/cases_pages/bv2392_khdkhp_lab_voting_styles.md)).
 
 ## Related
 
