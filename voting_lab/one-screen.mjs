@@ -5,7 +5,7 @@
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from './board.mjs?v=15';
 import {castBallots, choiceColor, copyTable, nextVoter} from './ballots.mjs?v=10';
 import {clearBallot} from './ballot-kinds.mjs?v=5';
-import {maxBallots, scoreGrid} from './score-grid.mjs?v=18';
+import {maxBallots, scoreGrid} from './score-grid.mjs?v=19';
 import {keyButtons, notice} from './key-buttons.mjs?v=1';
 import {added, stepOf, stories} from './steps.mjs?v=2';
 import {readReport, reportLink} from './report-link.mjs?v=8';
@@ -124,7 +124,7 @@ export function startLab(lab) {
     if (message?.why) notice(el('note'),message.name,message.why);
   }
 
-  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'bncdrfghlmt?'+Object.keys(keys).join(''),
+  const grid = scoreGrid(el('grid'),{commit, tell, color:choiceColor, letters:'bncdrfghlmst?'+Object.keys(keys).join(''),
     onPick:row => { picked = picked === row ? null : row; render(); },
     // An open ballot follows the cursor from row to row.
     onRow:row => { if (picked !== null && picked !== row) { picked = row; render(); } }});
@@ -211,8 +211,9 @@ export function startLab(lab) {
       stack(1,(props,text) => h('p',props,text,' ',own && !props.class && linkButton(copyAddress),' ',more && h('a',{href:more[1],target:'_blank',rel:'noopener'},more[0]))));
   }
 
+  const edited = () => JSON.stringify(state.ballots) !== JSON.stringify(cells(item.rows));
   const start = () => {
-    if (JSON.stringify(state.ballots) === JSON.stringify(cells(item.rows))) return false;
+    if (!edited()) return false;
     picked = null;
     commit(now => Object.assign(now,fresh()));
     return true;
@@ -276,12 +277,12 @@ export function startLab(lab) {
   });
   // A menu used with the mouse has just let go of the keyboard (see switches in board.mjs).
   addEventListener('change',({target}) => { if (target.matches('select') && document.activeElement === document.body) startTyping(); });
-  const letters = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),c:() => el('copy').disabled ? nothing('C','There are no ballots to copy yet.') : el('copy').click(),l:copyAddress,f:() => el('full').hidden ? nothing('F','There are no ballots to report yet.') : el('full').click(),'?':() => el('help').click(),
+  const letters = {b:flipBallot,n:() => grid.nextBlank(),d:() => grid.duplicate(),t:flip.text,h:flip.text,g:flip.graph,m:more,r:() => el('add-random').click(),s:() => edited() ? el('reset').click() : nothing('S',key === 'blank' ? 'The grid is already empty.' : 'These are already the starting ballots.'),c:() => el('copy').disabled ? nothing('C','There are no ballots to copy yet.') : el('copy').click(),l:copyAddress,f:() => el('full').hidden ? nothing('F','There are no ballots to report yet.') : el('full').click(),'?':() => el('help').click(),
     ...Object.fromEntries(Object.entries(keys).map(([letter,{run}]) => [letter,run]))};
   const holds = lab.kind(lessons[first]);
   const line = ([name,text]) => h('tr',{},h('th',{},name),h('td',{},text)), part = text => h('tr',{},h('th',{colspan:2,class:'part'},text));
   el('keys').replaceChildren(part('Anywhere'),...[['← and →','Previous or next scenario'],['↓','Take the yellow box’s next step, or bring back what you undid'],['↑','Undo'],
-    ['B','Show the ballot of the voter you’re on, or hide it'],['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link that opens the Lab just as you see it'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['Esc','Clear the yellow notice, or close the open ballot'],['?','Open this list. ? again or Esc closes it']].map(line),
+    ['B','Show the ballot of the voter you’re on, or hide it'],['N','Go to the next blank ballot'],['D','Duplicate the previous ballot. The copy fills the blank row you’re in, or joins at the end'],['R','Add a random ballot'],['S','Start over with the starting ballots, like Reset. Undo brings yours back'],...Object.entries(keys).map(([letter,{say}]) => [letter.toUpperCase(),say]),['C','Copy the ballots'],['L','Copy a link that opens the Lab just as you see it'],['F','Open the Full report'],['T','Hide the text report, or bring it back'],['G','Hide the graph, or bring it back. With both hidden, only the ballots show'],['M','Open the More menu. M again closes it'],['Esc','Clear the yellow notice, or close the open ballot'],['?','Open this list. ? again or Esc closes it']].map(line),
     part('In the ballots'),...[...holds.keys,['Tab, arrows, Enter','Move between boxes. Enter goes to the next voter, and Esc gets you out'],['Delete',holds.empty],['Shift and Delete','Remove this voter’s ballot. Undo brings it back'],
     ['A voter’s name','Click it to show that voter’s ballot'],['Paste','Fill in rows copied from Google Sheets, Excel or a report'],['Cmd or Ctrl and Z','Undo. With Shift, bring it back']].map(line));
   keyButtons(el('how'),{...letters,'←':() => move(-1),'→':() => move(1),'↑':() => undo() || nothing('↑','There’s nothing to undo.'),
