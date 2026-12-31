@@ -72,7 +72,7 @@ The [levels](https://masiarek.github.io/star-secure-spec/phase1/levels.html) tea
 **Ask a group.** These questions follow the steps on the screen.
 
 - "Where does each score go?" Let them guess before the scores move.
-- "Can you mark `3,1,2` on this ballot?" This goes the other way, from the row to the ballot.
+- "Can you mark `3,1,2` on this ballot?" This goes the other way, from the row to the ballot. Each right score flies over from the row. **Space** shows the ones that are missing, and the next Space goes on.
 - "Why would someone leave a blank?" A blank could mean "I don't know this one." It adds 0 stars, just like a 0. Click the two tiles to switch between them.
 - "Which voting style is closest to yours?" Press **Space** to go through ten styles, one at a time. All are allowed, but not all are recommended, and each one says why.
 
