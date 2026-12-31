@@ -226,8 +226,8 @@ def test_one_screen_report(lessons):
         const same = {names:['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],lot:['Fudge','Mint','Berry','Rocky','Dark','Vanilla']}, all = reportText([[3,3,3,3,3,0]],count(same,[[3,3,3,3,3,0]],2));
         assert.deepEqual([all.split('in advance decides').length-1,all.split('Draw ·').length-1],[4,1]);
         assert.deepEqual(tie(['Chocolate','Vanilla','Mint'],[[0,1,1],[0,2,1],[5,4,3],[5,3,5]],['Chocolate','Vanilla','Mint']),
-          ['Three choices tie at 10 stars for two spots.','One on one · Fewer matchups lost is better.','      Vanilla  —    0  —  Advances','    Chocolate  —    1  —  Still tied','         Mint  —    1  —  Still tied',
-            'One on one again · The choice with more votes advances.','         Mint  —    2  —  Advances','    Chocolate  —    1  —  Out','Equal Support  —    1']);
+          ['Three choices tie at 10 stars for two spots.','One on one · Fewer matchups lost is better.','      Vanilla  —    0 lost  —  Advances','    Chocolate  —    1 lost  —  Still tied','         Mint  —    1 lost  —  Still tied',
+            'Again, only the two still tied · More votes is better.','         Mint  —    2  —  Advances','    Chocolate  —    1  —  Out','Equal Support  —    1']);
         console.log('true');
     """)
 
