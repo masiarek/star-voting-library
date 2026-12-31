@@ -7,7 +7,11 @@ const each = {
   fives:n => n+' each', stars:n => n+' each'
 };
 const label = {lost:'One on one', votes:'One on one', fives:'Five-star ratings', stars:'Total stars'};
+// What a number counts, where the rows would mislead without it: 0 lost beats 1 lost, and right below it 2 votes beat 1.
+const unit = {lost:' lost'};
 const rule = {lost:'Fewer matchups lost is better.', votes:'The choice with more votes advances.', fives:'More is better.', stars:'More is better.'};
+// The same comparison again, among fewer choices. It says so, because that is why it can end differently.
+const repeat = {lost:'Fewer lost is better.', votes:'More votes is better.'};
 const count = ['no','one','two','three','four','five','six','seven','eight','nine','ten'];
 const spell = n => count[n] ?? String(n);
 
@@ -24,13 +28,13 @@ export function tieText(names, steps) {
   const row = (...cells) => [cells[0].padStart(width),...cells.slice(1)].join('  —  ');
   return steps.flatMap(({kind,group,values,equal = 0,through = [],out = [],runoff,said,order}) => {
     if (said) return order ? [said[0],'Draw · '+order.join(', ')+'.',...said.slice(1)] : said;
-    const again = seen.has(label[kind]);
+    const again = seen.has(label[kind]), title = again ? 'Again, only the '+spell(group.length)+' still tied' : label[kind];
     seen.add(label[kind]);
-    if (group.every(i => values[i] === values[group[0]])) return [label[kind]+(again ? ' again' : '')+' · '+each[kind](values[group[0]],equal)+'.'];
+    if (group.every(i => values[i] === values[group[0]])) return [title+' · '+each[kind](values[group[0]],equal)+'.'];
     const better = kind === 'lost' ? (a,b) => values[a]-values[b] : (a,b) => values[b]-values[a];
     const place = i => through.includes(i) ? runoff ? '1st' : 'Advances' : out.includes(i) ? runoff ? '2nd' : 'Out' : 'Still tied';
-    return [label[kind]+(again ? ' again' : '')+' · '+rule[kind],
-      ...[...group].sort(better).map(i => row(names[i],String(values[i]).padStart(3),place(i))),
+    return [title+' · '+(again ? repeat : rule)[kind],
+      ...[...group].sort(better).map(i => row(names[i],String(values[i]).padStart(3)+(unit[kind] ?? ''),place(i))),
       ...kind === 'votes' ? [row('Equal Support',String(equal).padStart(3))] : []];
   });
 }

@@ -1,4 +1,4 @@
-import {tieOpening} from '../../../voting_lab/tie-text.mjs?v=1';
+import {tieOpening} from '../../../voting_lab/tie-text.mjs?v=2';
 
 // Teaching model for complete, equally weighted 0–5 practice ballots.
 // Candidate indices always refer to the original columns, even in later seats.

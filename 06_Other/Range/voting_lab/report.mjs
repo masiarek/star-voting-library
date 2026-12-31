@@ -1,5 +1,5 @@
 // One Range count as a headline, a text report and bars.
-import {count as starCount} from '../../../02_STAR_Bloc/02_Examples/voting_lab/count.mjs?v=5';
+import {count as starCount} from '../../../02_STAR_Bloc/02_Examples/voting_lab/count.mjs?v=7';
 import {lines, list, plural} from '../../../voting_lab/words.mjs?v=3';
 
 export const points = n => plural(n,'point');
