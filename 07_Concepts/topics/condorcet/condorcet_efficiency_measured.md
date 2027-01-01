@@ -60,6 +60,8 @@ faction2d   7   501       95.4% |      100.0%       92.0%       81.7%       73.7
 uv run 06_Other/simulations/condorcet_efficiency_simulation.py --trials 4000
 ```
 
+**When STAR and RCV-IRV disagree, who was right?** The table can’t say, because it scores each method separately. [The same elections, compared in pairs](../../../method_comparisons/winner_tests/README.md#how-often-does-each-one-pick-the-better-winner)
+
 ## What it means
 
 **1. The model swings the answer more than the method does.** RCV-IRV ranges from 96.7% to 47.0% across these cells — a 50-point spread, wider than the gap between *any two methods* in any single row. Anyone quoting a bare Condorcet-efficiency number for any method, this repo included, is quoting a model choice as much as a result.

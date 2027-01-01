@@ -26,6 +26,59 @@ If you want the candidate who beats every rival head-to-head, C is your [Condorc
 
 Here the two standards disagree. The extra stars measure the gaps the voters marked on this scale. They cannot tell us that one person’s five stars and another’s mean exactly the same thing.
 
+## How often does each one pick the better winner?
+
+**First say what “better” means.** Three common answers favor different methods.
+
+| What you want | Who does better | How we know |
+|---|---|---|
+| The happiest voters on average | STAR, in every model below | Simulation |
+| The candidate more voters prefer, one on one | STAR when voters and candidates share a map of issues, RCV-IRV when preferences are random | Simulation |
+| The first choice of more than half the voters | RCV-IRV, which always elects that candidate | It follows from the rule |
+
+To fill in the first two rows, we counted the same simulated elections both ways. Each row below has 4,000 elections with 501 voters. When the two methods elect different people, we ask whose winner gives voters more satisfaction on average, and then whose winner more voters prefer. Every number is a share of all the elections in its row.
+
+| Voters | Candidates | Same winner | Happier with STAR’s winner | Happier with RCV-IRV’s winner | More prefer STAR’s winner | More prefer RCV-IRV’s winner |
+|---|---:|---:|---:|---:|---:|---:|
+| On one issue | 3 | 83.5% | 14.5% | 1.9% | 13.9% | 2.6% |
+| On one issue | 5 | 57.8% | 36.4% | 5.8% | 35.1% | 7.1% |
+| On one issue | 7 | 42.7% | 50.1% | 7.2% | 48.8% | 8.5% |
+| On two issues | 3 | 95.3% | 3.9% | 0.8% | 3.4% | 1.3% |
+| On two issues | 5 | 84.0% | 13.9% | 2.1% | 12.7% | 3.3% |
+| On two issues | 7 | 72.7% | 24.7% | 2.6% | 23.6% | 3.7% |
+| In three groups | 3 | 93.8% | 4.6% | 1.6% | 5.1% | 1.1% |
+| In three groups | 5 | 81.2% | 15.2% | 3.5% | 14.4% | 4.3% |
+| In three groups | 7 | 70.3% | 25.2% | 4.5% | 22.9% | 6.8% |
+| Random preferences | 3 | 82.7% | 11.3% | 6.0% | 5.4% | 11.9% |
+| Random preferences | 5 | 69.1% | 22.2% | 8.7% | 12.2% | 18.7% |
+| Random preferences | 7 | 60.1% | 29.9% | 10.0% | 17.5% | 22.4% |
+
+**Read one row.** With five candidates on two issues, the methods agreed in 84.0% of elections. Voters were happier on average with STAR’s winner in 13.9% and with RCV-IRV’s winner in 2.1%.
+
+**How often is RCV-IRV’s winner the better one?** In the first nine rows, 0.8% to 8.5% of all elections. That is 10% to 28% of the disagreements. In the random rows more voters preferred RCV-IRV’s winner in over half of the disagreements. Small electorates can also tip the balance. With 51 voters and three candidates on two issues, more voters preferred RCV-IRV’s winner in 3.4% of elections and STAR’s in 2.9%.
+
+**Real elections show far fewer misses.** A [study of 182 American RCV-IRV elections](https://arxiv.org/abs/2301.12075) took only races without a first-round majority. Someone beat every rival in 181 of them, and RCV-IRV missed that candidate in two: [Burlington 2009](../burlington_2009/README.md) and [Alaska’s August 2022 special election](../alaska_2022/README.md).
+
+### Where RCV-IRV has the edge
+
+- **A majority’s first choice always wins.** STAR has no such guarantee. In the runs above it elected that candidate at least 95% of the time in the two-issue and three-group rows. On one issue it was 99% with three candidates and 86% with five. [Why it can happen](../../07_Concepts/topics/majority_criterion/README.md)
+- **A backup choice never hurts your favorite.** In STAR, stars for a second choice can help that candidate beat your first. [Try both questions on one ballot](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md)
+
+If you like ranking and want the candidate who beats every rival, keep the ranked ballot and change the count. [Ranked Robin](../../05_Ranked_Robin/01_Learn/ranked_robin.md) elects that candidate every time there is one.
+
+### Four claims to check before you repeat them
+
+- **“STAR is right 91–98% of the time, RCV-IRV 80–91%.”** Those are voter satisfaction scores. They say how much of the possible gain over a random winner a method achieves, and they don’t count correct winners. The [2017 summary](https://github.com/electionscience/vse-sim/blob/2a2f21486198f6a412815e6488f5b9d48f62dec9/docs/VSEbasic.md) gives STAR 91% to 98%, and RCV-IRV 92% with honest voters down to 79% when everyone is strategic. The site [recalculated RCV-IRV in 2026](https://electionscience.github.io/vse-sim/irv-simulation) as 87% down to 60%. We [repeated that run](https://masiarek.github.io/election-search/vse.html) and found a polling error. With the error fixed, the low end is 77%.
+- **“RCV-IRV misses the head-to-head winner in one close three-way race out of five.”** The rate depends on the model. With three candidates we measured [3% to 13%](../../07_Concepts/topics/condorcet/condorcet_efficiency_measured.md#the-measured-table) in four models and [34%](https://masiarek.github.io/election-search/spatial.html) in another. Ask which voters were simulated.
+- **“RCV-IRV is immune to burying.”** Ranking a rival last can’t help your own favorite. A group of voters with different favorites can still [sink the candidate who beats everyone](../../07_Concepts/topics/burial/README.md).
+- **“Equal scores mean fewer people decide STAR’s runoff.”** True, and RCV-IRV has the same issue. Voters may leave candidates unranked, and a ballot with no remaining choice [stops counting](../../06_Other/RCV_IRV/concepts/RCV_IRV_exhausted_ballots.md). In four local elections that was 9.6% to 27.1% of ballots.
+
+Run the table yourself:
+
+```bash
+uv run 06_Other/simulations/condorcet_efficiency_simulation.py --paired --voters 501
+```
+
 ## What does Schulze add?
 
 [Schulze](../../05_Ranked_Robin/01_Learn/cycle_resolution.md) follows chains of head-to-head victories. Whenever a Condorcet winner exists, Schulze must choose that candidate. A second check of the arithmetic is useful. Agreement in those cases follows from the rule itself.
@@ -87,8 +140,8 @@ Each row links the published results to one report with all the ballots, Larry H
 | [Eight candidates — B or H depending on the order within ties](https://masiarek.github.io/election-search/star-irv.html?candidates=8&voters=5&model=seeded-stars&trial=1372#replay) | [BetterVoting · BV2335](https://bettervoting.com/chx6wp/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2335_chx6wp_tabulated.txt) | [STAR](cases/cases_pages/bv2335_chx6wp_star.md) · [RCV-IRV](cases/cases_pages/bv2335_chx6wp_irv.md) · [Left to right](cases/cases_pages/bv2335_chx6wp_irv_left.md) |
 | [Nine candidates — A or F depending on the order within ties](https://masiarek.github.io/election-search/star-irv.html?candidates=9&voters=5&model=left-to-right&trial=1695#replay) | [BetterVoting · BV2336](https://bettervoting.com/f9gtmw/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2336_f9gtmw_tabulated.txt) | [STAR](cases/cases_pages/bv2336_f9gtmw_star.md) · [RCV-IRV](cases/cases_pages/bv2336_f9gtmw_irv.md) · [Seeded](cases/cases_pages/bv2336_f9gtmw_irv_seeded.md) |
 
-## How often does each pattern occur?
+## Explore more
 
-We chose these synthetic elections because they show a particular result. To estimate a frequency, count every eligible trial. [Compare the winner standards](https://masiarek.github.io/election-search/best.html), [vary the number of candidates](https://masiarek.github.io/election-search/candidate-count.html) or [use the recording guide](https://masiarek.github.io/election-search/walkthrough.html).
+We chose the reference elections because each shows a particular result. Their number says nothing about frequency. For that, see [how often each method picks the better winner](#how-often-does-each-one-pick-the-better-winner). [Compare the winner standards](https://masiarek.github.io/election-search/best.html), [vary the number of candidates](https://masiarek.github.io/election-search/candidate-count.html) or [use the recording guide](https://masiarek.github.io/election-search/walkthrough.html).
 
 [Compare seven ways to present STAR results](../../01_STAR/01_Learn/reporting/report_styles.html) · [Watch the two methods count the same ballots](../../01_STAR/01_Learn/reporting/visual_replay.md) · [View BV2318–BV2336 in the spreadsheet](https://docs.google.com/spreadsheets/d/1EXQsABY2qEu8kKQJGQdyQHn-C89hbCnNqZoGxKXZJNE/edit?gid=0#gid=0&range=A483:T501)
