@@ -105,7 +105,7 @@ A checklist can't tell you if a problem is common or one in a thousand. So ask h
 
 **[Watch lesson 4](https://youtu.be/KKuyxzE7sLE)**
 
-A computer can invent thousands of groups of voters. It knows what each voter thinks, so it knows which choice is best for the whole group. Then it runs the election and checks how close the winner comes. A method that always finds the best winner scores 100%. Picking at random scores 0%.
+A computer can invent thousands of groups of voters. It knows what each voter thinks, so it knows which choice is best for the whole group. Then it runs the election and checks how close the winner comes. A method that always finds the best winner scores 100%. Picking at random scores 0%. A score of 80% doesn’t mean the best choice wins 80% of the time. [See why, with ice cream](../../07_Concepts/topics/what_makes_a_good_winner.md#what-does-a-score-of-80-mean).
 
 Researchers have done this since the 1980s. These numbers come from a [study published in 2023](https://link.springer.com/article/10.1007/s10602-022-09389-3) with 10,000 simulated elections and six candidates in each. We read them from its Figure 3, so take them as "about".
 
