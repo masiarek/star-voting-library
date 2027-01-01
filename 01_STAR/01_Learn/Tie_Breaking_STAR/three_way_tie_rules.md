@@ -85,6 +85,8 @@ On January 1, 2027 we counted 5,700 random elections under both rules, the Libra
 
 Claude (AI) wrote and ran the test, and nobody else has reviewed it. [Read the script or run it yourself](https://github.com/masiarek/star-secure-spec/blob/main/phase1/web/tie-rule-study.mjs). It uses the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html)'s own count for both rules, and it gives the same numbers every time. Elections where a voter gave every choice the same score were left out.
 
+**Which rule should count?** That decision is still open. [Read the discussion and add your view](https://docs.google.com/document/d/1ePQyBkNY_wYiHldM8EI2yYverahM5kruC3E2-sgY7zc/edit) in a Google Doc that anyone can edit.
+
 ## Two choices tied? The rules agree
 
 When exactly two are tied for a place, all three rules start with the same step: compare the two and advance the one more voters prefer. [Start with three small examples](README.md#which-round-tied) to see that case.
