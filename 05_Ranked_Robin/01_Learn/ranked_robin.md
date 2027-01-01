@@ -1,3 +1,7 @@
+---
+title: Ranked Robin — how it works
+---
+
 # Ranked Robin (RCV-RR / Copeland)
 
 *A ranked method that compares every candidate head-to-head and elects whoever beats the most rivals. Same ranked ballot as IRV, but a completely different — and far more transparent — way of counting it.*
