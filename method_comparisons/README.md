@@ -18,6 +18,8 @@
 
 [**Who picked the better winner?**](winner_tests/README.md) See how often STAR and RCV-IRV each do, check four popular claims, and replay 19 worked examples.
 
+[**Love or hate: nine friends, five voting methods**](love_or_hate_five_methods/README.md) Five races on one BetterVoting page, and two different winners. It also lists more elections where the methods disagree.
+
 ## More comparisons
 
 Each row is one small set of elections. Start with the theme that matches your question.

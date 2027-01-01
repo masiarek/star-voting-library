@@ -25,6 +25,8 @@ RCV-IRV and Ranked Robin both elect **Chocolate**, the Condorcet (pairwise) winn
 
 **Source election:** [`01_STAR/02_Examples/voting_lab/cases/bv2380_2gv4by_lab_love_or_hate.yaml`](../../../../01_STAR/02_Examples/voting_lab/cases/bv2380_2gv4by_lab_love_or_hate.yaml)  ·  **STAR tabulated mirror:** [`bv2380_2gv4by_lab_love_or_hate_tabulated.txt`](../../../../01_STAR/02_Examples/voting_lab/cases/cases_tabulated/bv2380_2gv4by_lab_love_or_hate_tabulated.txt)
 
+_Also present (identical ballots) at: `method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_love_or_hate_star.yaml`._
+
 _3 candidates, 9 ballots._
 
 ## The ballots

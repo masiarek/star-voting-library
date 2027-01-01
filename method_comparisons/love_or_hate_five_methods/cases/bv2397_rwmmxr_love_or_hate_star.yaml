@@ -1,0 +1,30 @@
+election_title: BV2397 — Love or hate — the STAR count
+
+bv_test_id: BV2397
+bv_election_id: rwmmxr
+bv_results_url: https://bettervoting.com/rwmmxr/results
+
+scenario_description: |-
+  Who wins if everyone gives 0 to 5 stars?
+  Nine friends buy one tub. Abby, Ben, Cara, Dan and Ella love Chocolate. Finn, Gwen, Hugo and Iris can't stand it. The ballots are in that order.
+  Vanilla gets 40 stars, Mint 29 and Chocolate 25. Chocolate misses the runoff, and Vanilla beats Mint 9–0.
+  This is one of five races in the same election on BetterVoting. Chocolate wins with Plurality, RCV-IRV and Ranked Robin. Vanilla wins with Approval and STAR.
+
+voting_method: STAR
+num_winners: 1
+lot_numbers: [Chocolate, Vanilla, Mint]
+ballots: |-
+  Chocolate,Vanilla,Mint
+  5,4,3
+  5,4,2
+  5,4,3
+  5,4,3
+  5,4,3
+  0,5,4
+  0,5,4
+  0,5,3
+  0,5,4
+
+expected_winners: [Vanilla]
+
+# file: bv2397_rwmmxr_love_or_hate_star.yaml

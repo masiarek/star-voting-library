@@ -1207,6 +1207,18 @@ Every race row carries a **results ↗** link to the live tabulation. BetterVoti
 | BV2391 — Pick one flavor (Plurality) | Plurality | 5 | **Chocolate** | [results ↗](https://bettervoting.com/r4pryf/results) |
 | BV2391 — Give each flavor 0 to 5 stars (STAR) | STAR | 5 | **Vanilla** | [results ↗](https://bettervoting.com/r4pryf/results) |
 
+## BV2397 — Love or hate — nine friends, five voting methods
+
+**Election** [`rwmmxr`](https://bettervoting.com/rwmmxr/results) · **5 races** · **9 ballots** · [frozen export](../../method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_bv_export.json)
+
+| Race | Method | Candidates | Winner | Live |
+|------|--------|:----------:|--------|:----:|
+| BV2397 — Pick one flavor (Plurality) | Plurality | 3 | **Chocolate** | [results ↗](https://bettervoting.com/rwmmxr/results) |
+| BV2397 — Rank the flavors (RCV-IRV) | IRV | 3 | **Chocolate** | [results ↗](https://bettervoting.com/rwmmxr/results) |
+| BV2397 — Rank the flavors (Ranked Robin) | RankedRobin | 3 | **Chocolate** | [results ↗](https://bettervoting.com/rwmmxr/results) |
+| BV2397 — Say yes to every flavor you like (Approval) | Approval | 3 | **Vanilla** | [results ↗](https://bettervoting.com/rwmmxr/results) |
+| BV2397 — Give each flavor 0 to 5 stars (STAR) | STAR | 3 | **Vanilla** | [results ↗](https://bettervoting.com/rwmmxr/results) |
+
 ## BV655 - “equal opposition” vote - the “Same-Score Ballots” 
 
 **Election** [`jfrk9t`](https://bettervoting.com/jfrk9t/results) · **2 races** · **2 ballots** · [frozen export](../../01_STAR/04_Real_Elections/abstain_bugs/cases/bv655_jfrk9t_equal_opposition_bv_export.json)

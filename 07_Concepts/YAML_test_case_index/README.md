@@ -8,14 +8,14 @@ Election YAMLs live in many folders (the test harnesses glob specific ones, so t
 
 Titles come from each file's **`election_title`** field (the convention — add one to make a file's title explicit & searchable). Where that's missing, a file's first `#` comment line is shown *in italics* as a fallback.
 
-**766 election files** (640 single-winner, 126 multi-winner) across 18 method(s).
+**771 election files** (645 single-winner, 126 multi-winner) across 18 method(s).
 
 | Method | Files |
 |--------|------:|
-| STAR | 349 |
-| RCV-IRV (Hare) | 62 |
-| Ranked Robin (RCV-RR / Copeland) | 110 |
-| Approval | 33 |
+| STAR | 350 |
+| RCV-IRV (Hare) | 63 |
+| Ranked Robin (RCV-RR / Copeland) | 111 |
+| Approval | 34 |
 | STV (proportional RCV) | 11 |
 | Bloc STAR | 2 |
 | STAR-PR (Sequential Selection) | 8 |
@@ -26,12 +26,12 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | BLOC STAR | 44 |
 | CAV | 1 |
 | IRV | 43 |
-| PLURALITY | 42 |
+| PLURALITY | 43 |
 | RANGE | 4 |
 | RCV-IRV | 3 |
 | RR | 1 |
 
-## STAR  (349)
+## STAR  (350)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -310,6 +310,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2275_6mcgkq_ahalf_borda`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_ahalf_borda.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=1/2 — the middle choice is worth half (Borda) → _Almond_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_ahalf_borda.yaml) |
 | [`bv2277_tqfdbg_mayor_star`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2277_tqfdbg_mayor_star.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | The mayor's race (STAR) — one grid, and Cora wins the runoff 69-31 → _Cora_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2277_tqfdbg_mayor_star.yaml) |
 | [`bv2278_8cdkkc_five_way_star`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2278_8cdkkc_five_way_star.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | Kissel's five-way example (STAR) — the compromise reaches the runoff and wins → _C_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2278_8cdkkc_five_way_star.yaml) |
+| [`bv2397_rwmmxr_love_or_hate_star`](../../method_comparisons/love_or_hate_five_methods/cases/cases_pages/bv2397_rwmmxr_love_or_hate_star.md) | `method_comparisons/love_or_hate_five_methods/cases/` | 1 | BV2397 — Love or hate — the STAR count → _Vanilla_ | [`.yaml`](../../method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_love_or_hate_star.yaml) |
 | [`bv2279_qywq7d_star`](../../method_comparisons/majoritarian_vs_utilitarian/cases/cases_pages/bv2279_qywq7d_star.md) | `method_comparisons/majoritarian_vs_utilitarian/cases/` | 1 | Three brothers, one fruit — the majoritarian winner is not the utilitarian one → _Banana_ | [`.yaml`](../../method_comparisons/majoritarian_vs_utilitarian/cases/bv2279_qywq7d_star.yaml) |
 | [`p3_manip_star`](../../method_comparisons/manipulability_p3/cases/cases_pages/p3_manip_star.md) | `method_comparisons/manipulability_p3/cases/` | 1 | P3 manipulated — two voters bury their 4th choice and STAR elects their favorite → _Edinburgh_ | [`.yaml`](../../method_comparisons/manipulability_p3/cases/p3_manip_star.yaml) |
 | [`p3_sincere_star`](../../method_comparisons/manipulability_p3/cases/cases_pages/p3_sincere_star.md) | `method_comparisons/manipulability_p3/cases/` | 1 | P3 sincere — STAR elects Dublin (ranks converted 5/4/3/2/0) → _Dublin_ | [`.yaml`](../../method_comparisons/manipulability_p3/cases/p3_sincere_star.yaml) |
@@ -385,7 +386,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2336_f9gtmw_star`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_star.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · STAR Voting · Nine candidates — A or F depending on the order within ties → _F_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_star.yaml) |
 | [`zero_support_star`](../../method_comparisons/zero_support_election/cases/cases_pages/zero_support_star.md) | `method_comparisons/zero_support_election/cases/` | 1 | Zero support — nobody scored anybody (STAR) → _Ada_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/zero_support_star.yaml) |
 
-## RCV-IRV (Hare)  (62)
+## RCV-IRV (Hare)  (63)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -424,6 +425,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`coombs_ex22_scc`](../../method_comparisons/felsenthal_paradoxes/cases/cases_pages/coombs_ex22_scc.md) | `method_comparisons/felsenthal_paradoxes/cases/` | 1 | Coombs Ex.22 — SCC: C drops out and A wins instead of B → _A_ | [`.yaml`](../../method_comparisons/felsenthal_paradoxes/cases/coombs_ex22_scc.yaml) |
 | [`bv2277_tqfdbg_mayor_irv`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2277_tqfdbg_mayor_irv.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | The mayor's race (RCV-IRV, full rounds) — Cora comes from third and wins → _Cora_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2277_tqfdbg_mayor_irv.yaml) |
 | [`bv2278_8cdkkc_five_way_irv`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2278_8cdkkc_five_way_irv.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | Kissel's five-way example (RCV-IRV) — the compromise is eliminated third → _A_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2278_8cdkkc_five_way_irv.yaml) |
+| [`bv2397_rwmmxr_love_or_hate_irv`](../../method_comparisons/love_or_hate_five_methods/cases/cases_pages/bv2397_rwmmxr_love_or_hate_irv.md) | `method_comparisons/love_or_hate_five_methods/cases/` | 1 | BV2397 — Love or hate — the RCV-IRV count → _Chocolate_ | [`.yaml`](../../method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_love_or_hate_irv.yaml) |
 | [`minneapolis_2017_irv`](../../method_comparisons/minneapolis_2017/cases/cases_pages/minneapolis_2017_irv.md) | `method_comparisons/minneapolis_2017/cases/` | 1 | Minneapolis 2017 Mayor — 105,928 real ballots, and IRV lands on the Condorcet winner → _Jacob Frey_ | [`.yaml`](../../method_comparisons/minneapolis_2017/cases/minneapolis_2017_irv.yaml) |
 | [`alaska_upward_after`](../../method_comparisons/monotonicity/cases/cases_pages/alaska_upward_after.md) | `method_comparisons/monotonicity/cases/` | 1 | Upward monotonicity (Alaska 2022) — AFTER: raise the winner, she loses → _Begich_ | [`.yaml`](../../method_comparisons/monotonicity/cases/alaska_upward_after.yaml) |
 | [`alaska_upward_before`](../../method_comparisons/monotonicity/cases/cases_pages/alaska_upward_before.md) | `method_comparisons/monotonicity/cases/` | 1 | Upward monotonicity (Alaska 2022) — BEFORE: Peltola wins → _Peltola_ | [`.yaml`](../../method_comparisons/monotonicity/cases/alaska_upward_before.yaml) |
@@ -452,7 +454,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`irv_district_A`](../../method_comparisons/summability_demo/cases/cases_pages/irv_district_A.md) | `method_comparisons/summability_demo/cases/` | 1 | Summability demo — RCV-IRV district A (B wins) → _B_ | [`.yaml`](../../method_comparisons/summability_demo/cases/irv_district_A.yaml) |
 | [`irv_district_B`](../../method_comparisons/summability_demo/cases/cases_pages/irv_district_B.md) | `method_comparisons/summability_demo/cases/` | 1 | Summability demo — RCV-IRV district B (B wins) → _B_ | [`.yaml`](../../method_comparisons/summability_demo/cases/irv_district_B.yaml) |
 
-## Ranked Robin (RCV-RR / Copeland)  (110)
+## Ranked Robin (RCV-RR / Copeland)  (111)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -532,6 +534,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2275_6mcgkq_ranked_robin`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_ranked_robin.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring — the ranking alone (Ranked Robin reference) → _Almond_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_ranked_robin.yaml) |
 | [`bv2277_tqfdbg_mayor_rr`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2277_tqfdbg_mayor_rr.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | The mayor's race (Ranked Robin) — Cora beats everyone head-to-head → _Cora_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2277_tqfdbg_mayor_rr.yaml) |
 | [`bv2278_8cdkkc_five_way_rr`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2278_8cdkkc_five_way_rr.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | Kissel's five-way example (Ranked Robin) — the same ballots elect C → _C_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2278_8cdkkc_five_way_rr.yaml) |
+| [`bv2397_rwmmxr_love_or_hate_ranked_robin`](../../method_comparisons/love_or_hate_five_methods/cases/cases_pages/bv2397_rwmmxr_love_or_hate_ranked_robin.md) | `method_comparisons/love_or_hate_five_methods/cases/` | 1 | BV2397 — Love or hate — the Ranked Robin count → _Chocolate_ | [`.yaml`](../../method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_love_or_hate_ranked_robin.yaml) |
 | [`bv2279_qywq7d_ranked_robin`](../../method_comparisons/majoritarian_vs_utilitarian/cases/cases_pages/bv2279_qywq7d_ranked_robin.md) | `method_comparisons/majoritarian_vs_utilitarian/cases/` | 1 | Three brothers, one fruit — Ranked Robin confirms the majoritarian winner → _Banana_ | [`.yaml`](../../method_comparisons/majoritarian_vs_utilitarian/cases/bv2279_qywq7d_ranked_robin.yaml) |
 | [`p3_manip_compromise_rr`](../../method_comparisons/manipulability_p3/cases/cases_pages/p3_manip_compromise_rr.md) | `method_comparisons/manipulability_p3/cases/` | 1 | P3 manipulated — the mild version: three adjacent swaps, no burial, same result → _Dublin_ | [`.yaml`](../../method_comparisons/manipulability_p3/cases/p3_manip_compromise_rr.yaml) |
 | [`p3_manip_reversal_rr`](../../method_comparisons/manipulability_p3/cases/cases_pages/p3_manip_reversal_rr.md) | `method_comparisons/manipulability_p3/cases/` | 1 | P3 manipulated — Zwicker's complete reversal makes Dublin a 4-0 Condorcet winner → _Dublin_ | [`.yaml`](../../method_comparisons/manipulability_p3/cases/p3_manip_reversal_rr.yaml) |
@@ -567,7 +570,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`zero_support_ranked_robin`](../../method_comparisons/zero_support_election/cases/cases_pages/zero_support_ranked_robin.md) | `method_comparisons/zero_support_election/cases/` | 1 | Zero support — nobody scored anybody (Ranked Robin) → _Ada_ | [`.yaml`](../../method_comparisons/zero_support_election/cases/zero_support_ranked_robin.yaml) |
 | [`bv2210_fvg8y8_bloc_rr_sweep`](../../method_comparisons/food_truck_row/cases/cases_pages/bv2210_fvg8y8_bloc_rr_sweep.md) | `method_comparisons/food_truck_row/cases/` | 2 | Food-Truck Row — Bloc Ranked Robin: ranked ballots sweep too → _Arepa, Bao_ | [`.yaml`](../../method_comparisons/food_truck_row/cases/bv2210_fvg8y8_bloc_rr_sweep.yaml) |
 
-## Approval  (33)
+## Approval  (34)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -596,6 +599,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2307_qfd68v_ice_cream_approval`](../../method_comparisons/ice_cream/cases/cases_pages/bv2307_qfd68v_ice_cream_approval.md) | `method_comparisons/ice_cream/cases/` | 1 | BV2307 — Ice cream by Approval Voting → _Chocolate_ | [`.yaml`](../../method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_approval.yaml) |
 | [`bv2275_6mcgkq_approval_intense`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_approval_intense.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=0/B=1 — Approval, when second choices are intense → _Berry_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_approval_intense.yaml) |
 | [`bv2275_6mcgkq_approval_lukewarm`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/cases_pages/bv2275_6mcgkq_approval_lukewarm.md) | `method_comparisons/kim_ordinal_vs_cardinal/cases/` | 1 | Kim (A,B)-scoring, A=0/B=1 — Approval, when second choices are lukewarm → _Almond_ | [`.yaml`](../../method_comparisons/kim_ordinal_vs_cardinal/cases/bv2275_6mcgkq_approval_lukewarm.yaml) |
+| [`bv2397_rwmmxr_love_or_hate_approval`](../../method_comparisons/love_or_hate_five_methods/cases/cases_pages/bv2397_rwmmxr_love_or_hate_approval.md) | `method_comparisons/love_or_hate_five_methods/cases/` | 1 | BV2397 — Love or hate — the Approval count → _Vanilla_ | [`.yaml`](../../method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_love_or_hate_approval.yaml) |
 | [`bv2279_qywq7d_approval`](../../method_comparisons/majoritarian_vs_utilitarian/cases/cases_pages/bv2279_qywq7d_approval.md) | `method_comparisons/majoritarian_vs_utilitarian/cases/` | 1 | Three brothers, one fruit — Approval lands on the utilitarian winner → _Orange_ | [`.yaml`](../../method_comparisons/majoritarian_vs_utilitarian/cases/bv2279_qywq7d_approval.yaml) |
 | [`bv2286_p2wggg_b3_three_dogs_approval`](../../method_comparisons/pet_poll_breed_split/cases/cases_pages/bv2286_p2wggg_b3_three_dogs_approval.md) | `method_comparisons/pet_poll_breed_split/cases/` | 1 | BV2286 — Ballot B (three dogs on the paper): Approval elects the Golden Retriever → _Golden Retriever_ | [`.yaml`](../../method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_b3_three_dogs_approval.yaml) |
 | [`bv2132_ykjjhy_pet_approval`](../../method_comparisons/pet_poll_four_methods/cases/cases_pages/bv2132_ykjjhy_pet_approval.md) | `method_comparisons/pet_poll_four_methods/cases/` | 1 | BV2132 — Pet poll (Approval): broad support elects Cat → _Cat_ | [`.yaml`](../../method_comparisons/pet_poll_four_methods/cases/bv2132_ykjjhy_pet_approval.yaml) |
@@ -817,7 +821,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2336_f9gtmw_irv`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_irv.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · RCV-IRV · left to right within ties · Nine candidates — A or F depending on the order within ties → _A_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_irv.yaml) |
 | [`bv2336_f9gtmw_irv_seeded`](../../method_comparisons/winner_tests/cases/cases_pages/bv2336_f9gtmw_irv_seeded.md) | `method_comparisons/winner_tests/cases/` | 1 | BV2336 · RCV-IRV · seeded order within ties · Nine candidates — A or F depending on the order within ties → _F_ | [`.yaml`](../../method_comparisons/winner_tests/cases/bv2336_f9gtmw_irv_seeded.yaml) |
 
-## PLURALITY  (42)
+## PLURALITY  (43)
 
 | Case (page) | Folder | Winners | Title / expected | src |
 |------|--------|:------:|------------------|:--:|
@@ -838,6 +842,7 @@ Titles come from each file's **`election_title`** field (the convention — add 
 | [`bv2307_qfd68v_ice_cream_plurality`](../../method_comparisons/ice_cream/cases/cases_pages/bv2307_qfd68v_ice_cream_plurality.md) | `method_comparisons/ice_cream/cases/` | 1 | BV2307 — Ice cream by Plurality → _Vanilla_ | [`.yaml`](../../method_comparisons/ice_cream/cases/bv2307_qfd68v_ice_cream_plurality.yaml) |
 | [`bv2277_tqfdbg_mayor_plurality`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2277_tqfdbg_mayor_plurality.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | BV2277 — The mayor's race (Choose-One): Ada wins on 33% → _Ada_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2277_tqfdbg_mayor_plurality.yaml) |
 | [`bv2278_8cdkkc_five_way_plurality`](../../method_comparisons/kissel_single_elimination_rcv/cases/cases_pages/bv2278_8cdkkc_five_way_plurality.md) | `method_comparisons/kissel_single_elimination_rcv/cases/` | 1 | BV2278 — Kissel's five-way example (Choose-One): A wins on 30.6% → _A_ | [`.yaml`](../../method_comparisons/kissel_single_elimination_rcv/cases/bv2278_8cdkkc_five_way_plurality.yaml) |
+| [`bv2397_rwmmxr_love_or_hate_plurality`](../../method_comparisons/love_or_hate_five_methods/cases/cases_pages/bv2397_rwmmxr_love_or_hate_plurality.md) | `method_comparisons/love_or_hate_five_methods/cases/` | 1 | BV2397 — Love or hate — the Plurality count → _Chocolate_ | [`.yaml`](../../method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_love_or_hate_plurality.yaml) |
 | [`bv2286_p2wggg_a1_one_dog_plurality`](../../method_comparisons/pet_poll_breed_split/cases/cases_pages/bv2286_p2wggg_a1_one_dog_plurality.md) | `method_comparisons/pet_poll_breed_split/cases/` | 1 | BV2286 — Ballot A (one dog on the paper): Choose-One elects Dog outright → _Dog_ | [`.yaml`](../../method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_a1_one_dog_plurality.yaml) |
 | [`bv2286_p2wggg_b1_three_dogs_plurality`](../../method_comparisons/pet_poll_breed_split/cases/cases_pages/bv2286_p2wggg_b1_three_dogs_plurality.md) | `method_comparisons/pet_poll_breed_split/cases/` | 1 | BV2286 — Ballot B (three dogs on the paper): Choose-One elects the CAT on 33% → _Cat_ | [`.yaml`](../../method_comparisons/pet_poll_breed_split/cases/bv2286_p2wggg_b1_three_dogs_plurality.yaml) |
 | [`bv2132_ykjjhy_pet_plurality`](../../method_comparisons/pet_poll_four_methods/cases/cases_pages/bv2132_ykjjhy_pet_plurality.md) | `method_comparisons/pet_poll_four_methods/cases/` | 1 | BV2132 — Pet poll (Plurality): the front-runner Dog wins → _Dog_ | [`.yaml`](../../method_comparisons/pet_poll_four_methods/cases/bv2132_ykjjhy_pet_plurality.yaml) |

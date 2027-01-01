@@ -8,7 +8,7 @@
 
 Nine friends buy one tub of ice cream. Five of them put Chocolate first. STAR elects Vanilla, and Chocolate doesn't even reach the runoff. Is that a good result?
 
-[See the count step by step ↗](https://masiarek.github.io/star-secure-spec/phase1/report-style.html#title=Love+or+hate+%C2%B7+Majority+favorite&rows=543.542.543.543.543.054.054.053.054&choice=Chocolate&choice=Vanilla&choice=Mint&draw=0.1.2&bv=2gv4by) · [Try it in the Lab ↗](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=love) · [Watch the video ↗](https://youtu.be/dHplANGoapM) · [BetterVoting results ↗](https://bettervoting.com/2gv4by/results)
+[See the count step by step ↗](https://masiarek.github.io/star-secure-spec/phase1/report-style.html#title=Love+or+hate+%C2%B7+Majority+favorite&rows=543.542.543.543.543.054.054.053.054&choice=Chocolate&choice=Vanilla&choice=Mint&draw=0.1.2&bv=2gv4by) · [Try it in the Lab ↗](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=love) · [Watch the video ↗](https://youtu.be/dHplANGoapM) · [BetterVoting results ↗](https://bettervoting.com/2gv4by/results) · [The same nine friends, five voting methods ↗](https://bettervoting.com/rwmmxr/results)
 
 | Voter | Chocolate | Vanilla | Mint |
 |---|---|---|---|
@@ -55,6 +55,8 @@ So the fans' honest stars for Mint hurt their favorite. A method where that can 
 | Lowest score | 0, from four friends | 4 |
 | Elected by | Choose-one voting, RCV-IRV, Ranked Robin | STAR, adding up the stars, Approval if 3 or more stars mean yes |
 
+See all five counts [side by side](../../../method_comparisons/love_or_hate_five_methods/README.md).
+
 **The case for Chocolate.** It is the first choice of more than half the group. Many people expect that to settle an election, and the [majority criterion](../../../07_Concepts/topics/majority_criterion/README.md) says it must. STAR doesn't promise that.
 
 **The case for Vanilla.** Compare the two tubs friend by friend. With Vanilla, each Chocolate fan gives up one star, 5 in all. Each of the other four gains five stars, 20 in all. Nobody gets a flavor they scored below 4.
@@ -72,4 +74,4 @@ This election was made up to show the limit. In the Library's simulations, when 
 - A tenth friend gives Chocolate 5 stars and everything else 0. Who reaches the runoff, and who wins? Predict it, then add the ballot in the Lab.
 - Which tub would you buy for these nine friends? Would you change your mind if it were a vote for mayor?
 
-**More like this.** [A five-voter pair](../../03_Criteria/majority_criterion/README.md) where the favorite survives one rival and loses to two · [Where STAR falls short](../../01_Learn/properties_and_limits/STAR_honest_limits.md) · [All the Lab's scenarios](README.md)
+**More like this.** [Ice cream](bv2299_77qq74_lab_ice_cream.md), where the majority's favorite does reach the runoff · [A five-voter pair](../../03_Criteria/majority_criterion/README.md) where the favorite survives one rival and loses to two · [Where STAR falls short](../../01_Learn/properties_and_limits/STAR_honest_limits.md) · [All the Lab's scenarios](README.md)
