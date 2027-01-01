@@ -16,7 +16,7 @@
 
 [**Ranked Robin, Copeland and STAR**](robin_star/README.md) · [Compare 15 criteria with worked ballots](robin_star/compare.html). See where Schulze and Ranked Robin differ on a three-way cycle.
 
-[**Who picked the better winner?**](winner_tests/README.md) Compare 19 worked examples, replay both counts and see when Schulze adds information.
+[**Who picked the better winner?**](winner_tests/README.md) See how often STAR and RCV-IRV each do, check four popular claims, and replay 19 worked examples.
 
 ## More comparisons
 

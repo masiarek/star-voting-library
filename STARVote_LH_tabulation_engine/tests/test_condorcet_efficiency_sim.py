@@ -85,3 +85,26 @@ def test_star_finalists_matches_the_engine_faithful_winner():
 def test_selftest_passes():
     """The script's own known-answer suite, run end to end."""
     assert ces.selftest() == 0
+
+
+def test_paired_counts_add_up_and_rcv_irv_control_holds():
+    """Every disagreement is judged once per test, and RCV-IRV never loses a majority favorite.
+
+    With an odd electorate and continuous utilities neither judge can tie, so each pair of
+    columns plus `same` must account for every election.
+    """
+    rng = np.random.default_rng(20260727)
+    for model, C, V in [("noise", 5, 51), ("spatial1d", 3, 51), ("faction2d", 7, 51)]:
+        n = ces.paired_cell(rng, model, V, C, 200)
+        assert n["same"] + n["happier_star"] + n["happier_irv"] == 200
+        assert n["same"] + n["majority_star"] + n["majority_irv"] == 200
+        assert n["favorite_irv"] == n["favorite"]
+        assert n["favorite_star"] <= n["favorite"]
+
+
+def test_paired_judges_known_answers(monkeypatch):
+    """The center squeeze: STAR elects B, RCV-IRV elects A, and both judges prefer B."""
+    monkeypatch.setattr(ces, "gen", lambda *_: ces._center_squeeze())
+    n = ces.paired_cell(None, "squeeze", 100, 3, 1)
+    assert (n["happier_star"], n["majority_star"]) == (1, 1)
+    assert (n["same"], n["happier_irv"], n["majority_irv"], n["favorite"]) == (0, 0, 0, 0)

@@ -67,6 +67,7 @@ Usage:  uv run 06_Other/simulations/condorcet_efficiency_simulation.py
         uv run 06_Other/simulations/condorcet_efficiency_simulation.py --why --voters 501
         uv run 06_Other/simulations/condorcet_efficiency_simulation.py --expressiveness
         uv run 06_Other/simulations/condorcet_efficiency_simulation.py --ballot-counts
+        uv run 06_Other/simulations/condorcet_efficiency_simulation.py --paired --voters 501
 """
 import argparse
 import sys
@@ -377,6 +378,71 @@ def mechanism(rng, trials, cutoff, models, cands, voters):
     print("Reversal dominating is the finding: most of the shortfall is preference the "
           "0-5 ballot could not carry,\nnot the top-two rule discarding a candidate. "
           "Read the README's caveat on ballot resolution before quoting it.")
+
+
+# --- STAR against RCV-IRV, one election at a time ------------------------------
+def paired_cell(rng, model, V, C, trials):
+    """Count the same elections with STAR and RCV-IRV and judge each disagreement.
+
+    An efficiency rate says how often each method is right. It does not say who was
+    right when the two DIFFERED, which is what "how often does RCV-IRV pick the better
+    winner?" asks. Two judges, both reading the sampled utilities and never a ballot:
+
+      happier   the winner whose average utility over all voters is higher
+      majority  the winner more voters prefer, the two compared one on one
+
+    A tie under a judge counts for neither side. Elections with a cycle stay in: the
+    two winners can still be compared. The last two counts cover elections where more
+    than half the voters share a favorite. RCV-IRV must elect that favorite every
+    time, so it is the control here, as Ranked Robin is in the sweep.
+    """
+    n = dict.fromkeys(["same", "happier_star", "happier_irv", "majority_star",
+                       "majority_irv", "favorite", "favorite_star", "favorite_irv"], 0)
+    for _ in range(trials):
+        util = gen(rng, model, V, C)
+        star, irv = star_winner(scores_from_util(util)), irv_winner(util)
+        first = np.bincount(util.argmax(1), minlength=C)
+        if first.max() * 2 > V:
+            favorite = int(first.argmax())
+            n["favorite"] += 1
+            n["favorite_star"] += star == favorite
+            n["favorite_irv"] += irv == favorite
+        if star == irv:
+            n["same"] += 1
+            continue
+        mean = util.mean(0)
+        n["happier_star"] += bool(mean[star] > mean[irv])
+        n["happier_irv"] += bool(mean[irv] > mean[star])
+        for_star = int((util[:, star] > util[:, irv]).sum())
+        for_irv = int((util[:, irv] > util[:, star]).sum())
+        n["majority_star"] += for_star > for_irv
+        n["majority_irv"] += for_irv > for_star
+    return n
+
+
+def paired(rng, trials, models, cands, voters):
+    """Print paired_cell() as shares of ALL elections, so the columns can be added up."""
+    print("STAR against RCV-IRV on the same elections. Shares of all elections.\n"
+          "  happier  = whose winner has the higher average utility\n"
+          "  majority = whose winner more voters prefer, one on one\n"
+          "  favorite = elections where over half the voters share a first choice,\n"
+          "             and how often STAR elects that candidate (RCV-IRV must always)\n")
+    head = (f"{'model':<10}{'C':>3}{'V':>5} |{'same':>7} |{'happier: STAR':>14}{'IRV':>7}"
+            f" |{'majority: STAR':>15}{'IRV':>7} |{'favorite':>9}{'STAR':>8}{'IRV':>8}")
+    print(head)
+    print("-" * len(head))
+    for model in models:
+        for C in cands:
+            for V in voters:
+                n = paired_cell(rng, model, V, C, trials)
+                pct = {k: v / trials * 100 for k, v in n.items()}
+                fav = [f"{n[k] / n['favorite'] * 100:7.1f}%" if n["favorite"] else f"{'-':>8}"
+                       for k in ("favorite_star", "favorite_irv")]
+                print(f"{model:<10}{C:>3}{V:>5} |{pct['same']:6.1f}% |"
+                      f"{pct['happier_star']:13.1f}%{pct['happier_irv']:6.1f}% |"
+                      f"{pct['majority_star']:14.1f}%{pct['majority_irv']:6.1f}% |"
+                      f"{pct['favorite']:8.1f}%{fav[0]}{fav[1]}")
+        print()
 
 
 # --- ballot resolution vs tabulation rule ------------------------------------
@@ -705,6 +771,10 @@ def main():
     ap.add_argument("--ballot-counts", action="store_true",
                     help="instead of the sweep, print how many distinct opinions each "
                          "ballot can record (pure arithmetic, no sampling)")
+    ap.add_argument("--paired", action="store_true",
+                    help="instead of the sweep, compare STAR with RCV-IRV election by "
+                         "election: when they elect different people, whose winner is "
+                         "better for the average voter, and whom do more voters prefer?")
     a = ap.parse_args()
 
     if a.selftest:
@@ -715,6 +785,10 @@ def main():
     if a.expressiveness:
         expressiveness(np.random.default_rng(a.seed), a.trials, a.models,
                        a.candidates, a.voters, a.rank_caps)
+        return 0
+    if a.paired:
+        print(f"{a.trials} elections/cell, seed {a.seed}.")
+        paired(np.random.default_rng(a.seed), a.trials, a.models, a.candidates, a.voters)
         return 0
     if a.chart:
         chart(np.random.default_rng(a.seed), a.trials, a.approval_cutoff,

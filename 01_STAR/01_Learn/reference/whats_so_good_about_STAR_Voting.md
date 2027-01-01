@@ -172,10 +172,10 @@ Pacing target: ~25–30 min. Each segment can also stand alone as a short clip.
 | Spoiler / vote-splitting? | Yes | Yes, with 3+ viable | **No** |
 | Wasted / exhausted ballots? | Yes | Yes (9.6–27.1% in four elections studied) | **No** |
 | Summable / local tally? | Yes | **No** | **Yes** |
-| Accuracy (voter satisfaction) | ~72–86% | ~80–91% | **~91–98%** |
+| Voter satisfaction (simulated) | ~75% | ~79–92% | **~91–98%** |
 | Strategy incentive | strong | weak | **lowest** |
 
-*Say the fine print out loud if anyone presses:* the accuracy row is **Voter Satisfaction Efficiency**, and the bands are ranges across simulation assumptions, not a single measured score — the source is [Wolk, Quinn & Ogren (2023)](wolk_quinn_ogren_2023.md), claim-checked on that page. The spoiler "No" means the **forced** kind — a coalition can no longer be split against its will; a [narrow self-inflicted residual](../properties_and_limits/residual_vote_splitting.md) remains. And "no exhausted ballots" is structural — every ballot counts in both rounds — not a claim that every voter expressed a preference between the finalists.
+*Say the fine print out loud if anyone presses:* the satisfaction row is **Voter Satisfaction Efficiency**: how much of the possible gain over a random winner a method achieves, not how often it picks the right winner. The ranges cover different mixes of honest and strategic voters and come from [Jameson Quinn’s 2017 summary](https://github.com/electionscience/vse-sim/blob/2a2f21486198f6a412815e6488f5b9d48f62dec9/docs/VSEbasic.md). The RCV-IRV numbers have been recalculated since: [what changed](../../../method_comparisons/winner_tests/README.md#four-claims-to-check-before-you-repeat-them). The spoiler "No" means the **forced** kind — a coalition can no longer be split against its will; a [narrow self-inflicted residual](../properties_and_limits/residual_vote_splitting.md) remains. And "no exhausted ballots" is structural — every ballot counts in both rounds — not a claim that every voter expressed a preference between the finalists.
 
 **Larry:** And the honest caveat?
 
