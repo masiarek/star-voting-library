@@ -148,11 +148,37 @@ As the electorate grows, **these two definitions converge**: the minimize-total-
 
 If there's no single definition of the *correct* winner, how do reformers compare methods? By **simulation**. **Voter Satisfaction Efficiency (VSE)** — the modern form of what earlier work called **Bayesian Regret** — models an electorate (usually a [spatial model](https://en.wikipedia.org/wiki/Spatial_model_of_voting): voters and candidates as points, closer = more preferred), runs thousands of simulated elections, and scores each method by *how satisfied the average voter is with the winner it produces* — 100% = the utility-maximizing winner every time, 0% = a random winner.
 
-This sidesteps the "which winner is correct?" argument by asking a measurable question: **which method makes the most voters happiest, most often, across many plausible electorates?** The score is a normalized ratio — the older "Voter Satisfaction Index" writes it `(U − R) ÷ (O − R)`, where **U** = utility of the method's winner, **R** = utility of a *random* winner (0%), **O** = utility of the *optimal* winner (100%). Random draw = 0%; the utilitarian best = 100%; a method can even score *negative* (worse than a coin flip).
+This sidesteps the "which winner is correct?" argument by asking a measurable question: **how happy are voters, on average, with the winners a method elects, across many plausible electorates?** The score is a normalized ratio — the older "Voter Satisfaction Index" writes it `(U − R) ÷ (O − R)`, where **U** = utility of the method's winner, **R** = utility of a *random* winner (0%), **O** = utility of the *optimal* winner (100%). Random draw = 0%; the utilitarian best = 100%; a method can even score *negative* (worse than a coin flip).
+
+### What does a score of 80% mean?
+
+**It doesn’t mean the method picks the best winner 80% of the time.** The score says how good the winners are, on a scale from a random pick (0%) to the best candidate (100%).
+
+Some friends are choosing one flavor for a party. This is how happy they would be on average, from 0 to 100.
+
+| If this flavor wins | Average happiness | Score |
+|---|---:|---:|
+| Chocolate, the best pick | 70 | 100% |
+| Vanilla | 66 | 80% |
+| Mint | 14 | −180% |
+| One drawn at random | 50 | 0% |
+
+A random draw averages (70 + 66 + 14) ÷ 3 = 50. Chocolate is 20 points better than that, so 20 points is the most anyone can gain. Vanilla gains 16 of them, and 16 ÷ 20 = 80%. Mint is 36 points worse than a random draw, and −36 ÷ 20 = −180%.
+
+Now imagine two voting methods choosing for this group again and again.
+
+| Method | Picks the best flavor | Score |
+|---|---:|---:|
+| **A** elects Vanilla every time | 0% of the time | **80%** |
+| **B** elects Chocolate four times out of five and Mint once | 80% of the time | **44%** |
+
+B’s score is 80% × 100% + 20% × (−180%) = 80% − 36% = 44%. **A near miss costs little. A terrible winner costs a lot.**
+
+So if you read that a method “elects the correct winner 80–91% of the time,” check whether the number is really a satisfaction score. Counting how often a method picks the better winner is [a different measurement](../../method_comparisons/winner_tests/README.md#how-often-does-each-one-pick-the-better-winner).
+
+### What the simulations find
 
 In these studies the ordering is consistently roughly **STAR ≳ Approval > RCV-IRV > Plurality**, plurality falls sharply as the field grows past two candidates, and STAR's edge is *largest in big, competitive fields* (score-plus-runoff was in fact *predicted* to top the list by Bayesian-Regret work around 2000). Caveats that keep it honest: the result **depends on the voter model and on how strategic voters are** (honest vs. fully strategic reshuffles the middle of the pack; STAR stays near the top across both), and every simulation is only as good as its assumptions. VSE is the closest thing to an objective score, but it's why "STAR tops the accuracy charts" is a claim about *simulated voter satisfaction under a model*, not a claim that its winner is metaphysically "correct."
-
-**STAR against RCV-IRV, counted one election at a time:** [how often does each one pick the better winner?](../../method_comparisons/winner_tests/README.md#how-often-does-each-one-pick-the-better-winner)
 
 **VSE has an academic sibling worth knowing about: [distortion](distortion.md).** Same premise — voter utility is what an election is trying to find, and a ballot is a lossy channel — but proved instead of simulated, and worst-case instead of average-case. That matters when someone waves VSE away as reform-movement math: the peer-reviewed computer-science literature (AAAI/IJCAI/FOCS, fifteen-plus years) made the *identical* modeling choice and derived bounds. It also supplies results the simulations can't: Copeland/[Ranked Robin](../../05_Ranked_Robin/01_Learn/ranked_robin.md) is within a constant factor of the welfare optimum however large the field, while STV/IRV's bound grows with it — and a ranking plus *a few* intensity questions provably collapses the worst case from quadratic to constant.
 
