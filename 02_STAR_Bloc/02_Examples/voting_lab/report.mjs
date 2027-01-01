@@ -1,6 +1,6 @@
 // One Bloc STAR count as a headline, a text report and a few plain bars.
-import {tieText} from '../../../voting_lab/tie-text.mjs?v=3';
-import {plural, share} from '../../../voting_lab/words.mjs?v=4';
+import {joinBlocks, mark, roundBlocks} from '../../../voting_lab/count-text.mjs?v=1';
+import {share} from '../../../voting_lab/words.mjs?v=4';
 
 const list = names => new Intl.ListFormat('en').format(names);
 const reason = round => round.result.split('wins seat '+round.seat)[1].slice(0,-1);
@@ -32,50 +32,24 @@ export function seatWords(report, row) {
   }).join(' ');
 }
 
-const ordinal = n => n+(['th','st','nd','rd'][n%100 > 10 && n%100 < 14 ? 0 : n%10] ?? 'th');
-function place(scores, group, i) {
-  const at = 1+group.filter(j => scores[j] > scores[i]).length;
-  return (group.filter(j => scores[j] === scores[i]).length > 1 ? 'Tied for ' : '')+ordinal(at);
-}
-// Right-aligned names, then one straight column per number.
-function table(rows) {
-  const widths = rows[0].map((_,c) => Math.max(...rows.map(row => String(row[c]).length)));
-  return rows.map(row => '  '+row.map((cell,c) => c < 2 ? String(cell).padStart(widths[c]) : String(cell).padEnd(widths[c])).join('  —  ').trimEnd());
-}
-
-// What each tie step found, as in the STAR Voting Lab. The Full report lists every matchup.
-// The first draw in a report also prints the whole order.
-const told = (names, steps, order, runoff = false) => tieText(names,steps.map(({told,said,rule,values}) =>
-  told ? {...told,runoff} : said ? {said:said.split(/(?<=in advance decides\.) /),order} : {said:['Still tied. '+rule+' · '+values+'.']}));
-
-// Each runoff vote count comes with its percentage. Star totals don't, because shares of the stars possible
-// don't add up to 100 and look like a mistake. The screen already shows the method, the scenario and the
-// ballots, so the text leaves them out.
-export function reportText(ballots, report) {
-  const {names,scores,rounds,lot} = report, blocks = [];
-  let order = lot;
-  const steps = (list,runoff) => { const lines = told(names,list,order,runoff); if (list.some(({said}) => said)) order = undefined; return lines; };
-  if (!rounds.length) return 'No ballots yet, so nobody is elected.\n';
+// The count in words, as in the STAR Voting Lab (count-text.mjs), once for each seat, with the lines that the page marks.
+// The screen already shows the method, the scenario and the ballots, so the text leaves them out. The tie rule and the
+// draw order are told once, at the first tie and the first draw.
+export function countView(report) {
+  const {names,scores,rounds,lot,recordedDraw} = report, blocks = [];
+  if (!rounds.length) return {text:'No ballots yet, so nobody is elected.\n',marks:[]};
+  let tieRule = 'Tie rule · the STAR Voting Library’s.', drew = false;
   for (const r of rounds) {
-    const expressed = ballots.length-r.equal;
-    const order = [0,1].sort((a,b) => r.votes[b]-r.votes[a] || (r.pair[b] === r.winner)-(r.pair[a] === r.winner));
-    blocks.push(['[Seat '+r.seat+' · Scoring round]',
-      ...(r.seat === 1 ? ['The two choices with the most stars advance.']
-        : ['Count the same ballots again without '+names[rounds[r.seat-2].winner]+'.']),
-      ...table(r.remaining.map(i => [names[i],scores[i],place(scores,r.remaining,i)]))]);
-    if (r.scoring.length) blocks.push(['[Seat '+r.seat+' · Scoring tiebreak]',r.opening,...steps(r.scoringSteps)]);
-    blocks.push([list(r.pair.map(i => names[i]))+' advance.']);
-    blocks.push(['[Seat '+r.seat+' · Automatic runoff]',
-      ...(expressed ? [(r.seat === 1 ? 'Each ballot votes for the finalist it scored higher.\n' : '')+'Percent of the '+plural(expressed,'ballot')+' with a preference.'] : []),
-      ...table(order.map(k => [names[r.pair[k]],r.votes[k],...(expressed ? [share(r.votes[k],expressed)] : [])])),
-      'Equal Support  —  '+r.equal,
-      ...(expressed ? ['Majority needed = '+(Math.floor(expressed/2)+1)] : []),
-      ...(r.runoff.length ? [] : [r.result])]);
-    if (r.runoff.length) blocks.push(['[Seat '+r.seat+' · Runoff tiebreak]',...steps(r.runoffSteps,true),r.result]);
+    const seat = roundBlocks({names,scores,left:r.remaining,finalists:r.pair,winner:r.winner,votes:r.votes,equal:r.equal,seat:r.seat,
+      intro:r.seat === 1 ? undefined : 'Count the same ballots again without '+names[rounds[r.seat-2].winner]+'.',
+      scoring:r.scoringSteps.map(({told}) => told ?? {said:true}),runoff:r.runoffSteps.map(({told}) => told ?? {said:true}),lot:recordedDraw ? lot : undefined,tieRule,drew});
+    blocks.push(...seat.blocks);
+    drew = seat.drew;
+    if (seat.tied) tieRule = undefined;
   }
-  blocks.push(['[Result]',...rounds.map(r => '  Seat '+r.seat+'  —  '+names[r.winner])]);
-  return blocks.map(block => block.join('\n')).join('\n\n')+'\n';
+  return joinBlocks([...blocks,['[Winners]',...rounds.map(({seat,winner}) => mark('Seat '+seat+'  —  '+names[winner],'winner'))]]);
 }
+export const reportText = report => countView(report).text;
 
 // The star totals are the same for every seat, so they need only one set of bars.
 // Each seat adds its own runoff.

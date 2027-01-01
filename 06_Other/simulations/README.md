@@ -338,8 +338,11 @@ uv run 06_Other/simulations/condorcet_efficiency_simulation.py --chart          
 uv run 06_Other/simulations/condorcet_efficiency_simulation.py --why            # what a bigger field does
 uv run 06_Other/simulations/condorcet_efficiency_simulation.py --expressiveness # ballot vs rule
 uv run 06_Other/simulations/condorcet_efficiency_simulation.py --ballot-counts  # what each paper can say
+uv run 06_Other/simulations/condorcet_efficiency_simulation.py --paired --voters 501  # STAR or RCV-IRV: whose winner?
 uv run 06_Other/simulations/condorcet_efficiency_simulation.py --approval-cutoff 3
 ```
+
+`--paired` counts each election with STAR and RCV-IRV and judges every disagreement twice: whose winner has the higher average utility, and whom more voters prefer one on one. RCV-IRV's record with majority favorites is the control and must read 100.0%. The results are on [Who picked the better winner?](../../method_comparisons/winner_tests/README.md#how-often-does-each-one-pick-the-better-winner)
 
 `--expressiveness` is the script's own control on its biggest caveat. The sweep hands ranked methods a strict ranking of every candidate and score methods six rungs, so part of the measured gap is the **paper** rather than the **count**. That mode varies the two independently — Copeland on a 0–5 ballot, STAR's rule at full resolution, and the ranked methods on a ballot capped at 5 or 3 ranks the way real jurisdictions cap them — and `--ballot-counts` gives the arithmetic half. Both back [What the ballot can and cannot say](../../07_Concepts/scores_and_ranks/ballot_expressiveness_measured.md), whose short version is that ~80% of STAR's gap at seven candidates is the ballot, that a *capped* ranked ballot is far less expressive than a 0–5 one, and that RCV-IRV cannot spend the resolution either way.
 

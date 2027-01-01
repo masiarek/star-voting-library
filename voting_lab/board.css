@@ -129,6 +129,19 @@ body:not(.no-graph.no-text) #try.adds:enabled::after{content:'↓';content:'↓'
 #why{margin:.1rem 0 .6rem;color:#445660}
 pre{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.855rem/1.38 ui-monospace,Menlo,Consolas,monospace}
 pre .draw{background:#fff}pre .draw:not([class*=choice]){font-weight:400}
+/* The same marks as in the STAR Voting Lab (phase1/web/play.css): gold is the winner, purple the other finalist, and a white box the
+   sentence that settles the scoring round. The badges are not text, so Copy and a selection leave them out. */
+#text{margin:0 -.5rem;padding:.1rem .5rem}
+.mark{border-radius:.3rem;margin-left:-.4em;padding:.1em .4em}
+.mark.winner{background:#fff1cc}.mark.finalist{background:#f4edfd}
+.mark[data-badge]::after{content:attr(data-badge);margin-left:.7em;padding:.1em .6em;border:1px solid;border-radius:1em;font:600 .82em/1 system-ui,sans-serif;white-space:nowrap}
+.mark.winner::after,.elected{color:#6b4600;background:#fde7b3;border-color:#eccb82}
+.mark.finalist::after{color:#5b2d91;background:#e6d8f9;border-color:#cdb6ee}
+.settled{background:#fff;box-shadow:0 0 0 1px #d5dfe2}
+.settled::after{content:'✓';margin-left:.5em;color:#0b7a57}
+.elected{border-radius:1em;margin-left:0;padding:.1em .8em;font-weight:600;box-shadow:0 0 0 1px #eccb82}
+.elected::before{content:'★ '}
+.elected::after{content:'(Winner)';margin-left:.5em}
 /* The bars are a second look at the same numbers. */
 #glance{position:relative;overflow:auto;gap:1.1rem}
 /* The T and G keys. */

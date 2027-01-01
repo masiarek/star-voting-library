@@ -37,6 +37,8 @@ Read that table both ways. The rows where STAR wins (summability, monotonicity, 
 
 > **Note on Participation:** the no-show paradox is a real but *rare* failure, and IRV fails Participation too — so it isn't a STAR-vs-IRV differentiator, just an honest caveat that STAR isn't flawless. The runoff that causes it is the same step that guarantees STAR rejects a Condorcet loser. No method escapes Gibbard–Satterthwaite.
 
+**Who picks the better winner?** [See how often each one does](../../method_comparisons/winner_tests/README.md#how-often-does-each-one-pick-the-better-winner), by three meanings of “better,” with four popular claims checked.
+
 ## The detailed facet pages
 
 - [Scores vs. ranks](../scores_and_ranks/scores_vs_ranks.md) · [Strict vs. weak ranks](../scores_and_ranks/strict_vs_weak_ranks.md)
