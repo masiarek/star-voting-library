@@ -32,7 +32,7 @@ The mechanism is exactly as described. If X beats everyone and candidate Y enter
 | **RCV-IRV** | Reduces the classic spoiler, adds [center squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) |
 | **Choose-One** | Full |
 
-This library's [spoiler page](../spoiler_effect.md) already grades it that way. Nothing to correct — but the Condorcet row is a point *for* Condorcet and *against* STAR, and pretending otherwise is the exact behaviour the [fairness rule](../how_to_learn_about_voting_methods.md) forbids.
+This library's [spoiler page](../spoiler_effect.md) already grades it that way. Nothing to correct — but the Condorcet row is a point *for* Condorcet and *against* STAR, and pretending otherwise is the exact behavior the [fairness rule](../how_to_learn_about_voting_methods.md) forbids.
 
 ## Claim 2 — Participation
 

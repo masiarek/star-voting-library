@@ -3,7 +3,7 @@ search:
   exclude: true
 ---
 
-# The smallest spoiler — seven friends, three flavours, and a minority winner
+# The smallest spoiler — seven friends, three flavors, and a minority winner
 
 *Generated from [`08a_smallest_spoiler_plurality.yaml`](../08a_smallest_spoiler_plurality.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
 

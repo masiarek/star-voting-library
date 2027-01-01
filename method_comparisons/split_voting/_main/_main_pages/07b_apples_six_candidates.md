@@ -38,7 +38,7 @@ Row 1 = candidate names; each later row is one voter's 0–5 scores (a `N ×` pr
 ```text
 Granny Smith,Gala,Fuji,Honeycrisp,Red Delicious,Banana
 1,0,0,0,0,0   # Granny Smith is on the list now, so that is the mark
-0,1,0,0,0,0   # Gala really is this voter's favourite
+0,1,0,0,0,0   # Gala really is this voter's favorite
 0,0,1,0,0,0   # Fuji is on the list now
 0,0,0,1,0,0   # Honeycrisp is on the list now
 0,1,0,0,0,0   # would prefer a Pink Lady - not on the list, so Gala
@@ -59,7 +59,7 @@ Full report from the [`_tabulated` mirror](../_main_tabulated/07b_apples_six_can
 
                                                        Granny Smith   Gala   Fuji  Honeycrisp  Red Delicious  Banana 
   Granny Smith is on the list now, so that is the mark      X          -      -        -             -          -    
-  Gala really is this voter's favourite                     -          X      -        -             -          -    
+  Gala really is this voter's favorite                      -          X      -        -             -          -    
   Fuji is on the list now                                   -          -      X        -             -          -    
   Honeycrisp is on the list now                             -          -      -        X             -          -    
   would prefer a Pink Lady - not on the list, so Gala       -          X      -        -             -          -    

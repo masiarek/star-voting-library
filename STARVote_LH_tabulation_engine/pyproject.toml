@@ -7,7 +7,7 @@ name = "starvote"
 authors = [
     {name = "Larry Hastings", email = "larry@hastings.org"},
     ]
-readme = "README.md"
+readme = "UPSTREAM_README.md"
 # Upstream 2.1.6 declares >=3.6; the fork tracks the workspace floor (nothing
 # below 3.10 is ever tested here).
 requires-python = ">=3.10"

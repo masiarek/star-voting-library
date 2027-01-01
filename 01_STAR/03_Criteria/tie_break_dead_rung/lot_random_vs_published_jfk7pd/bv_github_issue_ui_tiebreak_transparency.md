@@ -1,3 +1,7 @@
+---
+title: "Draft BetterVoting issue — the results page does not say when a tie-break decided the winner"
+---
+
 <!--
 Ready-to-paste GitHub issue for  github.com/Equal-Vote/bettervoting  — UI only.
 

@@ -11,7 +11,7 @@ search:
 
 ## Scenario
 
-Four voters rank four candidates, each with a different favourite, and two of the six matchups end level: Aaron and Bella split 2-2, and so do Bella and Caleb. Nobody ranked anyone equal — the draws come from the electorate dividing evenly, which is the ordinary way a small round robin produces one.
+Four voters rank four candidates, each with a different favorite, and two of the six matchups end level: Aaron and Bella split 2-2, and so do Bella and Caleb. Nobody ranked anyone equal — the draws come from the electorate dividing evenly, which is the ordinary way a small round robin produces one.
 That leaves two candidates at the top with different-shaped records:
 
   Bella  1 win, 2 draws, 0 losses   — she is never beaten
@@ -26,7 +26,7 @@ The two readings elect different people here:
   wins only           Dana 2, Bella 1, Aaron 1, Caleb 0 — no tie at all.
                       DANA is elected outright, with no tie-breaker.
 
-Note which way the literal reading errs: it elects Dana, who lost a matchup, over Bella, who lost none. That is the reason to read it as loose drafting rather than as a rule two engines got wrong — but it is a judgement call about a published definition, not a finding, and it is written up as an open question. Lesson: degrees_of_ties.md
+Note which way the literal reading errs: it elects Dana, who lost a matchup, over Bella, who lost none. That is the reason to read it as loose drafting rather than as a rule two engines got wrong — but it is a judgment call about a published definition, not a finding, and it is written up as an open question. Lesson: degrees_of_ties.md
 
 ## Ballots
 

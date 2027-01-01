@@ -1,3 +1,7 @@
+---
+title: Ranked Robin — how it works
+---
+
 # Ranked Robin (RCV-RR / Copeland)
 
 *A ranked method that compares every candidate head-to-head and elects whoever beats the most rivals. Same ranked ballot as IRV, but a completely different — and far more transparent — way of counting it.*
@@ -207,7 +211,7 @@ Every claim on this page has a runnable election behind it. The case folders liv
 | [Most matchups won ≠ Condorcet winner](../02_Examples/most_wins_vs_condorcet/README.md) | its mirror image — strictly the most wins, and still beaten head-to-head; only Copeland decides |
 | [Tiebreaks](../03_Criteria/rr_tiebreaks/README.md) | the Equal Support column and the full ladder down to lot order |
 | [Burial](../03_Criteria/burial/README.md) | the signature wart, worked as a sincere/buried pair on both engines |
-| [STAR vs RR — 30 divergence samples](../02_Examples/star_vs_rr_divergence/README.md) | 30 elections where STAR and RR elect different winners, each stating its own cause |
+| [STAR vs RR — 24 divergence samples](../02_Examples/star_vs_rr_divergence/README.md) | 24 elections where STAR and RR elect different winners, each stating its own cause |
 
 ---
 

@@ -162,7 +162,48 @@ RRV_ARTICLE = ("STARVote_LH_tabulation_engine/test_elections/"
 
 # Pages that stay built, linked and clickable but must not appear in search
 # results, keyed by src_uri. See the module docstring.
-NOINDEX_PAGES = {"CLAUDE.md"}
+NOINDEX_PAGES = {
+    "CLAUDE.md",
+    # The homepage already shows this text. Two copies compete in results.
+    "readme.md",
+    # Notes to ourselves: to-do lists, scope notes and asset folders.
+    "07_Concepts/tabulation_engines/BV/BV_website_TODO.md",
+    "07_Concepts/tabulation_engines/BV/bpml/RECONCILIATION.md",
+    "07_Concepts/tabulation_engines/BV/bpml/SCOPE.md",
+    "07_Concepts/tabulation_engines/rust_kernel_requirements.md",
+    "07_Concepts/tabulation_engines/rust_kernel_scope.md",
+    "STARVote_LH_tabulation_engine/tools_adam/assets/README.md",
+    "01_STAR/03_Criteria/tie_break_dead_rung/lot_random_vs_published_jfk7pd/img/README.md",
+}
+
+# Whole folders treated the same way. Each page here compares the methods on an
+# election that already has its own page with the same ballots and the same H1,
+# so a search offered two near-identical results and no way to choose.
+NOINDEX_FOLDERS = ("method_comparisons/divergence_review/cases/",)
+
+# Finished web pages that are not written in Markdown. MkDocs copies them and
+# lists none of them in sitemap.xml, so search engines had to find the Hub and
+# the Labs by luck. Listed only when the build really shipped them.
+STANDALONE_PAGES = (
+    "hub/index.html",
+    "01_STAR/01_Learn/Tie_Breaking_STAR/tie_cases.html",
+    "01_STAR/01_Learn/hands_on/star_training_print.html",
+    "01_STAR/01_Learn/reporting/report_breakdowns.html",
+    "01_STAR/01_Learn/reporting/report_styles.html",
+    "01_STAR/02_Examples/voting_lab/room.html",
+    "02_STAR_Bloc/02_Examples/voting_lab/play.html",
+    "04_Approval/02_Examples/voting_lab/play.html",
+    "05_Ranked_Robin/02_Examples/voting_lab/play.html",
+    "06_Other/Plurality/voting_lab/play.html",
+    "06_Other/Range/voting_lab/play.html",
+    "method_comparisons/robin_star/compare.html",
+    "06_Other/simulations/winner_agreement/explore.html",
+)
+
+# The comparison ledger lived at INDEX.html beside the folder's own index.html.
+# On a Mac those are one file, so each local build lost one of the two pages.
+# The ledger is now index.html and the old address sends readers there.
+OLD_LEDGER = "method_comparisons/divergence_review/INDEX.html"
 
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
@@ -204,6 +245,16 @@ NAV_ORDER: dict[str, list[str]] = {
         "reporting",
         "reference",
         "STAR_history.md",
+    ],
+    # The examples and the rule first. Alphabetical order put the rule itself
+    # sixth, under an optional tiebreaker and a note to Equal Vote.
+    "01_STAR/01_Learn/Tie_Breaking_STAR": [
+        SPINE_BREAK,
+        "ice_cream_ties.md",
+        "tie_breaking.md",
+        "three_way_tie_rules.md",
+        "matchups_won_vs_preference_votes.md",
+        "tie_comparison_study.md",
     ],
     # Round 1 before Round 2: alphabetical order put the runoff, and even its
     # slide outline, ahead of the scoring round. The slides go last because
@@ -353,6 +404,16 @@ PHRASES = {
     "06 other": "06 Other methods",
 }
 
+# Names for the top-level folders, keyed by the title MkDocs derives. The number
+# keeps the folders in order on disk. In the sidebar it only adds noise.
+FOLDERS = {
+    "01 STAR": "STAR",
+    "02 STAR Bloc": "Bloc STAR",
+    "03 STAR PR": "Proportional STAR",
+    "STARVote LH tabulation engine": "The counting program",
+}
+_FOLDER_NUMBER = re.compile(r"^0\d (?=\S)")
+
 # Acronyms and proper nouns that folder names spell in lowercase. Whole words
 # only, which is what keeps the election-ID folders intact: `bv2138` never
 # matches `bv`, so "No condorcet bv2138" becomes "No Condorcet bv2138".
@@ -427,7 +488,9 @@ def clean(title: str) -> str:
     title = unpad(title)
     if title in SECTIONS:
         return SECTIONS[title]
-    return capitalize_first(fix_acronyms(title))
+    if title in FOLDERS:
+        return FOLDERS[title]
+    return _FOLDER_NUMBER.sub("", capitalize_first(fix_acronyms(title)))
 
 
 def _retitle(items) -> None:
@@ -549,7 +612,49 @@ def _pages(items):
             yield from _pages(item.children)
 
 
+# --- twin titles ---------------------------------------------------------
+
+# An election can have a page that explains it, a generated page with its full
+# count, and a generated page that compares the methods on it. All three carry
+# the election's title, so browser tabs and search results showed the same name
+# two or three times. The generated ones now say which they are.
+_twin_titles: dict[str, str] = {}
+
+
+def twin_titles(h1s: dict[str, str]) -> dict[str, str]:
+    """{src_uri: title} for generated pages that share their H1 with another."""
+    by_title: dict[str, list[str]] = {}
+    for src, title in h1s.items():
+        by_title.setdefault(title, []).append(src)
+    out = {}
+    for title, srcs in by_title.items():
+        if len(srcs) < 2:
+            continue
+        written = [s for s in srcs if "_pages/" not in s and not s.startswith(NOINDEX_FOLDERS)]
+        for src in srcs:
+            if src.startswith(NOINDEX_FOLDERS):
+                out[src] = f"{title} · methods compared"
+            elif "_pages/" in src and written:
+                out[src] = f"{title} · full count"
+    return out
+
+
+def _h1s(files) -> dict[str, str]:
+    out = {}
+    for file in files.documentation_pages():
+        try:
+            text = Path(file.abs_src_path).read_text(encoding="utf-8")
+        except OSError:
+            continue
+        match = _H1_RE.search(text)
+        if match:
+            out[file.src_uri] = re.sub(r"[*`]", "", match.group(1)).strip()
+    return out
+
+
 def on_nav(nav, config, files):
+    _twin_titles.clear()
+    _twin_titles.update(twin_titles(_h1s(files)))
     # Reuse the Page objects so Material highlights the active page exactly
     # once and generates correct relative links at every nesting depth.
     for page in nav.pages:
@@ -627,8 +732,10 @@ def on_page_markdown(markdown, page, config, files):
     # Material has its own search index, separate from the web sitemap.
     # The homepage already includes the README. Both files remain linkable.
     src = page.file.src_uri
-    if src in NOINDEX_PAGES or src == "readme.md":
+    if is_noindex(src):
         page.meta.setdefault("search", {})["exclude"] = True
+    if src in _twin_titles:
+        page.meta.setdefault("title", _twin_titles[src])
 
     markdown = separate_lists(markdown)
 
@@ -643,6 +750,10 @@ def on_page_markdown(markdown, page, config, files):
     return markdown
 
 
+def is_noindex(src_uri: str) -> bool:
+    return src_uri in NOINDEX_PAGES or src_uri.startswith(NOINDEX_FOLDERS)
+
+
 def on_pre_build(config):
     """`mkdocs serve` reuses the process, so per-build state must be cleared."""
     _noindex_urls.clear()
@@ -650,7 +761,7 @@ def on_pre_build(config):
 
 def on_post_page(output, page, config):
     """Stamp `noindex` on internal pages. See the module docstring."""
-    if page.file.src_uri not in NOINDEX_PAGES:
+    if not is_noindex(page.file.src_uri):
         return output
 
     if page.canonical_url:
@@ -665,12 +776,34 @@ def on_post_page(output, page, config):
     )
 
 
+def _keep_old_ledger_address(site_dir: Path) -> None:
+    """Redirect the ledger's old address, where the disk can hold both names."""
+    old = site_dir / OLD_LEDGER
+    if not old.parent.is_dir() or old.exists():
+        return      # on a Mac, INDEX.html already IS index.html
+    old.write_text(
+        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
+        "<title>This page moved</title>\n"
+        '<meta name="robots" content="noindex, follow">\n'
+        '<link rel="canonical" href="index.html">\n'
+        "<script>location.replace('index.html' + location.hash)</script>\n"
+        '<meta http-equiv="refresh" content="0; url=index.html"></head>\n'
+        '<body><a href="index.html">This page moved. Open the comparison index.</a></body></html>\n',
+        encoding="utf-8",
+    )
+
+
 def on_post_build(config):
-    """Strip the noindex pages from sitemap.xml — the signals must agree."""
-    if not _noindex_urls:
+    """Make sitemap.xml match what should be found: no noindex pages, and the
+    standalone pages MkDocs does not know about."""
+    site_dir = Path(config["site_dir"])
+    _keep_old_ledger_address(site_dir)
+    site_url = config.get("site_url")
+    extra = [site_url.rstrip("/") + "/" + p for p in STANDALONE_PAGES
+             if (site_dir / p).is_file()] if site_url else []
+    if not _noindex_urls and not extra:
         return
 
-    site_dir = Path(config["site_dir"])
     sitemap = site_dir / "sitemap.xml"
     if not sitemap.is_file():
         return
@@ -686,7 +819,13 @@ def on_post_build(config):
             root.remove(url)
             removed += 1
 
-    if not removed:
+    listed = {(loc.text or "").strip() for loc in root.iter(f"{{{SITEMAP_NS}}}loc")}
+    extra = [loc for loc in extra if loc not in listed]
+    for address in extra:
+        url = ET.SubElement(root, f"{{{SITEMAP_NS}}}url")
+        ET.SubElement(url, f"{{{SITEMAP_NS}}}loc").text = address
+
+    if not removed and not extra:
         return
 
     tree.write(sitemap, encoding="utf-8", xml_declaration=True)

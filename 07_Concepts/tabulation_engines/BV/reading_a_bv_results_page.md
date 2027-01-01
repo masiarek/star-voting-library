@@ -48,7 +48,7 @@ Decks 1–2 are the result. Deck 3 is the same result written as numbers. **Deck
 | **Average Supporter Profile** | Take only the ballots that gave this candidate **five stars**, and average them. | that candidate's 5-star voters |
 | **Range of Scores** | Per ballot: highest score minus lowest — how much of the 0–5 scale that voter used. | all ballots |
 
-The right-hand column is the whole trick. Four different denominators appear on one page, none of them labelled loudly, and a panel is only confusing until its denominator is named.
+The right-hand column is the whole trick. Four different denominators appear on one page, none of them labeled loudly, and a panel is only confusing until its denominator is named.
 
 ---
 

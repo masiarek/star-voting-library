@@ -1,4 +1,4 @@
-# P3 manipulated — two voters bury their 4th choice and STAR elects their favourite
+# P3 manipulated — two voters bury their 4th choice and STAR elects their favorite
 
 **Bucket — CYCLE_OR_THREE_WAY:** Cycle / three-way split
 

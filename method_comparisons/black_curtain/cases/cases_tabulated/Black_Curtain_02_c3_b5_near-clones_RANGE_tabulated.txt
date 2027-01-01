@@ -1,5 +1,5 @@
 --- Range / Score Voting (single winner) ---
-  The Black Curtain
+  The Black Curtain #2 — two candidates everyone loves
  Tabulating 5 ballots on a 0–5 scale (range/score: highest total wins, no runoff).
 
 [Scenario]

@@ -21,21 +21,21 @@ Approval counts: `a=8, b=4, c=4, d=2, f=2, e=1, g=1`.
 
 ## Rule 1 — Approval Voting (AV): utilitarian
 
-AV maximises the total number of approvals inside the committee. With `score_AV(A,c) = |{i : c ∈ A(i)}|` (how many voters approve `c`), AV picks committees `W` maximising `score_AV(A,W) = Σ_{c∈W} score_AV(A,c)` — i.e. **the `k` most-approved candidates**.
+AV maximizes the total number of approvals inside the committee. With `score_AV(A,c) = |{i : c ∈ A(i)}|` (how many voters approve `c`), AV picks committees `W` maximizing `score_AV(A,W) = Σ_{c∈W} score_AV(A,c)` — i.e. **the `k` most-approved candidates**.
 
-Top three are `a,b,c`; the fourth seat ties between `d` and `f` (both 2). So AV is **irresolute** here, returning **two** committees of equal AV-score 18: `{a,b,c,d}` and `{a,b,c,f}`. AV is the pure **utilitarian** rule — it maximises summed satisfaction and is *indifferent* to whether some voters are left with nothing. (`{a,b,c,d}` leaves 3 voters wholly unrepresented; `{a,b,c,f}` leaves 2 — same AV-score, so AV can't tell them apart.)
+Top three are `a,b,c`; the fourth seat ties between `d` and `f` (both 2). So AV is **irresolute** here, returning **two** committees of equal AV-score 18: `{a,b,c,d}` and `{a,b,c,f}`. AV is the pure **utilitarian** rule — it maximizes summed satisfaction and is *indifferent* to whether some voters are left with nothing. (`{a,b,c,d}` leaves 3 voters wholly unrepresented; `{a,b,c,f}` leaves 2 — same AV-score, so AV can't tell them apart.)
 
 *This `av` rule is exactly the LH engine's `Approval_Multi_Winner` (bloc Approval) — see [the approval original](../../02_Examples/multiwinner/cases/approval_bloc_4seats_c7_b12_lackner_skowron.yaml).*
 
 ## Rule 2 — Approval Chamberlin–Courant (CC): egalitarian
 
-CC is, in the book's words, "the exact opposite of AV." It grants **as many voters as possible at least one approved winner**: it maximises `score_CC(A,W) = |{i ∈ N : A(i) ∩ W ≠ ∅}|` — the number of **covered** voters. (Introduced by Thiele, 1895; independently by Chamberlin & Courant, 1983.)
+CC is, in the book's words, "the exact opposite of AV." It grants **as many voters as possible at least one approved winner**: it maximizes `score_CC(A,W) = |{i ∈ N : A(i) ∩ W ≠ ∅}|` — the number of **covered** voters. (Introduced by Thiele, 1895; independently by Chamberlin & Courant, 1983.)
 
 On this instance CC returns the unique **{a, e, f, g}** — the only size-4 committee that covers **all 12** voters. The price of full coverage: CC seats `e` and `g` (one approval each) and **drops `b`, `c`** (four approvals each). Egalitarian coverage, purchased with low total satisfaction.
 
 ## Rule 3 — Proportional Approval Voting (PAV): the middle
 
-PAV is a **Thiele method**: each voter's satisfaction from a committee giving them `j` approved winners is the **harmonic** value `1 + 1/2 + ⋯ + 1/j`, and PAV maximises the sum. The diminishing returns (`1/j`) mean a voter already well-represented counts for less, which produces **proportional** committees. Here PAV returns **{a, b, c, f}** — the popular `a,b,c` plus `f` for the f-faction, leaving 2 uncovered. **seq-Phragmén**, a load-balancing proportional rule, instead returns **{a,b,c,d}** on this profile — proportional rules need not agree.
+PAV is a **Thiele method**: each voter's satisfaction from a committee giving them `j` approved winners is the **harmonic** value `1 + 1/2 + ⋯ + 1/j`, and PAV maximizes the sum. The diminishing returns (`1/j`) mean a voter already well-represented counts for less, which produces **proportional** committees. Here PAV returns **{a, b, c, f}** — the popular `a,b,c` plus `f` for the f-faction, leaving 2 uncovered. **seq-Phragmén**, a load-balancing proportional rule, instead returns **{a,b,c,d}** on this profile — proportional rules need not agree.
 
 ## The spectrum, on one election
 
@@ -84,9 +84,9 @@ The five rules above are the ones this example separates cleanly. The book's own
 | **rev-seq-PAV** | start from the whole field and *remove* the least valuable candidate until `k` remain | PAV from the other end; often a different committee |
 | **Monroe** | assign every winner an equal-sized constituency of the voters they represent | not a Thiele method — proportional by *assignment* rather than by reweighting |
 | **Greedy Monroe** | fill those constituencies one at a time | Monroe's polynomial stand-in; the only rule in the book that fails **anonymity**, since it breaks ties by voter order |
-| **leximax-Phragmén** | minimise the largest voter load, then the second largest, and so on | seq-Phragmén's optimising form |
+| **leximax-Phragmén** | minimize the largest voter load, then the second largest, and so on | seq-Phragmén's optimising form |
 | **Method of Equal Shares** | give every voter an equal budget; candidates must be *bought* | the headline result of the last decade — polynomial time **and** EJR, now running real participatory budgets in Poland and Switzerland |
-| **MAV** (Minimax Approval Voting) | minimise the **worst** voter's Hamming distance to the committee | egalitarian like CC, but measuring distance rather than coverage |
+| **MAV** (Minimax Approval Voting) | minimize the **worst** voter's Hamming distance to the committee | egalitarian like CC, but measuring distance rather than coverage |
 
 All thirteen run on any approval YAML in this repo — pass the rule id to `--rules` (`seqcc`, `revseqpav`, `monroe`, `greedy-monroe`, `leximaxphragmen`, `equal-shares`, `minimaxav`).
 

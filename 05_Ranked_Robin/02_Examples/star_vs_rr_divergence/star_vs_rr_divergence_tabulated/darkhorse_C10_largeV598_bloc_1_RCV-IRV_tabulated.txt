@@ -1,5 +1,5 @@
 --- RCV / Instant-Runoff Voting (single winner) ---
-  STAR vs RR divergence -- 10 cands, 598 voters, darkhorse (STAR G, RR F)
+  STAR vs RR divergence — 10 cands, 598 voters, darkhorse (STAR G, RR F)
  Tabulating 598 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
 
 Ballots:

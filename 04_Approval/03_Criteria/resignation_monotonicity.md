@@ -15,13 +15,13 @@ tags:
 
 ## The axiom
 
-A committee is elected. Before it sits, one of its members resigns — health, a new job, a grant recipient moving institutions, a workshop organiser who can no longer attend. The seat has to be filled from the candidates who remain, so the rule is re-run on the shortened ballot. The question is what happens to *everyone else*.
+A committee is elected. Before it sits, one of its members resigns — health, a new job, a grant recipient moving institutions, a workshop organizer who can no longer attend. The seat has to be filled from the candidates who remain, so the rule is re-run on the shortened ballot. The question is what happens to *everyone else*.
 
 > **Definition** (Oh & Peters). For an instance `E = (N, C, (Aᵢ), k)` and a set `T ⊆ C`, write `E − T` for the instance with `T` struck from the candidate set and from every ballot. A winning committee `W ∈ R(E)` is **resignation monotone** if for every `T ⊆ W` there is a replacement set `T′ ⊆ C \ W` with `(W \ T) ∪ T′ ∈ R(E − T)`. A rule is resignation monotone when every committee it outputs is. — *Candidate Resignation Monotonicity in Approval-Based Committee Elections*, [arXiv:2608.06156](https://arxiv.org/abs/2608.06156), 6 Aug 2026, §3.
 
 The paper's own framing of why this is not negotiable is worth keeping: *"A politician who won their seat would rightly object to being removed because a colleague resigned."* Note what the axiom does **not** ask — it says nothing about who gets the vacant seat. Fill it with anyone. It only forbids evicting the survivors.
 
-**This is a different axiom from its two neighbours in this folder**, and they are close enough to conflate:
+**This is a different axiom from its two neighbors in this folder**, and they are close enough to conflate:
 
 | | what changes | what must not happen |
 |---|---|---|
@@ -60,7 +60,7 @@ v1:{c1,c2}   v2:{c1,c3}   v3:{c4,c5,c6,c7}   v4:{c4,c5,c6,c7}   v5:{c4,c5,c6,c7}
 
 PAV, seq-Phragmén and the Method of Equal Shares all elect `{c1,c4,c5,c6,c7}`. `c1` resigns. One seat is free — and now [justified representation](../01_Learn/Multiwinner_Approval/README.md) demands a seat for `c2` **and** a seat for `c3`, because each of those voters is now a group large enough to deserve one and has exactly one candidate left to want. Two demands, one seat. Every JR-satisfying rule must break something, and what it breaks is the slate: none of the three returns all four of `c4…c7` under any tie-breaking.
 
-That generalises to **Theorem 3.4: no resignation monotone rule satisfies JR** — the weakest proportionality axiom in the literature. Perfect representation goes the same way (Proposition 3.5): on `v1:{c1,c3} v2:{c1,c4} v3:{c2,c3} v4:{c2,c4}` both `{c1,c2}` and `{c3,c4}` are perfectly representative, and once `c1` resigns only `{c3,c4}` is.
+That generalizes to **Theorem 3.4: no resignation monotone rule satisfies JR** — the weakest proportionality axiom in the literature. Perfect representation goes the same way (Proposition 3.5): on `v1:{c1,c3} v2:{c1,c4} v3:{c2,c3} v4:{c2,c4}` both `{c1,c2}` and `{c3,c4}` are perfectly representative, and once `c1` resigns only `{c3,c4}` is.
 
 **So the trade is not "some rules are careless".** Representation is *why* a rule fails: it is the property that makes a winner's seat depend on who else is seated, which is exactly the dependency resignation monotonicity forbids.
 

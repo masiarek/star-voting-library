@@ -22,7 +22,7 @@ num_winners: 1
 ballots: |-
   Gala,Banana
   1,0   # apple person - would really rather have a Granny Smith
-  1,0   # apple person - Gala is genuinely their favourite
+  1,0   # apple person - Gala is genuinely their favorite
   1,0   # apple person - would really rather have a Fuji
   1,0   # apple person - would really rather have a Honeycrisp
   1,0   # apple person - would really rather have a Pink Lady

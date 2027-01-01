@@ -90,7 +90,7 @@ A related trap the same argument exposes: **consensus is not the same as "centri
 
 - **It concedes the practical point.** The same argument grants that majority-of-preference is *"a very good rule of thumb"* — a candidate near the consensus will usually be on the majority's side anyway. So the critique is conceptual, not a claim that ranked methods routinely elect the wrong person. Anyone citing it as a knockout is overreading it.
 - **It is an argument for Score, not for STAR.** STAR's [automatic runoff](../../../01_STAR/01_Learn/the_count/STAR_Automatic_Runoff.md) is *itself* a pairwise majority step — precisely the mechanism the critique targets. A STAR advocate cannot adopt this wholesale without arguing against STAR's own second round. (It fits pure Score, and to a degree Approval.)
-- **Source and lean.** The clearest write-up is [Lucasvb's essay on electowiki](https://electowiki.org/wiki/User:Lucasvb/Majority_and_consensus_under_ordinal_and_cardinal_perspectives) — a **personal user page**, not a community-reviewed article, by a cardinal-methods advocate. Its geometric argument is genuinely illuminating; its behavioural claim (that ranked ballots make voters *become* more factionalist) is asserted, not evidenced. Treat the first as an idea worth thinking with and the second as a hypothesis.
+- **Source and lean.** The clearest write-up is [Lucasvb's essay on electowiki](https://electowiki.org/wiki/User:Lucasvb/Majority_and_consensus_under_ordinal_and_cardinal_perspectives) — a **personal user page**, not a community-reviewed article, by a cardinal-methods advocate. Its geometric argument is genuinely illuminating; its behavioral claim (that ranked ballots make voters *become* more factionalist) is asserted, not evidenced. Treat the first as an idea worth thinking with and the second as a hypothesis.
 
 ## The Relaxed Majority Criterion — Equal Vote's answer
 
@@ -116,7 +116,7 @@ See [STAR’s limits](../../../01_STAR/01_Learn/properties_and_limits/STAR_hones
 |--------|:--:|:--:|--------------------|
 | Choose-One (plurality) | ✅ | ✅ | [plurality](../plurality.md) |
 | RCV-IRV | ✅ | ✅ | [rcv_irv_vs_star](../rcv_irv_vs_star.md) |
-| **STAR** | ❌ *(needs 2 rivals)* | ✅ | [STAR honest limits #8](../../../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md) |
+| **STAR** | ❌ *(needs 2 rivals)* | ✅ | [STAR honest limits: the Majority Criterion](../../../01_STAR/01_Learn/properties_and_limits/STAR_honest_limits.md#2-fails-the-strict-majority-criterion) |
 | Score | ❌ *(1 rival)* | ❌ | [range voting](../../../06_Other/Range/concepts/range_voting.md) |
 | Approval | ❌ *(underlying preferences)* | ❌ | [approval](../../../04_Approval/01_Learn/README.md) — worked in [the Approval camp's own example](../../../method_comparisons/approval_majority_criterion/README.md) |
 

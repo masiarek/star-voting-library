@@ -23,7 +23,7 @@ Friends, one tub of ice cream, and a vote that never goes quite as expected. Eac
 
 **They didn't ask for a lesson?** For a council or a club meeting, start with [lesson 4](#4-who-stole-the-chocolate-win). People want a solution once they've seen the problem.
 
-The times below are estimates. We haven't tested them with a group yet.
+The times are rough guesses until we have tried the lessons with a group, so leave some room.
 
 ## 1. Guess the finalists
 
@@ -33,8 +33,10 @@ The times below are estimates. We haven't tested them with a group yet.
 
 **Get ready.** Open [level 1](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1) and [level 3](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=3). No phones in the room? [Print a ballot](star_training_print.html) for everyone and bring pens.
 
+For votes from your group alone, [make a poll](website_training.md#3-bettervoting-make-a-real-poll) before you start.
+
 1. **Meet the ballot.** Show [level 1](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1): one ballot, four short rules and nothing else. Ask a volunteer to score it. "What does this ballot tell us?"
-2. **Now you.** Everyone scores the same three flavors, on a phone in [this open poll](https://bettervoting.com/b7m6kv) or on paper. "Did anyone use the same score twice?" That's allowed.
+2. **Now you.** Everyone scores the same three flavors, on paper or on a phone in your own poll. No poll ready? Use [this open one](https://bettervoting.com/b7m6kv), which also holds the votes of earlier groups. "Did anyone use the same score twice?" That's allowed.
 3. **Place your bets.** Show the five ballots in [level 3](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=3). Hands up for each flavor, then press **Space**.
 
 **Test.** Chocolate has 17 stars, Vanilla 15 and Mint 8. Has Chocolate won?
@@ -111,7 +113,7 @@ The times below are estimates. We haven't tested them with a group yet.
 <p>The four chocolate fans split 2–2 between Milk and Dark, so Vanilla's three votes are the most. With STAR they can give stars to both chocolates, and Milk wins 4–2.</p>
 </details>
 
-**Phones out?** Try it on your own group. Everyone votes in [Pick an Ice Cream](https://bettervoting.com/f72x9p), first for one flavor, then with stars. Open the [results](https://bettervoting.com/f72x9p/results) once everyone has voted. Three of the six flavors are chocolate, so the chocolate fans may split. The poll stays open and keeps the votes of earlier groups.
+**Phones out?** Try it on your own group. Make a poll with two races and the same six flavors, three of them chocolate. In the first race people choose one flavor, and in the second they give stars. Open the results once everyone has voted. The chocolate fans may split. No time to make one? [Pick an Ice Cream](https://bettervoting.com/f72x9p) is ready, but it keeps the votes of earlier groups, so its [results](https://bettervoting.com/f72x9p/results) are not your group's alone.
 
 **In a hurry?** Play the video and take the test.
 

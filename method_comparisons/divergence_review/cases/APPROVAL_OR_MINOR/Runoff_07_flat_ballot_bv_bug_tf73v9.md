@@ -1,4 +1,4 @@
-# Runoff 07 (WIP) — flat ballot exposes the BV abstention bug
+# Runoff 07 — flat ballot exposes the BV abstention bug
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/tf73v9) · **[results ↗](https://bettervoting.com/tf73v9/results)** (election `tf73v9`) — an independent tabulator to check the winners below against.
 

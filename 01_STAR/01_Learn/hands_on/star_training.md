@@ -8,12 +8,12 @@ One tub of ice cream, five friends, and a chair left for your listener. They vot
 
 **The path, four stops:**
 
-1. **[Meet the ballot](#round-1-you-vote)** in [level 1](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1).
-2. **[Add the friends](#round-2-read-abbys-mind)** one at a time in [the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&hide=text,graph).
+1. **[Meet the ballot](#round-1-you-vote)** (round 1) in [level 1](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=1).
+2. **[Add the friends](#round-2-read-abbys-mind)** (rounds 2 to 5) one at a time in [the Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=one&hide=text,graph).
 3. **[Vote for real](#stop-3-vote-for-real)** on [BetterVoting](https://bettervoting.com).
 4. **[Go further](#stop-4-go-further)** with our groups: [STAR NC](https://www.facebook.com/groups/starvotingnc), the [Equal Vote Coalition](https://www.equalvote.org/) and [STAR Voting](https://www.starvoting.org/).
 
-The first two stops take about 10 minutes.
+The first two stops are the 10-minute script, in five short rounds. Stops 3 and 4 come after it.
 
 **More time?** [Seven ice cream challenges](lesson_plans.md) have goals and tests, for a class, a workshop or a series. **On a video call?** Follow the [45-minute plan](video_call_training.md).
 
@@ -65,6 +65,14 @@ Click Dan's name. "Dan loves Mint, and Mint is out. **Did Dan waste a vote?**" L
 
 Then hand over the keyboard: "Change one more score. Can you flip it?" To see the whole count, select **Show text report** or **Show graph**.
 
+#### What can happen in round 5
+
+The other four friends give Chocolate 12 stars, Vanilla 13 and Mint 8.
+
+- **They score Chocolate and Vanilla differently.** Their pick wins 3–2 whenever those two are the finalists.
+- **They score Chocolate and Vanilla the same.** If those two are still the finalists, the runoff ties 2–2 and Vanilla wins on total stars. "You told us either one is fine, so the tie goes to the one with more stars."
+- **They love Mint and give Chocolate 0 or 1.** Mint can take Chocolate's place in the runoff, and then Vanilla wins. "Your stars put Mint in the final. Then more friends preferred Vanilla."
+
 ### Stop 3: Vote for real
 
 "That was practice. Now a real one." Everyone votes by phone in [Which ice cream should we share?](https://bettervoting.com/b7m6kv), an open poll with the same three flavors. Then read the [results](https://bettervoting.com/b7m6kv/results) together: "Who are the finalists? Who won, and by how much?"
@@ -89,14 +97,6 @@ And something to take along:
 We all promote STAR, so be open about its weak spots too. The [hard questions](video_call_training.md#hard-questions) help.
 
 **Running late?** Skip the twist in round 4. Never skip round 5, because people remember the ballot they filled in. As a guide, start round 3 before minute 3 and round 5 by minute 7.
-
-### What can happen in round 5
-
-The other four friends give Chocolate 12 stars, Vanilla 13 and Mint 8.
-
-- **They score Chocolate and Vanilla differently.** Their pick wins 3–2 whenever those two are the finalists.
-- **They score Chocolate and Vanilla the same.** If those two are still the finalists, the runoff ties 2–2 and Vanilla wins on total stars. "You told us either one is fine, so the tie goes to the one with more stars."
-- **They love Mint and give Chocolate 0 or 1.** Mint can take Chocolate's place in the runoff, and then Vanilla wins. "Your stars put Mint in the final. Then more friends preferred Vanilla."
 
 ### Playlist code
 

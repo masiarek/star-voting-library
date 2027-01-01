@@ -7,7 +7,7 @@ TABULATED FILE:  02b_c5_b63_proportional-sss_tabulated.txt
 # Run: python STARVote_LH_tabulation_engine/starvote_larry_hastings.py \
 #        "03_STAR_PR/02_Examples/cases/02b_c5_b63_proportional-sss.yaml"
 #
-# SSS is a modern proportional-score method with strong monotonicity behaviour.
+# SSS is a modern proportional-score method with strong monotonicity behavior.
 # After each seat, the ballots that elected the winner have score "spent" in
 # proportion to how much they supported them. Like Allocated Score, it gives a
 # cohesive minority representation that Bloc STAR would deny.

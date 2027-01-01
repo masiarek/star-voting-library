@@ -95,7 +95,7 @@ This level is the one most explanations skip, and skipping it is what makes the 
 
 No slides needed. A whiteboard and seven imaginary friends.
 
-**0:00 — Set it up.** *"Seven of us are splitting a tub of ice cream. Three flavours: milk chocolate, dark chocolate, vanilla. Everybody gets one vote. Fair?"* Wait for the nods. Everyone agrees this is fair, and you want that on the record.
+**0:00 — Set it up.** *"Seven of us are splitting a tub of ice cream. Three flavors: milk chocolate, dark chocolate, vanilla. Everybody gets one vote. Fair?"* Wait for the nods. Everyone agrees this is fair, and you want that on the record.
 
 **1:00 — Show the room, not the ballot.** Write the seven people's actual opinions on the board:
 
@@ -131,13 +131,13 @@ Dark Chocolate   2
 
 **6:00 — The key sentence.** *"Choose-One didn't count your votes wrong. It never asked the question whose answer would have changed the result."*
 
-**6:30 — Fix it.** Same seven friends, score every flavour 0–5:
+**6:30 — Fix it.** Same seven friends, score every flavor 0–5:
 
 ```text
 Milk Chocolate  20      Dark Chocolate  18      Vanilla  15
 ```
 
-**Point at Vanilla's 15.** *"Vanilla just came last. The flavour that won the first election is now bottom of three — and it doesn't even make the runoff. The two chocolates take both finalist slots."*
+**Point at Vanilla's 15.** *"Vanilla just came last. The flavor that won the first election is now bottom of three — and it doesn't even make the runoff. The two chocolates take both finalist slots."*
 
 **7:00 — The runoff.** *"STAR's second step: the top two scorers go to an automatic runoff, and every ballot counts for whichever finalist it scored higher. No second trip to the polls."*
 
@@ -157,7 +157,7 @@ Runoff:  Milk Chocolate 4  ·  Dark Chocolate 2  ·  Equal Support 1
 
 **Failure 1 — the sting doesn't land.** You reveal that four of seven wanted chocolate, and instead of wincing the room shrugs: *"So what? Most votes wins. Three beats two. That's how voting works."* If the sting misses, everything after it is a solution to a problem nobody has.
 
-**Recovery: don't argue, count.** Say: *"Fair enough. Let's make it simpler — forget the three flavours. Chocolate or vanilla, that's the whole ballot. Which do these seven friends pick?"* Walk the seven on your fingers — four chocolate, three vanilla — and write it:
+**Recovery: don't argue, count.** Say: *"Fair enough. Let's make it simpler — forget the three flavors. Chocolate or vanilla, that's the whole ballot. Which do these seven friends pick?"* Walk the seven on your fingers — four chocolate, three vanilla — and write it:
 
 ```text
 head-to-head:   chocolate 4  ·  vanilla 3
@@ -200,9 +200,9 @@ That turns the objection into your strongest point. Have it ready; you will get 
 
 ## What splitting does before anyone votes
 
-The arithmetic is the setup. The damage is behavioural, and it is worth two minutes at the end of any session:
+The arithmetic is the setup. The damage is behavioral, and it is worth two minutes at the end of any session:
 
-1. **Voters abandon their favourite.** "Don't waste your vote" is not cynicism — under choose-one it is *correct advice*, which is what makes it corrosive. (→ [favorite betrayal](../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md))
+1. **Voters abandon their favorite.** "Don't waste your vote" is not cynicism — under choose-one it is *correct advice*, which is what makes it corrosive. (→ [favorite betrayal](../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md))
 2. **Parties ration candidates.** Clearing the field, pressuring people out of primaries, endorsing early — all of it is rational defence against splitting, and all of it narrows what voters get to choose from.
 3. **Good candidates never run at all.** The deepest harm, and the only one that leaves no trace in any result sheet. Say so honestly: it cannot be measured, which is exactly why it goes unmentioned.
 
@@ -313,7 +313,7 @@ Sourced by tier, with the lean stated — [house rule](../../CLAUDE.md): match t
 
 **Advocacy sources — useful, lean stated**
 
-- **[Center for Election Science — What is vote splitting?](https://electionscience.org/education/vote-splitting)** · **[video](https://www.youtube.com/watch?v=uVtQQ6pFiPI)** · **[How our voting system (and IRV) betrays your favourite candidate](https://www.youtube.com/watch?v=JtKAScORevQ)** · **[Hyper-partisanship](https://electionscience.org/education/hyper-partisanship)** — plain-language and well made. **CES advocates Approval voting**, and the IRV video is a critique piece, so quote it for definitions rather than for verdicts about other methods.
+- **[Center for Election Science — What is vote splitting?](https://electionscience.org/education/vote-splitting)** · **[video](https://www.youtube.com/watch?v=uVtQQ6pFiPI)** · **[How our voting system (and IRV) betrays your favorite candidate](https://www.youtube.com/watch?v=JtKAScORevQ)** · **[Hyper-partisanship](https://electionscience.org/education/hyper-partisanship)** — plain-language and well made. **CES advocates Approval voting**, and the IRV video is a critique piece, so quote it for definitions rather than for verdicts about other methods.
 - **[FairVote — Defining the spoiler effect](https://fairvote.org/defining-the-spoiler-effect/)** — **FairVote advocates RCV-IRV.** Read it: it makes one distinction genuinely worth having (spoiler ≠ IIA) and one claim that does not survive contact with the ballots. See the claim-check note below before quoting it either way.
 - **[Unsplit The Vote](https://unsplitthevote.org/about/vote-splitting-problem/)** — a campaign built entirely around this one problem; good framing, advocacy throughout.
 - **Glossary entries** at [fiveable](https://fiveable.me/game-theory/key-terms/vote-splitting) (the **game-theory framing** — vote splitting as a *coordination* problem, which is where the "what it does before anyone votes" section above comes from), [Model Diplomat](https://modeldiplomat.com/learn/glossary/vote-splitting) and [Good Party](https://goodparty.org/political-terms/third-party). Study-notes tier: fine for a framing, not for a claim.

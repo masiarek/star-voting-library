@@ -156,7 +156,7 @@ Nine is three voters × three pairs. The issue's title stated the principle exac
 
 That principle was accepted and the *No Preference* counter was changed to count voters. The **wins** counter in the same function — the one that decides who advances — kept counting head-to-head contests. So the function went on returning two numbers in two different units, and the one left in the wrong unit was the load-bearing one.
 
-The lesson generalises past this rung: when a tally is reported as wrong because it counts the wrong *thing*, check every counter in that function, not the one in the bug report. A units error is rarely lonely.
+The lesson generalizes past this rung: when a tally is reported as wrong because it counts the wrong *thing*, check every counter in that function, not the one in the bug report. A units error is rarely lonely.
 
 ## What each engine does
 
@@ -299,7 +299,7 @@ Here the tied candidates genuinely beat each other in a cycle, so Copeland is `1
 
 Azure, Beige and Coral are a three-cycle: each wins exactly one matchup, so the rung is silent by construction and the tie has to fall through. The old `18 / 14 / 12` looked like a clean ordering of the same three candidates and settled the finalists on it. Beige and Coral do advance either way — but before, on a number that was measuring something else; now, on the five-star rung, which is the rung the protocol actually hands the decision to.
 
-`cycle_C05_fewV28_bloc_1` is the partial-separation case the commit message singles out: E wins a matchup, A and C do not, so rung 1 seats E and stops — exactly the "eliminate the candidate(s) who lost the most match-ups, repeat as needed" behaviour the protocol describes, and the only case in the corpus that exercises it.
+`cycle_C05_fewV28_bloc_1` is the partial-separation case the commit message singles out: E wins a matchup, A and C do not, so rung 1 seats E and stops — exactly the "eliminate the candidate(s) who lost the most match-ups, repeat as needed" behavior the protocol describes, and the only case in the corpus that exercises it.
 
 ### Group 3 — the new line only, no number moved (3 cases)
 

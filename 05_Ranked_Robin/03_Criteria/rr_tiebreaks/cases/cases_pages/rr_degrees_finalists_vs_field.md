@@ -11,7 +11,7 @@ search:
 
 ## Scenario
 
-Twenty-six neighbours rank four candidates for a community board, and three of them — Alma, Ben and Cleo — cycle: Alma beats Ben, Ben beats Cleo, Cleo beats Alma. All three finish on two matchup wins, so all three are FINALISTS. Dane loses every matchup and is not one.
+Twenty-six neighbors rank four candidates for a community board, and three of them — Alma, Ben and Cleo — cycle: Alma beats Ben, Ben beats Cleo, Cleo beats Alma. All three finish on two matchup wins, so all three are FINALISTS. Dane loses every matchup and is not one.
 Ranked Robin's tie-breaking protocol says what to do, and this file is here because the two obvious readings of "greatest sum of win margins" give different winners:
 
   1st Degree — margins over THE OTHER FINALISTS.  Alma +2, Cleo 0, Ben -2.

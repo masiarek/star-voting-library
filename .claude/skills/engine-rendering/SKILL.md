@@ -82,7 +82,7 @@ description: What the STAR engine prints by default and why — the DEFAULT_OPTI
   of inventing a round the block names the ballots that stayed active to the end
   and still had a lower ranking go unread (the *nonexhausted-untransferred* case);
   and **STV gets no block at all**, because surplus transfers are fractional and
-  are not modelled — silence beats a plausible wrong number. Verified against
+  are not modeled — silence beats a plausible wrong number. Verified against
   **RCTab 2.0.0**, which reports the same transfers and the same shrinking
   thresholds. Wording locked by `tests/test_irv_transfers.py`. Changing the block
   means re-running every ranked case (179 files) and rebuilding pages.

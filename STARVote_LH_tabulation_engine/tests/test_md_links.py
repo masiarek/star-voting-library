@@ -281,7 +281,7 @@ def test_yaml_name_type_check_is_not_vacuous():
     mod = _load_hygiene()
     probe = REPO_ROOT / "01_STAR" / "02_Examples" / "cases" / "_yaml_type_probe.yaml"
     probe.write_text(
-        "election_title: YAML type probe (delete me)\n"
+        "election_title: YAML type probe #1 (delete me)\n"
         "voting_method: STAR\n"
         "num_winners: 1\n"
         "scenario_description: >-\n"
@@ -304,7 +304,8 @@ def test_yaml_name_type_check_is_not_vacuous():
                 if rel.endswith("_yaml_type_probe.yaml")]
     finally:
         probe.unlink()
-    assert len(hits) == 4, f"expected the four retyped entries, got {hits}"
+    assert len(hits) == 5, f"expected four retyped entries and the cut title, got {hits}"
+    assert any("is cut at" in m for m in hits), hits
     assert any("boolean False" in m for m in hits), hits
     assert any("750" in m for m in hits), hits
 

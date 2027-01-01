@@ -3,7 +3,7 @@ SOURCE FILE:     cycle_C03_fewV15_noise_1.yaml
 TABULATED FILE:  cycle_C03_fewV15_noise_1_tabulated.txt
 ======================================================================
 
-election_title: "STAR vs RR divergence -- 3 cands, 15 voters, cycle (STAR A, RR B)"
+election_title: "STAR vs RR divergence — 3 cands, 15 voters, cycle (STAR A, RR B)"
 scenario_description: |-
   Auto-generated STAR-vs-Ranked-Robin divergence. 3 candidates, 15 voters, ungrouped (independent random ballots). STAR elects A; Ranked Robin elects B. CAUSE = CONDORCET CYCLE: no candidate beats all others, so there is no 'right' winner. RR falls back on Copeland/margin (B); STAR runs its two score-leaders off (A). See the [Divergence from STAR] block below for RCV-IRV, Approval and Plurality on the same ballots.
 paradoxes: [condorcet-winner]
@@ -34,7 +34,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== STAR vs RR divergence -- 3 cands, 15 voters, cycle (STAR A, RR B) ===
+=== STAR vs RR divergence — 3 cands, 15 voters, cycle (STAR A, RR B) ===
   Auto-generated STAR-vs-Ranked-Robin divergence. 3 candidates, 15 voters, ungrouped (independent random ballots). STAR elects A; Ranked Robin elects B. CAUSE = CONDORCET CYCLE: no candidate beats all others, so there is no 'right' winner. RR falls back on Copeland/margin (B); STAR runs its two score-leaders off (A). See the [Divergence from STAR] block below for RCV-IRV, Approval and Plurality on the same ballots.
 
 --- Runoff (Preference) Matrix ---

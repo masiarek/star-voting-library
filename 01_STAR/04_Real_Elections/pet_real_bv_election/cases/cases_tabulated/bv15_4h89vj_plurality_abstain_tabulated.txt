@@ -37,7 +37,7 @@ election:
     turnout.
 
     This file matches BV's method: Plurality (choose-one, 0/1 ballots). (An earlier
-    version modelled it as STAR 5/0, on the mistaken belief that the LH engine had
+    version modeled it as STAR 5/0, on the mistaken belief that the LH engine had
     no Plurality method — it does: `run_plurality_single` for one seat, SNTV for
     several.) The choose-one report prints the accounting #740 is missing, in the
     form choose-one actually has — marks, blanks, and the total, which reconcile:

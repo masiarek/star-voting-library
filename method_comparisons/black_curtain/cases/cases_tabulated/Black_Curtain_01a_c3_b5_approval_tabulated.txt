@@ -3,7 +3,7 @@ SOURCE FILE:     Black_Curtain_01a_c3_b5_approval.yaml
 TABULATED FILE:  Black_Curtain_01a_c3_b5_approval_tabulated.txt
 ======================================================================
 
-election_title: The Black Curtain #1 as Approval — the consensus candidate wins
+election_title: "The Black Curtain #1 as Approval — the consensus candidate wins"
 
 scenario_description: |-
   The SAME five voters as Black_Curtain_01_c3_b5_hidden-consensus.yaml, counted as

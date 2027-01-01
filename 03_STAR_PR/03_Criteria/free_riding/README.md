@@ -35,7 +35,7 @@ Woodall's version needs elimination and vote transfer, so it has no clean analog
 
 ## The election
 
-A neighbourhood association is filling **two board seats**. Anika is the beloved incumbent — all 20 voters score her 5. The 12-voter majority wants Bruno for the second seat; the 8-voter minority wants Camila.
+A neighborhood association is filling **two board seats**. Anika is the beloved incumbent — all 20 voters score her 5. The 12-voter majority wants Bruno for the second seat; the 8-voter minority wants Camila.
 
 <!-- ballots:free_ride_honest_allocated -->
 The ballots as marked — the filled bubble is the score given, and the score is the number in its column:
@@ -210,7 +210,7 @@ Bruno keeps the seat. RRV has no score groups and no spend order; a ballot's wei
 
 The difference is the [Balinski–Young](../../01_Learn/STAR_PR/the_math_behind_proportional_star.md) trade showing up in a new place. RRV is a **divisor** method: continuous, with no cliff to jump. Allocated Score and SSS are **quota** methods: they spend discretely, and a discrete spend has an edge you can stand just past.
 
-This also sharpens a claim worth correcting. electowiki says that in reweighted score systems "it is riskier to free ride than ranking because they do not transfer votes but reweight." That is a fair description of **RRV** and is confirmed above — but it does not generalise to the cardinal PR family, and in particular it is **wrong about Allocated Score**, the method Equal Vote actually recommends and the one BetterVoting runs as `STAR_PR`. Allocated Score reweights *and* has a cliff, and the cliff is what carries the strategy.
+This also sharpens a claim worth correcting. electowiki says that in reweighted score systems "it is riskier to free ride than ranking because they do not transfer votes but reweight." That is a fair description of **RRV** and is confirmed above — but it does not generalize to the cardinal PR family, and in particular it is **wrong about Allocated Score**, the method Equal Vote actually recommends and the one BetterVoting runs as `STAR_PR`. Allocated Score reweights *and* has a cliff, and the cliff is what carries the strategy.
 
 ### All three methods, same two ballot sets
 
@@ -230,7 +230,7 @@ A page that stopped there would be advocacy. Three things limit the strategy, an
 
 ### 1. It achieves nothing if you misjudge the queue
 
-A second election, deliberately arranged so the strategists are wrong about their position. Amara is the *minority's* favourite (they score her 5) but the majority is only lukewarm — 3 stars — and wants Boris.
+A second election, deliberately arranged so the strategists are wrong about their position. Amara is the *minority's* favorite (they score her 5) but the majority is only lukewarm — 3 stars — and wants Boris.
 
 | | honest | minority scores Amara 4 | minority scores Amara 0 |
 |---|---|---|---|
@@ -300,7 +300,7 @@ Honestly: **mildly, and less than a strategist would like.** The exploit needs a
 But it should not be waved away either, and two things make it more serious than the arithmetic alone suggests:
 
 - **It is legible.** "Don't give five stars to someone who's already winning" is a rule of thumb a campaign can print on a leaflet. It does not require anyone to understand quotas.
-- **Its organised form has a track record.** Party-level free riding is [vote management](../../../07_Concepts/GLOSSARY.md), long practised under [STV](../../../06_Other/STV/README.md) in Malta and Ireland and under Japan's old SNTV. Free riding is what one voter does; vote management is what a disciplined party does with the same insight.
+- **Its organized form has a track record.** Party-level free riding is [vote management](../../../07_Concepts/GLOSSARY.md), long practised under [STV](../../../06_Other/STV/README.md) in Malta and Ireland and under Japan's old SNTV. Free riding is what one voter does; vote management is what a disciplined party does with the same insight.
 
 The fair summary is the one the [Alabama paradox](../alabama_paradox/README.md) page reaches about a different flaw: this is a **structural price of the quota guarantee**, not a bug anyone can patch out. A method that guarantees a quota-sized faction a seat must charge the ballots that took one, and any charge that can be dodged will be worth dodging.
 

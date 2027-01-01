@@ -53,7 +53,7 @@ Winners **Chocolate, Strawberry**, and they were never in question — Chocolate
 
 The two BetterVoting columns are identical: a year on, two of four cast ballots are still excluded from the tally, and the published totals still don't reconcile with the ballots in the box.
 
-**Which two** is the part this page got wrong at first (see the correction at the top). BV's `score` is a **sum**, so Vanilla 3 / Chocolate 5 / Strawberry 4 is `[1, 0, 0]` + `[2, 5, 4]`: the `1,-,-` probe **was** counted, and the ballot dropped alongside the blank one is **`5,5,5`** — the most engaged ballot in the box, scoring every flavour at the maximum. LH counts all four, one abstention, Vanilla total 8.
+**Which two** is the part this page got wrong at first (see the correction at the top). BV's `score` is a **sum**, so Vanilla 3 / Chocolate 5 / Strawberry 4 is `[1, 0, 0]` + `[2, 5, 4]`: the `1,-,-` probe **was** counted, and the ballot dropped alongside the blank one is **`5,5,5`** — the most engaged ballot in the box, scoring every flavor at the maximum. LH counts all four, one abstention, Vanilla total 8.
 
 ### Is this a bug, or the documented policy?
 

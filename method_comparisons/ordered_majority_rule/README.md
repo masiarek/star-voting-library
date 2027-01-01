@@ -1,4 +1,4 @@
-# "Ordered majority rule" — the countable check (LH-only)
+# "Ordered majority rule" — the countable check (Library engine only)
 
 The tabulatable evidence behind [Ordered majority rule and the "Condorcet isn't desirable" argument](../../07_Concepts/topics/condorcet/ordered_majority_rule_irv.md). The arXiv paper [A Majority Rule Philosophy for Instant Runoff Voting](https://arxiv.org/abs/2308.08430) defends RCV-IRV with a new criterion — *ordered majority rule* — whose plain-English selling point promises to prevent "opposition voters from influencing the choice of candidate from the faction they oppose." Toby Pereira's counterexample (from the [votingtheory.org thread](https://votingtheory.org/forum/post/2853)) shows the sentence failing on its own terms.
 

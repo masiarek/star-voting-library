@@ -14,7 +14,7 @@ search:
 ## Scenario
 
 The SAME nine people again. Two more apple varieties join the list — Pink Lady
-and McIntosh — and they are the true favourites of the last two voters who were
+and McIntosh — and they are the true favorites of the last two voters who were
 still marking Gala. Both peel away.
 
 Now every apple holds exactly ONE mark and Banana holds two. Banana wins with

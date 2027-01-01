@@ -13,7 +13,7 @@ search:
 
 ## Scenario
 
-Nine friends pick one flavour. One row per friend, named in the comment.
+Nine friends pick one flavor. One row per friend, named in the comment.
 
 Anna, Ben, Carla and Dan love Chocolate and can live with Vanilla
 (4 × 5,3,0). Emma, Frank and Grace love Mint and can live with Vanilla

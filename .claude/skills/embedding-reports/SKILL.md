@@ -1,6 +1,6 @@
 ---
 name: embedding-reports
-description: How an engine report or output snippet gets into a hand-authored Markdown page in this repo — the generated `report:` block, matching depth to the election, routing a short snippet to the full report, and why an annotated or curated fence must be labelled abridged instead of converted. Load before pasting or embedding any engine output on a teaching page.
+description: How an engine report or output snippet gets into a hand-authored Markdown page in this repo — the generated `report:` block, matching depth to the election, routing a short snippet to the full report, and why an annotated or curated fence must be labeled abridged instead of converted. Load before pasting or embedding any engine output on a teaching page.
 ---
 
 # Embedding an engine report in a page
@@ -57,7 +57,7 @@ Either way, keep a link to the full `_tabulated` mirror too.
   echo and, for a big field like `Runoff_08_ca_governor_reversal_gvdy42`, 785 lines of
   audit; link it instead.
   `check_repo_hygiene.py::check_pasted_reports` (gated by `tests/test_md_links.py`) fails
-  on a new ≥8-line engine-shaped fence that is outside a `report:` block and not labelled
+  on a new ≥8-line engine-shaped fence that is outside a `report:` block and not labeled
   abridged.
 - **Deliberate compressions stay — label them, don't convert them.** Put
   `title="Abridged for the lesson — not verbatim engine output"` on the fence: it renders as
@@ -67,6 +67,6 @@ Either way, keep a link to the full `_tabulated` mirror too.
   (`Ada -- 15  ← Ada is now THIRD`), a `#` aside, or `·`-joined tallies, it is a rendition
   the author built for the lesson — replacing it with an include deletes the annotation that
   was the entire point. Nine were destroyed that way before this was written down; they are
-  restored and labelled. **Annotation ⇒ abridged, always.** The same goes for a *curated
+  restored and labeled. **Annotation ⇒ abridged, always.** The same goes for a *curated
   excerpt* (just the matrix, just the divergence block): the selection is authorial, so
   label it rather than swapping in the whole report.

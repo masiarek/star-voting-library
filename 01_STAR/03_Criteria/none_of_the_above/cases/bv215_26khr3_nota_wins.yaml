@@ -21,7 +21,7 @@ scenario_description: |-
   1. **None of the Above is a real candidate** on BetterVoting (id `c-nota`), scored
      0-5 like anyone else — not a spoiler flag. Here it simply wins, and *neither*
      BetterVoting nor the LH engine gives a NOTA win any special handling (no
-     "re-run / no winner" state). Whether that's the intended behaviour is an open
+     "re-run / no winner" state). Whether that's the intended behavior is an open
      BetterVoting question.
   2. **Flat 0 vs null abstention.** Most rejections here are an explicit `0`. Ballot
      2 instead leaves None of the Above **unscored** — BetterVoting stores that as

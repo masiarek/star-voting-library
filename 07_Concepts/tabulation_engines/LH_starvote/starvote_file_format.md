@@ -251,7 +251,7 @@ Arden,Blythe,Corin
 
 Same three rungs, same three ties — then the matrix, the Condorcet check, the `⚠ Lot-decided tie` warning, and the two seats filled by the lot. Side by side, the two reports are the clearest statement of what a tiebreak policy actually decides.
 
-Two footnotes on the rungs. The five-star rung here is the neighbour of the ["dead rung"](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) cases, where it reads 0–0 because nobody scored a 5 at all — here it fires and *still* cannot separate anyone. And `tiebreaker = none` is what makes the refusal visible: every other setting would have quietly produced two winners from a ballot set that does not contain them.
+Two footnotes on the rungs. The five-star rung here is the neighbor of the ["dead rung"](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) cases, where it reads 0–0 because nobody scored a 5 at all — here it fires and *still* cannot separate anyone. And `tiebreaker = none` is what makes the refusal visible: every other setting would have quietly produced two winners from a ballot set that does not contain them.
 
 ### The same ballots, four different answers
 
@@ -290,7 +290,7 @@ The fix is two characters (`"…"` → `f"…"`) and changes no winner: the mess
 UnbreakableTieError: Round 1: Scoring Round: three-way tie in Scoring Round
 ```
 
-Reproduce the *upstream* behaviour with a stock `pip install starvote==2.1.6`; it is unchanged on upstream `main` too (the same two lines, there numbered 1690 and 1717). Reported to Larry as [larryhastings/starvote#18](https://github.com/larryhastings/starvote/issues/18), separately from [#17](https://github.com/larryhastings/starvote/issues/17) (the SSS verbosity bug) because that one changes winners and this one cannot. See [`FORK_NOTES.md`](../../../STARVote_LH_tabulation_engine/FORK_NOTES.md) for the fork's record of the edit.
+Reproduce the *upstream* behavior with a stock `pip install starvote==2.1.6`; it is unchanged on upstream `main` too (the same two lines, there numbered 1690 and 1717). Reported to Larry as [larryhastings/starvote#18](https://github.com/larryhastings/starvote/issues/18), separately from [#17](https://github.com/larryhastings/starvote/issues/17) (the SSS verbosity bug) because that one changes winners and this one cannot. See [`FORK_NOTES.md`](../../../STARVote_LH_tabulation_engine/FORK_NOTES.md) for the fork's record of the edit.
 
 ## The same election as repo YAML
 
@@ -325,4 +325,4 @@ The trade-off is legibility against tooling: `.starvote` keeps candidate names n
 - [How to read a STAR report](reading_a_star_report.md) — the section-by-section walkthrough of the output.
 - [The Library's STAR Tie Rule, Step by Step](../../../01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.md) · [the dead rung](../../../01_STAR/03_Criteria/tie_break_dead_rung/README.md) — where this example's three rungs come from.
 - [Bloc STAR](../../../02_STAR_Bloc/README.md) — the method the example uses, and why it is not proportional.
-- [Vendored engine README](../../../STARVote_LH_tabulation_engine/README.md) — upstream's own description of the format.
+- [The original starvote README](../../../STARVote_LH_tabulation_engine/UPSTREAM_README.md) — upstream's own description of the format.

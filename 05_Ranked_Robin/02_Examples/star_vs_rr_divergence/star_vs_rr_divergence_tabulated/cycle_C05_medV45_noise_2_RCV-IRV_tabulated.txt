@@ -1,5 +1,5 @@
 --- RCV / Instant-Runoff Voting (single winner) ---
-  STAR vs RR divergence -- 5 cands, 45 voters, cycle (STAR D, RR B)
+  STAR vs RR divergence — 5 cands, 45 voters, cycle (STAR D, RR B)
  Tabulating 45 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
 
 Ballots:

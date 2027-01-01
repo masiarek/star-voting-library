@@ -1,4 +1,4 @@
-# 04_Approval / multiwinner — Bloc Approval
+# Bloc Approval — several winners
 
 Multi-winner Approval with the same 0/1 ballot: the `num_winners` most-approved candidates win (bloc / at-large counting). Declared as `voting_method: Approval_Multi_Winner` with `num_winners: ≥ 2`. Ballot mockup: [3-seat council ballot](../../01_Learn/img/approval_ballot_multiwinner_3seats.png).
 

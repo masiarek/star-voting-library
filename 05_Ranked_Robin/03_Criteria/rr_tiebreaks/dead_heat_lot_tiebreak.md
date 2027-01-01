@@ -1,4 +1,4 @@
-# Dead heat — Ranked Robin runs the whole tiebreak ladder (LH-only)
+# Dead heat — Ranked Robin runs the whole tiebreak ladder (Library engine only)
 
 <!-- case-meta:start — managed by build_yaml_pages.py; edit the YAML, not these lines -->
 **Method:** [Ranked Robin (RCV-RR / Copeland)](../../01_Learn/README.md) · **1 seat** · **Expected winner:** Ada · [full count →](cases/cases_pages/dead_heat_lot_tiebreak.md)

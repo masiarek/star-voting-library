@@ -1,4 +1,4 @@
-# 01_STAR/04_Real_Elections — real BetterVoting races, read end to end
+# Real BetterVoting STAR races, read end to end
 
 Constructed examples make one idea clear; **real elections** prove the method survives contact with real ballots. Every set here is a live [BetterVoting](https://bettervoting.com) race imported into this repo and reconciled line by line against the [LH engine](../../07_Concepts/tabulation_engines/LH_starvote/README.md) — so you can see both how a result *looks* in the BV interface and how it *tallies* in an independent implementation.
 

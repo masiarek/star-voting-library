@@ -31,7 +31,7 @@ Andre 5, Blake 2 → **Andre wins** (BV `tieBreakType: none`; no tie).
 
 ## Method: Plurality (matches BV)
 
-This file uses `voting_method: Plurality` — the method BV actually ran. Single-winner Plurality tabulates through the STAR path (equivalent for single-mark 0/1 ballots), so LH still prints the score distribution and the self-reconciling runoff turnout line that #740 is about. (An earlier version modelled this as a STAR 5/0 ballot on the mistaken belief that LH had no Plurality method — it does: single-winner via the STAR path, multi-winner as SNTV.)
+This file uses `voting_method: Plurality` — the method BV actually ran. Single-winner Plurality tabulates through the STAR path (equivalent for single-mark 0/1 ballots), so LH still prints the score distribution and the self-reconciling runoff turnout line that #740 is about. (An earlier version modeled this as a STAR 5/0 ballot on the mistaken belief that LH had no Plurality method — it does: single-winner via the STAR path, multi-winner as SNTV.)
 
 ## The LH report (the accounting #740 wants)
 

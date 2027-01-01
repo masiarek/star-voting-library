@@ -98,6 +98,7 @@ h1 span svg { position: absolute; width: 105%; height: .19em; bottom: -.05em; le
 .join p { font-size: .95rem; margin-top: .25rem; color: var(--muted); }
 .feedback { margin-top: 1.4rem; min-height: 8em; line-height: 1.5; text-wrap: pretty; }
 .join { margin-top: .5rem; }
+.practice-only { display: block; margin-top: .25rem; color: var(--muted); }
 @media (max-width: 700px) { .friend { display: none; } }
 @container (max-width: 22rem) { .feedback { min-height: 10em; } }
 /* The level pages need a computer screen. A phone gets the Voting Lab. */

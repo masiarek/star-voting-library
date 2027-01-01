@@ -12,6 +12,8 @@ The folder you're standing in holds the two *ends* of that journey — the impor
 
 ## Practice files
 
+**This section is about the browser tools.** The Lab and the STAR Voting Room accept a small part of the format: one seat, 2 to 5 choices and up to 100 ballots. The format itself has no such limits. For everything it can hold, go to [Why YAML](#why-yaml) and [the template](YAML_authoring_template.md).
+
 [Validate a file and see seven report styles](../01_STAR/01_Learn/reporting/report_styles.html#upload=1&style=audit) · [Supported formats and conversions](../01_STAR/01_Learn/reporting/reporting_formats.md) · [Files that pass and fail](../01_STAR/01_Learn/reporting/samples/README.md) · [Conversion links](../01_STAR/01_Learn/reporting/reporting_links.md#conversion) · [Validation links](../01_STAR/01_Learn/reporting/reporting_links.md#validation)
 
 **Single Winner STAR Voting** fills one seat. Write `STAR` for the method and `1` for the number of winners. The first line under `ballots` names the choices. Each line below it gives one voter’s scores in that same order. The vertical bar in `|-` keeps the rows on separate lines.
@@ -35,7 +37,7 @@ ballots: |-
 |---|---|
 | Method and seats | A YAML file needs a [single-winner STAR name](YAML_authoring_template.md#star-method-names) and one seat. A simple CSV uses the same grid of names and scores in the STAR exercise. |
 | Choice names | Give 2–5 distinct names, up to 32 characters each. For the Lab use letters A–Z, digits, hyphens or underscores, starting with a letter or digit. |
-| Scores | Use whole numbers from 0 to 5. In YAML, `9: 5,3,1` means nine identical practice ballots. Check the expanded total. |
+| Scores | Use whole numbers from 0 to 5. In YAML, `9: 5,3,1` means nine identical practice ballots. `9 × 5,3,1` means the same. Check the expanded total. |
 | Size | A file can be up to 32 KB. The Lab accepts up to 100 ballots and the Room up to 50. |
 | Draw | A Lab file can list every choice once in `lot_numbers` for a final tie. A new Room makes its own draw and declines a file that specifies one. |
 | Answer key | The checker reads the ballots. A saved winner cannot supply the result. Compare the count with a separate calculation. |
@@ -114,7 +116,7 @@ expected_winners:       # the answer key: the pytest suite finds this key and ch
 - **Row 1 is the candidate names**, comma-separated. There is no separate `candidates:` key — the header row *is* the candidate list. Every voter row must have the same number of columns.
 - **Scores are `0`–`5`.** (Approval ballots take only `0`/`1`. A file whose rows are written as *ranks* instead — `A>C>B` — routes to RCV-IRV automatically.)
 - **Markers** record *why* a score is zero: `-` blank · `~` race abstention · `&` candidate abstention · `!` invalid line · `?` spoiled · `%` spoiled and re-issued. All six tabulate as 0, but the file remembers the difference — a distinction a flat grid of numbers would flatten away. → [Abstention vs. a zero vs. "None of the Above"](../01_STAR/01_Learn/properties_and_limits/abstention_vs_zero_vs_nota.md)
-- **Weighted rows** prefix a count: `42 × 0,3,5`. House rule: weights must be **≥ 6**, so a count is never mistaken for a 0–5 score.
+- **Weighted rows** prefix a count: `42 × 0,3,5` or `42: 0,3,5`. The program reads both the same way. House rule: weights must be **≥ 6**, so a count is never mistaken for a 0–5 score.
 - **`# comments`** are allowed at the end of any row.
 
 Everything else in the file is optional and additive: an `election_title`, a printable `scenario_description`, `options:` controlling how much of the report appears on screen, `lot_numbers:` pinning the official tie-break order, `eligible_voters` / `quorum` for turnout reporting, `blocs:` for the vote-splitting check.

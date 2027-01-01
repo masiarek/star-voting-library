@@ -1,3 +1,7 @@
+---
+title: "The Ranked Robin Whoops Files — a one-sided collection"
+---
+
 <!-- Unlisted. One of the Mudroom's per-method reels. Deliberately one-sided; fair versions linked. -->
 # The Ranked Robin Whoops Files 🍿 — mud for the consensus darling too
 

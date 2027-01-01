@@ -1,4 +1,4 @@
-# 01_STAR/03_Criteria/favorite_betrayal — the worked STAR favorite-betrayal pair
+# Favorite betrayal in STAR — a worked pair
 
 **Level: 301 · for debaters**
 

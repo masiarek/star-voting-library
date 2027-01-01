@@ -1,4 +1,4 @@
-# 02_STAR_Bloc — Bloc STAR (multi-winner, majoritarian)
+# Bloc STAR — several winners, majority rule
 
 *Score every candidate 0–5, exactly as in single-winner STAR. Then run that entire count once per seat.*
 
@@ -60,7 +60,7 @@ Every YAML carries `expected_winners` and is auto-checked by the test suite; BV-
 
 **How to read the link cells.** Every case is linked as an article first and a data file second: **page** / **count** is the readable write-up (scenario, ballots, the engine's full count) — start there; **lesson** is the hand-written two-view comparison (BetterVoting's result beside the independent LH count) that BV-backed cases also carry; **yaml** is the raw source you feed the engine to run it yourself.
 
-**Start here (teaching):**
+**Start here (teaching).** Want the surprises first? [Ten shapes of a Bloc STAR election](02_Examples/bloc_shapes/README.md) go from one ballot to fourteen candidates, each with its proportional count beside it.
 
 | Case | Seats | What it shows | Read · run |
 |---|:--:|---|---|
@@ -73,7 +73,8 @@ Every YAML carries `expected_winners` and is auto-checked by the test suite; BV-
 | Lot path-dependence — **B** | 2 | The same five ballots, lot reversed to `[Omar, Nadia, Priya]` → **Omar, Nadia**. Priya is on the council in A and absent from B. The demonstration behind [ties, seat by seat](01_Learn/bloc_tiebreaks.md). | [page](02_Examples/cases/cases_pages/bloc_lot_path_dependence_b_c3_b5.md) · [yaml](02_Examples/cases/bloc_lot_path_dependence_b_c3_b5.yaml) |
 | A race nobody can lose — **the control** | 2 | The seven ballots of BV2269 with one seat removed, so they count normally. Pair it with the three-seat file below: Celia wins nothing here and is a board member there, on the same ballots. | [page](02_Examples/cases/cases_pages/race_nobody_can_lose_two_seat_control.md) · [yaml](02_Examples/cases/race_nobody_can_lose_two_seat_control.yaml) |
 
-**Tie-breaking & BetterVoting reproductions (201/301):**
+<details markdown="1">
+<summary><strong>Tie-breaking and BetterVoting checks</strong> (201/301), for people who test the software</summary>
 
 | BV id | Scenario | Seats | Tie? | BV status / issue | Read · run |
 |-------|----------|:--:|------|-------------------|------|
@@ -81,7 +82,6 @@ Every YAML carries `expected_winners` and is auto-checked by the test suite; BV-
 | BV132 | verify votes cast — flat ballots dropped | 2 | flat/no-pref | Failed · [#1073](https://github.com/Equal-Vote/bettervoting/issues/1073) | [lesson](02_Examples/bv132_verify_votes_bloc.md) · [count](02_Examples/cases/cases_pages/bv132_verify_votes_bloc.md) · [yaml](02_Examples/cases/bv132_verify_votes_bloc.yaml) |
 | BV131 | Guido example — **hidden lot-decided tie** (seat 1) | 2 | lot (seat 1) | "Passed" (but a coin toss; `tieBreakType` mislabeled `none`) | [lesson](02_Examples/bv131_guido_bloc.md) · [count](02_Examples/cases/cases_pages/bv131_guido_bloc.md) · [yaml](02_Examples/cases/bv131_guido_bloc.yaml) |
 | BV129 | 3c/2w — seat 2 by **score** tiebreak | 2 | runoff (seat 2) | count OK; "Failed" = method-name label [#1086](https://github.com/Equal-Vote/bettervoting/issues/1086) ([note](02_Examples/bv129_1086_method_name_note.md)) | [lesson](02_Examples/bv129_score_tiebreak_bloc.md) · [count](02_Examples/cases/cases_pages/bv129_score_tiebreak_bloc.md) · [yaml](02_Examples/cases/bv129_score_tiebreak_bloc.yaml) |
-| BV126 | "ties every step" | — | yes | Failed · [#1052](https://github.com/Equal-Vote/bettervoting/issues/1052) | *pending* |
 | BV750 | tie-breaking — all ballots identical (5,5,5) | 2 | lot (both seats) | Failed — every ballot dropped (`nTallyVotes 0`) [#1052](https://github.com/Equal-Vote/bettervoting/issues/1052) | [lesson](02_Examples/bv750_tie_breaking_bloc.md) · [count](02_Examples/cases/cases_pages/bv750_tie_breaking_bloc.md) · [yaml](02_Examples/cases/bv750_tie_breaking_bloc.yaml) |
 | BV130 | 6c/3w — original (clean, no tie) | 3 | none | tabulation OK; reporting fix (tabs → pages) star-server#731 | [lesson](02_Examples/bv130_bloc_pagination_731.md) · [count](02_Examples/cases/cases_pages/bv130_bloc_pagination_731.md) · [yaml](02_Examples/cases/bv130_bloc_pagination_731.yaml) |
 | BV130-r2 | 6c/3w — **dead-rung lot tie** (seat 1) | 3 | lot (seat 1) | Passed (`9ff9jk`); lot-decided seat, `tieBreakType` reads `none` | [lesson](02_Examples/bv130r2_dead_rung_bloc.md) · [count](02_Examples/cases/cases_pages/bv130r2_dead_rung_bloc.md) · [yaml](02_Examples/cases/bv130r2_dead_rung_bloc.yaml) |
@@ -91,6 +91,10 @@ Every YAML carries `expected_winners` and is auto-checked by the test suite; BV-
 | BV1835 | 5c/4w, **100 voters** — the score leader is the Condorcet loser and wins nothing (all four runoffs 51–49) | 4 | none | Passed (`8h3yrx`); LH and BV agree exactly | [lesson](02_Examples/bv1835_8h3yrx_score_leader_no_seat.md) · [count](02_Examples/cases/cases_pages/bv1835_8h3yrx_score_leader_no_seat.md) · [yaml](02_Examples/cases/bv1835_8h3yrx_score_leader_no_seat.yaml) |
 | — (`484mbm`) | 3c/2s — **every rung ties** (score, pairwise, five-star) on rotating ballots | 2 | lot (seat 1) | LH reproduces BV once the perm is pinned; BV skips pairwise on 3-way ties and its top-level `tieBreakType` reads `none` | [lesson](02_Examples/b484mbm_tie_every_rung.md) · [count](02_Examples/cases/cases_pages/b484mbm_tie_every_rung.md) · [yaml](02_Examples/cases/b484mbm_tie_every_rung.yaml) |
 | BV2269 | 3c/**3s** — a race nobody can lose: as many seats as candidates | 3 | none | The engines disagree on the *premise*: LH refuses the file (exit 1, no tally); BV accepts it, counts seats 1–2 normally and reports "Celia is the only candidate, and wins by default" for seat 3 | [lesson](02_Examples/bv2269_t488h9_race_nobody_can_lose.md) · [count](02_Examples/cases/cases_pages/bv2269_t488h9_race_nobody_can_lose.md) · [yaml](02_Examples/cases/bv2269_t488h9_race_nobody_can_lose.yaml) |
+
+One more election, BV126, ties at every step. It waits for a BetterVoting fix, [issue 1052](https://github.com/Equal-Vote/bettervoting/issues/1052).
+
+</details>
 
 ## Related
 

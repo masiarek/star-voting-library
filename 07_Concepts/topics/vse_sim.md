@@ -55,7 +55,7 @@ called with `best = max(utils)` and `rand = mean(utils)`, where `utils` is the e
 | seed | `"target15000"` | seeds both `random` and `numpy` |
 | methods | `allSystems` | `Score(1000/10/2/1)`, `BulletyApprovalWith(.6)`, `Srv(10)`, `Srv(2)`, Plurality, Borda, IRV, IRV′, Schulze, Ranked Pairs, 3-2-1, MAV, MJ, IRNR |
 
-Two things a STAR reader should notice. `Score(1)` is what the code prints as **`IdealApproval`** — so the "Approval" line is a modelled ideal, with the more realistic bullet-voting variant tracked *separately* as `BulletyApproval60`. And the STAR line is **`Srv(10)`**, a 0–10 ballot; the real-world 0–5 STAR ballot is `Srv(5)`, which appears only in the secondary `markMethods` set. A 0–5 vs 0–10 difference is not nothing — this repo has [measured what the scoring rule and resolution do](../../06_Other/simulations/score_encoding_stability.py) to a winner.
+Two things a STAR reader should notice. `Score(1)` is what the code prints as **`IdealApproval`** — so the "Approval" line is a modeled ideal, with the more realistic bullet-voting variant tracked *separately* as `BulletyApproval60`. And the STAR line is **`Srv(10)`**, a 0–10 ballot; the real-world 0–5 STAR ballot is `Srv(5)`, which appears only in the secondary `markMethods` set. A 0–5 vs 0–10 difference is not nothing — this repo has [measured what the scoring rule and resolution do](../../06_Other/simulations/score_encoding_stability.py) to a winner.
 
 ## What "a strategic voter" is
 
@@ -112,7 +112,7 @@ That matters because the single most common defect in strategy charts is [report
 
 - **Coalitions.** Strategists are independent coin flips, so nothing reports *how large* a successful attacking bloc had to be — the fifth question on the [checklist](compliance_vs_strategic_preservation.md#what-to-ask-of-any-study-of-this-shape).
 - **Defenders.** One side strategizes; the honest side never counter-strategizes.
-- **More than one strategy per method.** Each method has one `fillStratBallot`. Push-over, truncation, and turkey-raising are not separately modelled.
+- **More than one strategy per method.** Each method has one `fillStratBallot`. Push-over, truncation, and turkey-raising are not separately modeled.
 - **Error bars.** VSE is a mean over elections. The CSV writes one row per election, so confidence intervals are computable — they are simply not printed, and they are missing from most charts drawn from it.
 - **Large electorates.** 40 voters, 6 candidates. Ties are broken by `random.choice`.
 
@@ -130,7 +130,7 @@ None of these are defects in the tool; they are the boundary of what its output 
 | How good are the strategists' polls? | **Yes** — noisy by one SD unless overridden. Ask whether the same media model was used for every method. |
 | Which strategy fractions were run? | **0/25/50/75/100.** A finer grid is a custom run. |
 | What confidence interval separates two lines? | **No** — computable from the CSV, never printed. |
-| How large a coalition did a successful attack need? | **No** — not modelled. |
+| How large a coalition did a successful attack need? | **No** — not modeled. |
 | Does strategy *pay* for the strategists? | **Partly** — the one-sided runs tally `worked` as +1/0/−1. For the real answer, [PVSI](pvsi_strategic_incentive.md). |
 
 Two checks worth running on any such chart, because they are cheap and they catch the two most likely errors:

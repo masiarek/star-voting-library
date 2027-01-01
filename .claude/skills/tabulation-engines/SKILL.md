@@ -65,7 +65,7 @@ description: Reference for this repo's tabulation engines — how the LH engine 
   column is the 1st Degree, and it is what makes the winner checkable by hand.
 
   **BV's JSON export records the tie-breaking SEQUENCE just fine — don't repeat the
-  old "can't be frozen" claim** (corrected 2026-07-29). BV's rung 3 is labelled
+  old "can't be frozen" claim** (corrected 2026-07-29). BV's rung 3 is labeled
   `"random"` but is a **seeded shuffle**, documented as deliberately deterministic in
   `shuffleCandidatesForRandomTiebreak.ts`: `seed = (rawVoteCount + hash(raceId)) >>> 0`,
   shuffled once by TinyRand, each candidate's index written back as `tieBreakOrder`.

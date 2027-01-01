@@ -20,7 +20,7 @@ In [the three-method comparison](../../../method_comparisons/robin_star/compare.
 
 ## The theorems behind that table
 
-Everything above is stated as observed behaviour. It is all theorem-backed, and knowing the theorems tells you where the boundary actually runs.
+Everything above is stated as observed behavior. It is all theorem-backed, and knowing the theorems tells you where the boundary actually runs.
 
 **Saying it precisely first — "lifting simply."** The loose phrasing "raise the winner on some ballots" hides a condition that has to be there. The precise move (Fishburn, 1982) is that a voter **lifts `x` simply**: `x` moves from below one or more candidates to above them, **and the relative order of every pair that doesn't involve `x` is left untouched.** A *resolute* SCF is **monotonic** if lifting the winner `x` simply always leaves `x` the winner. The italicised clause is what makes the criterion mean anything — without it a "lift" could smuggle in arbitrary other reordering, and a flipped result would prove nothing about support for `x`.
 
@@ -32,7 +32,7 @@ Everything above is stated as observed behaviour. It is all theorem-backed, and 
 
 This is worth filing next to the repo's other [criterion-scepticism](../condorcet/ordered_majority_rule_irv.md) material: **"method M satisfies criterion C" is only as strong as C's definition**, and here is a case, straight from the literature, where the standard definition is gameable by construction. Ask which version of a criterion is being claimed before crediting it.
 
-**Worked real examples — both flavours, both real:**
+**Worked real examples — both flavors, both real:**
 - **Upward** ("more is less" — raise the winner, she loses): [Alaska 2022](../../../method_comparisons/monotonicity/upward_monotonicity_alaska.md). Ranking the winner Peltola *higher* would have made her *lose*.
 - **Downward** ("less is more" — lower a loser, they win): [San Francisco D7 2020](../../../method_comparisons/monotonicity/downward_monotonicity_sf.md). Ranking the loser Engardio *lower* would have made him *win*.
 

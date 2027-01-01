@@ -11,9 +11,9 @@ search:
 
 ## Scenario
 
-Twelve neighbours elect one seat on a town library board.
+Twelve neighbors elect one seat on a town library board.
 
-Alma and Byron are the known quantities, and both are polarising: four voters
+Alma and Byron are the known quantities, and both are polarizing: four voters
 vote For each of them, and roughly as many vote Against. Cleo is a newcomer.
 Only three voters have met her — all three vote For — and the other nine have
 no opinion and abstain. Nobody votes Against her.
@@ -60,9 +60,9 @@ Full report from the [`_tabulated` mirror](../cases_tabulated/cav_library_board_
  ballot. Highest NET score (approvals − disapprovals) wins.
 
 [Scenario]
-  Twelve neighbours elect one seat on a town library board.
+  Twelve neighbors elect one seat on a town library board.
   
-  Alma and Byron are the known quantities, and both are polarising: four voters
+  Alma and Byron are the known quantities, and both are polarizing: four voters
   vote For each of them, and roughly as many vote Against. Cleo is a newcomer.
   Only three voters have met her — all three vote For — and the other nine have
   no opinion and abstain. Nobody votes Against her.

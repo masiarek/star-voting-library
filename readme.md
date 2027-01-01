@@ -8,7 +8,9 @@ Explore STAR Voting with practice ballots and counts you can check by hand.
 **STAR** means **Score Then Automatic Runoff**. Both rounds use the same ballot.
 
 1. **Score.** Give each candidate 0 to 5 stars. You can give several candidates the same score. A blank counts as zero. The two candidates with the most stars become finalists.
-2. **Runoff.** Your ballot gives one vote to the finalist you scored higher. Matching scores show equal support. Both finalists keep their stars. The finalist with more votes wins.
+2. **Runoff.** Your ballot gives one vote to the finalist you scored higher. The finalist with more votes wins.
+
+Same score for both finalists? Both keep your stars. Neither gets your runoff vote. That is called **Equal Support**.
 
 <div class="star-practice" markdown="1">
 
@@ -65,7 +67,7 @@ For a class, a club or a friend. You don't have to be an expert.
 
 ## What's in the library?
 
-Visit the **[STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)** to find practice tools, compare voting methods or explore the code behind the count.
+This Library holds the lessons, the worked examples and the election files. For every practice tool and project in one place, visit the **[STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/)**.
 
 <div class="library-routes" markdown="1">
 
@@ -80,7 +82,7 @@ Visit the **[STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub
 
 </div>
 
-## Browse the library
+<a id="browse-the-library"></a>
 
 ### One winner
 
@@ -99,31 +101,7 @@ Visit the **[STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub
 
 ## Try a pet election in two minutes
 
-Would Dog, Cat or Fish win? [Read the pet poll comparison](method_comparisons/pet_poll_four_methods/README.md) in your browser. To run the examples in a terminal on macOS or Linux, install [uv](https://docs.astral.sh/uv/) and use Python 3.
-
-```bash
-git clone https://github.com/masiarek/star-voting-library
-cd star-voting-library
-./star demo
-./star compare
-```
-
-Already in the folder? Start at `./star demo`. The first run may take a minute while uv prepares the environment. No activation is needed. The launcher uses temporary copies so you can experiment without editing the sample files.
-
-**Read the two rounds.** Cat scores 78, Fish 62 and Dog 45. Only Cat and Fish advance. Now each of the 22 ballots counts once for the higher-rated finalist, regardless of the gap. Cat wins 15 to 7. Try `./star run pets-irv` to see why Fish wins under RCV-IRV.
-
-| I want to… | Run |
-|---|---|
-| See commands or a short lesson | `./star help` or `./star learn` |
-| Find sample names and source files | `./star examples` |
-| See the full STAR report | `./star run pets-star --full` |
-| Compare the four pet poll ballot formats | `./star compare` |
-| Count my own file or every YAML directly in a folder | `./star run my-vote.yaml` or `./star run "my cases"` |
-| Cross-check ranked methods derived from a single-winner case | `./star compare pets-star` |
-| See the Coombs example | `./star coombs` |
-| Run the full test suite with documentation dependencies | `./star test` |
-
-The four pet examples use method-specific ballots. With a file argument, `compare` runs the separate [ranked-method cross-check](07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md). Different tie rules can produce different answers. Use the original engine commands in [Contributing](CONTRIBUTING.md) when you want to update generated reports.
+Would Dog, Cat or Fish win? [Read the pet poll comparison](method_comparisons/pet_poll_four_methods/README.md) in your browser. Cat scores 78, Fish 62 and Dog 45, so Cat and Fish advance. Then each of the 22 ballots counts once for the finalist it scored higher, however small the gap. Cat wins 15 to 7. With RCV-IRV, Fish wins.
 
 ## The YAML election file
 
@@ -143,7 +121,37 @@ expected_winners:
 
 Bob earns 12 stars, Ann 8 and Cal 7. Compare just Bob and Ann on each ballot. The first voter prefers Ann, and the other two prefer Bob. **Bob wins 2–1.** The `expected_winners` field records the answer the tests check.
 
+**More than one winner?** Set `num_winners` to the number of seats and list every winner under `expected_winners`, one per line. **Could it end in a tie?** Add `lot_numbers`, the order of the draw. The [template](YAML_library/YAML_authoring_template.md) explains both.
+
 [Read the complete report](01_STAR/02_Examples/cases/cases_tabulated/bv2187_qrw6wb_ann-bob-cal_tabulated.txt) or [open the source file](01_STAR/02_Examples/cases/bv2187_qrw6wb_ann-bob-cal.yaml). To write another example, use the [template](YAML_library/YAML_authoring_template.md).
+
+### Run the count on your computer
+
+On macOS or Linux, install [uv](https://docs.astral.sh/uv/) and use Python 3.
+
+```bash
+git clone https://github.com/masiarek/star-voting-library
+cd star-voting-library
+./star demo
+./star compare
+```
+
+Already in the folder? Start at `./star demo`. The first run may take a minute while uv prepares the environment. No activation is needed. The launcher uses temporary copies so you can experiment without editing the sample files.
+
+On Windows, skip `./star` and call Python through uv, as in `uv run python star demo`.
+
+| I want to… | Run |
+|---|---|
+| See commands or a short lesson | `./star help` or `./star learn` |
+| Find sample names and source files | `./star examples` |
+| See the full STAR report | `./star run pets-star --full` |
+| Compare the four pet poll ballot formats | `./star compare` |
+| Count my own file or every YAML directly in a folder | `./star run my-vote.yaml` or `./star run "my cases"` |
+| Cross-check ranked methods derived from a single-winner case | `./star compare pets-star` |
+| See the Coombs example | `./star coombs` |
+| Run the full test suite with documentation dependencies | `./star test` |
+
+The four pet examples use method-specific ballots. With a file argument, `compare` runs the separate [ranked-method cross-check](07_Concepts/tabulation_engines/cross_checking_with_pref_voting.md). Different tie rules can produce different answers. Use the original engine commands in [Contributing](CONTRIBUTING.md) when you want to update generated reports.
 
 ### For contributors
 

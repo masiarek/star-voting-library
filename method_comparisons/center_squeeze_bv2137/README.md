@@ -1,4 +1,4 @@
-# center_squeeze_bv2137 — one electorate, four tabulations (center squeeze)
+# Center squeeze — one electorate, four counts (BV2137)
 
 The textbook **center squeeze** from Robert LeGrand's [ranked-ballot calculator](https://cs.angelo.edu/~rlegrand/rbvote/calc.html), reproduced on BetterVoting (election `ywckmg`, Test ID **BV2137**). 100 voters rank three candidates; the centrist **Anderson** is the Condorcet winner but has the fewest first-choices, so IRV/STV eliminate him and elect Carter, while Ranked Robin and STAR elect Anderson.
 

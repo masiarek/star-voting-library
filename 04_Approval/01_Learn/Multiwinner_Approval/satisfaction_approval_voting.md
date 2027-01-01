@@ -10,7 +10,7 @@ Source: Brams, S. J. & Kilgour, D. M. (2010), [*Satisfaction Approval Voting*](h
 
 ## The rule
 
-A voter's **satisfaction score** is *the fraction of their approved candidates who are elected*. SAV elects the size-`k` committee that maximises the **sum** of all voters' satisfaction scores:
+A voter's **satisfaction score** is *the fraction of their approved candidates who are elected*. SAV elects the size-`k` committee that maximizes the **sum** of all voters' satisfaction scores:
 
 ```
 s(S) = Σ_i  |V_i ∩ S| / |V_i|          (V_i = voter i's approval set, S = the committee)
@@ -53,7 +53,7 @@ Runnable, with the full six-rule comparison: **[the disjointness case](../../02_
 
 ## Where SAV sits on the spectrum
 
-The [ABC-rule spectrum](abc_rules_spectrum.md) runs from **utilitarian** (AV: maximise total approvals) to **egalitarian** (CC: cover as many voters as possible). SAV is not a point on the [Thiele](thiele_methods.md) dial at all — a Thiele method weights by *how many of your approved candidates won*, and SAV weights by *how many you approved*, which is a property of the ballot rather than of the outcome. It sits **beside** the family, aimed at the same coverage goal as CC but reached by a much cheaper computation (CC is NP-hard; SAV is one addition pass).
+The [ABC-rule spectrum](abc_rules_spectrum.md) runs from **utilitarian** (AV: maximize total approvals) to **egalitarian** (CC: cover as many voters as possible). SAV is not a point on the [Thiele](thiele_methods.md) dial at all — a Thiele method weights by *how many of your approved candidates won*, and SAV weights by *how many you approved*, which is a property of the ballot rather than of the outcome. It sits **beside** the family, aimed at the same coverage goal as CC but reached by a much cheaper computation (CC is NP-hard; SAV is one addition pass).
 
 That cheapness is the trade. SAV *usually* moves toward coverage, but it does not optimise for it, and the paper is candid about the gap — see the next two sections.
 
@@ -82,7 +82,7 @@ A paper that only showed its method winning would not be worth citing. Brams & K
 - **Proposition 4 — a committee can beat *both*.** With `4: ab`, `4: acd`, `3: ade`, `1: e`, AV and SAV agree on `{a,d}` (11 of 12 voters represented) while `{a,e}` represents all 12.
 - **Proposition 6 — SAV, AV and the greedy coverage heuristic can *all* miss.** With `3: ab`, `3: ac`, `2: b`, `1: c`, all three return `{a,b}`, while `{b,c}` is the minimal representative set.
 
-The honest summary is the one the paper gives: SAV "generally" — not always — represents more voters than AV, and maximising total satisfaction is a *proxy* for coverage, not a guarantee of it.
+The honest summary is the one the paper gives: SAV "generally" — not always — represents more voters than AV, and maximizing total satisfaction is a *proxy* for coverage, not a guarantee of it.
 
 ## Clones, spoilers, and the incentive that runs backwards
 
@@ -111,7 +111,7 @@ Applied to **party lists** (§5), SAV apportions seats by the **Jefferson/d'Hond
 
 ## Strategy
 
-The decision-theoretic analysis (§4) enumerates the 19 contingencies in which one voter can change a 3-candidate, 2-seat outcome. The result: **every strategy is undominated except approving of your least-preferred candidate**. Approving your top two performs about as well as bullet-voting, even though doing so halves the weight behind your favourite. So SAV does not push voters toward bullet-voting the way the vote-splitting arithmetic might suggest — which is the paper's answer to the natural first objection.
+The decision-theoretic analysis (§4) enumerates the 19 contingencies in which one voter can change a 3-candidate, 2-seat outcome. The result: **every strategy is undominated except approving of your least-preferred candidate**. Approving your top two performs about as well as bullet-voting, even though doing so halves the weight behind your favorite. So SAV does not push voters toward bullet-voting the way the vote-splitting arithmetic might suggest — which is the paper's answer to the natural first objection.
 
 ## Claim-check: the Wikipedia retelling doesn't add up
 

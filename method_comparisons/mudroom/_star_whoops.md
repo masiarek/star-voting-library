@@ -1,3 +1,7 @@
+---
+title: "The STAR Whoops Files — a one-sided collection"
+---
+
 <!-- Unlisted, deliberately. Not linked from the folder README or any nav. The self-slinging counterpart to _irv_nonmonotonicity_collection.md -->
 # The STAR Whoops Files 🍿 — the manufactured hit-reel *against* STAR
 

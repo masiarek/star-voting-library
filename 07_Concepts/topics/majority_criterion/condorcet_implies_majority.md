@@ -27,7 +27,7 @@ Satisfying the majority criterion does **not** make a method Condorcet-consisten
 
 IRV satisfies the majority criterion trivially — a candidate with over half the first choices wins in round one, before any elimination happens. And it fails Condorcet spectacularly, which is the whole of [center squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) and of [Alaska 2022](../../../06_Other/RCV_IRV/concepts/case_studies/RCV_IRV_alaska_2022.md).
 
-So **"satisfies the majority criterion" is a weak badge** — the weakest ranked methods in common use carry it. When a comparison chart gives it a green check, that check is doing far less work than its neighbours.
+So **"satisfies the majority criterion" is a weak badge** — the weakest ranked methods in common use carry it. When a comparison chart gives it a green check, that check is doing far less work than its neighbors.
 
 ## The contrapositive is the payload
 

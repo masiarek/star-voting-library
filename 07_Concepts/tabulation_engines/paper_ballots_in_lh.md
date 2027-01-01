@@ -48,7 +48,7 @@ The consequence for reporting: a hybrid election's marker distribution will be l
 
 ### R5 — Transcription is a trusted step; make it reviewable *(before OCR, not after)*
 
-A human reads marks and types digits. That is one person's judgement standing exactly where an audit trail should be, and it is the weakest link in the current demo loop.
+A human reads marks and types digits. That is one person's judgment standing exactly where an audit trail should be, and it is the weakest link in the current demo loop.
 
 The cheap fix is not OCR. It is **double entry**: two people transcribe the same stack independently into two files, the tool diffs them, and only the disagreements go to adjudication in front of witnesses. That converts an unmeasurable trust assumption into a measured disagreement rate, it is perhaps twenty lines of code, and it is how double-key data entry has worked for a century. Requirement: **a diff-and-adjudicate path ships before any scanning.**
 

@@ -75,7 +75,7 @@ Forcing a **strict** order makes voters invent distinctions they don't feel — 
 - [Ranked Robin](../../05_Ranked_Robin/01_Learn/ranked_robin.md) — the Condorcet method that *does* allow equal ranks and compares pairwise
 - [Is IRV "just plurality"?](../../06_Other/RCV_IRV/concepts/RCV_IRV_and_plurality.md) — why elimination is a first-choice plurality test (and where that claim overreaches)
 - [Center squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) — what strict-rank IRV does to a strong compromise candidate
-- [Is RCV "simple"? (201)](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md)
+- [Is RCV-IRV "simple"? (201)](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md)
 
 ## Learn more
 

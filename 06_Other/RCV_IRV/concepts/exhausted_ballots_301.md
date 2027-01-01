@@ -1,3 +1,7 @@
+---
+title: "Exhausted ballots and unused rankings"
+---
+
 <a id="exhausted-ballots-what-fairvotes-word-actually-hides"></a>
 
 # Exhausted ballots and unused rankings

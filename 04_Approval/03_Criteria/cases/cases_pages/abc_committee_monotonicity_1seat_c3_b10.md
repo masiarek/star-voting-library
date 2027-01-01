@@ -28,7 +28,7 @@ divides each ballot's vote among its marks: A and B score 3.5 to C's 3.)
 The interesting half is the companion file. Committee monotonicity
 (Definition 3.2) says that growing the committee from k to k+1 should ADD a
 member, never reshuffle: the one-seat winner should still be seated when
-there are two seats. Approval Voting and the sequential rules honour that.
+there are two seats. Approval Voting and the sequential rules honor that.
 Chamberlin-Courant, PAV, Monroe, leximax-Phragmen and MAV all elect {A,B} for
 two seats and drop C entirely - the candidate who won outright when there was
 a single seat is not even on the committee once a seat is ADDED. That is

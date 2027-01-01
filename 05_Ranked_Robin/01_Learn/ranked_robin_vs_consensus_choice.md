@@ -58,7 +58,7 @@ Three things follow, and they matter for how to talk about this reform:
 2. **The fix is nearly free.** Approval in the qualifying round cuts 17.3% → 0.4% — roughly 40×, for a ballot no harder to explain or administer. There is no accuracy argument for Choose-One in the primary and a large one against it.
 3. **The method matters more than the number of slots.** Top-4 → top-5 under Plurality buys 17.3% → 11.8%. Plurality → Approval at the *same* top-4 buys 17.3% → 0.4%.
 
-There's also a structural reason this is the whole ballgame: with a **Condorcet general**, a consensus winner who *advances* always wins (they beat every survivor by definition). So the qualifying round is the **only** place accuracy can be lost — which is exactly why an unspecified primary method isn't a footnote. Caveats and the full sweep (factional and noise models, VSE, N=2–5) are in the writeup; sincere ballots only, and pre-primary candidate drop-outs are not modelled.
+There's also a structural reason this is the whole ballgame: with a **Condorcet general**, a consensus winner who *advances* always wins (they beat every survivor by definition). So the qualifying round is the **only** place accuracy can be lost — which is exactly why an unspecified primary method isn't a footnote. Caveats and the full sweep (factional and noise models, VSE, N=2–5) are in the writeup; sincere ballots only, and pre-primary candidate drop-outs are not modeled.
 
 ## The example everyone uses (verified)
 
@@ -123,6 +123,6 @@ Note this example has **no cycle**, so it demonstrates the *shared* behavior of 
 
 *Sources: [betterchoices.vote/consensus-choice](https://www.betterchoices.vote/consensus-choice) and [/faqs](https://www.betterchoices.vote/faqs) (advocacy — the source for their brand and rule, not a neutral referee); [equal.vote/ranked_robin](https://www.equal.vote/ranked_robin) (likewise, the other camp). Both retrieved 2026-07-23. Neutral ground for the family: [Wikipedia — Condorcet method](https://en.wikipedia.org/wiki/Condorcet_method).*
 
-*Third-party description of the other camp: [Better Choices for Democracy (electowiki)](https://electowiki.org/wiki/Better_Choices_for_Democracy) — records "Consensus Choice Voting" as the organisation's preferred term for **Condorcet methods**, with early work favouring **variants of Copeland's method**, and notes board member Wes Holliday, co-author of [Split Cycle](../../method_comparisons/split_cycle/README.md). Useful because it names the algorithm that BC4D's own pages leave out — the same omission Equal Vote made until recently.*
+*Third-party description of the other camp: [Better Choices for Democracy (electowiki)](https://electowiki.org/wiki/Better_Choices_for_Democracy) — records "Consensus Choice Voting" as the organization's preferred term for **Condorcet methods**, with early work favouring **variants of Copeland's method**, and notes board member Wes Holliday, co-author of [Split Cycle](../../method_comparisons/split_cycle/README.md). Useful because it names the algorithm that BC4D's own pages leave out — the same omission Equal Vote made until recently.*
 
 *Worked, on real ballots: [Ranked Robin vs Consensus Choice — the same cycle, two different winners](../02_Examples/consensus_choice_divergence/README.md) — 32 voters where the margins rule elects Ana and Most Wins, Smallest Loss elects Celia.*

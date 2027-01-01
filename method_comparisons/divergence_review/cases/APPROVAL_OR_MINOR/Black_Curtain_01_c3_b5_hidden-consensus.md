@@ -1,4 +1,4 @@
-# The Black Curtain
+# The Black Curtain #1 — the hidden consensus candidate
 
 **Bucket — APPROVAL_OR_MINOR:** Only Approval differs
 

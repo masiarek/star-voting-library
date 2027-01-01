@@ -17,7 +17,7 @@
 
 The same 27-voter election runs through every method on the [RCV-IRV-Hare page](../../../06_Other/RCV_IRV/concepts/RCV-IRV-Hare.md): Hare elects Left, everyone who reads the whole ballot elects the Condorcet winner, Center.
 
-**The smallest version:** [nine friends pick an ice cream](../../../method_comparisons/center_squeeze/cases/cases_pages/bv2337_7223mh_center_squeeze_ice_cream.md). Vanilla is everyone's first or second choice but only two friends' favourite, so RCV-IRV drops it first and elects Chocolate; STAR elects Vanilla 5–4. Check it on [BetterVoting (BV2337)](https://bettervoting.com/7223mh/results).
+**The smallest version:** [nine friends pick an ice cream](../../../method_comparisons/center_squeeze/cases/cases_pages/bv2337_7223mh_center_squeeze_ice_cream.md). Vanilla is everyone's first or second choice but only two friends' favorite, so RCV-IRV drops it first and elects Chocolate; STAR elects Vanilla 5–4. Check it on [BetterVoting (BV2337)](https://bettervoting.com/7223mh/results).
 
 **And it happened for real:** [Burlington 2009](../../../method_comparisons/burlington_2009/README.md) — the actual 8,980 ballots, runnable in this repo. Montroll beats everyone head-to-head (5–0), IRV eliminates him in the semifinal, and a 750-voter raise built from the same profile makes the winner lose (non-monotonicity on certified ballots).
 

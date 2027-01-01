@@ -57,7 +57,7 @@ Note who ran it. Baujard is one of the authors of the French field experiments t
 
 - Balinski & Laraki, *Majority Judgment: Measuring, Ranking, and Electing* (MIT Press, 2011) — [MIT Press page](https://mitpress.mit.edu/9780262545716/majority-judgment/); the repo's [books entry](../books/rated_and_score_methods.md).
 - Balinski & Laraki, [*Election by Majority Judgment: Experimental Evidence*](https://www.rangevoting.org/ElectionByMajorityJudgmentExptEvidenceFinal.pdf) — the Orsay 2007 write-up. *(Hosted on rangevoting.org, which advocates for score voting and is critical of MJ — the paper is the authors' own, the host is not neutral.)*
-- Felsenthal & Machover, *The Majority Judgement voting procedure: a critical evaluation* (2008), via Felsenthal's paradox review §A9 — worked here: [Majority Judgment's paradoxes](../voting_paradoxes/majority_judgment.md).
+- Felsenthal & Machover, *The Majority Judgment voting procedure: a critical evaluation* (2008), via Felsenthal's paradox review §A9 — worked here: [Majority Judgment's paradoxes](../voting_paradoxes/majority_judgment.md).
 - Delemazure, Brunetti, Baujard & Bouveret, [*Do Grades Have Absolute Meaning? An Experiment on Majority Judgment*](https://hal.science/hal-05114129v1) — *Social Choice and Welfare*, 2026.
 
 ## See also

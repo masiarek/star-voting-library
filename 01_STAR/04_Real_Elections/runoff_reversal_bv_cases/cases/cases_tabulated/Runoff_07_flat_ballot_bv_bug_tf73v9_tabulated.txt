@@ -4,7 +4,7 @@ TABULATED FILE:  Runoff_07_flat_ballot_bv_bug_tf73v9_tabulated.txt
 ======================================================================
 
 election:
-  election_title: Runoff 07 (WIP) — flat ballot exposes the BV abstention bug
+  election_title: Runoff 07 — flat ballot exposes the BV abstention bug
   election_description: |-
     ⚠️ WORK IN PROGRESS — illustration pending a BetterVoting fix
     (Equal-Vote/bettervoting#1407). A REAL BetterVoting election (BV id tf73v9),
@@ -37,7 +37,7 @@ election:
 TABULATION RESULTS
 ======================================================================
 
-=== Runoff 07 (WIP) — flat ballot exposes the BV abstention bug ===
+=== Runoff 07 — flat ballot exposes the BV abstention bug ===
   https://bettervoting.com/tf73v9/results
 
 --- Runoff (Preference) Matrix ---

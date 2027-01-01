@@ -57,7 +57,7 @@ Debating "should four or five advance?" is optimizing the wrong variable. Fixing
 ## Caveats — read before quoting
 
 - **Sincere ballots only**, no strategy, no candidate entry/exit effects.
-- **Pre-primary drop-out pressure is not modelled** — parties pressuring co-partisans to withdraw *before* the qualifying round, the real Alaska failure mode. This is the biggest gap, and it cuts *toward* broad-support methods, so the numbers above understate the case for a good primary method rather than overstating it.
+- **Pre-primary drop-out pressure is not modeled** — parties pressuring co-partisans to withdraw *before* the qualifying round, the real Alaska failure mode. This is the biggest gap, and it cuts *toward* broad-support methods, so the numbers above understate the case for a good primary method rather than overstating it.
 - **"Accuracy" means matching the full-field Condorcet winner.** That's the right benchmark for a Condorcet general, but it bakes in a Condorcet definition of the right answer; the VSE column is the utilitarian cross-check. See [three notions of "winner"](../01_STAR/01_Learn/properties_and_limits/STAR_three_winner_notions.md).
 - **Cycles are counted, not hidden.** A Condorcet winner exists in ~99% of spatial, ~93% of factional, and ~54% of noise-model elections; rates are computed over elections where one exists.
 - Fixed tiebreak (stable sort → lower candidate index) rather than a lot draw — identical across methods, so cross-method comparison stays fair.

@@ -1,4 +1,4 @@
-# 06_Other/ballot_style_lab — random-but-human electorates (the style lab)
+# The ballot style lab — random but human electorates
 
 *What happens when you fill a whole election with the ballot styles real people actually use — bullet votes, partisan slates, harsh graders who top out at 2, gentle souls who never score below 3, cliff voters who jump straight from 0 to "one of mine"? This folder is a seeded generator plus ten frozen elections it found — six single-winner STAR, plus a multi-winner wing (Bloc STAR and STAR-PR, up to 7 candidates and 4 seats): random enough to surprise, human enough to mean something, deterministic enough to be test cases.*
 
@@ -142,6 +142,6 @@ Stdlib-only; runs with the repo `.venv` (or any Python 3) and calls `starvote_la
 - [Simulate utilities, not ballots](../../07_Concepts/topics/simulate_utilities_not_ballots.md) — why layer 1 exists at all
 - [Election simulation models](../../07_Concepts/topics/election_simulation_models.md) — the menu of utility models beyond this lab's faction-Gaussian
 - [`06_Other/simulations/`](../simulations/README.md) — the brute-force method-comparison sims (utility-first, like this lab)
-- [Divergence review index](../../method_comparisons/divergence_review/INDEX.md) — where these cases' method disagreements are ledgered
+- [Divergence review index](../../method_comparisons/divergence_review/README.md) — where these cases' method disagreements are ledgered
 
 # file: README.md

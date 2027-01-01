@@ -4,7 +4,7 @@
 
 **Level: 301 · deep dive**
 
-→ the method: [Allocated Score](../../01_Learn/STAR_PR/allocated_score.md) · what proportionality promises: [what "proportional" actually means](../../01_Learn/what_proportional_means.md) · the neighbouring result: [free riding](../free_riding/README.md) · the single-winner half: [equal ranks on an IRV ballot](../../../method_comparisons/equal_rank_irv/README.md)
+→ the method: [Allocated Score](../../01_Learn/STAR_PR/allocated_score.md) · what proportionality promises: [what "proportional" actually means](../../01_Learn/what_proportional_means.md) · the neighboring result: [free riding](../free_riding/README.md) · the single-winner half: [equal ranks on an IRV ballot](../../../method_comparisons/equal_rank_irv/README.md)
 
 ---
 
@@ -150,4 +150,4 @@ The two share a mechanism — which score group a ballot is spent from — and m
 - [What "proportional" actually means](../../01_Learn/what_proportional_means.md) — the schools, and the criteria each one keeps
 - [Equal ranks on an IRV ballot](../../../method_comparisons/equal_rank_irv/README.md) — respect for cohesive majorities is this axiom at one seat, and STAR fails that too
 
-*Source for the axiom: Haris Aziz & Barton Lee, "The expanding approvals rule: improving proportional representation and monotonicity" (2020) — the weak-order generalization of PSC; Michael Dummett for the original. The Approval-STV result is Théo Delemazure & Dominik Peters, ["Generalizing Instant Runoff Voting to Allow Indifferences"](https://arxiv.org/abs/2404.11407) (EC'24), Theorem 5.4. **Lean: neutral academic social choice.** The counterexample and the search are this library's own, and are labelled as such above.*
+*Source for the axiom: Haris Aziz & Barton Lee, "The expanding approvals rule: improving proportional representation and monotonicity" (2020) — the weak-order generalization of PSC; Michael Dummett for the original. The Approval-STV result is Théo Delemazure & Dominik Peters, ["Generalizing Instant Runoff Voting to Allow Indifferences"](https://arxiv.org/abs/2404.11407) (EC'24), Theorem 5.4. **Lean: neutral academic social choice.** The counterexample and the search are this library's own, and are labeled as such above.*

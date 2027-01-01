@@ -1,4 +1,4 @@
-# Favorite Betrayal — Does *Only* RCV Avoid It?
+# Favorite Betrayal — Does *Only* RCV-IRV Avoid It?
 
 **[Start with the interactive nine-voter lesson](../../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md)** · [Read the paper discussion](../reference/wolk_quinn_ogren_2023.md#favorite-betrayal-and-later-no-harm)
 

@@ -1,4 +1,4 @@
-# rr_tiebreaks — how Ranked Robin breaks a tie
+# How Ranked Robin breaks a tie
 
 Ranked Robin usually just elects the Condorcet winner. This set is about the **edge**: what happens when Copeland scores tie, what the method's own protocol says to do about it, and how far each engine actually follows that protocol.
 

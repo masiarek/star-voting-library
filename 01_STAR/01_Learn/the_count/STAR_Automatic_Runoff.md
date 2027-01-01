@@ -6,7 +6,7 @@
 
 → Round 1: [The Scoring Round](STAR_Scoring_Round.md) · the whole report, section by section: [Reading a STAR report](../../../07_Concepts/tabulation_engines/LH_starvote/reading_a_star_report.md) · the two-step count beside RCV-IRV: [Tabulation, step by step](../../../07_Concepts/topics/tabulation_star_vs_irv.md) · how it's displayed: [STAR Reporting](../reporting/README.md).
 
-> Pushback on the runoff (why not just the scores? isn't the reversal a bug? are equal-score votes wasted?) → [The second round — FAQ & how to answer twisted claims](STAR_second_round_FAQ.md).
+> Pushback on the runoff (why not just the scores? isn't the reversal a bug? are equal-score votes wasted?) → [The second round — FAQ and common objections](STAR_second_round_FAQ.md).
 
 ---
 
@@ -40,7 +40,7 @@ Everything below is the precise version of that.
 
 The key contrast is **how much vs how many.** The Scoring Round measures *how much* support each candidate has; the runoff counts *how many* voters prefer each finalist. Points and people aren't the same thing — a candidate's total can be lifted by a handful of very high scores, while the runoff gives every voter exactly **one** vote between the two finalists. So the runoff is what makes the winner the **majority's** choice, not just the biggest pile of stars.
 
-It also helps keep the ballot **honest**. Without a runoff, the smart way to vote in a pure scoring election is to give your favorite a 5 and everyone else a 0 — any in-between score only helps a rival catch up. If everyone does that, the 0–5 ballot collapses to just 0s and 5s, which is **[Approval voting](../../../07_Concepts/GLOSSARY.md)**: strategic score voting *degenerates into Approval*, and the expressive scale stops meaning anything. STAR's runoff takes away much of that incentive: it only asks which finalist you scored higher, so your honest 3s and 4s still do real work. Some of it remains, because an exaggerated score can still carry more weight in the Scoring Round ([honest limits](../properties_and_limits/STAR_honest_limits.md#5-strategic-scoring-normalization)). **The runoff is what lets STAR keep an expressive ballot people can use honestly.**
+It also helps keep the ballot **honest**. Without a runoff, the smart way to vote in a pure scoring election is to give your favorite a 5 and everyone else a 0 — any in-between score only helps a rival catch up. If everyone does that, the 0–5 ballot collapses to just 0s and 5s, which is **[Approval voting](../../../07_Concepts/GLOSSARY.md)**: strategic score voting *degenerates into Approval*, and the expressive scale stops meaning anything. STAR's runoff takes away much of that incentive: it only asks which finalist you scored higher, so your honest 3s and 4s still do real work. Some of it remains, because an exaggerated score can still carry more weight in the Scoring Round ([honest limits](../properties_and_limits/STAR_honest_limits.md#6-strategic-scoring-normalization)). **The runoff is what lets STAR keep an expressive ballot people can use honestly.**
 
 ## Why the top scorer can sometimes lose (made intuitive)
 
@@ -166,7 +166,7 @@ With only two candidates the Scoring Round is just a formality: both advance, so
 **What it buys you**
 
 - A **majority-backed** winner — beats the runner-up among voters with a preference.
-- **Honest scoring works** — the runoff takes away much of the reward for exaggerating, though [not all of it](../properties_and_limits/STAR_honest_limits.md#5-strategic-scoring-normalization), so voters have good reason to use the whole 0–5 scale.
+- **Honest scoring works** — the runoff takes away much of the reward for exaggerating, though [not all of it](../properties_and_limits/STAR_honest_limits.md#6-strategic-scoring-normalization), so voters have good reason to use the whole 0–5 scale.
 - **Resists intensity capture and center squeeze** — a passionate minority can't win on volume, and a broadly-acceptable middle candidate isn't eliminated early ([center squeeze, STAR vs RCV-IRV](../../../method_comparisons/center_squeeze/cases/cases_pages/center_squeeze_star.md)).
 - Still **simple** — two steps, easy to hand-count.
 

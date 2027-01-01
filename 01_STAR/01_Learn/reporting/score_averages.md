@@ -2,7 +2,7 @@
 
 **Level: 201 · deep dive**
 
-**One line:** a candidate's score **total** is a single unambiguous number, but the *average* behind it is not — it depends entirely on **what you divide by**, and a blank ballot is counted one way by the tabulation and the other way by the average. The LH report prints **both** readings, labelled, whenever they can differ.
+**One line:** a candidate's score **total** is a single unambiguous number, but the *average* behind it is not — it depends entirely on **what you divide by**, and a blank ballot is counted one way by the tabulation and the other way by the average. The LH report prints **both** readings, labeled, whenever they can differ.
 
 → This is the scoring-round twin of [Reading the Runoff Percentages — two denominators](../the_count/runoff_percentages.md), which asks the same question one stage later. Reading the table itself: [The Score Distribution table](reporting_LH/score_distribution.md). How the arithmetic is done and rounded: [the one float that sneaks in](score_distribution_and_averages.md).
 

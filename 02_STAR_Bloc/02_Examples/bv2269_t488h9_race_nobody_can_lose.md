@@ -20,7 +20,7 @@ Reference files: [`bv2269_t488h9_race_nobody_can_lose.yaml`](cases/bv2269_t488h9
 
 A seat count is supposed to be a constraint. Ask for two seats from four candidates and the ballots decide which two. Ask for **three seats from three candidates** and the ballots decide nothing about membership — everyone is in before the polls open. The only thing left for a count to say is the *order* in which they were seated.
 
-That is not a hypothetical shape. An organisation manufactures it every time nominations exactly fill the board, and the person setting up the election is usually the last to notice. So the useful question is not "should anyone do this" but "what happens if they do" — and the two engines in this repo answer it differently.
+That is not a hypothetical shape. An organization manufactures it every time nominations exactly fill the board, and the person setting up the election is usually the last to notice. So the useful question is not "should anyone do this" but "what happens if they do" — and the two engines in this repo answer it differently.
 
 ## The election
 
@@ -62,7 +62,7 @@ The frozen export agrees: round 2 carries `winners: [Celia]`, an **empty** `runn
   "logs": [] }
 ```
 
-So the answer to the probe is **yes, BetterVoting accepts a race nobody can lose** — and it degrades honestly rather than dressing the result up as a contest. That is better behaviour than the scenario list predicted when it flagged this question; the guess there was that a meaningless runoff would be printed for the last seat.
+So the answer to the probe is **yes, BetterVoting accepts a race nobody can lose** — and it degrades honestly rather than dressing the result up as a contest. That is better behavior than the scenario list predicted when it flagged this question; the guess there was that a meaningless runoff would be printed for the last seat.
 
 ## View 2 — the LH engine refuses it
 
@@ -153,7 +153,7 @@ Celia is the whole story of the pair. At two seats she wins nothing, on the same
 
 **Neither engine is wrong, and the disagreement is about a premise, not a tally.** LH treats `seats >= candidates` as a spoiled input and refuses to pretend it counted something; BetterVoting treats the seat count as a target and stops when the candidates run out, telling the reader exactly that. Both are defensible, and a presenter asked "which one is right?" should say so rather than pick.
 
-**The seat order is real; the membership is not.** This is the part that catches people. Because seats 1 and 2 ran genuine STAR rounds, the results page looks like an election with winners and losers — Abby at 71%, Bruno beaten, Celia last. None of that changed who is on the board. If an organisation publishes this page as "the result," readers will draw an ordering out of it that the election was never able to refuse.
+**The seat order is real; the membership is not.** This is the part that catches people. Because seats 1 and 2 ran genuine STAR rounds, the results page looks like an election with winners and losers — Abby at 71%, Bruno beaten, Celia last. None of that changed who is on the board. If an organization publishes this page as "the result," readers will draw an ordering out of it that the election was never able to refuse.
 
 **The practical rule:** if nominations exactly fill the seats, the honest options are to cancel the count or to run it for order only and say so. Do not let a results page imply a contest that could not have had a loser.
 

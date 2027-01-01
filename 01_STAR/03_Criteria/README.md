@@ -1,4 +1,4 @@
-# 01_STAR/03_Criteria — what STAR guarantees, and where it doesn't
+# STAR and the voting criteria — what it guarantees, and where it doesn't
 
 **Start with one voter.** [Favorite Betrayal and Later-No-Harm](../../07_Concepts/topics/favorite_betrayal_and_later_no_harm.md) lets you change a backup, then change a favorite. Follow both counts by hand.
 

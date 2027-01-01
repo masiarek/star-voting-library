@@ -34,7 +34,7 @@ three marks and one candidate they like; spending the spare marks on someone
 they don't want is how a voter defeats themselves. The corner they are in is
 the method's, not theirs.
 
-The full-size version of the same mechanism, with two organised parties and a
+The full-size version of the same mechanism, with two organized parties and a
 runoff: mmp_minority_sweep.yaml.
 
 ## Ballots

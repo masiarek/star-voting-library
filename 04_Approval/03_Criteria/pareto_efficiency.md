@@ -144,7 +144,7 @@ Method of Eq. Shares  {b,c} | {b,d}
 
 ## MAV's failure, which is a tie in disguise
 
-Minimax Approval Voting minimises the **worst** voter's Hamming distance to the committee. On `1×{a,c}`, `1×{b,c}`, `1×{d,e}` with one seat, every single-candidate committee leaves some voter at distance 3 — so MAV ties all of them, including `{a}`, which `{c}` dominates. Same shape as CC: an objective that saturates cannot see improvements past the saturation point.
+Minimax Approval Voting minimizes the **worst** voter's Hamming distance to the committee. On `1×{a,c}`, `1×{b,c}`, `1×{d,e}` with one seat, every single-candidate committee leaves some voter at distance 3 — so MAV ties all of them, including `{a}`, which `{c}` dominates. Same shape as CC: an objective that saturates cannot see improvements past the saturation point.
 
 ## Why you cannot just patch it
 

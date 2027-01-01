@@ -3,7 +3,7 @@ SOURCE FILE:     vote_splitting2.yaml
 TABULATED FILE:  vote_splitting2_tabulated.txt
 ======================================================================
 
-election_title: Vote splitting — two chocolates split the majority
+election_title: Vote splitting — the same split with 360 voters, and the chocolates named as a group
 scenario_description: |-
   Election: pick ONE dessert for the party. 360 voters.
  
@@ -41,7 +41,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== Vote splitting — two chocolates split the majority ===
+=== Vote splitting — the same split with 360 voters, and the chocolates named as a group ===
   Election: pick ONE dessert for the party. 360 voters.
 
   220 of the 360 are chocolate lovers — a clear 61% majority. But there are TWO

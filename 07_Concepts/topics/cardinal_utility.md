@@ -144,7 +144,7 @@ The other quantitative idea worth importing. Social choice theory routinely assu
 - **3 candidates** → 3 pairs → `0.8³ ≈ 0.512`. Barely half of voters have a strict order over *three* candidates.
 - **6 candidates** → 15 pairs → `0.8¹⁵ ≈ 0.035`. Essentially nobody does.
 
-The probability of a strict order collapses as the field grows. Hillinger's asymmetry is the payoff: on an EV-*k* ballot a voter **may** report a strict order — *"he can, but is not forced."* Indifference is expressible rather than an error to be modelled away. This is the empirical case for [weak ranks](../scores_and_ranks/weak_ranks.md) and for rated ballots generally, and it deserves more weight in debate than it gets. (Saari himself concedes the assumption "seems to violate reality," defending it as a simplification.)
+The probability of a strict order collapses as the field grows. Hillinger's asymmetry is the payoff: on an EV-*k* ballot a voter **may** report a strict order — *"he can, but is not forced."* Indifference is expressible rather than an error to be modeled away. This is the empirical case for [weak ranks](../scores_and_ranks/weak_ranks.md) and for rated ballots generally, and it deserves more weight in debate than it gets. (Saari himself concedes the assumption "seems to violate reality," defending it as a simplification.)
 
 ## Run the paper's own example
 

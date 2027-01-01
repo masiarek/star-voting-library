@@ -86,7 +86,7 @@ That form also matches the sibling script's own style, which already imports `fu
 
 ## Not a duplicate
 
-All 13 open issues on the repo are older feature trackers (multi-winner, SODA, graph colours); there are no open pull requests; searching issues and PRs in every state for "import" and for "generate_published_results" returns nothing related. The script's only commit ever is its creation.
+All 13 open issues on the repo are older feature trackers (multi-winner, SODA, graph colors); there are no open pull requests; searching issues and PRs in every state for "import" and for "generate_published_results" returns nothing related. The script's only commit ever is its creation.
 
 ## Why it matters for this library
 

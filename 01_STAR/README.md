@@ -1,8 +1,10 @@
-# 01_STAR — single-winner STAR Voting
+# STAR Voting — one winner
 
-**STAR** stands for **Score Then Automatic Runoff**. You give each candidate 0 to 5 stars. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. Matching scores show [equal support](04_Real_Elections/abstain_bugs/bv11_6xhfp8_full_equal_support.md). Both finalists keep their stars. The finalist with more votes wins.
+**STAR** stands for **Score Then Automatic Runoff**. You give each candidate 0 to 5 stars. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. The finalist with more votes wins. Same score for both finalists? Both keep your stars, and neither gets your runoff vote. That is [Equal Support](04_Real_Elections/abstain_bugs/bv11_6xhfp8_full_equal_support.md).
 
-[Try the STAR Voting Lab](02_Examples/voting_lab/README.md) · [Follow a lunch vote](01_Learn/STAR_start_here.md) · [Count by hand](01_Learn/hands_on/count_star_by_hand.md)
+[See five friends counted](02_Examples/voting_lab/README.md#five-friends) · [Try the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) · [Count by hand](01_Learn/hands_on/count_star_by_hand.md)
+
+Five friends and one ice cream is the Library's first example, and the Lab, the levels and the videos use it too. This page adds a second one, [a lunch vote](01_Learn/STAR_start_here.md) among five coworkers.
 
 <img src="01_Learn/img/star_ballot_official_evc.png" width="460" alt="A STAR Voting ballot: five candidates — Andre, Blake, Carmen, David, Erin — each scored 0 to 5. Instructions at top: give your favorite five stars, give your last choice zero or leave blank, equal scores are allowed, score other candidates as desired. This voter marks Andre 5, Blake 0, Carmen 4, David 4, Erin 1. Footer: the two highest scoring candidates are finalists, your full vote goes to the finalist you prefer, and the finalist with the most votes wins.">
 
@@ -10,11 +12,10 @@
 
 [Learn the basics](01_Learn/README.md) or go straight to the [worked examples](02_Examples/README.md).
 
-- **Why STAR? — the quick, exciting wins** → [the benefits of STAR](01_Learn/getting_started/STAR_benefits.md); then the *complete* case in plain points → [Why STAR Voting](../07_Concepts/topics/Why_STAR_Voting.md). *Prefer ranked ballots?* → [Why Ranked Robin](../05_Ranked_Robin/01_Learn/why_ranked_robin.md).
-- **How the count works** → [the Scoring Round](01_Learn/the_count/STAR_Scoring_Round.md) + [the Automatic Runoff](01_Learn/the_count/STAR_Automatic_Runoff.md) (two rounds, one ballot), and the objections answered honestly in [the second-round FAQ](01_Learn/the_count/STAR_second_round_FAQ.md)
-- **Have a specific question?** → [STAR FAQ — mechanics, with worked examples](01_Learn/getting_started/STAR_FAQ.md). **Skeptical?** → [STAR for skeptics](01_Learn/getting_started/star_for_skeptics.md)
-- **Do it, don't just read it** → [Hands-on](01_Learn/hands_on/README.md): [run a paper-ballot demo](01_Learn/hands_on/running_a_paper_ballot_demo.md) · [count a STAR election by hand](01_Learn/hands_on/count_star_by_hand.md) · [teach it](01_Learn/hands_on/teaching_star_voting.md)
-- **The full course** → [Curriculum — Voting 101 / 201 / 301](../07_Concepts/CURRICULUM.md)
+- **Why STAR?** → [The benefits](01_Learn/getting_started/STAR_benefits.md), then [the full case](../07_Concepts/topics/Why_STAR_Voting.md). Prefer ranked ballots? → [Why Ranked Robin](../05_Ranked_Robin/01_Learn/why_ranked_robin.md)
+- **How does the count work?** → [The Scoring Round](01_Learn/the_count/STAR_Scoring_Round.md), then [the Automatic Runoff](01_Learn/the_count/STAR_Automatic_Runoff.md)
+- **Have a question or a doubt?** → [STAR FAQ](01_Learn/getting_started/STAR_FAQ.md) · [STAR for skeptics](01_Learn/getting_started/star_for_skeptics.md) · [Common objections to the runoff](01_Learn/the_count/STAR_second_round_FAQ.md)
+- **Want to teach it?** → [Hands-on](01_Learn/hands_on/README.md)
 
 ---
 
@@ -24,7 +25,7 @@ Follow the examples roughly in this order. The levels (101 → 201 → 301) matc
 
 ### Voting 101 — the basics (the ballot, the two rounds, the spoiler)
 
-1. **The ballot and the two rounds.** Five coworkers, three lunches — the compromise everyone likes wins, shown on real BetterVoting results → [the team-lunch example](02_Examples/cases/cases_pages/bv2184_fyy886_lunch_vote.md). *(The running example paired with [STAR — start here](01_Learn/STAR_start_here.md).)*
+1. **The ballot and the two rounds.** Five coworkers, three lunches — the compromise everyone likes wins, shown on real BetterVoting results → [the team-lunch example](02_Examples/cases/cases_pages/bv2184_fyy886_lunch_vote.md). *(The example in [STAR — start here](01_Learn/STAR_start_here.md).)*
 2. **The broad compromise, again.** A second three-candidate case to make the pattern stick → [three candidates](02_Examples/cases/cases_pages/02a_c3_b1_three-candidates.md).
 3. **How you're allowed to vote.** Bullet votes, equal scores, low-score "protest" ballots: thirteen styles, each with a picture → [voting styles](01_Learn/voting_styles/README.md).
 4. **The headline lesson — top scorer ≠ winner.** STAR's single most important behavior, as a 3→9-candidate progression with a control case → **[Runoff Reversal](02_Examples/runoff_overturns_leader/README.md)**.
@@ -32,7 +33,7 @@ Follow the examples roughly in this order. The levels (101 → 201 → 301) matc
 
 ### Voting 201 — reading results & trusting the count
 
-6. **Read the full audit report.** The minimal on-screen report vs the complete `_tabulated.txt` (preference matrix + score distribution + the runoff/Condorcet blocks) → the `_tabulated/` siblings in [Runoff Reversal](02_Examples/runoff_overturns_leader/README.md).
+6. **Read the full audit report.** The short on-screen report vs the complete one (preference matrix, score distribution, and the runoff and Condorcet blocks) → the saved reports in [Runoff Reversal](02_Examples/runoff_overturns_leader/README.md).
 7. **A real election, end to end.** A real 461-ballot BetterVoting STAR race, raw ballots → winner, read section by section → **["What Makes the Best Pet?"](04_Real_Elections/pet_real_bv_election/README.md)**.
 8. **Edge cases & trust.** How ties resolve → [the tie-break ladder](03_Criteria/tie_break_ladder/README.md) · [abstain / blank / zero handling](04_Real_Elections/abstain_bugs/README.md).
 
@@ -54,8 +55,8 @@ The first five sections follow a learning sequence. Section 09 holds material ou
 |---|---|---|
 | **01** | [Learn](01_Learn/README.md) | The concept pages: what STAR is, how the two rounds count, the properties and the honest limits. Start here if you're reading, not running. |
 | **02** | [Examples](02_Examples/README.md) | The teaching progression — the smallest elections, one new idea each — plus the headline lesson, Runoff Reversal. |
-| **03** | [Criteria](03_Criteria/README.md) | What STAR guarantees and where it doesn't: Majority, favorite betrayal, IIA, the Test of Balance, NOTA, and the whole tie-breaking cascade. |
-| **04** | [Real elections](04_Real_Elections/README.md) | Live BetterVoting races imported and reconciled against the engine — including the divergences that turn out to be BV bugs. |
+| **03** | [Criteria](03_Criteria/README.md) | What STAR guarantees and where it doesn't: majority, favorite betrayal, independence of irrelevant alternatives (IIA), the Test of Balance, None of the Above, and the whole tie-breaking cascade. |
+| **04** | [Real elections](04_Real_Elections/README.md) | Live BetterVoting races imported and reconciled against the engine — including the differences that turn out to be BetterVoting bugs. |
 | **05** | [Practice](05_Practice/README.md) | Predict-then-peek problems with tested answer keys. |
 | **09** | [Parked](09_Parked/README.md) | Kept, but off the learning path. |
 
@@ -68,12 +69,12 @@ The first five sections follow a learning sequence. Section 09 holds material ou
 | [Equal and opposite](03_Criteria/equal_and_opposite/README.md) | 03 | 201 | The Test of Balance: two exact-opposite ballots cancel completely, and the winner never moves. |
 | [The tie-break ladder](03_Criteria/tie_break_ladder/README.md) | 03 | 201 | The happy path: ties the deterministic rungs settle before the lot is ever reached. |
 | [The Majority Criterion](03_Criteria/majority_criterion/README.md) | 03 | 301 | Two 5-voter elections isolating STAR's Majority-Criterion behavior (and the Relaxed Majority Criterion). |
-| [Favorite betrayal](03_Criteria/favorite_betrayal/README.md) | 03 | 301 | The rare construction where STAR's FBC leak shows with numbers — and scoring your favorite lower pays. |
+| [Favorite betrayal](03_Criteria/favorite_betrayal/README.md) | 03 | 301 | The rare construction where STAR fails the Favorite-Betrayal Criterion, with numbers — and scoring your favorite lower pays. |
 | [IIA & the cycle spoiler](03_Criteria/iia_cycle_spoiler/README.md) | 03 | 301 | In a genuine Condorcet cycle, a candidate who cannot win still changes who does — on sincere ballots. |
 | [The dead rung — when the tiebreak can't fire](03_Criteria/tie_break_dead_rung/README.md) | 03 | 301 | The "dead rung": when no tied candidate holds a 5, the five-star tiebreak reads 0–0 and the lot decides. |
-| [None of the Above](03_Criteria/none_of_the_above/README.md) | 03 | 301 | BV215 — a protest election where None of the Above tops the scores and wins the runoff. |
-| ["What Makes the Best Pet?"](04_Real_Elections/pet_real_bv_election/README.md) | 04 | 201 | A real 461-ballot BV race imported and reconciled line by line — the whole pipeline, raw ballots to winner. |
-| [Runoff reversals on BV](04_Real_Elections/runoff_reversal_bv_cases/README.md) | 04 | 201 | The headline behavior on real ballots: BV's own screenshots beside the engine's report. |
+| [None of the Above](03_Criteria/none_of_the_above/README.md) | 03 | 301 | A protest election (BetterVoting test BV215) where None of the Above tops the scores and wins the runoff. |
+| ["What Makes the Best Pet?"](04_Real_Elections/pet_real_bv_election/README.md) | 04 | 201 | A real 461-ballot BetterVoting race imported and reconciled line by line — the whole pipeline, raw ballots to winner. |
+| [Runoff reversals on BetterVoting](04_Real_Elections/runoff_reversal_bv_cases/README.md) | 04 | 201 | The headline behavior on real ballots: BetterVoting's own screenshots beside the engine's report. |
 | [Abstain, blank & zero handling](04_Real_Elections/abstain_bugs/README.md) | 04 | 201 | BetterVoting's abstain/blank/zero handling reproduced and cross-checked — the "0 tallied votes yet a winner" divergence. |
 | [Exercises — predict, then peek](05_Practice/README.md) | 05 | 201→301 | Fourteen worked problems with collapsible solutions: district consistency, the tenth-ballot participation paradox, five-verdicts-one-electorate, the 1994 Olympics ballots, center squeeze, bullet-vote backfire, the Equal Support reading drill, build-your-own reversal, a Ranked Robin cycle ladder, later-no-harm both ways, recruit-a-spoiler, Bloc-vs-proportional seats, the Approval threshold dilemma, and the STV transfer machine. |
 
@@ -83,19 +84,21 @@ The first five sections follow a learning sequence. Section 09 holds material ou
 
 ## Run a file yourself
 
-From the engine directory:
+From the Library's main folder:
 
-```
-python starvote_larry_hastings.py "01_STAR/02_Examples/cases/02a_c3_b1_three-candidates.yaml"
+```bash
+./star run 01_STAR/02_Examples/cases/02a_c3_b1_three-candidates.yaml --full
 ```
 
-Every file writes a full audit report to its `_tabulated.txt` sibling — watch for the **[Runoff Reversal]** block, which prints whenever the score leader and the runoff winner differ.
+`./star` counts a temporary copy, so nothing in the folder changes. To refresh the saved reports, use the commands in [Contributing](../CONTRIBUTING.md).
+
+Every example also has a saved full report beside it. Watch for the **[Runoff Reversal]** block, which prints whenever the score leader and the runoff winner differ.
 
 ## Related
 
-- **Concept docs:** [the STAR Voting concepts folder](01_Learn/README.md) · the curriculum: [CURRICULUM.md](../07_Concepts/CURRICULUM.md)
+- **Concept docs:** [the STAR Voting concepts folder](01_Learn/README.md) · [the curriculum](../07_Concepts/CURRICULUM.md)
 - **STAR vs other methods** (RCV-IRV, Approval, Score): [the method-comparisons folder](../method_comparisons/README.md)
 - **Multi-winner STAR:** [Bloc STAR](../02_STAR_Bloc/README.md) · [Proportional STAR](../03_STAR_PR/README.md)
-- **Conversation scripts** (Larry ↔ Adam): [What's so good about STAR](01_Learn/reference/whats_so_good_about_STAR_Voting.md) · [full index](../07_Concepts/about_this_repo/conversation_scripts.md)
+- **Conversation scripts**, written as talks between Larry (Hastings, who wrote the starvote counting program) and Adam (who maintains this Library): [What's so good about STAR](01_Learn/reference/whats_so_good_about_STAR_Voting.md) · [full index](../07_Concepts/about_this_repo/conversation_scripts.md)
 
 # file: README.md

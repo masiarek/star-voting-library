@@ -1,4 +1,4 @@
-# 02_STAR_Bloc/03_Criteria — what Bloc STAR keeps, and what it drops
+# What Bloc STAR keeps, and what it drops
 
 The formal side of [Bloc STAR](../01_Learn/bloc_star.md), always as **runnable elections rather than assertions**. Each set below isolates one criterion on the smallest electorate that shows it, and every one of them is a criterion the single-winner method is usually asked about — so the honest answer for the multi-winner version has to be checked, not inherited.
 
@@ -8,7 +8,7 @@ Why the folder exists at all: Bloc STAR **is** single-winner STAR, run once per 
 
 | Set | Level | Elections | What it shows |
 |---|:--:|---|---|
-| [Participation](participation/README.md) | 🔴 301 | BV2264 [`j3hqvb`](https://bettervoting.com/j3hqvb/results) · BV2265 [`th3pbp`](https://bettervoting.com/th3pbp/results) | A voter joins, votes honestly, and gets a **worse council by their own ballot** — because their support lifted their favourite into the seat-2 runoff, where a candidate they scored 0 beat them. |
+| [Participation](participation/README.md) | 🔴 301 | BV2264 [`j3hqvb`](https://bettervoting.com/j3hqvb/results) · BV2265 [`th3pbp`](https://bettervoting.com/th3pbp/results) | A voter joins, votes honestly, and gets a **worse council by their own ballot** — because their support lifted their favorite into the seat-2 runoff, where a candidate they scored 0 beat them. |
 | [Seat order](seat_order/README.md) | 🟡 201 | BV2266 [`k7pfqt`](https://bettervoting.com/k7pfqt/results) | The candidate who beats **every** rival head-to-head is seated **second**. "First seated" is not "most preferred," which matters wherever the top finisher gets the chair. |
 | [The committee spoiler](committee_spoiler/README.md) | 🔴 301 | BV2267 [`my9jd9`](https://bettervoting.com/my9jd9/results) · BV2268 [`6m3gxq`](https://bettervoting.com/6m3gxq/results) | Adding a candidate who **wins no seat** changes *which* candidates do — independence of irrelevant alternatives, at the level of the committee. |
 | [Monotonicity](monotonicity/README.md) | 🔴 301 | proof, no election needed | **Kept.** Giving a seated candidate more stars never costs them the seat, for any number of seats, when no tiebreak is needed. Also: with N seats, only the N + 1 highest star totals can win one. |

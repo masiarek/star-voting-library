@@ -24,7 +24,7 @@ scenario_description: |
   All three approval rules elect ->  Chris, Dana, Ella
 
   The headline contrast survives every tabulation: Ben -- nobody's
-  favourite, everybody's acceptable (1,2,4,3,2,2,2,5,3: a 24 total with NOT
+  favorite, everybody's acceptable (1,2,4,3,2,2,2,5,3: a 24 total with NOT
   ONE ZERO) -- is seated by both score rules and by no approval rule, while
   Ella (4,0,3,4,5,0,2,4,0: a lower 22, but five marks clear the 3-star
   line) is seated by every approval rule and neither score rule. An
@@ -82,7 +82,7 @@ TABULATION RESULTS
   All three approval rules elect ->  Chris, Dana, Ella
 
   The headline contrast survives every tabulation: Ben -- nobody's
-  favourite, everybody's acceptable (1,2,4,3,2,2,2,5,3: a 24 total with NOT
+  favorite, everybody's acceptable (1,2,4,3,2,2,2,5,3: a 24 total with NOT
   ONE ZERO) -- is seated by both score rules and by no approval rule, while
   Ella (4,0,3,4,5,0,2,4,0: a lower 22, but five marks clear the 3-star
   line) is seated by every approval rule and neither score rule. An

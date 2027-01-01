@@ -73,7 +73,7 @@ This is the reason the ballot above is drawn rather than screenshotted. [BetterV
 
 Two things are wrong with the right-hand column, and they are not the same size.
 
-**The name.** A Bloc race is labelled "STAR Voting" — three times on the ballot, and again on the results page, in the Edit Race modal, and in the stored export. This is the smaller problem, but it is the one with a paper trail: it has been filed since April 2025.
+**The name.** A Bloc race is labeled "STAR Voting" — three times on the ballot, and again on the results page, in the Edit Race modal, and in the stored export. This is the smaller problem, but it is the one with a paper trail: it has been filed since April 2025.
 
 **The missing sentence.** BetterVoting's Bloc footer explains how **one** seat is decided and then stops. There is no "this process repeats until all seats have been filled" — the single sentence that distinguishes a multi-winner explanation from a single-winner one is simply absent, on a ballot that fills four seats. A voter reading it carefully is told the two highest scorers are finalists and one of them wins; they are never told what happens to the other three seats.
 

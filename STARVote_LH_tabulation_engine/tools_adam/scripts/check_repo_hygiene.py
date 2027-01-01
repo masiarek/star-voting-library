@@ -706,6 +706,9 @@ def _retyped(value):
     return f"a {type(value).__name__}"
 
 
+_CUT_TITLE_RE = re.compile(r"^(election_title:[ \t]+[^\s\"'>|#].*?[ \t]#.*)$", re.M)
+
+
 def check_yaml_name_types():
     """Return [(file, problem)] for election YAMLs whose candidate or contest
     NAMES were silently retyped by YAML's implicit scalar rules."""
@@ -717,7 +720,8 @@ def check_yaml_name_types():
     for path in _yaml_teaching_files():
         rel = os.path.relpath(path, REPO)
         try:
-            data = _yaml.safe_load(open(path, encoding="utf-8").read())
+            text = open(path, encoding="utf-8").read()
+            data = _yaml.safe_load(text)
         except Exception:
             continue        # malformed YAML is the negative suite's business
         if not isinstance(data, dict):
@@ -740,6 +744,12 @@ def check_yaml_name_types():
             got = _retyped(data["election_title"])
             if got:
                 bad.append((rel, f"election_title parsed as {got} — quote it"))
+
+        # Unquoted, ` #` starts a YAML comment, so `The Black Curtain #1 — …`
+        # loads as "The Black Curtain". Six pages went out with that one title.
+        for line in _CUT_TITLE_RE.findall(text):
+            bad.append((rel, f"election_title is cut at ` #`, which starts a "
+                             f"YAML comment — quote it: {line.strip()}"))
     return sorted(bad)
 
 

@@ -23,7 +23,7 @@ answer is that all three candidates TIE for the win.
 That is not a bug in the convention, it is the convention working. This profile
 is perfectly symmetric: rotate the candidate names and you get the same three
 ballots back in a different order. So an ANONYMOUS and NEUTRAL rule — one that
-ignores who cast which ballot and shows no favouritism between names — has
+ignores who cast which ballot and shows no favoritism between names — has
 nothing left to separate Amy from Bruno from Clara, and a three-way tie is the
 only answer it can give. See 07_Concepts/topics/ties/ties_are_forced.md for the
 theorem.

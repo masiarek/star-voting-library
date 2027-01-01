@@ -10,7 +10,7 @@
 
 Strip the labels and the method is short to state: **compare every pair of candidates head-to-head; whoever wins the most matchups wins.** Ties are broken by summing win margins.
 
-That core is old. It was described by Ramon Llull in **1299**, rediscovered by the Marquis de Condorcet in the 1780s, and formalised as an algorithm by A. H. Copeland in **1951**. The margins tiebreak — proposed as Equal Vote's default by [Sass](https://electowiki.org/wiki/User:Sass) in **2021** — makes it what the literature calls **Copeland//Borda**. The name *"Ranked Robin"* was coined that same year by [Sara Wolk](https://electowiki.org/wiki/Talk:Ranked_Robin) of the Equal Vote Coalition.
+That core is old. It was described by Ramon Llull in **1299**, rediscovered by the Marquis de Condorcet in the 1780s, and formalized as an algorithm by A. H. Copeland in **1951**. The margins tiebreak — proposed as Equal Vote's default by [Sass](https://electowiki.org/wiki/User:Sass) in **2021** — makes it what the literature calls **Copeland//Borda**. The name *"Ranked Robin"* was coined that same year by [Sara Wolk](https://electowiki.org/wiki/Talk:Ranked_Robin) of the Equal Vote Coalition.
 
 So the naming question is not "what do we call this new thing?" It is "which of several existing names for a 700-year-old thing should a teaching library lead with?"
 
@@ -50,7 +50,7 @@ That last comparison should sting for us in particular, because **this repo's en
 
 **"Consensus Voting" is not one of the options** — nobody uses it. The term appears nowhere on [equal.vote](https://www.equal.vote/ranked_robin), nowhere on [electowiki's Ranked Robin page](https://electowiki.org/wiki/Ranked_Robin), and nowhere on Better Choices for Democracy's site; every "consensus" on those pages is the ordinary English word. It is what you get by dropping the middle word from BC4D's page title *"[Consensus Choice **Voting**](https://www.betterchoices.vote/consensus-choice)"* — presumably how it reached these pages too, where it sat as a cited Equal Vote alias until 2026-07-29. The [decoder](condorcet_naming_decoder.md) strikes the row and carries the detail.
 
-**Consensus Choice** is real, and it belongs to someone else: it is [Better Choices for Democracy](https://www.betterchoices.vote/faqs)'s brand, usually paired with a "Top 4" primary. Worth noting in a page about naming — their [method page](https://www.betterchoices.vote/consensus-choice) does not print the words *Condorcet* or *Copeland* either. State that as the observable it is, not as a motive: campaign pages use campaign names, and **so does ours** — our own house style tells presenters to say "RCV" to a public audience and clarify once. Two organisations independently reached for a friendlier word for the same old family. That is ordinary, and reading it as concealment would be both unfair and a glass house. A third party says it out loud where neither site does: electowiki records that BC4D promotes "Consensus Choice Voting" as ["the organization's preferred term for Condorcet methods"](https://electowiki.org/wiki/Better_Choices_for_Democracy), with affiliated people favouring **variants of Copeland's method**. So the pattern here is not Equal Vote's alone — it is *two* organisations, each branding the same 700-year-old family, and each omitting its name.
+**Consensus Choice** is real, and it belongs to someone else: it is [Better Choices for Democracy](https://www.betterchoices.vote/faqs)'s brand, usually paired with a "Top 4" primary. Worth noting in a page about naming — their [method page](https://www.betterchoices.vote/consensus-choice) does not print the words *Condorcet* or *Copeland* either. State that as the observable it is, not as a motive: campaign pages use campaign names, and **so does ours** — our own house style tells presenters to say "RCV" to a public audience and clarify once. Two organizations independently reached for a friendlier word for the same old family. That is ordinary, and reading it as concealment would be both unfair and a glass house. A third party says it out loud where neither site does: electowiki records that BC4D promotes "Consensus Choice Voting" as ["the organization's preferred term for Condorcet methods"](https://electowiki.org/wiki/Better_Choices_for_Democracy), with affiliated people favouring **variants of Copeland's method**. So the pattern here is not Equal Vote's alone — it is *two* organizations, each branding the same 700-year-old family, and each omitting its name.
 
 **For.** "Consensus" describes the *goal* in a word a voter understands, and it is the friendliest of the options to a non-technical audience.
 
@@ -96,9 +96,9 @@ The appeal of that answer is that it requires no new principle — it is the rul
 
 ## Where this leaves us
 
-The honest summary is that **the naming question is unresolved in the field, and our own preference is a judgement call rather than a finding.** The pattern above is what consistency with the rest of the repo would suggest; it is written here as an argument, not a ruling, and this page should be updated if Equal Vote's own review lands somewhere different.
+The honest summary is that **the naming question is unresolved in the field, and our own preference is a judgment call rather than a finding.** The pattern above is what consistency with the rest of the repo would suggest; it is written here as an argument, not a ruling, and this page should be updated if Equal Vote's own review lands somewhere different.
 
-What is *not* a judgement call is the underlying fact, and it belongs in front of the reader whichever label wins: **the method is Copeland's, the idea is Llull's, and the name is the only part invented in 2021.**
+What is *not* a judgment call is the underlying fact, and it belongs in front of the reader whichever label wins: **the method is Copeland's, the idea is Llull's, and the name is the only part invented in 2021.**
 
 ## Sources
 

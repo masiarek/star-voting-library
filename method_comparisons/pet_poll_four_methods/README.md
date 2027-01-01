@@ -1,4 +1,4 @@
-# pet_poll_four_methods — one electorate, four methods, three winners (BV2132)
+# One pet poll, four methods, three winners (BV2132)
 
 A single BetterVoting election (`ykjjhy`, Test ID **BV2132**) with **four races** over the same 22 voters and three pets (Dog, Cat, Fish) — Plurality, RCV-IRV, Approval, STAR. The ballots are made-up and tuned so the methods **disagree**, unlike Equal.Vote's `meta_pets` that inspired it.
 

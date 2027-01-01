@@ -22,7 +22,7 @@ Forget parties. The thing being divided proportionally is not "party vote share"
 
 Three seats, thirty voters. Then one seat is worth ten voters: the [quota](STAR_PR/README.md). Proportional STAR fills the council by repeatedly asking:
 
-> Who is the favourite of some ten voters who don't have a representative yet?
+> Who is the favorite of some ten voters who don't have a representative yet?
 
 Elect that candidate, mark those ten voters **represented**, and ask again with the voters who are left. Three seats, three groups of ten, everybody's ten got someone.
 
@@ -37,7 +37,7 @@ In a party-list system, the groups exist **before** the election. Parties regist
 In STAR-PR the groups exist **only in the ballots**. A "faction" here is nothing more than *a set of voters who happened to score the same candidate highly*. It has no name, no membership card, no headquarters. It may be:
 
 - an ideological camp, if that is what divides the electorate;
-- a neighbourhood, if geography is what people actually vote on;
+- a neighborhood, if geography is what people actually vote on;
 - everyone who cares about one specific issue;
 - something nobody predicted and only shows up in the numbers.
 
@@ -45,12 +45,12 @@ In STAR-PR the groups exist **only in the ballots**. A "faction" here is nothing
 
 ## The worked version
 
-Look at the [Left / Centre / Right example](../../method_comparisons/bloc_vs_pr/README.md#the-same-thing-at-readable-scale-left-centre-right) with this in mind. It is *drawn* as three camps because that makes it readable — but the count never sees a camp.
+Look at the [Left / Center / Right example](../../method_comparisons/bloc_vs_pr/README.md#the-same-thing-at-readable-scale-left-centre-right) with this in mind. It is *drawn* as three camps because that makes it readable — but the count never sees a camp.
 
 Ten voters, three seats, so a quota is 3.33 voters. Proportional STAR elects **C1, L1, L2**, and each of those results is about voters, not parties:
 
 - **L1 and L2** win because the six left-leaning voters are worth about two quotas. Two seats. The count did not know they were "the left" — it saw six ballots that scored the same three names highly.
-- **C1** wins on **breadth**, not on a bloc. The two centre voters are below quota on their own and could not elect anybody. But left and right voters *also* gave the centre candidates 1s and 2s, and those partial scores accumulate. C1 is nobody's favourite and many people's acceptable choice.
+- **C1** wins on **breadth**, not on a bloc. The two center voters are below quota on their own and could not elect anybody. But left and right voters *also* gave the center candidates 1s and 2s, and those partial scores accumulate. C1 is nobody's favorite and many people's acceptable choice.
 - **The right camp wins nothing**, and that is the system working. Two voters is below the 3.33 quota. They have not earned a seat and no proportional method owes them one.
 
 C1 is the case that makes the point. There is no "centre party" doing anything. C1 is elected by a group of voters who never coordinated, never registered, and are spread across all three camps — a group that exists *only* as a pattern in the scores.
@@ -61,7 +61,7 @@ The natural way to describe the mechanism is: *"if you scored the winner highly,
 
 **That describes [Reweighted Range Voting](STAR_PR/README.md), not Proportional STAR.** The distinction is the single most confusable thing on this page, and it is the difference between the two schools:
 
-| | How it decides who is "represented" | Your ballot after your favourite wins |
+| | How it decides who is "represented" | Your ballot after your favorite wins |
 |---|---|---|
 | **Allocated Score** (the recommended STAR-PR) | A **quota's worth of ballots** is spent outright — 5-star supporters first, then 4-star, and so on until the quota is full | **Either fully spent or fully untouched.** If the quota filled before reaching your score group, you keep 100% weight even though you scored the winner 5 |
 | **Reweighted Range Voting** | *Every* ballot is shaded in proportion to the support it gave | Reduced — a bit, or a lot, depending how highly you scored them |

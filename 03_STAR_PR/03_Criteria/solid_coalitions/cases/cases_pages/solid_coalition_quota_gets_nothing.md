@@ -3,7 +3,7 @@ search:
   exclude: true
 ---
 
-# A full quota rates Dinah 5 and prefers her to everyone — and she wins no seat
+# A full quota scores Dinah 5 and prefers her to everyone — and she wins no seat
 
 *Generated from [`solid_coalition_quota_gets_nothing.yaml`](../solid_coalition_quota_gets_nothing.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
 

@@ -1,3 +1,7 @@
+---
+title: "The Non-Monotonicity Files — a one-sided collection"
+---
+
 <!-- Unlisted, deliberately. This page is not linked from the folder README or any nav. -->
 # The Non-Monotonicity Files 🍿 — a (guilty-pleasure) collection
 

@@ -99,7 +99,7 @@ Three things that were open questions until the upload, and are now answered:
 
 - **The Sankey draws real ribbons.** The exporter reconstructed the transfers from the ballots — Minimax's 262 splitting 168 to Ranked Pairs and 73 to Schulze is the widest band in the picture, and it is the whole reason a Sankey is worth making.
 - **Batch elimination survives.** Round 1 drops two candidates at once, and RCVis renders both with an ✗ in the same column rather than forcing them into separate rounds. Worth knowing, because its generic explanation prose still says *"the candidate with the fewest votes is eliminated"*, singular — the picture is right where the boilerplate is not.
-- **Exhausted ballots get their own line**, labelled "Inactive Ballots … with no choices left". They are encoded as an `exhausted` key inside the `transfers` map, which the schema accepts.
+- **Exhausted ballots get their own line**, labeled "Inactive Ballots … with no choices left". They are encoded as an `exhausted` key inside the `transfers` map, which the schema accepts.
 
 RCVis computes its percentages on the **surviving** ballots — 492 of 886, not of 999 — so its 55.53% is the same decided-voters denominator this repo uses for [`show_runoff_percent`](LH_starvote/README.md). Convenient, and worth stating out loud before someone reads 55.53% as a share of everyone who voted.
 
@@ -126,7 +126,7 @@ Worth separating from the visualizer, because the licences differ and the differ
 | [`artoonie/rcvis`](https://github.com/artoonie/rcvis) — the site | **GPL-3.0** | ❌ no — strong copyleft, incompatible with shipping inside an MIT repo |
 | [`artoonie/rcvformats`](https://github.com/artoonie/rcvformats) — the parsers | **MIT** | ✅ yes — same licence as this repo, and it is on PyPI |
 
-So the rule is: **use the hosted site for pictures; depend on `rcvformats` if we ever need the formats.** `pip install rcvformats` gives readers and validators for Universal RCV Tabulator JSON, Opavote JSON, ElectionBuddy CSV, and three Dominion flavours — which makes it a reasonable companion to this library's notes on [ballot interchange formats](../scores_and_ranks/abif_format.md), and a safer thing to lean on than writing another Dominion parser.
+So the rule is: **use the hosted site for pictures; depend on `rcvformats` if we ever need the formats.** `pip install rcvformats` gives readers and validators for Universal RCV Tabulator JSON, Opavote JSON, ElectionBuddy CSV, and three Dominion flavors — which makes it a reasonable companion to this library's notes on [ballot interchange formats](../scores_and_ranks/abif_format.md), and a safer thing to lean on than writing another Dominion parser.
 
 **Correction to the old note.** [`LINKS.md`](../LINKS.md) previously described RCVis as *"strong-copyleft (AGPL-style)"*. It is plain **GPL-3.0** — verified in the repository's own `LICENSE` header. The practical advice was right and is unchanged (don't vendor it here), but the reasoning differs: GPL-3 has no network-use clause, so operating a modified copy as a web service would not by itself trigger source release the way AGPL would. That entry now points here.
 
@@ -149,7 +149,7 @@ Two entries in that table draw Sankey diagrams, and they are not interchangeable
 
 **Real, well-established, and deliberately narrow.** RCVis is the best-known RCV results visualizer in the US, it is honest about being a visualizer, and its format library is MIT and genuinely reusable. The pipeline works: a case of ours renders faithfully, Sankey and all, and the numbers match.
 
-None of which changes the rule this page opened with. Cite it for **presentation**, never for **corroboration** — the live example above agrees with us perfectly, and that agreement is worth exactly nothing as evidence, because RCVis did no counting. It drew our arithmetic back to us in colour. When you want a second *opinion* on a ranked count, that is [RCTab](rctab.md), [RCV Lab](rcv_lab.md) or [`pref_voting`](cross_checking_with_pref_voting.md); when you want the picture that a column of numbers cannot show, it is this.
+None of which changes the rule this page opened with. Cite it for **presentation**, never for **corroboration** — the live example above agrees with us perfectly, and that agreement is worth exactly nothing as evidence, because RCVis did no counting. It drew our arithmetic back to us in color. When you want a second *opinion* on a ranked count, that is [RCTab](rctab.md), [RCV Lab](rcv_lab.md) or [`pref_voting`](cross_checking_with_pref_voting.md); when you want the picture that a column of numbers cannot show, it is this.
 
 ---
 

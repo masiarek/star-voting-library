@@ -101,7 +101,7 @@ Six of the nine seam rows map onto a single method family. These three do not â€
 | `BV2260` | [bgg9qh9_most_wins_is_not_condorcet](../../../../05_Ranked_Robin/02_Examples/most_wins_vs_condorcet/cases/cases_pages/bgg9qh9_most_wins_is_not_condorcet.md) | RankedRobin | most wins is NOT the Condorcet winner |
 | `BV2157` | [bv2157_mmcmpy_condorcet_cycle_rps](../../../../method_comparisons/paradoxes_and_whoops/cases/cases_pages/bv2157_mmcmpy_condorcet_cycle_rps.md) | STAR | a cycle -- the hardest thing the grid has to render |
 | `BV2156` | [bv2156_3grpbb_star_misses_condorcet](../../../../method_comparisons/paradoxes_and_whoops/cases/cases_pages/bv2156_3grpbb_star_misses_condorcet.md) | STAR | STAR's winner differs from the grid's |
-| `BV2131` | [bv2131_tennessee_condorcet_center_vqyqkr](../../../../05_Ranked_Robin/02_Examples/rr_vs_irv_plurality/cases/cases_pages/bv2131_tennessee_condorcet_center_vqyqkr.md) | RankedRobin | the Tennessee grid, centre candidate |
+| `BV2131` | [bv2131_tennessee_condorcet_center_vqyqkr](../../../../05_Ranked_Robin/02_Examples/rr_vs_irv_plurality/cases/cases_pages/bv2131_tennessee_condorcet_center_vqyqkr.md) | RankedRobin | the Tennessee grid, center candidate |
 | `BV2250` | [condorcet_1788_star](../../../../method_comparisons/borda_condorcet_1788/cases/cases_pages/condorcet_1788_star.md) | STAR | one historical election, three methods on one grid |
 | `BV1525` | [bv1525_condorcet_loser_bloc](../../../../02_STAR_Bloc/02_Examples/cases/cases_pages/bv1525_condorcet_loser_bloc.md) | Bloc STAR | Condorcet loser seated under bloc |
 

@@ -1,4 +1,4 @@
-# 01_STAR / abstain_bugs — BetterVoting abstain-handling reproductions
+# How BetterVoting handles abstentions — reproduced and checked
 
 Real BetterVoting elections that expose the **abstain / blank / zero** handling issues, reproduced and cross-checked against the LH engine. They share one root: BetterVoting's policy ([#884](https://github.com/Equal-Vote/bettervoting/issues/884)) counts an **all-equal** ballot (`0,0` *and* `5,5`) as an abstention, while LH counts an explicit score — even all-0 or all-5 — as a real vote and only abstains a *truly blank* ballot. The winner usually survives (via tiebreak), but the reported tally/abstention **counts diverge**, and BetterVoting's "0 tallied votes yet a winner" is the visible bug.
 

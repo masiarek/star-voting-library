@@ -99,7 +99,7 @@ python dimension_weighting.py --dims 20 --candidates 8
 The direction holds — four methods agree 85.3% of the time under flat axes and 41.8% under the strongest Zipf reading. Three corrections:
 
 - **"Every method agrees" overstates it.** Flat 100-D still disagrees 14.7% of the time on a five-candidate field.
-- **The usual mechanism is wrong.** It gets explained as the electorate becoming near-unanimous. Measured, voters are *just as divided* under both (mean pairwise rank correlation +0.272 vs +0.252). A flat model does not make **voters** agree, it makes **methods** agree. What moves is candidate separation: the utilitarian leader's lead over the runner-up falls from 27.7% of the field's spread to 16.3%, and methods split hairs on close races. Zipf does not abolish the centre either — a Condorcet winner still exists ~99.5% of the time in every model here.
+- **The usual mechanism is wrong.** It gets explained as the electorate becoming near-unanimous. Measured, voters are *just as divided* under both (mean pairwise rank correlation +0.272 vs +0.252). A flat model does not make **voters** agree, it makes **methods** agree. What moves is candidate separation: the utilitarian leader's lead over the runner-up falls from 27.7% of the field's spread to 16.3%, and methods split hairs on close races. Zipf does not abolish the center either — a Condorcet winner still exists ~99.5% of the time in every model here.
 - **"Scale by Zipf" has two readings and the gap is most of the effect.** Variance ∝ 1/k leaves an effective dimension of 16.5; sd ∝ 1/k leaves 2.5. Only the second matches the gloss everyone attaches to it. Say which one a number came from.
 
 ## Favorite-Betrayal (FBC) simulation
@@ -388,7 +388,7 @@ The attack model is deliberately generous — every non-CW candidate is tried as
 
 ### Controls, not results
 
-Three cells have answers known before the code runs, and `--selftest` asserts all three: Ranked Robin's `sincere` column must read exactly 100.0%; Plurality's winner must be bit-identical before and after burial; and a bloc that *shares* a favourite must never elect that favourite under RCV-IRV by burying the CW (later-no-harm, made testable). Under `--strategy compromise` Ranked Robin holds exactly 100.0% for a fourth reason that is also a theorem — raising a challenger the bloc already preferred changes no pairwise comparison with the CW.
+Three cells have answers known before the code runs, and `--selftest` asserts all three: Ranked Robin's `sincere` column must read exactly 100.0%; Plurality's winner must be bit-identical before and after burial; and a bloc that *shares* a favorite must never elect that favorite under RCV-IRV by burying the CW (later-no-harm, made testable). Under `--strategy compromise` Ranked Robin holds exactly 100.0% for a fourth reason that is also a theorem — raising a challenger the bloc already preferred changes no pairwise comparison with the CW.
 
 ### Running it
 

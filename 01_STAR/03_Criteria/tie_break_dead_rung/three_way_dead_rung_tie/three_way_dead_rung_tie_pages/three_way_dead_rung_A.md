@@ -25,7 +25,7 @@ and elect B and C from the identical ballots: three candidates, three possible
 winners.
 
 These exact ballots are now live on BetterVoting as BV2285 (vx89hj). BV's
-tie-break is a SEEDED SHUFFLE labelled "random", and on this election it drew
+tie-break is a SEEDED SHUFFLE labeled "random", and on this election it drew
 the order A, B, C — the same order this file publishes — so BV also elects A
 and this file reproduces the live result exactly. Do not read that agreement as
 the ballots choosing A: it is one draw out of three, recorded rather than

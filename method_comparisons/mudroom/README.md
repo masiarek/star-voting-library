@@ -1,3 +1,7 @@
+---
+title: "The Mudroom — a criterion-failure gallery"
+---
+
 <!-- The Mudroom hub. Deliberately kept off the main method_comparisons nav — findable if you look, not featured. -->
 # The Mudroom 🥾 — a criterion-failure gallery (deliberately one-sided, openly so)
 

@@ -8,7 +8,7 @@ When a round of a STAR count comes out **exactly tied**, take the steps below in
 
 **Whose rule is this?** The STAR Voting Library's, and its STAR Labs use it too. It is Equal Vote's *Official Tiebreaker Protocol* as published in 2025. **BetterVoting has its own rule.** The two differ only when three or more choices tie for too few places in the runoff, and then they can elect different winners. [Compare all the versions](#other-versions-of-the-tie-rule).
 
-New to STAR ties? [Start with the ice cream ties](ice_cream_ties.md), one tiny election for each step.
+New to STAR ties? [Start with the ice cream ties](ice_cream_ties.md), one tiny election for each step. **Writing election files or code?** Skip to [Where the order comes from](#where-the-order-comes-from-imported-elections) and [What you may set in a hand-written YAML](#what-you-may-set-in-a-hand-written-yaml).
 
 <a id="the-ladder-both-rounds"></a>
 
@@ -49,7 +49,7 @@ The same steps have other names in reports, files and older pages:
 
 **"Drawn first" means nearest the start of the lot order.** Lot number 1 beats lot number 2. [Breakfast](#example-breakfast-two-candidates-one-place) shows it with three ballots.
 
-"Five-star" means "votes of the maximum score" (5 on a 0–5 ballot). **Equal Support** in the output is not a candidate — it's the no-preference bucket (ballots that scored the two compared candidates the same), shown so the pairwise math adds up.
+"Five-star" means "votes of the maximum score" (5 on a 0–5 ballot). **Equal Support** in the output is not a candidate. It counts the ballots that gave the two compared candidates the same score, so the numbers add up.
 
 - **One election can tie twice.** [Ice Cream](#worked-example-ice-cream-6-flavors-ties-in-both-rounds) ties in both rounds, and each round uses its own steps.
 - **The draw comes last** (S3 and R3). It is there so that a perfect tie still gives one winner, and so that anyone can repeat the count and get the same one.
@@ -96,7 +96,7 @@ Read more in [Matchups won vs. preference votes](matchups_won_vs_preference_vote
 
 ## Edge case: "five-star" is a *dead rung* when nobody scored the max
 
-Steps S2 and R2 count votes equal to the **scale maximum** — literally `score == 5` on a 0–5 ballot. (In the engine this is `_maximum_score_count_round`, which compares each score to `maximum_score`, the *option* — **not** the highest score any voter actually used.) Two consequences that surprise people:
+Steps S2 and R2 count votes equal to the **scale maximum** — literally `score == 5` on a 0–5 ballot. It is the top of the scale that counts, **not** the highest score any voter actually used. (In the engine: `_maximum_score_count_round`.) Two consequences that surprise people:
 
 1. **If none of the tied candidates earned a single 5, the rung is inert.** It still runs, and the report still prints it, but every count is `0`, so it can't separate anyone — the tie falls straight through to the **lot**.
 2. **It's the scale's max, not the field's max.** On a 0–9 ballot (`maximum_score: 9`) the same rung becomes a *nine-star* count. A cautious electorate that tops out at 4s hands the rung nothing to weigh, so each round is effectively one step shorter: S1 or R1, then **the draw**.

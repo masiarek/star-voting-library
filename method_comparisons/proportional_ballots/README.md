@@ -32,7 +32,7 @@ The score side does split its own third chair — Amy on Allocated Score, Dana o
 
 Ben scores *higher* and is approved *less*.
 
-He is nobody's favourite and everybody's acceptable — a wall of 2s and 3s with **not one zero in the room**. Ella is the opposite shape: four voters rate her 4 or 5, and three give her nothing at all.
+He is nobody's favorite and everybody's acceptable — a wall of 2s and 3s with **not one zero in the room**. Ella is the opposite shape: four voters rate her 4 or 5, and three give her nothing at all.
 
 The threshold is what does it. Approving at ≥3 throws away everything underneath, so **Ben's steady 2s vanish entirely** while a bare 3 counts exactly as much as a 5. On the scored ballot Ben's floor is worth 24 points; on the approval ballot it is worth nothing, and Ella's five marks beat his four.
 
@@ -73,4 +73,4 @@ The proportional approval rules are not in the LH engine — they come from Mart
 - **The discipline this case obeys:** [Comparing multi-winner methods](../../07_Concepts/topics/comparing_multiwinner_methods.md)
 - **The same question inside one ballot:** [when the STAR-PR methods disagree](../../03_STAR_PR/02_Examples/method_divergences/README.md) — three tabulations, one 0–5 ballot
 - **The approval side's own theory:** [Thiele methods](../../04_Approval/01_Learn/Multiwinner_Approval/thiele_methods.md) · [Multiwinner Approval](../../04_Approval/01_Learn/Multiwinner_Approval/README.md)
-- **Six methods, one electorate, axis labelled:** [Pets governance](../pets_governance/README.md)
+- **Six methods, one electorate, axis labeled:** [Pets governance](../pets_governance/README.md)

@@ -1,4 +1,4 @@
-# assets — logos for the paper-ballot tool
+# Logos for the paper-ballot tool
 
 Images used by [`bv_ballot_sheet.py`](../bv_ballot_sheet.py)'s `--logo` flag.
 

@@ -1,4 +1,4 @@
-# 03_STAR_PR / 02_Examples — proportional STAR worked examples
+# Proportional STAR — worked examples
 
 The proportional STAR (STAR-PR) cases: the same 0–5 score ballot, counted so seats reflect the electorate's *proportions* rather than handing every seat to the largest bloc. Read the reader-friendly **pages** (`cases/cases_pages/`); the `.yaml` beside each is the tabulatable source, and the always-full audit copy is in `cases/cases_tabulated/`.
 

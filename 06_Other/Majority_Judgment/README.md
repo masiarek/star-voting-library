@@ -1,4 +1,4 @@
-# 06_Other/Majority_Judgment — Balinski & Laraki's median rule
+# Majority Judgment — Balinski & Laraki's median rule
 
 Majority Judgment: every voter grades every candidate in a **common language of words** — *To Reject, Poor, Acceptable, Good, Very Good, Excellent* — and the candidate with the highest **median** grade wins. Not the total, not the average: the middle grade.
 

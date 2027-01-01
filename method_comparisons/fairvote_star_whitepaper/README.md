@@ -20,7 +20,7 @@ And FairVote makes one **concession in STAR's favor** worth keeping: STAR *canno
 
 ## The strategic examples — RUN, not just argued
 
-The white paper's most concrete claim is that STAR's strategy incentives let a coordinated faction **bury a strong centrist** out of the runoff. It gives two examples. We modelled both — honest ballots *and* the exact burial FairVote describes.
+The white paper's most concrete claim is that STAR's strategy incentives let a coordinated faction **bury a strong centrist** out of the runoff. It gives two examples. We modeled both — honest ballots *and* the exact burial FairVote describes.
 
 ### The 2017 French election
 

@@ -81,7 +81,7 @@ This is not a quirk of the file format. It is the method's one genuinely distinc
 
 ## Worked example — the newcomer nobody dislikes
 
-Twelve neighbours elect one seat on a town library board. Alma and Byron are the known quantities and both are polarising: each has about four voters For and four Against. **Cleo** is a newcomer — three voters have met her and all three vote For; the other nine have no opinion and abstain. Nobody votes Against her.
+Twelve neighbors elect one seat on a town library board. Alma and Byron are the known quantities and both are polarizing: each has about four voters For and four Against. **Cleo** is a newcomer — three voters have met her and all three vote For; the other nine have no opinion and abstain. Nobody votes Against her.
 
 Cleo wins, and it isn't close. Her nine abstentions cost her nothing, so three unopposed approvals carry her to **+3**, ahead of Byron's +1 and Alma's −1:
 
@@ -93,9 +93,9 @@ Cleo wins, and it isn't close. Her nine abstentions cost her nothing, so three u
  ballot. Highest NET score (approvals − disapprovals) wins.
 
 [Scenario]
-  Twelve neighbours elect one seat on a town library board.
+  Twelve neighbors elect one seat on a town library board.
   
-  Alma and Byron are the known quantities, and both are polarising: four voters
+  Alma and Byron are the known quantities, and both are polarizing: four voters
   vote For each of them, and roughly as many vote Against. Cleo is a newcomer.
   Only three voters have met her — all three vote For — and the other nine have
   no opinion and abstain. Nobody votes Against her.
@@ -162,7 +162,7 @@ The field reverses end to end:
 
 [Scenario]
   The counterfactual twin of `cav_library_board_c3_b12.yaml`. Same twelve
-  neighbours, same library board seat, same opinions — and the same physical
+  neighbors, same library board seat, same opinions — and the same physical
   marks: a voter who was For a candidate gives them the top grade, a voter who
   was Against gives them the bottom, and a voter with no opinion leaves the row
   blank.
@@ -179,7 +179,7 @@ The field reverses end to end:
   
   This is the mechanism behind the empirical finding in the 2012 French
   evaluative-voting experiments: moving from a (0,1,2) scale to a (−1,0,+1)
-  scale left polarising candidates roughly where they were but raised the scores
+  scale left polarizing candidates roughly where they were but raised the scores
   of broadly-liked and, especially, lesser-known candidates. The scales are
   affine-equivalent on identical ballots; they are not equivalent once voters
   leave rows blank.
@@ -221,7 +221,7 @@ Cleo goes from first to last. Nine voters who said *nothing at all* about her we
 
 **Which answer is right?** That depends on a question the arithmetic can't settle: when a voter leaves a row blank, are they saying *"no opinion"* or *"no support"*? CAV commits to the first reading, the 0–5 score ballot to the second. Neither is obviously correct — a blank is also what a lazy or hurried voter leaves — and the choice is worth roughly the whole election for any candidate the electorate doesn't know well.
 
-This is the mechanism behind a real empirical finding. In the 2012 French presidential election, Baujard, Gavrel, Igersheim, Laslier and Lebon ran an *in situ* experiment with 2,340 participants, grading candidates on several scales including (0,1,2) and (−1,0,+1). Moving to the scale with negative grades left **polarising** candidates roughly where they were, nudged **broadly-liked** candidates up, and raised the scores of **lesser-known** candidates substantially. Their conclusion is the same as this example's: the scales are not linearly equivalent in practice, notably because of the symbolic weight of a negative grade — voters do not use them interchangeably even when the arithmetic says they could.
+This is the mechanism behind a real empirical finding. In the 2012 French presidential election, Baujard, Gavrel, Igersheim, Laslier and Lebon ran an *in situ* experiment with 2,340 participants, grading candidates on several scales including (0,1,2) and (−1,0,+1). Moving to the scale with negative grades left **polarizing** candidates roughly where they were, nudged **broadly-liked** candidates up, and raised the scores of **lesser-known** candidates substantially. Their conclusion is the same as this example's: the scales are not linearly equivalent in practice, notably because of the symbolic weight of a negative grade — voters do not use them interchangeably even when the arithmetic says they could.
 
 > **Read the two files together:** [CAV count](cases/cases_pages/cav_library_board_c3_b12.md) · [blank-is-zero twin](cases/cases_pages/cav_library_board_blank_is_zero_c3_b12.md). Sources: [`cav_library_board_c3_b12.yaml`](cases/cav_library_board_c3_b12.yaml) · [`cav_library_board_blank_is_zero_c3_b12.yaml`](cases/cav_library_board_blank_is_zero_c3_b12.yaml).
 
@@ -245,7 +245,7 @@ CAV is three-level [score voting](../Range/concepts/range_voting.md), so it inhe
 
 CAV's pitch is that the extra option lets you say something Approval can't: *this candidate is actively bad*, as distinct from *I'm not backing them*. Two things are worth knowing before accepting that.
 
-**Under strategy it collapses into Approval — provably.** A voter maximising their influence should never use the middle option, because an abstention spends half the available voting power on that candidate for nothing. Suppose every voter uses only For and Against. Then each candidate's net is `(#For) − (#Against) = (#For) − (n − #For) = 2·(#For) − n`, and *n* is the same for every candidate — so ranking by net score is **identical** to ranking by approvals. A CAV election among strategic voters *is* an [Approval](../../04_Approval/01_Learn/approval_voting.md) election, with a constant offset. The third option is expressive, not decisive; the honest voters are the ones who use it, and they are the ones it moves.
+**Under strategy it collapses into Approval — provably.** A voter maximizing their influence should never use the middle option, because an abstention spends half the available voting power on that candidate for nothing. Suppose every voter uses only For and Against. Then each candidate's net is `(#For) − (#Against) = (#For) − (n − #For) = 2·(#For) − n`, and *n* is the same for every candidate — so ranking by net score is **identical** to ranking by approvals. A CAV election among strategic voters *is* an [Approval](../../04_Approval/01_Learn/approval_voting.md) election, with a constant offset. The third option is expressive, not decisive; the honest voters are the ones who use it, and they are the ones it moves.
 
 **It doesn't repair Approval's known failures.** Felsenthal's own Approval paradoxes — [electing someone who loses every head-to-head matchup](../../method_comparisons/felsenthal_paradoxes/bv2152_r6ctvy_felsenthal_ex5_approval_cw.md), or [a candidate every single voter likes less than another](../../method_comparisons/felsenthal_paradoxes/felsenthal_ex6_pareto.md) — come from summing thresholded opinions with no head-to-head stage. Adding a third threshold level makes the ballot finer-grained; it doesn't add the comparison step, so the same constructions survive. This is the gap [STAR](../../01_STAR/01_Learn/README.md) closes from the other direction: keep the score ballot, then settle it with an [automatic runoff](../../01_STAR/01_Learn/the_count/README.md) between the top two, which *is* a head-to-head comparison.
 

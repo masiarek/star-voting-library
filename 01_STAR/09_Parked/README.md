@@ -1,4 +1,4 @@
-# 01_STAR/09_Parked — kept, but off the learning path
+# Parked — kept, but off the learning path
 
 Not everything in a test-case library teaches something. This folder holds cases that are **worth keeping and not worth reading in order** — engine fixtures, degenerate constructions, completeness filler. It sorts last on purpose, so a newcomer never lands here first.
 

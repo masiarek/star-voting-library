@@ -3,7 +3,7 @@ SOURCE FILE:     Black_Curtain_02_c3_b5_near-clones.yaml
 TABULATED FILE:  Black_Curtain_02_c3_b5_near-clones_tabulated.txt
 ======================================================================
 
-election_title: The Black Curtain #2 — two candidates everyone loves
+election_title: "The Black Curtain #2 — two candidates everyone loves"
 
 scenario_description: |-
   Election 2 of 4 from "The Black Curtain". Same five voters, same first
@@ -38,7 +38,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== The Black Curtain ===
+=== The Black Curtain #2 — two candidates everyone loves ===
   Election 2 of 4 from "The Black Curtain". Same five voters, same first
   choices — but now BOTH blocs love Ann and Cal (scores 8 and 9) and everyone
   hates Bob. Choose-One, RCV-IRV, STAR, and pure Score all elect Cal.

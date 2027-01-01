@@ -1,4 +1,4 @@
-# 01_STAR/03_Criteria/iia_cycle_spoiler — STAR's IIA limit under a Condorcet cycle
+# The cycle spoiler — STAR's IIA limit under a Condorcet cycle
 
 **Level: 301 · deep dive**
 

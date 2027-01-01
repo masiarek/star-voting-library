@@ -1,4 +1,4 @@
-# multi_member_plurality — the block voting family (LH-only)
+# The block voting family (Library engine only)
 
 Two small electorates, eight cases. The **first** runs Block / Limited / SNTV on one 60/40 electorate (6-voter Home majority, 4-voter Away minority; 3 seats): they differ only in **votes per voter**, and that alone slides the result from majority sweep to minority-tops-the-poll. The **second** adds the rest of the family — plurality block, block approval and two-round majority block — on an electorate where the bloc that sweeps is a **minority**.
 

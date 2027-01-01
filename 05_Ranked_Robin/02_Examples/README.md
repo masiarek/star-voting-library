@@ -1,4 +1,4 @@
-# 05_Ranked_Robin / 02_Examples — the worked intro
+# Ranked Robin — worked examples
 
 **This folder holds the starting cases — the intro election, taught on the [Ranked Robin front door](../README.md), and the tiny ballot-reading case behind [a blank is ranked last](../01_Learn/rr_blank_means_last.md).** In the intro election the consensus candidate that **plurality** overlooks wins the round-robin outright, because RR compares every pair head-to-head instead of counting only first choices. Its walkthrough lives on the front door (ballots, every matchup, the Copeland record, and the honest RCV-IRV footnote); here are the runnable files and their full reports.
 

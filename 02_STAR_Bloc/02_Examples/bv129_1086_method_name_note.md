@@ -1,3 +1,7 @@
+---
+title: "BetterVoting issue 1086 — a Bloc STAR race is exported as plain STAR"
+---
+
 <!--
 Ready-to-paste comment for github.com/Equal-Vote/bettervoting/issues/1086
 (the "STAR vs Bloc STAR" method-name label). Paste everything below the line.

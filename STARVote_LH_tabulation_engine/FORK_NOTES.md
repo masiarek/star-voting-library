@@ -101,13 +101,13 @@ git diff --stat starvote-upstream-2.1.6 -- STARVote_LH_tabulation_engine/starvot
 - **Why upstream:** allocation mechanics, so it lives in `starvote/` (per the table above). Reported as [larryhastings/starvote#20](https://github.com/larryhastings/starvote/issues/20) (open); full analysis in [BUG_allocated_count_vs_weight.md](BUG_allocated_count_vs_weight.md).
 - **Regression guard:** `tests/test_allocated_weight_accounting.py` (fingerprint, the coop-board organic case, and a single-surplus fixture that must NOT change), plus `expected_winners` on the fingerprint case file.
 
-> **Note on `example.py` and the vendored README's transcripts.** `example.py`
+> **Note on `example.py` and the transcripts in [the original README](UPSTREAM_README.md).** `example.py`
 > here is NOT upstream's 3-ballot Amy/Brian/Chuck example — it was repurposed as
 > a single-ballot **tiebreak-cascade demo** (scoring tie → head-to-head →
-> five-star → Hashed Ballots). The vendored `README.md` still shows the upstream
+> five-star → Hashed Ballots). `UPSTREAM_README.md` still shows the upstream
 > example and transcripts with averages/"Maximum score" lines that the fork's
 > `print_averages=False` / `print_maximum_score=False` defaults now suppress —
-> the README is kept as upstream wrote it; trust this file for what differs.
+> that page is kept as upstream wrote it, under a short note of ours. Trust this file for what differs.
 
 > **Correction (do not repeat the old claim):** the **`No Preference` → `Equal Support`** relabel, the Runoff (Preference) Matrix, `[Divergence from STAR]`, the `[Runoff Reversal]` summary, and `show_runoff_percent` are **NOT** engine edits — they all live in our wrapper `starvote_larry_hastings.py`. The vendored `starvote/` package still prints "No Preference" internally. Keeping the engine pristine-but-for-these-documented-edits is deliberate: it makes re-pulling a future upstream release trivial.
 

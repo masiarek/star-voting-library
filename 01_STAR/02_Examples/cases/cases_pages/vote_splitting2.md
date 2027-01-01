@@ -3,7 +3,7 @@ search:
   exclude: true
 ---
 
-# Vote splitting — two chocolates split the majority
+# Vote splitting — the same split with 360 voters, and the chocolates named as a group
 
 *Generated from [`vote_splitting2.yaml`](../vote_splitting2.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
 

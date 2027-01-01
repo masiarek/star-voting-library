@@ -40,7 +40,7 @@ Read the last two rows against the third. On the full-resolution ballot A and B 
 
 - **The paper's framework is the right one, and this repo already uses it.** Hamlin & Hua argue a criterion violation should be judged on *frequency × severity*, not as a pass/fail checkbox. Agreed — [the same standard](../../07_Concepts/topics/criteria_at_a_glance.md) is what stops this library treating "STAR fails the majority criterion" as a knockout. Case 04 concedes their severity point outright.
 - **It cuts against STAR too.** STAR fails the majority criterion as well — worked at [BV95a / BV95b](../../01_STAR/03_Criteria/majority_criterion/README.md). The difference is the trigger: STAR's failure needs the majority to support **two** rivals, Approval's needs **one**. That is the [Relaxed Majority Criterion](../../07_Concepts/topics/majority_criterion/README.md#the-relaxed-majority-criterion-equal-votes-answer), and it is a difference of degree, not of kind.
-- **Case 05 is a counterfactual and is labelled one.** The paper's assumed ballots are case 01; case 05 changes them to isolate what the example depends on.
+- **Case 05 is a counterfactual and is labeled one.** The paper's assumed ballots are case 01; case 05 changes them to isolate what the example depends on.
 
 Concept hubs: [majority criterion](../../07_Concepts/topics/majority_criterion/README.md) · [Approval Voting](../../04_Approval/01_Learn/README.md) · [Approval in the theory literature](../../04_Approval/01_Learn/approval_in_the_literature.md) · [Black Curtain — the same compression, five ballots](../black_curtain/README.md) · up: [method_comparisons — same ballots, different methods](../README.md)
 

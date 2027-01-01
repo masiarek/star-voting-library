@@ -52,7 +52,7 @@ Alma,Bram,Cleo,Dev,Enzo,Finn
 0,0,0,1,1,1   # Pine voter — unchanged from round 1
 0,0,0,1,1,1   # Pine voter
 0,0,0,1,1,1   # Pine voter
-0,0,0,1,1,1   # independent voter — their eliminated favourites freed these marks
+0,0,0,1,1,1   # independent voter — their eliminated favorites freed these marks
 0,0,0,1,1,1   # independent voter
 ```
 

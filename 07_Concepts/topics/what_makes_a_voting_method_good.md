@@ -44,7 +44,7 @@ How hard is it to **vote** and to **count**?
 Three things follow:
 
 1. **"Simple" claims must say which half.** *"RCV is as easy as 1-2-3"* is true of the ballot and false of the count — which is why the repo rates it [half-true rather than false](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md).
-2. **The two axes are paid for by different people.** A voter meets the ballot once, in private, with instructions in front of them. Officials, auditors, journalists, courts and opponents meet the count repeatedly, forever. So ballot complexity is a one-time explanation cost while tabulation complexity is a permanent operational and rhetorical surface — a reason many reformers weight the second axis more heavily, though it's a judgement call, not a theorem.
+2. **The two axes are paid for by different people.** A voter meets the ballot once, in private, with instructions in front of them. Officials, auditors, journalists, courts and opponents meet the count repeatedly, forever. So ballot complexity is a one-time explanation cost while tabulation complexity is a permanent operational and rhetorical surface — a reason many reformers weight the second axis more heavily, though it's a judgment call, not a theorem.
 3. **Simplicity isn't sufficient.** Choose-One is maximal on both axes and is still the method everything here exists to replace. Simplicity is a constraint to satisfy, not the objective to maximize.
 
 ### 3. Summability (precinct-level counting)

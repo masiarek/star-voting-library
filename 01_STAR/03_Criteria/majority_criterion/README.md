@@ -1,4 +1,4 @@
-# 01_STAR/03_Criteria/majority_criterion — the Majority Criterion, in two tiny elections
+# The Majority Criterion, in two tiny elections
 
 **Level: 201 · for debaters**
 

@@ -1,3 +1,7 @@
+---
+title: "BetterVoting issue 1485 — record which abstentions the race allowed"
+---
+
 <!--
 Ready-to-paste GitHub issue for  github.com/Equal-Vote/bettervoting.
 

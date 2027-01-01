@@ -23,7 +23,7 @@ Not nothing — which changes the question from *"should we build a simulator?"*
 | single-winner methods reimplemented in numpy | 6 — STAR, Score, Approval, Ranked Robin, RCV-IRV, Plurality ([`condorcet_efficiency_simulation.py`](condorcet_efficiency_simulation.py)) |
 | multi-winner methods simulated | 3 — Allocated Score, SSS, RRV — but only inside [`pr_alabama_paradox.py`](pr_alabama_paradox.py), and only via `starvote` at ~350 elections/s |
 | Bloc STAR simulated | **none** |
-| strategy modelled | two scripts — [`fbc_simulation.py`](fbc_simulation.py), [`strategic_cw_preservation.py`](strategic_cw_preservation.py) |
+| strategy modeled | two scripts — [`fbc_simulation.py`](fbc_simulation.py), [`strategic_cw_preservation.py`](strategic_cw_preservation.py) |
 | VSE computed | as a *side* metric in two scripts; **there is no cross-method VSE table for this library's own six methods** |
 
 So the gaps are specific rather than general: **multi-winner, Bloc STAR, and a shared VSE surface.** Everything else exists in some script, in a form that cannot be reused by the next script because each one reimplements the methods it needs.
@@ -153,11 +153,11 @@ Written as if **S2** were the primary goal, with notes where another goal change
 | Method | Ballot from utilities | The awkward part |
 |---|---|---|
 | **STAR** | per-voter min-max onto 0–5 | the encoding rule (FR-3); the runoff tie ladder |
-| **Bloc STAR** | same ballot, N seats, no reweighting | **the metric** — a majority sweep is the expected behaviour, so "it over-represents" needs a number that says by how much against what baseline |
+| **Bloc STAR** | same ballot, N seats, no reweighting | **the metric** — a majority sweep is the expected behavior, so "it over-represents" needs a number that says by how much against what baseline |
 | **STAR-PR** | same ballot; quota or divisor reweighting | fractional weights → NFR-3; and the [count-vs-weight bug](../../STARVote_LH_tabulation_engine/BUG_allocated_count_vs_weight.md) is a live example of a *plausible wrong number* surviving in a published engine |
 | **Ranked Robin** | rank by utility | cycles are the interesting case and the spatial models nearly never produce them — [0.15% vs 16.65%](../../07_Concepts/topics/statistical_cultures.md) depending on the model, so a structured-domain-only sweep concludes cycle rules are interchangeable |
 | **Approval** | cutoff — **there is no canonical one** | FR-4; the cutoff *is* the experiment, and IEVS (mean-based, coin toss at the mean) and vse-sim (midpoint of range) do not even agree on the default |
-| **RCV-IRV** | rank by utility, optionally truncated | elimination order under a tie is a behaviour of a *specific library*, not a property of IRV; and truncation policy decides the exhausted-ballot rate, which is what half the teaching pages are about |
+| **RCV-IRV** | rank by utility, optionally truncated | elimination order under a tie is a behavior of a *specific library*, not a property of IRV; and truncation policy decides the exhausted-ballot rate, which is what half the teaching pages are about |
 
 ---
 
@@ -178,7 +178,7 @@ Written as if **S2** were the primary goal, with notes where another goal change
 | Approval | **partly** — the published "Approval" line is `Score(1)`, an *ideal* approver; the realistic variant is tracked separately as `BulletyApproval60` |
 | RCV-IRV | yes |
 
-**vse-sim is single-winner only.** Its fourteen method modules — Borda, bullety approval, IRNR, IRV, IRV′, MAV, MJ, Plurality, ranked, Ranked Pairs, Schulze, Score, `Srv`, 3-2-1 — contain no multi-winner rule at all. So it covers **one and a half** of the six, and the two it half-covers are half-covered in the direction that matters: the ballot resolution is wrong for STAR, and the Approval line is a modelled ideal rather than a modelled voter.
+**vse-sim is single-winner only.** Its fourteen method modules — Borda, bullety approval, IRNR, IRV, IRV′, MAV, MJ, Plurality, ranked, Ranked Pairs, Schulze, Score, `Srv`, 3-2-1 — contain no multi-winner rule at all. So it covers **one and a half** of the six, and the two it half-covers are half-covered in the direction that matters: the ballot resolution is wrong for STAR, and the Approval line is a modeled ideal rather than a modeled voter.
 
 Two further practical points. The **licence** is the one people get wrong: `vse-sim` ships a `docs/LICENSE`, but it is the Jekyll theme's MIT licence covering the website scaffolding — the simulator code itself carries **no licence**, which under default copyright means *readable and citable, not vendorable*. And the published-results script currently [does not run](../../07_Concepts/about_this_repo/vse_sim_reproduction_gap.md) at HEAD.
 
@@ -232,7 +232,7 @@ That is the same conclusion this repo reached from the other direction with its 
 | Honest score ballot | per-voter min–max | per-voter min–max | configurable | per-voter min–max |
 | Honest approval cutoff | **midpoint of range** | **mean, coin toss at the mean** | configurable | swept, `>= 4` default |
 | Voter self-knowledge | perfect (ignorance is at poll level only) | **imperfect** — `AddIgnorance`, constant or stratified | n/a | perfect |
-| Strategists | independent coin flips, **not a coalition** | fraction of voters, one strategy | n/a | modelled explicitly per script |
+| Strategists | independent coin flips, **not a coalition** | fraction of voters, one strategy | n/a | modeled explicitly per script |
 | Strategy fractions | **0/25/50/75/100 only** | parameterized | n/a | per script |
 | Ties | `random.choice` | varies | varies | reported, never silently broken |
 | Confidence intervals | computable, **never printed** | summarizer | — | per script |

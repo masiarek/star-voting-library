@@ -3,7 +3,7 @@ SOURCE FILE:     zero_support_ranked_robin.yaml
 TABULATED FILE:  zero_support_ranked_robin_tabulated.txt
 ======================================================================
 
-election_title: Zero support — nobody scored anybody (RankedRobin)
+election_title: Zero support — nobody scored anybody (Ranked Robin)
 scenario_description: |-
   Five nominees, three voters, and every single score is 0.
 
