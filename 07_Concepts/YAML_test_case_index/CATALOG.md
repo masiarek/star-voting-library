@@ -237,12 +237,12 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | `BV_Library_star_pr_basic_two_seats` | BV parity — STAR_PR (Allocated Score): basic two-sea | 1 | single-race | 10 | STAR_PR | LH-only |
 | `BV_Library_star_pr_fractional_surplus` | BV parity — STAR_PR (Allocated Score): fractional su | 1 | single-race | 12 | STAR_PR | LH-only |
 | `BV_Library_star_pr_voters_fewer_than_seats` | BV parity — STAR_PR (Allocated Score): fewer voters  | 1 | single-race | 2 | STAR_PR | LH-only |
-| `Black_Curtain_01_c3_b5_hidden-consensus` | The Black Curtain | 1 | single-race | 5 | STAR | LH-only |
-| `Black_Curtain_01a_c3_b5_approval` | The Black Curtain | 1 | single-race | 5 | Approval | LH-only |
-| `Black_Curtain_01b_c3_b5_dichotomous` | The Black Curtain | 1 | single-race | 5 | STAR | LH-only |
-| `Black_Curtain_02_c3_b5_near-clones` | The Black Curtain | 1 | single-race | 5 | STAR | LH-only |
-| `Black_Curtain_03_c3_b5_polarized-on-cal` | The Black Curtain | 1 | single-race | 5 | STAR | LH-only |
-| `Black_Curtain_04_c4_b5_four-candidates` | The Black Curtain | 1 | single-race | 5 | STAR | LH-only |
+| `Black_Curtain_01_c3_b5_hidden-consensus` | The Black Curtain #1 — the hidden consensus candidat | 1 | single-race | 5 | STAR | LH-only |
+| `Black_Curtain_01a_c3_b5_approval` | The Black Curtain #1 as Approval — the consensus can | 1 | single-race | 5 | Approval | LH-only |
+| `Black_Curtain_01b_c3_b5_dichotomous` | The Black Curtain #1 compressed — the Condorcet winn | 1 | single-race | 5 | STAR | LH-only |
+| `Black_Curtain_02_c3_b5_near-clones` | The Black Curtain #2 — two candidates everyone loves | 1 | single-race | 5 | STAR | LH-only |
+| `Black_Curtain_03_c3_b5_polarized-on-cal` | The Black Curtain #3 — same landslide, opposite mean | 1 | single-race | 5 | STAR | LH-only |
+| `Black_Curtain_04_c4_b5_four-candidates` | The Black Curtain #4 — four candidates, same curtain | 1 | single-race | 5 | STAR | LH-only |
 | `Flat_scores_ties_01_baseline_clean` | Flat scores 01 — clean top two (works-fine baseline) | 1 | single-race | 2 | STAR | LH-only |
 | `Flat_scores_ties_02_runoff_tie_2cand` | Flat scores 02 — runoff tie, two candidates (everyon | 1 | single-race | 2 | STAR | LH-only |
 | `Flat_scores_ties_03_runoff_tie_split` | Flat scores 03 — runoff tie, an even 1-1 split | 1 | single-race | 2 | STAR | LH-only |
@@ -280,8 +280,8 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | `bloc_lot_path_dependence_b_c3_b5` | Bloc STAR — a seat-1 lot decides who wins seat 2 (lo | 1 | single-race | 5 | STAR | LH-only |
 | `bloc_one_voter_council` | Bloc STAR — one voter fills a two-seat council | 1 | single-race | 1 | STAR | LH-only |
 | `bloc_star_two_ice_creams` | Two ice creams for five friends | 1 | single-race | 5 | STAR | LH-only |
-| `blocs_bloc_c9_b10` | Left, Centre, Right — Bloc STAR fills the council | 1 | single-race | 10 | bloc | LH-only |
-| `blocs_pr_c9_b10` | Left, Centre, Right — Proportional STAR fills the co | 1 | single-race | 10 | STAR_PR | LH-only |
+| `blocs_bloc_c9_b10` | Left, Center, Right — Bloc STAR fills the council | 1 | single-race | 10 | bloc | LH-only |
+| `blocs_pr_c9_b10` | Left, Center, Right — Proportional STAR fills the co | 1 | single-race | 10 | STAR_PR | LH-only |
 | `bpv_bakery_block_plurality_c4_b12` | The same electorate under plurality block voting — t | 1 | single-race | 12 | Plurality | LH-only |
 | `bpv_bakery_seat1_c4_b12` | Block preferential voting — seat 1 of 2 (bakery co-o | 1 | single-race | 12 | IRV | LH-only |
 | `bpv_bakery_seat2_c3_b12` | Block preferential voting — seat 2 of 2 (bakery co-o | 1 | single-race | 12 | IRV | LH-only |
@@ -331,36 +331,36 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | `crowded_field_c7_ranked_robin` | Crowded field, rung 7 — 7 candidates, 65 voters, cou | 1 | single-race | 65 | RankedRobin | LH-only |
 | `crowded_field_c7_star` | Crowded field, rung 7 — 7 candidates, 65 voters, cou | 1 | single-race | 65 | STAR | LH-only |
 | `csv_ambiguity_ex1_c4_b8` | The eight ambiguous CSV lines, disambiguated (BV iss | 1 | single-race | 8 | STAR | LH-only |
-| `cycle_C03_fewV15_noise_1` | STAR vs RR divergence -- 3 cands, 15 voters, cycle ( | 1 | single-race | 15 | STAR | LH-only |
-| `cycle_C03_fewV15_noise_2` | STAR vs RR divergence -- 3 cands, 15 voters, cycle ( | 1 | single-race | 15 | STAR | LH-only |
-| `cycle_C03_medV45_noise_1` | STAR vs RR divergence -- 3 cands, 45 voters, cycle ( | 1 | single-race | 45 | STAR | LH-only |
-| `cycle_C05_fewV15_noise_2` | STAR vs RR divergence -- 5 cands, 15 voters, cycle ( | 1 | single-race | 15 | STAR | LH-only |
-| `cycle_C05_fewV28_bloc_1` | STAR vs RR divergence -- 5 cands, 28 voters, cycle ( | 1 | single-race | 28 | STAR | LH-only |
-| `cycle_C05_medV45_noise_1` | STAR vs RR divergence -- 5 cands, 45 voters, cycle ( | 1 | single-race | 45 | STAR | LH-only |
-| `cycle_C05_medV45_noise_2` | STAR vs RR divergence -- 5 cands, 45 voters, cycle ( | 1 | single-race | 45 | STAR | LH-only |
-| `cycle_C07_fewV15_noise_1` | STAR vs RR divergence -- 7 cands, 15 voters, cycle ( | 1 | single-race | 15 | STAR | LH-only |
-| `cycle_C10_fewV15_noise_1` | STAR vs RR divergence -- 10 cands, 15 voters, cycle  | 1 | single-race | 15 | STAR | LH-only |
-| `cycle_C10_fewV15_noise_2` | STAR vs RR divergence -- 10 cands, 15 voters, cycle  | 1 | single-race | 15 | STAR | LH-only |
-| `cycle_C10_fewV28_bloc_1` | STAR vs RR divergence -- 10 cands, 28 voters, cycle  | 1 | single-race | 28 | STAR | LH-only |
-| `cycle_C10_fewV29_bloc_2` | STAR vs RR divergence -- 10 cands, 29 voters, cycle  | 1 | single-race | 29 | STAR | LH-only |
-| `cycle_C10_medV149_bloc_2` | STAR vs RR divergence -- 10 cands, 149 voters, cycle | 1 | single-race | 149 | STAR | LH-only |
-| `cycle_C10_medV45_noise_1` | STAR vs RR divergence -- 10 cands, 45 voters, cycle  | 1 | single-race | 45 | STAR | LH-only |
-| `cycle_C10_medV45_noise_2` | STAR vs RR divergence -- 10 cands, 45 voters, cycle  | 1 | single-race | 45 | STAR | LH-only |
+| `cycle_C03_fewV15_noise_1` | STAR vs RR divergence — 3 cands, 15 voters, cycle (S | 1 | single-race | 15 | STAR | LH-only |
+| `cycle_C03_fewV15_noise_2` | STAR vs RR divergence — 3 cands, 15 voters, cycle (S | 1 | single-race | 15 | STAR | LH-only |
+| `cycle_C03_medV45_noise_1` | STAR vs RR divergence — 3 cands, 45 voters, cycle (S | 1 | single-race | 45 | STAR | LH-only |
+| `cycle_C05_fewV15_noise_2` | STAR vs RR divergence — 5 cands, 15 voters, cycle (S | 1 | single-race | 15 | STAR | LH-only |
+| `cycle_C05_fewV28_bloc_1` | STAR vs RR divergence — 5 cands, 28 voters, cycle (S | 1 | single-race | 28 | STAR | LH-only |
+| `cycle_C05_medV45_noise_1` | STAR vs RR divergence — 5 cands, 45 voters, cycle (S | 1 | single-race | 45 | STAR | LH-only |
+| `cycle_C05_medV45_noise_2` | STAR vs RR divergence — 5 cands, 45 voters, cycle (S | 1 | single-race | 45 | STAR | LH-only |
+| `cycle_C07_fewV15_noise_1` | STAR vs RR divergence — 7 cands, 15 voters, cycle (S | 1 | single-race | 15 | STAR | LH-only |
+| `cycle_C10_fewV15_noise_1` | STAR vs RR divergence — 10 cands, 15 voters, cycle ( | 1 | single-race | 15 | STAR | LH-only |
+| `cycle_C10_fewV15_noise_2` | STAR vs RR divergence — 10 cands, 15 voters, cycle ( | 1 | single-race | 15 | STAR | LH-only |
+| `cycle_C10_fewV28_bloc_1` | STAR vs RR divergence — 10 cands, 28 voters, cycle ( | 1 | single-race | 28 | STAR | LH-only |
+| `cycle_C10_fewV29_bloc_2` | STAR vs RR divergence — 10 cands, 29 voters, cycle ( | 1 | single-race | 29 | STAR | LH-only |
+| `cycle_C10_medV149_bloc_2` | STAR vs RR divergence — 10 cands, 149 voters, cycle  | 1 | single-race | 149 | STAR | LH-only |
+| `cycle_C10_medV45_noise_1` | STAR vs RR divergence — 10 cands, 45 voters, cycle ( | 1 | single-race | 45 | STAR | LH-only |
+| `cycle_C10_medV45_noise_2` | STAR vs RR divergence — 10 cands, 45 voters, cycle ( | 1 | single-race | 45 | STAR | LH-only |
 | `cycle_copeland_ties_c4_b21` | A cycle Copeland can't break — three trails tie 1-1, | 1 | single-race | 21 | RankedRobin | LH-only |
 | `cycle_family_splits_c5_b77` | The whole Condorcet family splits — Minimax & Schulz | 1 | single-race | 77 | RankedRobin | LH-only |
 | `cycle_schulze_vs_ranked_pairs_c4_b40` | Same ballots, different Condorcet rule — Schulze say | 1 | single-race | 40 | RankedRobin | LH-only |
 | `cycle_vote_on_the_rule_irv_c5_b999` | Best Cycle-Breaking Rule — a society votes on how to | 1 | single-race | 999 | IRV | LH-only |
 | `cycle_vote_on_the_rule_rr_c5_b999` | Best Cycle-Breaking Rule — the cycle itself, and who | 1 | single-race | 999 | RankedRobin | LH-only |
 | `dark_horse_star` | Dark Horse — STAR elects the honest winner A (Borda  | 1 | single-race | 100 | STAR | LH-only |
-| `darkhorse_C03_fewV15_noise_1` | STAR vs RR divergence -- 3 cands, 15 voters, darkhor | 1 | single-race | 15 | STAR | LH-only |
-| `darkhorse_C05_largeV599_bloc_1` | STAR vs RR divergence -- 5 cands, 599 voters, darkho | 1 | single-race | 599 | STAR | LH-only |
-| `darkhorse_C07_fewV30_bloc_1` | STAR vs RR divergence -- 7 cands, 30 voters, darkhor | 1 | single-race | 30 | STAR | LH-only |
-| `darkhorse_C07_largeV597_bloc_1` | STAR vs RR divergence -- 7 cands, 597 voters, darkho | 1 | single-race | 597 | STAR | LH-only |
-| `darkhorse_C07_largeV598_bloc_2` | STAR vs RR divergence -- 7 cands, 598 voters, darkho | 1 | single-race | 598 | STAR | LH-only |
-| `darkhorse_C07_medV147_bloc_1` | STAR vs RR divergence -- 7 cands, 147 voters, darkho | 1 | single-race | 147 | STAR | LH-only |
-| `darkhorse_C07_medV45_noise_1` | STAR vs RR divergence -- 7 cands, 45 voters, darkhor | 1 | single-race | 45 | STAR | LH-only |
-| `darkhorse_C10_largeV598_bloc_1` | STAR vs RR divergence -- 10 cands, 598 voters, darkh | 1 | single-race | 598 | STAR | LH-only |
-| `darkhorse_C10_largeV599_bloc_2` | STAR vs RR divergence -- 10 cands, 599 voters, darkh | 1 | single-race | 599 | STAR | LH-only |
+| `darkhorse_C03_fewV15_noise_1` | STAR vs RR divergence — 3 cands, 15 voters, darkhors | 1 | single-race | 15 | STAR | LH-only |
+| `darkhorse_C05_largeV599_bloc_1` | STAR vs RR divergence — 5 cands, 599 voters, darkhor | 1 | single-race | 599 | STAR | LH-only |
+| `darkhorse_C07_fewV30_bloc_1` | STAR vs RR divergence — 7 cands, 30 voters, darkhors | 1 | single-race | 30 | STAR | LH-only |
+| `darkhorse_C07_largeV597_bloc_1` | STAR vs RR divergence — 7 cands, 597 voters, darkhor | 1 | single-race | 597 | STAR | LH-only |
+| `darkhorse_C07_largeV598_bloc_2` | STAR vs RR divergence — 7 cands, 598 voters, darkhor | 1 | single-race | 598 | STAR | LH-only |
+| `darkhorse_C07_medV147_bloc_1` | STAR vs RR divergence — 7 cands, 147 voters, darkhor | 1 | single-race | 147 | STAR | LH-only |
+| `darkhorse_C07_medV45_noise_1` | STAR vs RR divergence — 7 cands, 45 voters, darkhors | 1 | single-race | 45 | STAR | LH-only |
+| `darkhorse_C10_largeV598_bloc_1` | STAR vs RR divergence — 10 cands, 598 voters, darkho | 1 | single-race | 598 | STAR | LH-only |
+| `darkhorse_C10_largeV599_bloc_2` | STAR vs RR divergence — 10 cands, 599 voters, darkho | 1 | single-race | 599 | STAR | LH-only |
 | `dead_heat_lot_tiebreak` | Ranked Robin — a dead heat that runs the whole tiebr | 1 | single-race | 4 | RankedRobin | LH-only |
 | `dead_rung_scoring_dead_cap2` | Dead rung — scoring round, dead five-star rung, cap  | 1 | single-race | 2 | STAR | LH-only |
 | `dead_rung_scoring_dead_cap3` | Dead rung — scoring round, dead five-star rung, cap  | 1 | single-race | 2 | STAR | LH-only |
@@ -494,7 +494,7 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | `sav_strategy_bullet_vote_c5_b2` | SAV rewards a bullet vote — the two-voter manipulati | 1 | single-race | 2 | Approval | LH-only |
 | `sf_d7_downward_after` | Downward monotonicity (San Francisco D7 2020) — AFTE | 1 | single-race | 36626 | IRV | LH-only |
 | `sf_d7_downward_before` | Downward monotonicity (San Francisco D7 2020) — BEFO | 1 | single-race | 36626 | IRV | LH-only |
-| `solid_coalition_quota_gets_nothing` | A full quota rates Dinah 5 and prefers her to everyo | 1 | single-race | 9 | STAR_PR | LH-only |
+| `solid_coalition_quota_gets_nothing` | A full quota scores Dinah 5 and prefers her to every | 1 | single-race | 9 | STAR_PR | LH-only |
 | `split_cycle_schulze_spoiler_c5_b40` | A candidate nobody prefers still flips the winner —  | 1 | single-race | 40 | RankedRobin | LH-only |
 | `star_ala_approval` | STAR à la Approval — 0/1 & marker ballots are legal  | 1 | single-race | 8 | STAR | LH-only |
 | `star_combined` | Summability demo — STAR combined A+B (Oak; precinct  | 1 | single-race | 6 | STAR | LH-only |
@@ -537,16 +537,16 @@ Each race carries derived facets so you can slice: **ballot type** (score / rank
 | `two_officers_rrv` | Two officers, three candidates — Reweighted Range Vo | 1 | single-race | 3 | STAR_PR | LH-only |
 | `two_officers_sss` | Two officers, three candidates — Sequentially Spent  | 1 | single-race | 3 | STAR_PR | LH-only |
 | `vcl_c4_b9_score_vs_runoff` | The valuable Condorcet loser — Score elects her, the | 1 | single-race | 9 | STAR | LH-only |
-| `vote_splitting` | Vote splitting — two chocolates split the majority | 1 | single-race | 36 | STAR | LH-only |
-| `vote_splitting2` | Vote splitting — two chocolates split the majority | 1 | single-race | 360 | STAR | LH-only |
-| `vote_splitting3` | Vote splitting — two chocolates split the majority | 1 | single-race | 21 | STAR | LH-only |
+| `vote_splitting` | Vote splitting — two chocolates split the majority ( | 1 | single-race | 36 | STAR | LH-only |
+| `vote_splitting2` | Vote splitting — the same split with 360 voters, and | 1 | single-race | 360 | STAR | LH-only |
+| `vote_splitting3` | Vote splitting — two chocolates lead, and no split c | 1 | single-race | 21 | STAR | LH-only |
 | `vote_splitting_scenario1_spoiler` | Vote splitting — scenario 1 of 3 — the spoiler strik | 1 | single-race | 90 | STAR | LH-only |
 | `vote_splitting_scenario2_bloc_leads` | Vote splitting — scenario 2 of 3 — no spoiler (bloc  | 1 | single-race | 36 | STAR | LH-only |
 | `vote_splitting_scenario3_outsider_wins` | Vote splitting — scenario 3 of 3 — no spoiler (the o | 1 | single-race | 62 | STAR | LH-only |
 | `zero_support_approval` | Zero support — nobody scored anybody (Approval) | 1 | single-race | 3 | Approval | LH-only |
 | `zero_support_bloc_star` | Zero support — nobody scored anybody (Bloc STAR) | 1 | single-race | 3 | STAR | LH-only |
 | `zero_support_plurality` | Zero support — nobody scored anybody (Plurality) | 1 | single-race | 3 | Plurality | LH-only |
-| `zero_support_ranked_robin` | Zero support — nobody scored anybody (RankedRobin) | 1 | single-race | 3 | RankedRobin | LH-only |
+| `zero_support_ranked_robin` | Zero support — nobody scored anybody (Ranked Robin) | 1 | single-race | 3 | RankedRobin | LH-only |
 | `zero_support_star` | Zero support — nobody scored anybody (STAR) | 1 | single-race | 3 | STAR | LH-only |
 | `zero_support_star_pr` | Zero support — nobody scored anybody (allocated) | 1 | single-race | 3 | STAR_PR | LH-only |
 | [`b4yr3v`](https://bettervoting.com/b4yr3v/results) | BV2231 — FairVote-vs-STAR check: Washington 2010 hon | 1 | single-race | 100 | STAR | BV |

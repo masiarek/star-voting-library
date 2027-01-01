@@ -46,7 +46,7 @@ Cheddar    2  1  1  0  1  2  |    18   2.6
 The totals `25` and `23` are two points apart. The *shapes* are nothing alike:
 
 - **Avocado is polarizing** — four 5s, but also a 1 and a 0. Loved and loathed.
-- **Bacon is the consensus** — no 5s at all and nothing below a 2. Never anyone's favourite, never anyone's enemy.
+- **Bacon is the consensus** — no 5s at all and nothing below a 2. Never anyone's favorite, never anyone's enemy.
 
 That contrast is invisible in the Scoring Round, which prints only the totals. It is the column margin's whole job. (Rounding of the `Avg` column has its own story: [Score Distribution and averages](score_distribution_and_averages.md).)
 
@@ -63,7 +63,7 @@ BetterVoting's *Stats for Nerds* panel offers a chart captioned *"Difference bet
 | 3 | 1 | 14% |
 | 0 | 1 | 14% |
 
-Its question is about **voter behaviour, not candidates**: *did people actually use the ballot they were given?* BetterVoting's own note under the chart explains why it cares — a voter who never marks a 0 and never marks a 5 has less influence on the scoring round, though their ballot still counts at full strength in the automatic runoff. (BetterVoting is right to add that failing to follow the instructions is far less costly here than on a ranked ballot, where duplicate first choices can spoil the ballot outright.)
+Its question is about **voter behavior, not candidates**: *did people actually use the ballot they were given?* BetterVoting's own note under the chart explains why it cares — a voter who never marks a 0 and never marks a 5 has less influence on the scoring round, though their ballot still counts at full strength in the automatic runoff. (BetterVoting is right to add that failing to follow the instructions is far less costly here than on a ranked ballot, where duplicate first choices can spoil the ballot outright.)
 
 Nothing in the LH report can produce that table. Nothing in this table can produce the LH one.
 

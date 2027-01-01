@@ -12,7 +12,7 @@ scenario_description: |-
   Council: Ada and Dov, where six voters alone elected Ada and Bruno. By the
   seventh voter's own ballot the council they voted for is worth 3 (Ada 3 +
   Dov 0) and the council they would have got by staying home was worth 5
-  (Ada 3 + Bruno 2). Helping their favourite reach the runoff is exactly what
+  (Ada 3 + Bruno 2). Helping their favorite reach the runoff is exactly what
   handed the seat to the candidate they scored 0.
 
   That is a participation failure, and the mechanism is specific to Bloc STAR:

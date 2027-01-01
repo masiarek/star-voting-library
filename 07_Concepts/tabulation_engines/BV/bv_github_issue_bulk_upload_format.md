@@ -1,3 +1,7 @@
+---
+title: "BetterVoting issue 1486 — bulk ballot upload needs a defined format"
+---
+
 <!--
 Ready-to-paste GitHub issue for  github.com/Equal-Vote/bettervoting.
 

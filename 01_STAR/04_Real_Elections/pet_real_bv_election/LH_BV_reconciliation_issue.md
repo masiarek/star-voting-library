@@ -1,3 +1,7 @@
+---
+title: "BetterVoting issue 1407 — Equal Support ballots counted as abstentions"
+---
+
 <!--
   GitHub issue text. Filed as Equal-Vote/bettervoting#1407:
   https://github.com/Equal-Vote/bettervoting/issues/1407

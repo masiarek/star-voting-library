@@ -35,7 +35,7 @@ The structure is two mirror-image camps of 49 that share no candidates — one s
 
 Three things worth drawing out:
 
-- **This is the runoff step, not a bug.** Bloc STAR seats whoever is *preferred* head to head, not whoever accumulates the most points. A broadly acceptable candidate who is nobody's favourite can be shut out of an entire four-seat body. The engine flags it as a Runoff Reversal in all four rounds.
+- **This is the runoff step, not a bug.** Bloc STAR seats whoever is *preferred* head to head, not whoever accumulates the most points. A broadly acceptable candidate who is nobody's favorite can be shut out of an entire four-seat body. The engine flags it as a Runoff Reversal in all four rounds.
 - **It is *not* a majority sweep.** The usual Bloc complaint is that a cohesive majority takes every seat; here the two camps split the seats 2–2 and the result is arguably well-balanced. It is the compromise candidate alone who is excluded — a different failure mode from the one [the section README](../README.md) warns about.
 - **Approval would elect her.** Scoring Ava 3 clears the approval threshold, so under Approval she wins 98 approvals to everyone else's 51/51/51/49. The method that asks only "is this person acceptable?" seats her first; the method that asks "which of these two do you prefer?" never does. That contrast is the whole lesson in one election.
 

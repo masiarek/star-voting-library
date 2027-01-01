@@ -1,4 +1,4 @@
-# 04_Approval/03_Criteria — what the approval committee rules actually guarantee
+# What the approval committee rules actually guarantee
 
 **Level: 301 · deep dive**
 

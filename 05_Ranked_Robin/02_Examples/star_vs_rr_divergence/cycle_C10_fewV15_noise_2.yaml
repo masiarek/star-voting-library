@@ -1,4 +1,4 @@
-election_title: "STAR vs RR divergence -- 10 cands, 15 voters, cycle (STAR J, RR F)"
+election_title: "STAR vs RR divergence — 10 cands, 15 voters, cycle (STAR J, RR F)"
 scenario_description: |-
   Auto-generated STAR-vs-Ranked-Robin divergence. 10 candidates, 15 voters, ungrouped (independent random ballots). STAR elects J; Ranked Robin elects F. CAUSE = CONDORCET CYCLE: no candidate beats all others (B>I>E>B), so there is no 'right' winner. RR falls back on Copeland/margin (F); STAR runs its two score-leaders off (J). See the [Divergence from STAR] block below for RCV-IRV, Approval and Plurality on the same ballots.
 paradoxes: [condorcet-winner]

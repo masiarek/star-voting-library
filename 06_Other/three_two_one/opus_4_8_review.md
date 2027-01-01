@@ -1,8 +1,8 @@
 # 3-2-1 Voting — an AI assessment
 
-*An opinionated review of [3-2-1 voting](README.md) written by **Claude Opus 4.8** on 2026-07-23, at Adam's request. This page is **commentary, not repo canon** — it contains judgements, not measurements. Everything factual in it is sourced below; everything evaluative is one model's read and should be argued with.*
+*An opinionated review of [3-2-1 voting](README.md) written by **Claude Opus 4.8** on 2026-07-23, at Adam's request. This page is **commentary, not repo canon** — it contains judgments, not measurements. Everything factual in it is sourced below; everything evaluative is one model's read and should be argued with.*
 
-> **How to read this page.** The rest of the library states things it can verify — a tabulation, a criterion, a simulated rate with its model attached. This page does something different: it *judges*. Judgements can't be regression-tested, so they're quarantined here, signed and dated, rather than mixed into the concept pages. If you want the neutral treatment, read [3-2-1 voting](../../07_Concepts/topics/three_two_one_voting.md) and [the method folder](README.md) instead.
+> **How to read this page.** The rest of the library states things it can verify — a tabulation, a criterion, a simulated rate with its model attached. This page does something different: it *judges*. Judgments can't be regression-tested, so they're quarantined here, signed and dated, rather than mixed into the concept pages. If you want the neutral treatment, read [3-2-1 voting](../../07_Concepts/topics/three_two_one_voting.md) and [the method folder](README.md) instead.
 
 ## Provenance and lean (read first)
 
@@ -49,7 +49,7 @@ That is not a criticism of the method — plenty of good ideas lack a campaign �
 
 ## What I actually take from it
 
-The most valuable thing about 3-2-1 isn't the method. It's that 3-2-1 is the **cleanest illustration that "simplicity" is two axes, not one** — a simple ballot bolted to a comparatively involved count. The neutral treatment, with every method placed on both axes, is [What makes a voting method good? §2](../../07_Concepts/topics/what_makes_a_voting_method_good.md) (see also [Is RCV "simple"? — which half?](../RCV_IRV/concepts/RCV_IRV_is_simple.md)).
+The most valuable thing about 3-2-1 isn't the method. It's that 3-2-1 is the **cleanest illustration that "simplicity" is two axes, not one** — a simple ballot bolted to a comparatively involved count. The neutral treatment, with every method placed on both axes, is [What makes a voting method good? §2](../../07_Concepts/topics/what_makes_a_voting_method_good.md) (see also [Is RCV-IRV "simple"? — which half?](../RCV_IRV/concepts/RCV_IRV_is_simple.md)).
 
 Once you hold the axes apart, the STAR-vs-3-2-1 disagreement stops being *"which is simpler?"* — unanswerable, since each side points at a different axis — and becomes *"which kind of simplicity is worth more?"*, which you can actually argue.
 

@@ -1,3 +1,7 @@
+---
+title: "BetterVoting issue 1417 — a random tie-break gives a winner nobody can reproduce"
+---
+
 <!--
 Ready-to-paste GitHub issue for  github.com/Equal-Vote/bettervoting
 

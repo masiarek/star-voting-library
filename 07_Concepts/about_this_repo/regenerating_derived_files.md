@@ -55,7 +55,7 @@ The four on the right only read the sources, so their relative order doesn't mat
 |---|---|
 | `build_style_ballot_images.py --refresh` | ballot art, **only for cases that already have some** |
 | `build_sankey.py --refresh` | round-by-round Sankeys, same refresh-only rule |
-| `build_divergence_index.py` | [`method_comparisons/divergence_review/`](../../method_comparisons/divergence_review/INDEX.md) — INDEX, csv, per-case pages |
+| `build_divergence_index.py` | [`method_comparisons/divergence_review/`](../../method_comparisons/divergence_review/README.md) — the ledger page, csv, per-case pages |
 | `build_yaml_pages.py` | `<set>/cases/cases_pages/*.md` |
 | `build_yaml_index.py` | [the by-method index](../YAML_test_case_index/README.md) |
 | `build_catalog.py` | [`CATALOG.md`](../YAML_test_case_index/CATALOG.md) + `races.csv` + `elections.csv` |
@@ -69,7 +69,7 @@ The four on the right only read the sources, so their relative order doesn't mat
 
 ## Trap 1 — use `.venv/bin/python`, never bare `python3`
 
-The generators and engines degrade gracefully when an optional dependency is missing. That is good behaviour at runtime and a disaster during a regeneration, because the degraded output **looks fine**.
+The generators and engines degrade gracefully when an optional dependency is missing. That is good behavior at runtime and a disaster during a regeneration, because the degraded output **looks fine**.
 
 Observed 2026-08-16, ten files:
 

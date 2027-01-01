@@ -33,7 +33,7 @@ Row 1 = candidate names; each later row is one voter's 0–5 scores (a `N ×` pr
 ```text
 Gala,Banana
 1,0   # apple person - would really rather have a Granny Smith
-1,0   # apple person - Gala is genuinely their favourite
+1,0   # apple person - Gala is genuinely their favorite
 1,0   # apple person - would really rather have a Fuji
 1,0   # apple person - would really rather have a Honeycrisp
 1,0   # apple person - would really rather have a Pink Lady
@@ -54,7 +54,7 @@ Full report from the [`_tabulated` mirror](../_main_tabulated/07a_apples_two_can
 
                                                            Gala  Banana 
   apple person - would really rather have a Granny Smith    X      -    
-  apple person - Gala is genuinely their favourite          X      -    
+  apple person - Gala is genuinely their favorite           X      -    
   apple person - would really rather have a Fuji            X      -    
   apple person - would really rather have a Honeycrisp      X      -    
   apple person - would really rather have a Pink Lady       X      -    

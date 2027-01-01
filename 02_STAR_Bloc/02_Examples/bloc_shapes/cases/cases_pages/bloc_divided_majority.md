@@ -17,7 +17,7 @@ Twelve voters fill two seats. Seven of them (58%) favour the Maya/Miles/Mina
 group; five (42%) favour Uma and Ugo. The minority takes BOTH seats.
 
 Nothing unfair happens in the count. The majority is divided — its seven voters
-split three ways over three candidates and score each other's favourites 0 —
+split three ways over three candidates and score each other's favorites 0 —
 so no single one of them ever gets near the top of the scoring round:
 
   Uma 32, Ugo 27, Maya 15, Miles 10, Mina 10

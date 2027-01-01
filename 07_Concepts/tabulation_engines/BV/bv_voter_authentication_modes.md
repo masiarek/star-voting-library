@@ -93,7 +93,7 @@ Two nearby fields are easy to mistake for one, and neither is:
 
 The property people mean by "demo" is **how hard it is to vote more than once**, and that lives in the settings.
 
-**The wizard knows, and then throws the word away.** This is the whole mechanism in one line: clicking the "demo" button calls `setVoterAuthenticationMode(settings, 'open_open')`, which returns the settings block with `voter_access`, `voter_authentication` and `invitation` overwritten — and nothing else. The template name is used to *pick* the shape and is never persisted; not even the resolved mode name is stored, since `getVoterAuthenticationMode()` re-derives it from the three fields on demand. So an election created by pressing a button labelled "demo" is, by the time it reaches the database, indistinguishable from one an admin assembled setting by setting. That is not an oversight — it is what makes the mode a *fact about the election* rather than a claim about its author's intent.
+**The wizard knows, and then throws the word away.** This is the whole mechanism in one line: clicking the "demo" button calls `setVoterAuthenticationMode(settings, 'open_open')`, which returns the settings block with `voter_access`, `voter_authentication` and `invitation` overwritten — and nothing else. The template name is used to *pick* the shape and is never persisted; not even the resolved mode name is stored, since `getVoterAuthenticationMode()` re-derives it from the three fields on demand. So an election created by pressing a button labeled "demo" is, by the time it reaches the database, indistinguishable from one an admin assembled setting by setting. That is not an oversight — it is what makes the mode a *fact about the election* rather than a claim about its author's intent.
 
 ---
 
@@ -213,7 +213,7 @@ The mode question is live in BetterVoting's tracker, and the issues divide neatl
 |---|---|
 | [#1357](https://github.com/Equal-Vote/bettervoting/issues/1357) | `open_unique_keycloak` identifies the voter by a Keycloak email without checking `email_verified` |
 | [#1359](https://github.com/Equal-Vote/bettervoting/issues/1359) | Flipping `closed_bv_managed_ids` → `closed_admin_managed_ids` exposes server-generated voter IDs that were redacted in the first mode |
-| [#1370](https://github.com/Equal-Vote/bettervoting/issues/1370) | `ballot_source: prior_election` archives should be structurally unvotable — the neighbouring field this page warns is not a demo flag |
+| [#1370](https://github.com/Equal-Vote/bettervoting/issues/1370) | `ballot_source: prior_election` archives should be structurally unvotable — the neighboring field this page warns is not a demo flag |
 
 For the abstention-and-export cluster, the repo keeps a fuller list in [the abstain issues index](abstain_issues_index.md).
 

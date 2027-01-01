@@ -30,7 +30,7 @@ BetterVoting's STAR numbers are the LH engine's, line for line — scoring round
 
 **Rows 2 and 3 differ only in the paper.** Same voters, same Ranked Robin rule, same everything — except each voter may name five candidates instead of nine. That alone moves the winner from Finn to Gus. On the capped paper Finn's record falls from **8–0 (margin +38)** to **5–1–2t (margin +11)**, not because anyone changed their mind but because **only 16 of the 25 voters can fit Finn into five names at all**. For the other nine, Finn is simply not on the paper, and a candidate who is not on the paper wins no head-to-head.
 
-**Rows 2 and 4 differ only in the count.** Same voters, same full nine-name rankings, same ink. Ranked Robin returns Finn; RCV-IRV returns Ben. The paper cannot be what decided that one — [center squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) is, sharpened by a crowded field: Finn stands in the middle of nine candidates, so the first-choice votes elimination reads are split among the neighbours and Finn is eliminated before the head-to-heads Finn wins are ever consulted.
+**Rows 2 and 4 differ only in the count.** Same voters, same full nine-name rankings, same ink. Ranked Robin returns Finn; RCV-IRV returns Ben. The paper cannot be what decided that one — [center squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) is, sharpened by a crowded field: Finn stands in the middle of nine candidates, so the first-choice votes elimination reads are split among the neighbors and Finn is eliminated before the head-to-heads Finn wins are ever consulted.
 
 So "the ballot was not expressive enough" and "the count threw the answer away" are **different failures**, they hit different methods, and this folder separates them.
 

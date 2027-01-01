@@ -111,7 +111,7 @@ For [RCV-IRV](../../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md) (ins
 | Auditor or observer | Original records, rules, audit view and independent recount | Recompute scores, finalist selection, each tiebreak and the runoff. A successful arithmetic check alone cannot certify an election. |
 | Developer or data custodian | Engine JSON, schema, source reference and validation cases | Read by field name, verify the version, and exercise both a valid and a rejected input. Check for unexpected identifying fields. |
 | Researcher or campaign analyst | Score distribution, all pairs and method comparisons | Distinguish measured marks from assumed approval thresholds and inferred rankings. Do not generalize from one example. |
-| Accessibility reviewer or archivist | Text record, labelled tables and printable view | Check the reading order without colors, verify the download names and retain a dated copy of the source. |
+| Accessibility reviewer or archivist | Text record, labeled tables and printable view | Check the reading order without colors, verify the download names and retain a dated copy of the source. |
 
 **Try two checks.** Can a voter explain [how Vanilla won a 0–0 runoff](draw_and_close_seat.md#star-summary)? Can a reviewer account for [all 31 ballots in each of three seats](draw_and_close_seat.md#bloc-audit)? Compare the short answer with the supporting numbers in each example.
 

@@ -12,7 +12,7 @@ The Equal Vote Coalition's protocol ([electowiki, *Ranked Robin* → Degrees of 
 |---|---|---|
 | **1st Degree** | greatest sum of win margins over **the other finalists** | the tie itself |
 | **2nd Degree** | greatest sum of win margins over **all candidates** | the whole field |
-| 3rd Degree | of candidates still level, the least polarising — fewest votes for **and** against | the whole field |
+| 3rd Degree | of candidates still level, the least polarizing — fewest votes for **and** against | the whole field |
 | 4th Degree | greatest sum of shortest-beatpath strengths among the tied | the whole field |
 
 A win margin is just the pairwise result read as one number: the votes ranking you higher minus the votes ranking the other higher. Sum those over a pool and you get a figure that can be positive or negative, and that always sums to zero across the pool — which is the protocol's own argument that the 1st Degree winner is *majority preferred among finalists*, since somebody in the tie must be above zero.
@@ -212,7 +212,7 @@ Caleb>Bella>Dana>Aaron
 ```
 <!-- /ballots -->
 
-Four voters, four different favourites, no equal rankings anywhere — the two drawn matchups are just the electorate splitting 2–2, which is how a small round robin ordinarily produces one.
+Four voters, four different favorites, no equal rankings anywhere — the two drawn matchups are just the electorate splitting 2–2, which is how a small round robin ordinarily produces one.
 
 <!-- report:rr_degrees_what_counts_as_a_win -->
 ```text
@@ -270,7 +270,7 @@ Notice which way the literal reading errs. It elects **Dana, who lost a matchup,
 
 The half-point also has an argument of its own that the wins-only reading cannot match: `wins + ½·draws` and `wins − losses` are affine transforms of each other, so they always produce the *same ranking*. Raw wins is the odd rule out, agreeing with neither. That is the reasoning already written into this engine's `ranked_robin_tally`, and it is why a drawn matchup being worth half a win is the standard Copeland tally rather than a house choice.
 
-**So: this repo scores a draw as half a win, and says so wherever it prints a Copeland column.** But that is a judgement about a published definition, not a finding, and the definition it departs from is the method's own. It is recorded here as an open question rather than settled, and it is not filed as a defect against anyone: three independent implementations agreeing against a one-line summary is much more likely to be imprecise drafting than a bug replicated three times. What would close it is Equal Vote saying which they meant — the same posture this repo takes on [what to call the method](../../01_Learn/what_to_call_this_method.md), where the field is genuinely unresolved and our preference is an argument rather than a ruling.
+**So: this repo scores a draw as half a win, and says so wherever it prints a Copeland column.** But that is a judgment about a published definition, not a finding, and the definition it departs from is the method's own. It is recorded here as an open question rather than settled, and it is not filed as a defect against anyone: three independent implementations agreeing against a one-line summary is much more likely to be imprecise drafting than a bug replicated three times. What would close it is Equal Vote saying which they meant — the same posture this repo takes on [what to call the method](../../01_Learn/what_to_call_this_method.md), where the field is genuinely unresolved and our preference is an argument rather than a ruling.
 
 **If it were ever settled the other way**, the cost is bounded and knowable: nothing changes on any election whose every matchup was decided, and among the cases here only those with a drawn matchup *and* differently-shaped records at the top could move.
 

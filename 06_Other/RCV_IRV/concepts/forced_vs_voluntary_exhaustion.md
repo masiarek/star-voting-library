@@ -29,7 +29,7 @@ Six candidates — **A B C D E F** — but the ballot caps you at **3** rankings
 - A voter's true order is `C > E > A > B > D > F`. They rank the top three they're allowed: **C, E, A**.
 - Rounds eliminate F, then D, then **C**, then **E**, then **A** — all three of the voter's ranked choices are gone before the final **B vs. D**… wait, D is already out; say the final is **B vs. F-survivor**. The point holds: once **C, E, A** are all eliminated, the ballot has **no continuing candidate** and exhausts — even though this voter would gladly have ranked **B** fourth and had a say in the final round.
 
-Their neighbour who *chose* to bullet-vote **C** only also exhausts — but that was a choice. Same outcome on the tally sheet; **completely different stories**, and only one is the system's fault. That's why one word for both is misleading.
+Their neighbor who *chose* to bullet-vote **C** only also exhausts — but that was a choice. Same outcome on the tally sheet; **completely different stories**, and only one is the system's fault. That's why one word for both is misleading.
 
 A runnable, BetterVoting-backed version of exactly this — where forced exhaustion discards more ballots than the winner receives — is the [**Forced Exhaustion Ceiling**](../../../method_comparisons/paradoxes_and_whoops/bv2183_dfw8rj_forced_exhaustion_ceiling.md) case (read as a *ceiling*, not a typical election).
 

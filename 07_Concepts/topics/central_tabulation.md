@@ -1,4 +1,5 @@
 ---
+title: "Central tabulation and local counting"
 tags:
   - ballots
 ---
@@ -53,7 +54,7 @@ Partial counts can be easy to misread. An early first-choice leader may lose aft
 
 **And real errors amplify the story.** When a central count does stumble — NYC's 135,000 test ballots, Alameda's misconfiguration — the error is singular and big, so it becomes a national talking point that damages confidence far beyond its actual scope (neither incident changed a properly-certified final statewide outcome; each is still cited as evidence that "the machines can't be trusted"). Distributed counts make distributed mistakes; central counts make headlines.
 
-**The fair counterpoint.** Centralization is not inherently fatal to trust. Australia has run centralized preferential (IRV) counts for over a century, largely by hand at division counting centres with party scrutineers watching every transfer — it works, because the trust infrastructure and norms grew up around it ([Australia case study](../../06_Other/RCV_IRV/concepts/case_studies/RCV_IRV_australia.md)). The US-specific problem is *sequencing*: deploying a structurally central, software-run count into an environment that is already low-trust and heavily litigated — giving up the distributed, anyone-can-check property at exactly the moment it is most valuable.
+**The fair counterpoint.** Centralization is not inherently fatal to trust. Australia has run centralized preferential (IRV) counts for over a century, largely by hand at division counting centers with party scrutineers watching every transfer — it works, because the trust infrastructure and norms grew up around it ([Australia case study](../../06_Other/RCV_IRV/concepts/case_studies/RCV_IRV_australia.md)). The US-specific problem is *sequencing*: deploying a structurally central, software-run count into an environment that is already low-trust and heavily litigated — giving up the distributed, anyone-can-check property at exactly the moment it is most valuable.
 
 ## The honest caveats
 
@@ -70,6 +71,6 @@ Partial counts can be easy to misread. An early first-choice leader may lose aft
 - [STAR is summable](../../01_STAR/01_Learn/properties_and_limits/STAR_summability.md) · [Ranked Robin is summable](../../05_Ranked_Robin/01_Learn/RCV_RR_summability.md) — the methods that keep the local count
 - [Pairwise counting — every ballot is a tiny matrix](pairwise_counting.md) — the artifact precincts publish instead of shipping ballots
 - [What makes a voting method good?](what_makes_a_voting_method_good.md) — where auditability and summability sit among the criteria
-- [Is RCV "simple"?](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) — the ballot-vs-count distinction this page's costs hang off ("the ballot is simple; the count needs a computer and a central tally")
+- [Is RCV-IRV "simple"?](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) — the ballot-vs-count distinction this page's costs hang off ("the ballot is simple; the count needs a computer and a central tally")
 - [Australia case study](../../06_Other/RCV_IRV/concepts/case_studies/RCV_IRV_australia.md) — a century of centralized preferential counting that *does* hold public trust, and why that took its own infrastructure
 - Glossary: [`summability`, `preference matrix`](../GLOSSARY.md)

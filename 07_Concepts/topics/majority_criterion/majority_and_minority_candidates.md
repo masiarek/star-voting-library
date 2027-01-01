@@ -14,7 +14,7 @@ Claude Hillinger raises it as a definitional aside and then walks past it, but i
 
 > With several candidates, it will be hard for anyone to win an arithmetic majority.
 
-If a "minority candidate" is one elected without more than half the vote, then in any field of three or more the winner is a minority candidate **as a matter of arithmetic**, not as a matter of failure. The label describes the size of the field at least as much as it describes the winner. So the literature reaches for a repair — and its favourite repair, as Hillinger notes, is the [Condorcet winner](../condorcet/README.md): the candidate who beats every rival head-to-head. That repair has its own hole, which Condorcet knew about: the pairwise contest can cycle, and then no such candidate exists.
+If a "minority candidate" is one elected without more than half the vote, then in any field of three or more the winner is a minority candidate **as a matter of arithmetic**, not as a matter of failure. The label describes the size of the field at least as much as it describes the winner. So the literature reaches for a repair — and its favorite repair, as Hillinger notes, is the [Condorcet winner](../condorcet/README.md): the candidate who beats every rival head-to-head. That repair has its own hole, which Condorcet knew about: the pairwise contest can cycle, and then no such candidate exists.
 
 Neither observation settles anything, and Hillinger's own conclusion is the right one — you do not need to resolve this to see that plurality's outcomes are bad. But you *do* need to resolve it before saying "minority winner!" in an argument, because your opponent is allowed to ask which sense you meant.
 
@@ -58,7 +58,7 @@ Under reading 1 **all three candidates** have "an absolute majority" simultaneou
 
 ## Why "minority winner" is weak on its own — and what makes it strong
 
-**The weak version.** Under [Choose-One](../plurality.md), the winner's share falls roughly as the field grows, because the ballot only ever counts one favourite per voter. The repo's [pineapple progression](../../../method_comparisons/minority_winner_progression/README.md) runs this deliberately: the same electorate, the same universally-liked compromise, and a winner who drops from **34% → 25% → 11%** as the menu grows from 3 toppings to 11. Pineapple's fan club never grew. The *menu* did.
+**The weak version.** Under [Choose-One](../plurality.md), the winner's share falls roughly as the field grows, because the ballot only ever counts one favorite per voter. The repo's [pineapple progression](../../../method_comparisons/minority_winner_progression/README.md) runs this deliberately: the same electorate, the same universally-liked compromise, and a winner who drops from **34% → 25% → 11%** as the menu grows from 3 toppings to 11. Pineapple's fan club never grew. The *menu* did.
 
 So "elected with 34%" is, by itself, a statement about how many candidates ran. It is real — **11.9% of all 5,662 US national primaries in 2022** had multiple candidates and a sub-majority winner ([how to read that figure honestly](../../../method_comparisons/split_voting/how_often_does_vote_splitting_happen.md)) — but on its own it is not yet an indictment, and a prepared opponent will say so.
 

@@ -35,7 +35,7 @@ Because the system builds the "party" out of your ballot, on the fly.
 
 You never join anything. But if two hundred people all gave five stars to the same candidate, that is a group — it just never registered, never named itself, and may not know it exists. The count finds those groups in the scores and gives each one that is big enough a seat.
 
-Which means the groups can be anything the electorate actually cares about: an ideological camp, a neighbourhood, everyone worried about one specific issue. [The full answer](proportional_to_what.md).
+Which means the groups can be anything the electorate actually cares about: an ideological camp, a neighborhood, everyone worried about one specific issue. [The full answer](proportional_to_what.md).
 
 ## "What is Bloc STAR, and why is it different?"
 
@@ -53,11 +53,13 @@ If you are electing officers who must govern as a unit, or at-large positions wh
 
 Proportional STAR is for bodies meant to *represent* rather than to agree: councils, boards, anything where a minority viewpoint having a voice is the point. [The fork, in plain language](../../07_Concepts/topics/electing_more_than_one.md).
 
-## "My favourite won — and now my ballot is 'spent'. Am I being punished?"
+<a id="my-favourite-won-and-now-my-ballot-is-spent-am-i-being-punished"></a>
+
+## "My favorite won — and now my ballot is 'spent'. Am I being punished?"
 
 No. You got what you came for. It is less like a penalty and more like **spending a budget**, or **taking turns**.
 
-The framing that helps: **a seat costs a certain number of voters.** Three seats and thirty voters means one seat costs ten. When your candidate wins, ten voters "paid" for that seat — and if you were one of them, you have already been served. Your neighbour hasn't. The next seat is theirs to decide.
+The framing that helps: **a seat costs a certain number of voters.** Three seats and thirty voters means one seat costs ten. When your candidate wins, ten voters "paid" for that seat — and if you were one of them, you have already been served. Your neighbor hasn't. The next seat is theirs to decide.
 
 Three ways of seeing why it *has* to work like this:
 
@@ -79,7 +81,9 @@ Suppose a seat costs 1,000 voters and your candidate got 5,000 five-star support
 
 So you keep 80% of your voting power for the next seat. That is the [fractional surplus handling](STAR_PR/README.md) step, and its whole purpose is that voters who supported a winner *equally* are treated *equally* — nobody gets fully spent while an identical ballot next to them walks away untouched.
 
-## "If I give my second favourite 4 stars, could that spend my ballot? Should I just bullet vote?"
+<a id="if-i-give-my-second-favourite-4-stars-could-that-spend-my-ballot-should-i-just-bullet-vote"></a>
+
+## "If I give my second favorite 4 stars, could that spend my ballot? Should I just bullet vote?"
 
 The honest answer: **the pull toward bullet voting is real but weak, and this deserves testing rather than reassurance.**
 
@@ -99,11 +103,13 @@ What you *can* do: the rules are fully specified and deterministic, so given the
 
 It is also a genuine argument for smaller districts: fewer ballots per count is easier to audit. [The honest cost list](STAR_PR/README.md).
 
-## "If my favourite loses, does my 3-star vote for someone else actually matter?"
+<a id="if-my-favourite-loses-does-my-3-star-vote-for-someone-else-actually-matter"></a>
+
+## "If my favorite loses, does my 3-star vote for someone else actually matter?"
 
 Yes — and this is where scores earn their keep.
 
-Your 3 counts toward that candidate's total in **every round your ballot is still live**. Candidates who are nobody's favourite but lots of people's acceptable choice get elected on exactly this kind of support. In [the worked example](../../method_comparisons/bloc_vs_pr/README.md#the-same-thing-at-readable-scale-left-centre-right), a centre candidate wins a seat with only two voters in their own camp — because voters on both sides scored them 1s and 2s, and those added up.
+Your 3 counts toward that candidate's total in **every round your ballot is still live**. Candidates who are nobody's favorite but lots of people's acceptable choice get elected on exactly this kind of support. In [the worked example](../../method_comparisons/bloc_vs_pr/README.md#the-same-thing-at-readable-scale-left-centre-right), a center candidate wins a seat with only two voters in their own camp — because voters on both sides scored them 1s and 2s, and those added up.
 
 Under a choose-one ballot, that candidate gets nothing and those voters are invisible. The 3 you were unsure about is precisely the mark a scored ballot can hear.
 

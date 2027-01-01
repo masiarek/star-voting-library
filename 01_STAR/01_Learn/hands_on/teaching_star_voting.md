@@ -14,9 +14,9 @@ There are two orders. The dividing line is **not** how smart or informed the aud
 
 A rally, a city council, a club meeting, a skeptical uncle over dinner. Nobody there asked for a lecture on voting methods, so until they *feel* a problem, ballot mechanics are trivia. Lead with the failure of the way we vote now, let it land, *then* produce STAR as the fix:
 
-1. **A problem they already know** — vote-splitting. The [team-lunch story](../STAR_start_here.md#so-why-not-just-pick-one): everyone's happy with Pizza, but "pick one" splits the vote and buries it. *Now* they want a fix.
+1. **A problem they already know** — vote-splitting. Four of seven friends want chocolate, and they all get vanilla: [who stole the chocolate win?](lesson_plans.md#4-who-stole-the-chocolate-win) *Now* they want a fix. (The [team lunch](../STAR_start_here.md#so-why-not-just-pick-one) tells the same story with pizza.)
 2. **STAR in one breath** — score 0–5 (like Yelp), then the top two have an automatic runoff.
-3. **Watch it fix the same problem** — re-run the lunch; the compromise wins.
+3. **Watch it fix the same problem** — the same seven friends score instead, and Milk Chocolate wins 4–2.
 4. **The ballot** — show a real one; "there's no wrong way to fill it out."
 5. **Why two rounds** — the one idea worth pausing on (scores find the contenders; the runoff picks the winner).
 
@@ -68,12 +68,13 @@ Everything else (criteria, comparisons, theory) is optional depth for the audien
 
 | Use… | For… |
 |---|---|
-| **[The team lunch](../../02_Examples/cases/cases_pages/bv2184_fyy886_lunch_vote.md)** | your go-to intro — 5 voters, politics-free, relatable, and the compromise wins. |
+| **[Five friends, one ice cream](../../02_Examples/voting_lab/README.md#five-friends)** | your go-to intro — 5 voters, politics-free and easy to add up. The levels, the Lab, the videos and the printed ballots all use it, so nobody has to learn a new cast. |
+| **[The team lunch](../../02_Examples/cases/cases_pages/bv2184_fyy886_lunch_vote.md)** | a second story for a group that has seen the ice cream — 5 voters, and the compromise wins. |
 | **[Tennessee capital](../../02_Examples/cases/cases_pages/09_c4_b100_tennessee-capital.md)** | the classic textbook case — same shape as the lunch, at scale. |
 | **[Runoff reversal](../../02_Examples/runoff_overturns_leader/README.md)** | the "aha" — the top scorer can *lose* the runoff. The most important single lesson; use it *after* the basics land. |
 | **[Ways to vote](../voting_styles/README.md)** | reassuring voters there's no wrong ballot (bullet, equal scores, "anyone but…"). |
 | **[Count by hand](count_star_by_hand.md)** | a hands-on demystifier — tally a tiny election live. |
-| **[Center squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md)** | only when the room asks "why not RCV/IRV?" |
+| **[Center squeeze](../../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md)** | only when the room asks "why not ranked choice (RCV-IRV)?" |
 
 ## Tips & tricks
 
@@ -86,7 +87,7 @@ Everything else (criteria, comparisons, theory) is optional depth for the audien
   - *"Do I have to score everyone?"* — No; blanks count as 0, bullet-voting is fine.
   - *"Isn't giving a 0 wasting my vote?"* — No; a 0 is a real score, and you never [split your own vote](../../../07_Concepts/topics/wasted_votes.md).
   - *"Is the runoff a second election?"* — No; it's **automatic**, computed from the same ballots.
-  - *"Won't everyone just give all 5s and 0s?"* — The runoff removes the payoff for that, so honest scoring is also the smart move.
+  - *"Won't everyone just give all 5s and 0s?"* — The runoff takes away much of the payoff for that. A voter who gives two rivals the same 0 or 5 has no say between them. ([Some payoff remains](../properties_and_limits/STAR_honest_limits.md#6-strategic-scoring-normalization), so don't promise more.)
 
   (Hand your audience the full set: [Common misunderstandings about STAR](../getting_started/common_misunderstandings.md).)
 - **Concede a limit — on purpose.** "No method is perfect ([that's a theorem](../../../07_Concepts/topics/gibbard_satterthwaite_theorem.md))" and naming one honest [limit](../properties_and_limits/STAR_honest_limits.md) *builds* trust; overselling loses the skeptics.
@@ -105,7 +106,7 @@ python3 STARVote_LH_tabulation_engine/tools_adam/bv_ballot_sheet.py \
 
 The ballot is styled after the **official Equal Vote STAR ballot** (STAR VOTING header, bulleted instructions, Worst/Best labels, star column headers, zebra stripes, finalist footer), so it's instantly familiar. The output is a **print-ready PDF** (`--out ballots.pdf`), one ballot per page. The fun parts:
 
-- **two QR codes** → *scan to vote* and *scan for results*, so a class can vote **on paper *and* online** and compare;
+- **a QR code** → *scan to vote online*, so a class can vote **on paper *and* online** and compare. The results address prints as text, and `--results-qr` adds a small code for it;
 - optional **serial "receipts"** (`--serials`) — a lovely way to teach *verifiability* and the secret-ballot tension (publish the counted serials; discuss why a name→number list would be bad);
 - optional **write-in rows** (`--write-ins N`), a **`--logo`** for the real STAR / chapter logo, and `--promo` / `--chapter` for a footer, and **`--verify-bv`** so no one scans a dead link.
 
@@ -116,10 +117,10 @@ The full walkthrough — the create → export → print → vote → count loop
 For an actual election, STAR is genuinely hand-countable. The Equal Vote Coalition's official procedure is worth following: [**BetterVoting — Hand Counting STAR**](https://docs.bettervoting.com/help/hand_count.html). The gist:
 
 - **Scoring round:** a *caller* reads each ballot aloud, a *verifier* confirms, and **one tallier per star-level** (five talliers) marks tally sheets; multiply each tally by its star value and sum. An *observer* watches for errors.
-- **Runoff:** sort every ballot into **three piles** — *prefers finalist A*, *prefers finalist B*, or *no preference (Equal Support)* — and count the piles. (This pile-sort is also the fastest way to demo the runoff live.)
+- **Runoff:** sort every ballot into **three piles** — *prefers finalist A*, *prefers finalist B*, or *the same score for both (Equal Support)* — and count the piles. (This pile-sort is also the fastest way to demo the runoff live.)
 - **Practical tips from the guide:** train on test ballots (fake names / colored paper) first; record the total ballot count before you start; use a big-display calculator; a straight-edge keeps tally rows aligned; a stencil covering the non-finalists speeds the runoff sort.
 
-The conceptual walkthrough is [Count a STAR election by hand](count_star_by_hand.md); why it scales (precinct-summable, unlike IRV) is [summability](../properties_and_limits/STAR_summability.md).
+The conceptual walkthrough is [Count a STAR election by hand](count_star_by_hand.md); why it scales (precinct-summable, unlike RCV-IRV) is [summability](../properties_and_limits/STAR_summability.md).
 
 ## Ready-made materials
 
@@ -131,7 +132,7 @@ The conceptual walkthrough is [Count a STAR election by hand](count_star_by_hand
 
 ## Audience quick-adaptations
 
-- **Classroom / kids** → *mechanics first* (they're already signed up): the lunch, a live hand-count, colored-paper "candidates." Pure mechanics, no theory.
+- **Classroom / kids** → *mechanics first* (they're already signed up): the five friends, a live hand-count, colored-paper "candidates." Pure mechanics, no theory.
 - **Voters / general public** → *problem first*: the five-step arc + [ways to vote](../voting_styles/README.md) ("no wrong ballot") + a live poll.
 - **Officials / administrators** → [summability](../properties_and_limits/STAR_summability.md), [hand-count](count_star_by_hand.md), audits; skip the criteria theory.
 - **Skeptics / debaters / RCV advocates** → [honest limits](../properties_and_limits/STAR_honest_limits.md), [criteria at a glance](../../../07_Concepts/topics/criteria_at_a_glance.md), [STAR vs RCV-IRV](../../../07_Concepts/topics/rcv_irv_vs_star.md). Concede limits first — it's disarming.

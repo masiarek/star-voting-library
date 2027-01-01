@@ -3,7 +3,7 @@ SOURCE FILE:     Black_Curtain_03_c3_b5_polarized-on-cal.yaml
 TABULATED FILE:  Black_Curtain_03_c3_b5_polarized-on-cal_tabulated.txt
 ======================================================================
 
-election_title: The Black Curtain #3 — same landslide, opposite meaning
+election_title: "The Black Curtain #3 — same landslide, opposite meaning"
 
 scenario_description: |-
   Election 3 of 4 from "The Black Curtain". Same five voters, same first
@@ -38,7 +38,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== The Black Curtain ===
+=== The Black Curtain #3 — same landslide, opposite meaning ===
   Election 3 of 4 from "The Black Curtain". Same five voters, same first
   choices as before — but now the MINORITY bloc's favorite Ann is everyone's
   strong pick (8 or 9 from all five voters), while 3-voter favorite Cal is

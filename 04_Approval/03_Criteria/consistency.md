@@ -55,7 +55,7 @@ Consistency is not just another row of ticks. It is one of five axioms that **pi
 
 > **Theorem 3.2** (Lackner & Skowron). An ABC ranking rule is an **ABC scoring rule** if and only if it satisfies anonymity, neutrality, consistency, weak efficiency, and continuity.
 
-An **ABC scoring rule** (Definition 3.5) gives each voter a score `f(|A(i) ∩ W|, |A(i)|)` — how many of her approved candidates are seated, and how many she approved in total — and elects the committee maximising the sum. Since anonymity, neutrality, weak efficiency and continuity are satisfied by every sensible rule, the theorem reads, practically: **consistent = summable over voters.**
+An **ABC scoring rule** (Definition 3.5) gives each voter a score `f(|A(i) ∩ W|, |A(i)|)` — how many of her approved candidates are seated, and how many she approved in total — and elects the committee maximizing the sum. Since anonymity, neutrality, weak efficiency and continuity are satisfied by every sensible rule, the theorem reads, practically: **consistent = summable over voters.**
 
 That explains the entire column at a glance:
 

@@ -54,7 +54,7 @@ Deciding whether a *given* committee is a Condorcet committee is **coNP-complete
 | **Pareto optimal committee** | always — and one is computable in polynomial time (AV, SAV) | coNP-complete |
 | **Condorcet committee** | **coNP-complete to decide** | coNP-complete |
 
-So Pareto efficiency is a bar a rule can be *built* to clear, which is why Table 3.1 can rule on it for all thirteen rules. Condorcet-committee efficiency cannot be a column in the same sense: on most profiles there is nothing to elect, and on the profiles where something exists, no one has established which rules find it. Lackner & Skowron say so directly — to their knowledge it has not been analysed which ABC rules output a Condorcet committee when one is available. **That is an open problem stated in a 2023 textbook, not a gap in this page.**
+So Pareto efficiency is a bar a rule can be *built* to clear, which is why Table 3.1 can rule on it for all thirteen rules. Condorcet-committee efficiency cannot be a column in the same sense: on most profiles there is nothing to elect, and on the profiles where something exists, no one has established which rules find it. Lackner & Skowron say so directly — to their knowledge it has not been analyzed which ABC rules output a Condorcet committee when one is available. **That is an open problem stated in a 2023 textbook, not a gap in this page.**
 
 ## What it is good for
 

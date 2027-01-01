@@ -114,7 +114,7 @@ AV passes both axioms, and the argument is short enough to hold in your head. De
 Then the caveats, which matter more than the result:
 
 - **Only under a fixed tiebreaking order on candidates.** Ties are where manipulation lives, and AV's guarantee is stated on the resolute rule.
-- **Only for dichotomous preferences.** If a voter actually prefers some approved candidates to others — the realistic case — AV is *not* strategyproof. Her strategic problem simply moves to where the approval threshold goes, which is [the approval voter's real decision](../01_Learn/README.md) and is not modelled by these axioms at all.
+- **Only for dichotomous preferences.** If a voter actually prefers some approved candidates to others — the realistic case — AV is *not* strategyproof. Her strategic problem simply moves to where the approval threshold goes, which is [the approval voter's real decision](../01_Learn/README.md) and is not modeled by these axioms at all.
 - **Strategyproofness is incompatible with proportionality.** Chapter 4 shows even weak proportionality clashes with these axioms. AV's clean row is possible *because* AV promises nothing proportional.
 
 So: **AV is strategyproof in exactly the sense the model defines, and that sense is narrower than the word suggests.** Stating the caveats is not undercutting the claim; it is what keeps the claim usable in an argument.

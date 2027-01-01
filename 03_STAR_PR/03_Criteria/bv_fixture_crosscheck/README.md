@@ -143,9 +143,9 @@ Allison,Bill,Carmen,Doug
 
 ## Why "their tests, our engine" is worth more than agreement on our own cases
 
-A method's own test suite encodes what its authors *meant*, including the edge cases they thought to guard. Reproducing it in an independent implementation is a stronger claim than agreeing on cases we designed ourselves — we cannot accidentally test only the behaviours we happened to implement.
+A method's own test suite encodes what its authors *meant*, including the edge cases they thought to guard. Reproducing it in an independent implementation is a stronger claim than agreeing on cases we designed ourselves — we cannot accidentally test only the behaviors we happened to implement.
 
-It also cuts the other way, and should be said: these fixtures are BetterVoting's, so they test what BetterVoting thought to test. Agreement here does **not** mean the two engines agree everywhere — only that they agree on the method's specified behaviour, including its documented edge cases. Where they might still part company is exactly what the [Alabama paradox](../alabama_paradox/README.md) work explores.
+It also cuts the other way, and should be said: these fixtures are BetterVoting's, so they test what BetterVoting thought to test. Agreement here does **not** mean the two engines agree everywhere — only that they agree on the method's specified behavior, including its documented edge cases. Where they might still part company is exactly what the [Alabama paradox](../alabama_paradox/README.md) work explores.
 
 ## Run them yourself
 
@@ -161,6 +161,6 @@ It also cuts the other way, and should be said: these fixtures are BetterVoting'
 ## See also
 
 - [BV2130 — the case this resolved](../../02_Examples/bv2130_presidential_board_star_pr.md)
-- [The Alabama paradox in Proportional STAR](../alabama_paradox/README.md) — where the engines' *shared* behaviour turns out to be the surprising part
+- [The Alabama paradox in Proportional STAR](../alabama_paradox/README.md) — where the engines' *shared* behavior turns out to be the surprising part
 - [STAR-PR — the three methods](../../01_Learn/STAR_PR/README.md) — quota vs divisor, and what each buys
 - [#1478](https://github.com/Equal-Vote/bettervoting/issues/1478) — the discarded-ballot defect that made BV2130 diverge

@@ -12,9 +12,9 @@ search:
 ## Scenario
 
 The same simple score election as the 101 case, run on the scale Range voting
-actually uses. Five neighbours pick a tree for Main Street, grading each one
+actually uses. Five neighbors pick a tree for Main Street, grading each one
 from 0 (worst) to 9 (best); Range just SUMS the grades — highest total wins,
-no runoff and no elimination. Birch is nobody's absolute favourite and wins
+no runoff and no elimination. Birch is nobody's absolute favorite and wins
 anyway on broad, strong support (39), ahead of Cedar (25) and Ash (19).
 
 The teaching value is the BALLOT, not the outcome. A STAR ballot is 0–5 and

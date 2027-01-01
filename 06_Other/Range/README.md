@@ -1,4 +1,4 @@
-# 06_Other/Range — pure Score/Range voting examples
+# Range (Score) Voting — pure examples
 
 Score (Range) voting: sum every candidate's scores, highest total wins — STAR's scoring round with no runoff. These cases make the Score-vs-STAR difference tabulatable, including one on a **0–10 scale** (the library's 0–5 cap is a STAR teaching guardrail, not an engine limit).
 

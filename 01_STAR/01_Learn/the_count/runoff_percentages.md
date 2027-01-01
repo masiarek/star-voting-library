@@ -79,7 +79,7 @@ This is the whole lesson. **190 votes for Dog is both 42% and 52%** — nothing 
 
 ## Why the winner isn't "majority of everyone"
 
-Notice Dog wins with **42% of all ballots** — *less* than half of everyone. That is not a flaw, and it's why the bar chart's threshold line is labelled **"½ of voters with preference,"** not ½ of all voters.
+Notice Dog wins with **42% of all ballots** — *less* than half of everyone. That is not a flaw, and it's why the bar chart's threshold line is labeled **"½ of voters with preference,"** not ½ of all voters.
 
 A runoff asks one question: *of the two finalists, which do more voters prefer?* A voter who scored Dog and Cat the same has answered "neither — they're equal to me," so counting them against either finalist would be putting words in their mouth. The majority bar is therefore half of the **363** who actually expressed a preference: `363 / 2 = 181.5`. Dog's **190 clears it**; Cat's 173 doesn't. Dog is the true majority choice *of the voters who had a preference* — a real majority, honestly earned.
 

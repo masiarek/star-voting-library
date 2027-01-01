@@ -1,4 +1,4 @@
-# 06_Other/RCV_IRV — RCV-IRV: the ranked ballot, counted by instant runoff
+# RCV-IRV — the ranked ballot, counted by instant runoff
 
 *Rank the candidates 1st, 2nd, 3rd… then count in rounds — eliminate the last-place candidate and transfer their ballots, until someone holds a majority of what's still active.*
 

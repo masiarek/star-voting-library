@@ -3,7 +3,7 @@ SOURCE FILE:     Black_Curtain_04_c4_b5_four-candidates.yaml
 TABULATED FILE:  Black_Curtain_04_c4_b5_four-candidates_tabulated.txt
 ======================================================================
 
-election_title: The Black Curtain #4 — four candidates, same curtain
+election_title: "The Black Curtain #4 — four candidates, same curtain"
 
 scenario_description: |-
   Election 4 of 4 from "The Black Curtain". Four candidates now, but behind
@@ -39,7 +39,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== The Black Curtain ===
+=== The Black Curtain #4 — four candidates, same curtain ===
   Election 4 of 4 from "The Black Curtain". Four candidates now, but behind
   the curtain (first choices only) it looks identical to the other three:
   Cal 3, Ann 2. Choose-One, RCV-IRV, and STAR elect Cal. Approval ("approve"

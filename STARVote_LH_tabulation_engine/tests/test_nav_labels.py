@@ -79,13 +79,18 @@ def test_bucket_labels_match_the_generator():
         ("No condorcet bv2138", "No Condorcet bv2138"),
         # A folder that cannot be renamed (a published BV description points
         # into it), relabelled in place so it reads as a method shelf.
-        ("06 Other", "06 Other methods"),
+        ("06 Other", "Other methods"),
         # ...and the shelf inside it keeps its own name.
         ("Other ranked methods", "Other ranked methods"),
+        # Folder numbers order the folders on disk. Readers do not need them.
+        ("01 STAR", "STAR"),
+        ("02 STAR Bloc", "Bloc STAR"),
+        ("03 STAR PR", "Proportional STAR"),
+        ("05 Ranked Robin", "Ranked Robin"),
+        ("04 Real Elections", "Real Elections"),
         # Already correct, and must stay untouched.
-        ("01 STAR", "01 STAR"),
         ("Cases pages", "Cases pages"),
-        ("STARVote LH tabulation engine", "STARVote LH tabulation engine"),
+        ("STARVote LH tabulation engine", "The counting program"),
     ],
 )
 def test_clean(derived, expected):
@@ -93,12 +98,30 @@ def test_clean(derived, expected):
 
 
 @pytest.mark.parametrize(
-    "derived", ["Rr tiebreaks", " main", "reporting BV", "IRV OUTLIER RR WITH STAR"]
+    "derived", ["Rr tiebreaks", " main", "reporting BV", "IRV OUTLIER RR WITH STAR",
+                "02 STAR Bloc", "06 Other"]
 )
 def test_clean_is_idempotent(derived):
     """Running the pipeline on its own output must change nothing."""
     once = hooks.clean(derived)
     assert hooks.clean(once) == once
+
+
+def test_generated_twins_say_what_they_are():
+    """Three pages about one election must not show one title three times."""
+    h1s = {
+        "a/spoiler.md": "The spoiler",
+        "a/cases/cases_pages/spoiler.md": "The spoiler",
+        "method_comparisons/divergence_review/cases/X/spoiler.md": "The spoiler",
+        "b/cases/cases_pages/alone.md": "Alone",
+        "c/cases/cases_pages/pair.md": "A pair",
+        "method_comparisons/divergence_review/cases/X/pair.md": "A pair",
+    }
+    assert hooks.twin_titles(h1s) == {
+        "a/cases/cases_pages/spoiler.md": "The spoiler · full count",
+        "method_comparisons/divergence_review/cases/X/spoiler.md": "The spoiler · methods compared",
+        "method_comparisons/divergence_review/cases/X/pair.md": "A pair · methods compared",
+    }
 
 
 # --- NAV_ORDER ----------------------------------------------------------

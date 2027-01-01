@@ -90,7 +90,7 @@ A common point of confusion: **Ranked Robin allows equal rankings, so why isn't 
 - [Scoring methods vs. ranked voting](../topics/scoring-methods-vs-ranked-voting.md) — why Approval & STAR sit *outside* the RCV family
 - [Grading as a rival primitive (301)](grading_as_a_rival_primitive.md) — Balinski & Laraki argue the preference *order* is the wrong primitive, not merely a lossy one
 - [Distortion (301)](../topics/distortion.md) — what the ordinal restriction costs, with theorems: the price of rankings is a factor of 3 in the realistic model, quadratic in the adversarial one
-- [Is RCV "simple"? (201)](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) — the five-star mental model vs. ordering strangers
+- [Is RCV-IRV "simple"? (201)](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) — the five-star mental model vs. ordering strangers
 - [Tabulation, step by step](../topics/tabulation_star_vs_irv.md) — the same ballots counted as scores vs. ranks
 - [Center squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) — how order-only ballots can bury a strong compromise candidate
 - [RCV vs. IRV vs. RCV-IRV — terminology](../../06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.md)

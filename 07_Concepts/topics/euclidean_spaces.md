@@ -37,11 +37,11 @@ Each space answers exactly two questions, and once you see them as a shape × de
 
 ## The six, one at a time
 
-Radii and widths below are the library defaults: width 1, so a ball of radius 0.5 and a cube of side 1, both centred on the origin.
+Radii and widths below are the library defaults: width 1, so a ball of radius 0.5 and a cube of side 1, both centered on the origin.
 
 **`uniform_cube`** — the easy one. Draw each coordinate independently and uniformly from −0.5 to +0.5. That is it. Corners included, which in 2-D means the far corner sits at distance 0.707 — 41% further out than any point on the inscribed circle.
 
-**`uniform_ball`** — uniform over the *solid* disc/ball. Two steps, and the second is the one people get wrong. Pick a random **direction**: draw a Gaussian vector and normalise it, because a Gaussian is spherically symmetric and normalising it gives a direction with no preferred axis. Then pick a **radius** — and it must be `R × U^(1/d)`, not `R × U`. Volume grows like `r^d`, so a uniformly-drawn radius would crowd far too many points into the centre. In 2-D that means `√U`.
+**`uniform_ball`** — uniform over the *solid* disc/ball. Two steps, and the second is the one people get wrong. Pick a random **direction**: draw a Gaussian vector and normalize it, because a Gaussian is spherically symmetric and normalizing it gives a direction with no preferred axis. Then pick a **radius** — and it must be `R × U^(1/d)`, not `R × U`. Volume grows like `r^d`, so a uniformly-drawn radius would crowd far too many points into the center. In 2-D that means `√U`.
 
 **`uniform_sphere`** — the same directions, but the radius fixed at `R`. Only the *shell*, which is why it draws as a bare ring. Every voter is exactly as extreme as every other and nobody is in the middle: a model of pure factions with no moderates. Note the name — in this library a **sphere is the surface, a ball is the solid**, and the two are different models, not two words for one thing.
 
@@ -70,7 +70,7 @@ unbounded_gaussian   clustered, no edge at all        1.254     11%    3%   100%
 
 **`inner`** is the honest test of clustering: the share of voters inside *half* the radius. A uniform 2-D ball scores exactly **25%**, because area grows as `r²` — and it does, which is the arithmetic checking itself. Anything meaningfully above 25% is real central clustering.
 
-And now the surprise. **`gaussian_cube` is barely clustered at all** — 21% against `uniform_cube`'s 20%, a mean radius of 0.375 against 0.382. At the library's default parameters a `Normal(0, 1)` truncated to ±0.5 is nearly flat over that interval, because you are keeping only the middle of a bell that is twice as wide as the box: the centre of that box is only **1.28×** denser than its corners, where `gaussian_ball`'s centre is **3.2×** denser than its rim. So the name promises a clustered electorate and the numbers deliver a uniform one — while discarding **85% of its draws** to do it. If you want clustering inside a box, either narrow the sigma or use `gaussian_ball`, whose 36% is the real thing.
+And now the surprise. **`gaussian_cube` is barely clustered at all** — 21% against `uniform_cube`'s 20%, a mean radius of 0.375 against 0.382. At the library's default parameters a `Normal(0, 1)` truncated to ±0.5 is nearly flat over that interval, because you are keeping only the middle of a bell that is twice as wide as the box: the center of that box is only **1.28×** denser than its corners, where `gaussian_ball`'s center is **3.2×** denser than its rim. So the name promises a clustered electorate and the numbers deliver a uniform one — while discarding **85% of its draws** to do it. If you want clustering inside a box, either narrow the sigma or use `gaussian_ball`, whose 36% is the real thing.
 
 The **`cross-check`** column re-draws the same space with `prefsampling`'s own implementation and compares the distributions. All six agree, which is what makes the forty lines trustworthy as an explanation of what the library actually does. (That column's max-diff decimals wobble between runs — the `prefsampling` side deliberately runs *unseeded*, because seeding it is [the trap below](#the-trap-seeding-these-breaks-them) — but the verdicts and every other column reproduce exactly from seed 42.)
 
@@ -78,7 +78,7 @@ The **`cross-check`** column re-draws the same space with `prefsampling`'s own i
 
 There is no neutral choice, so the rule this repo follows is simply to **name the model beside every number** ([the standing caveat](election_simulation_models.md#the-standing-caveat-results-are-conditional-on-the-model)).
 
-- **`gaussian_ball`** is the closest of the six to a plausible electorate: a dense centre, a real edge, no corner artifacts.
+- **`gaussian_ball`** is the closest of the six to a plausible electorate: a dense center, a real edge, no corner artifacts.
 - **`unbounded_gaussian`** is the textbook bell curve, and fine unless unbounded outliers would distort your statistic.
 - **`uniform_cube`** is the common default in the literature and the easiest to reason about, but its corners are an artifact of the box, not a fact about voters.
 - **`uniform_sphere`** is a deliberate stress test — an electorate of pure factions — not a prediction.
@@ -99,7 +99,7 @@ Filed upstream as **[COMSOC-Community/prefsampling#6](https://github.com/COMSOC-
 
 **The full mechanical account — why each defect happens, why the two Gaussian spaces behave differently, and the measured reproduction of every claim — is in the companion repo:** [prefsampling's seeded Euclidean samplers](https://masiarek.github.io/bettervoting-qa/analysis/prefsampling-seeding/index.html) (source: [`analysis/prefsampling-seeding/`](https://github.com/masiarek/bettervoting-qa/tree/master/analysis/prefsampling-seeding)). It lives there rather than here because it is a defect analysis rather than a voting lesson — the same genre as that repo's other upstream probes.
 
-The one-sentence version, which generalises well past this bug: **a seed is not a random number generator.** A seed is an integer you can copy for free; a generator is a stateful object that advances as you draw from it. Every one of these defects is the same mistake — handing the same *seed* to two places that each build their own generator from it, and getting two identical streams where two independent ones were intended. The fix, in any language, is to pass the **generator**, not the seed.
+The one-sentence version, which generalizes well past this bug: **a seed is not a random number generator.** A seed is an integer you can copy for free; a generator is a stateful object that advances as you draw from it. Every one of these defects is the same mistake — handing the same *seed* to two places that each build their own generator from it, and getting two identical streams where two independent ones were intended. The fix, in any language, is to pass the **generator**, not the seed.
 
 ## Related
 

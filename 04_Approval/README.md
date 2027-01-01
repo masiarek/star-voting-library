@@ -1,4 +1,4 @@
-# 04_Approval — Approval Voting
+# Approval Voting
 
 *Mark **every** candidate you approve. Whoever collects the most marks wins.*
 
@@ -117,6 +117,6 @@ So does **[Satisfaction Approval Voting (SAV)](01_Learn/Multiwinner_Approval/sat
 
 House rule: Approval ballots accept only `0`/`1`; the engine errors on 0–5 scores under `voting_method: Approval`. A blank cell counts as **not approved**, and so does any of the six [markers](../01_STAR/01_Learn/properties_and_limits/abstention_vs_zero_vs_nota.md) — `-` blank, `~` race abstention, `&` candidate abstention, `!` invalid line, `?` spoiled, `%` spoiled and re-issued. The report echoes all of them as `0`, and names the ones a file actually used in a legend beneath the ballots.
 
-**Conversation scripts:** the Larry ↔ Adam series (STAR + RCV-IRV) is indexed in [Conversation scripts — index](../07_Concepts/about_this_repo/conversation_scripts.md).
+**Conversation scripts:** talks between Larry (Hastings, who wrote the starvote counting program) and Adam (who maintains this Library) are listed in [Conversation scripts — index](../07_Concepts/about_this_repo/conversation_scripts.md).
 
 # file: README.md

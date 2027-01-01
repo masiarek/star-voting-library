@@ -1,4 +1,4 @@
-# IRV Non-Monotonicity — When *More* Support Makes You Lose
+# RCV-IRV Non-Monotonicity — When *More* Support Makes You Lose
 
 **One line:** under **RCV-IRV**, giving the eventual winner **more** first-choice support can cause them to **lose** — and moving a loser **down** can make them **win**. This isn't a glitch; it's baked into eliminate-and-transfer.
 
@@ -72,7 +72,7 @@ A well-known argument from **rangevoting.org** ([*"The logic behind IRV is flawe
 
 ## Don't confuse it with Later-No-Harm
 
-A frequent mix-up: **monotonicity** asks "can *raising* a candidate ever hurt them?" **Later-No-Harm** asks "can adding a *lower* preference ever hurt your *top* choice?" They're different criteria. IRV **passes** Later-No-Harm but **fails** monotonicity; STAR is the opposite shape. (Worked out in [Favorite Betrayal — Does *Only* RCV Avoid It?](../../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md).)
+A frequent mix-up: **monotonicity** asks "can *raising* a candidate ever hurt them?" **Later-No-Harm** asks "can adding a *lower* preference ever hurt your *top* choice?" They're different criteria. IRV **passes** Later-No-Harm but **fails** monotonicity; STAR is the opposite shape. (Worked out in [Favorite Betrayal — Does *Only* RCV-IRV Avoid It?](../../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md).)
 
 → More source notes: **RCV-IRV monotonicity** group in [LINKS — source-of-truth registry](../../../07_Concepts/LINKS.md).
 

@@ -15,7 +15,7 @@ search:
 
 One hundred and one voters fill FOUR seats from TEN candidates. No faction has
 a majority: Blue 40%, Green 35%, Amber 26%. Jaya runs as an independent and is
-nobody's favourite — every faction scores Jaya 3 or 4.
+nobody's favorite — every faction scores Jaya 3 or 4.
 
   - Seat 1: Jaya 324 leads the scoring round outright, ahead of Ada 227 and
     Bram 219. Jaya beats Ada in the runoff 61-40.

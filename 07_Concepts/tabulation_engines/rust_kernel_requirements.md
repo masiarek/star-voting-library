@@ -201,7 +201,7 @@ Plausibly, and it is the right ambition — but on a much longer fuse than the k
 2. **The WASM kernel, next.** No crypto at all. Replaces shared tabulation logic with one implementation cross-checked against 615 cases. A normal PR.
 3. **An experimental, clearly-labelled encrypted race type, eventually.** This is a design conversation with Equal Vote, opened *before* any code exists — not a surprise pull request. The same etiquette the QA work already follows: raise it with the maintainers first.
 
-**And the standing caution applies doubly here.** A demo on this library's teaching site can be labelled a toy. The same code inside a platform people run real elections on cannot, and must not ship without an independent cryptographic audit. If that audit is not fundable, the honest answer is that step 3 stops at a prototype — which is still worth building, and should say so on its own front page.
+**And the standing caution applies doubly here.** A demo on this library's teaching site can be labeled a toy. The same code inside a platform people run real elections on cannot, and must not ship without an independent cryptographic audit. If that audit is not fundable, the honest answer is that step 3 stops at a prototype — which is still worth building, and should say so on its own front page.
 
 ---
 
@@ -317,7 +317,7 @@ Three consequences:
 
 1. Every Tier 1 case in the library round-trips: YAML → kernel → JSON result, with winners matching `expected_winners:`.
 2. Every disagreement with the Python engine is either fixed or written up as a documented divergence with a named cause.
-3. Tiebreak behaviour is covered by explicit cases at every rung, including the unresolved-tie case.
+3. Tiebreak behavior is covered by explicit cases at every rung, including the unresolved-tie case.
 4. The build produces a WASM artifact under the size budget *(G1)*, or a search harness that runs a bounded enumeration to completion *(G2)*.
 5. A `README.md` states the goal, the non-goals, and the license attribution.
 
@@ -369,7 +369,7 @@ This is the step that turns G3 from a slogan into a real cross-check. **A specif
 | 6 | Ranked Robin | 101 | 487 | 79% |
 | 7 | RCV-IRV | 73 | 560 | **91%** |
 
-Plurality first not because it matters but because it is the smallest method that still has real tiebreak behaviour — it exercises the hardest part of the design on the easiest arithmetic. STAR at step 4 is where the coverage number stops being embarrassing. RCV-IRV last: it is the hardest of the seven, because elimination order under a tie is a behaviour of `pyrankvote` specifically rather than a property of IRV, and it must be re-derived rather than read back.
+Plurality first not because it matters but because it is the smallest method that still has real tiebreak behavior — it exercises the hardest part of the design on the easiest arithmetic. STAR at step 4 is where the coverage number stops being embarrassing. RCV-IRV last: it is the hardest of the seven, because elimination order under a tie is a behavior of `pyrankvote` specifically rather than a property of IRV, and it must be re-derived rather than read back.
 
 3. **Then** `proptest` *(G2)* or `wasm-bindgen` *(G1)* — never before Tier 1 is green.
 
@@ -403,11 +403,11 @@ Effort figures are honest orders of magnitude for evenings and weekends, not est
 | **4** | Methods 1–3: Plurality, Approval, Score | a weekend or two | 72 cases green (12%) | a real cross-check on three methods | if the tiebreak ladder cannot be reproduced, stop and fix rung 1's documentation |
 | **5** | **STAR** | weeks | 353 green (57%) | the headline method independently verified | — |
 | **6** | Bloc STAR, Ranked Robin | weeks | 487 green (79%) | — | — |
-| **7** | RCV-IRV | weeks | 560 green (91%) — **Tier 1 complete** | a genuine sixth engine; G3 and G6 achieved | if reproducing `pyrankvote`'s tie behaviour turns into archaeology, ship at 79% and document the gap |
+| **7** | RCV-IRV | weeks | 560 green (91%) — **Tier 1 complete** | a genuine sixth engine; G3 and G6 achieved | if reproducing `pyrankvote`'s tie behavior turns into archaeology, ship at 79% and document the gap |
 | **8** | **WASM demo on one teaching page** | a week | a reader edits a ballot and the result moves | **G1 achieved.** The first rung readers can see | if the site integration fights MkDocs, ship it as a standalone page |
 | **9** | More live pages; offer the kernel to BetterVoting as a shared-tabulation PR | weeks | a PR opened | upstream contribution | maintainers uninterested → stop, no loss |
 | **10** | *Branch A:* `proptest` and bounded exhaustive search | weeks | one bounded search runs to completion and emits any counterexample as a YAML case | **G2.** Potentially publishable results | unbounded scope → time-box it |
-| **11** | *Branch B:* **M1** — toy encrypted Approval tally, exponential ElGamal, single trustee, WASM, labelled a toy | weeks | a reader watches encrypted ballots become a verified total | the best teaching artifact on this list | — |
+| **11** | *Branch B:* **M1** — toy encrypted Approval tally, exponential ElGamal, single trustee, WASM, labeled a toy | weeks | a reader watches encrypted ballots become a verified total | the best teaching artifact on this list | — |
 | **12** | **M2** — range proofs, so ballots are well-formedness-verifiable | months | scores provably in 0–5 without revealing them | a credible demonstration rather than a toy | needs real crypto review; without a reviewer, stop at 11 |
 | **13** | **M3** — full STAR under encryption: scores plus pairwise indicators plus a consistency proof | months | the runoff computes without opening a ballot | **the novel contribution.** Write the paper, then the code | if the write-up is not going to happen, the code is not worth it |
 | **14** | M4–M5 — threshold trustees, bulletin board, cast-as-intended | open-ended | — | a system nobody should trust unaudited | **default: do not climb.** Requires funding and an independent audit |
@@ -517,7 +517,7 @@ Two different systems, two different scopes, and only one of them is a monster. 
 
 **What exists:** a great deal, scattered — the [upstream bug reports](../about_this_repo/upstream_bug_reports.md), the divergence ledger, the LH-versus-BV tiebreak comparison, the Minimax "worst loss" readings, the Majority Judgment tie-break disagreement, the allocated-score quota bug.
 
-**The work:** one page per divergence: the two behaviours, the case that separates them, which engines do which, and whether either is *wrong* or both are defensible. This is the institutional memory of the whole project, and it currently lives in commit messages.
+**The work:** one page per divergence: the two behaviors, the case that separates them, which engines do which, and whether either is *wrong* or both are defensible. This is the institutional memory of the whole project, and it currently lives in commit messages.
 
 ### S-5. Audit groundwork
 
@@ -576,7 +576,7 @@ Done this way, the prototype is not a detour on the road to Rust. It is stone S-
 |---|---|---|
 | D-1 | Primary goal | **DECIDED 2026-08-10 — none; no Rust kernel.** Python is the right language for a test-and-teaching library. Track A proceeds in Python. Had a goal been picked, it would have been G1 — and even that is weakened by the Pyodide amendment above |
 | D-1c | If in-browser counting is wanted later | Price [Pyodide](https://pyodide.org/) against a Rust kernel before assuming a second language is needed |
-| D-1a | Is G8 (encrypted tallying) announced as a roadmap item? | No. M0 exists as a concept page; M1 ships as a labelled toy or not at all |
+| D-1a | Is G8 (encrypted tallying) announced as a roadmap item? | No. M0 exists as a concept page; M1 ships as a labeled toy or not at all |
 | D-1b | Is anything offered to BetterVoting before it works here? | No — documentation first, kernel second, crypto only as a conversation |
 | D-2 | Spec-derived or code-derived implementation | Spec-derived, or drop G3 and say so |
 | D-3 | Does the kernel own tiebreaks, or take a resolved order as input? | Take it as input — keeps the kernel a pure function of its arguments |

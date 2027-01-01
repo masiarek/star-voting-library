@@ -16,7 +16,7 @@ tags:
 
 The big one. These are not three ways of saying "average"; picking between them **picks a voting method**:
 
-| Rule | Method | Behaviour |
+| Rule | Method | Behavior |
 |---|---|---|
 | **Sum** (≡ mean, when everyone scores everyone) | **Score / Range**, and STAR's scoring round | rewards **intensity** — a 5 counts five times a 1 |
 | **Median** | **[Majority Judgment](../../06_Other/Majority_Judgment/concepts/majority_judgment.md)** | ignores how extreme the extremes are |
@@ -55,7 +55,7 @@ That single sentence is the [majority criterion](majority_criterion/README.md) d
 
 ## 5. Normalization — turning feelings into a 0–5 ballot
 
-**Min-max normalization** rescales a voter's private utilities so their favourite gets the top of the scale and their least favourite the bottom. It's how simulations derive a "sincere" STAR ballot, and roughly what real voters do.
+**Min-max normalization** rescales a voter's private utilities so their favorite gets the top of the scale and their least favorite the bottom. It's how simulations derive a "sincere" STAR ballot, and roughly what real voters do.
 
 The consequence to remember: heavy **strategic** normalization — everything pushed to 5 or 0 — collapses a rated ballot into an essentially **ordinal** one, which is why [STAR's escape from Arrow](arrow_theorem_and_star.md) is cleanest under reasonably sincere scoring.
 

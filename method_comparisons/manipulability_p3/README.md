@@ -93,7 +93,7 @@ Automatic Runoff Round
    Edinburgh     -- 5 -- First place
 ```
 
-Dublin no longer makes the runoff, and **Edinburgh — the manipulators' outright favourite — wins**. No favourite betrayal was needed; they kept their own first choice at 5 throughout. This one is **burial**, the strategy STAR is most exposed to. Full report → [`p3_manip_star.md`](cases/cases_pages/p3_manip_star.md).
+Dublin no longer makes the runoff, and **Edinburgh — the manipulators' outright favorite — wins**. No favorite betrayal was needed; they kept their own first choice at 5 throughout. This one is **burial**, the strategy STAR is most exposed to. Full report → [`p3_manip_star.md`](cases/cases_pages/p3_manip_star.md).
 
 Note the two failures are mirror images, which is the fairest way to read this page: Ranked Robin was manipulated by **compromising**, STAR by **burial**. Each method fell to the strategy it is known to be exposed to, on the same seven ballots.
 
@@ -103,10 +103,10 @@ Can a **single voter**, acting alone, change the winner to someone they sincerel
 
 | Method | Manipulable here by one voter? | How |
 |---|---|---|
-| Choose-One (Plurality) | **No** | a voter can't lower the leader's score without top-ranking them; at best she lifts her own favourite to a *tie*. Verified exhaustively over all 120 ballots for each of the 7 voters |
+| Choose-One (Plurality) | **No** | a voter can't lower the leader's score without top-ranking them; at best she lifts her own favorite to a *tie*. Verified exhaustively over all 120 ballots for each of the 7 voters |
 | [Borda](../../06_Other/other_ranked_methods/borda.md) | **Yes** | but **not** by reversal — Ali lifting Dublin to the top (`Dublin > Athens > Bergen > Cork > Edinburgh`) makes Dublin the unique Borda winner, 19 to Edinburgh's 17 |
 | Copeland / [Ranked Robin](../../05_Ranked_Robin/01_Learn/ranked_robin.md) | **Yes** | reversal *or* a three-swap compromise; 52 of 119 ballots work |
-| [STAR](../../01_STAR/01_Learn/README.md) | **Yes** | two voters burying one candidate by two points; single-voter routes exist but cost a favourite betrayal at this spacing |
+| [STAR](../../01_STAR/01_Learn/README.md) | **Yes** | two voters burying one candidate by two points; single-voter routes exist but cost a favorite betrayal at this spacing |
 | [RCV-IRV](../../06_Other/RCV_IRV/concepts/README.md) | *not assessable here* | the sincere baseline is already a coin flip, so "did the manipulation change the winner" has no well-defined answer. This is an artifact of the profile, **not** evidence that IRV resists strategy |
 
 **Plurality is the only clean row, and it is worth being precise about why.** It is strategyproof *here* only in the narrow single-voter sense — and the chapter immediately breaks even that: if the **two** Edinburgh-first voters both switch to Athens-first, Athens takes it 4–3, and both of them prefer Athens to Dublin. A rule that resists one liar but folds to two is not a rule anyone should adopt for that reason. (Plurality has its own well-documented problems — see [vote splitting](../split_voting/README.md).)
@@ -117,7 +117,7 @@ The chapter's footnote makes a general claim: Copeland can be manipulated by com
 
 The reason is structural rather than lucky. Under Borda a ballot contributes points that are symmetric about the middle rank, so reversing it *negates* that voter's entire contribution to every candidate at once. A voter cannot use reversal to help one candidate without helping their rivals in exact proportion. Copeland has no such symmetry: it reads only the direction of each pairwise arrow, so a reversed ballot can flip a knife-edge 4–3 contest and leave everything else untouched — which is precisely what happens above.
 
-This is the useful takeaway about *how* the two rules differ, and it generalises the point from [margins matter](../copeland_vs_borda_margins/README.md): Copeland's blindness to margins is exactly what makes single knife-edge contests worth attacking.
+This is the useful takeaway about *how* the two rules differ, and it generalizes the point from [margins matter](../copeland_vs_borda_margins/README.md): Copeland's blindness to margins is exactly what makes single knife-edge contests worth attacking.
 
 ## The honest frame
 

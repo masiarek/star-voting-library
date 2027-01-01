@@ -72,7 +72,7 @@ Here is the result that turns the uncovered set from a curiosity into a criterio
 
 So "stay inside the uncovered set" is not one taste among many — it is precisely the condition for never electing a Pareto-dominated candidate while reading only the win-loss graph. Everything sharper than the uncovered set (Banks, bipartisan, Copeland, Slater, Markov) inherits Pareto-optimality for free; anything coarser (the Smith set, the top cycle, Condorcet non-losers) does not.
 
-**One precision that matters, and gets fumbled constantly:** *covered* does **not** mean *Pareto-dominated*. Pareto domination means every single voter ranks the other candidate higher — much rarer, and much stronger. A covered candidate can be many voters' genuine favourite. The theorem says the uncovered set is the coarsest solution that *excludes* Pareto-dominated candidates; it does not say the candidates it excludes are Pareto-dominated. Our runnable case is exactly this: the covered city is nobody's Pareto-dominee, and one ballot scores it top.
+**One precision that matters, and gets fumbled constantly:** *covered* does **not** mean *Pareto-dominated*. Pareto domination means every single voter ranks the other candidate higher — much rarer, and much stronger. A covered candidate can be many voters' genuine favorite. The theorem says the uncovered set is the coarsest solution that *excludes* Pareto-dominated candidates; it does not say the candidates it excludes are Pareto-dominated. Our runnable case is exactly this: the covered city is nobody's Pareto-dominee, and one ballot scores it top.
 
 Where it sits relative to the [Smith set](smith_set.md), which the repo already covers:
 

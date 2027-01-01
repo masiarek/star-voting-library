@@ -60,4 +60,4 @@ Reproduced live at [`bettervoting.com/7pdq3r`](https://bettervoting.com/7pdq3r):
 
 - The concept, the Relaxed Majority Criterion, and the Later-No-Harm link: **[Majority Criterion topic hub](../../../07_Concepts/topics/majority_criterion/README.md)**.
 - The twin where the favorite survives: [BV95a — majority backs only one rival](bv95a_9m6rxr_favorite_survives_one_rival.md).
-- [STAR's honest limits #8](../../01_Learn/properties_and_limits/STAR_honest_limits.md).
+- [STAR's honest limits: the Majority Criterion](../../01_Learn/properties_and_limits/STAR_honest_limits.md#2-fails-the-strict-majority-criterion).

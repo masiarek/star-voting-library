@@ -43,7 +43,7 @@ The results page paginates one card per seat. **Seat 1** — A takes 12 of the 1
 
 <img alt="BetterVoting seat 1 for fk38pk: scoring round A 12, C 2, B 1; runoff A 100% with the majority threshold line at mid-bar" src="img/fk38pk_result.png" width="640">
 
-**Seat 2** — the tie. C and B each hold one preference and one ballot scores them equally, so all three bars read **33%** while the *majority threshold* line lands at **1 vote** — the exact height of both candidate bars. Two bars touching a line labelled "majority" in a runoff neither of them won:
+**Seat 2** — the tie. C and B each hold one preference and one ballot scores them equally, so all three bars read **33%** while the *majority threshold* line lands at **1 vote** — the exact height of both candidate bars. Two bars touching a line labeled "majority" in a runoff neither of them won:
 
 <img alt="BetterVoting seat 2 for fk38pk: runoff C 33%, B 33%, Equal Support 33%, both bars reaching the majority threshold line" src="img/fk38pk_seat2_runoff.png" width="640">
 

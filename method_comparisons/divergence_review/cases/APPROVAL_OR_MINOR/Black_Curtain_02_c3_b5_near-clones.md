@@ -1,4 +1,4 @@
-# The Black Curtain
+# The Black Curtain #2 — two candidates everyone loves
 
 **Bucket — APPROVAL_OR_MINOR:** Only Approval differs
 

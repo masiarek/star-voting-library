@@ -35,7 +35,7 @@ Every claim on these pages has a runnable election behind it — one case folder
 - [Most matchups won ≠ Condorcet winner](../02_Examples/most_wins_vs_condorcet/README.md) — its mirror image: strictly the most wins, and still beaten head-to-head
 - [Tiebreaks](../03_Criteria/rr_tiebreaks/README.md) — the Equal Support column and the full ladder down to lot
 - [Burial](../03_Criteria/burial/README.md) — the signature wart, worked as a sincere/buried pair on both engines
-- [STAR vs RR — 30 divergence samples](../02_Examples/star_vs_rr_divergence/README.md) — where the two methods part ways, each sample stating its own cause
+- [STAR vs RR — 24 divergence samples](../02_Examples/star_vs_rr_divergence/README.md) — where the two methods part ways, each sample stating its own cause
 
 ## Reference
 

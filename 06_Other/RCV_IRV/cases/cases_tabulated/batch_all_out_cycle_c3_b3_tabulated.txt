@@ -18,7 +18,7 @@ scenario_description: |-
   That is not a bug in the convention, it is the convention working. This profile
   is perfectly symmetric: rotate the candidate names and you get the same three
   ballots back in a different order. So an ANONYMOUS and NEUTRAL rule — one that
-  ignores who cast which ballot and shows no favouritism between names — has
+  ignores who cast which ballot and shows no favoritism between names — has
   nothing left to separate Amy from Bruno from Clara, and a three-way tie is the
   only answer it can give. See 07_Concepts/topics/ties/ties_are_forced.md for the
   theorem.
@@ -42,7 +42,7 @@ video_script: |-
   And that really is the only answer a fair rule can give. Look at the ballots:
   rename Amy to Bruno, Bruno to Clara, Clara to Amy, and you get the same three
   ballots back. If the rule doesn't care who cast which ballot, and doesn't play
-  favourites with names, then it cannot tell these three candidates apart. A
+  favorites with names, then it cannot tell these three candidates apart. A
   three-way tie isn't the rule giving up. It is the rule being consistent.
   Now watch what our engine does instead. It picks one. And if you shuffle the
   ballot rows — same votes, same voters, just typed in a different order — it

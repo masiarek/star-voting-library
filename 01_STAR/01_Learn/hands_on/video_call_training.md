@@ -27,7 +27,7 @@ The video shows the plan in under nine minutes. The guests are invented and thei
 | 26–30 | Your poll's results | A guest reads the page out loud. Don't explain it. | "Who are the finalists? Who won, and by how much?" |
 | 30–35 | [Lab, Five friends](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=first) | A guest is voter number six and tells you what to type. | "Can you change the winner?" |
 | 35–43 | Lab, [level 3, part 2](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=3&part=2) and the full report | Take the [hard questions](#hard-questions). One question, one example. | "What would stop you from using this?" |
-| 43–45 | [STAR Voting Hub](https://masiarek.github.io/star-voting-library/) | Paste the links in the chat. | "How would you explain STAR to a friend, in one breath?" |
+| 43–45 | [STAR Voting Hub](https://masiarek.github.io/star-voting-library/hub/) | Paste the links in the chat. | "How would you explain STAR to a friend, in one breath?" |
 
 **In the Lab at minute 30.** Try 0, 0, 5 for the sixth voter. Mint goes from 8 stars to 13 and is still out, and the ballot shows Equal Support. Now change Vanilla to 3. The runoff ties 3–3, and Vanilla wins on total stars, 18 to 17. The second choice changed the winner.
 
@@ -46,7 +46,7 @@ The video shows the plan in under nine minutes. The guests are invented and thei
 | Minute 5 | Your own poll |
 | Minute 26 | Your poll's results |
 | Minute 28 | How to make a poll: https://youtu.be/vNV5sXfAf64 |
-| Minute 43 | Everything from today: https://masiarek.github.io/star-voting-library/ |
+| Minute 43 | Everything from today: https://masiarek.github.io/star-voting-library/hub/ |
 | Minute 43 | Seven short videos: https://www.youtube.com/playlist?list=PLTdLq9UWxGho |
 
 No time to make a poll? On level 1, press **Space** and then **C** to copy links to four ready-made polls. Votes from earlier groups are in those counts.
@@ -55,7 +55,7 @@ No time to make a poll? On level 1, press **Space** and then **C** to copy links
 
 If the honest answer is yes, say yes.
 
-- **"How is this different from ranked choice?"** Ranked choice looks at one choice on your ballot at a time. STAR adds up everyone's stars. In [Ice cream party](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=party), choose-one voting picks Vanilla, RCV-IRV picks Dark Chocolate, and STAR picks Chocolate Chip, which is everyone's second choice. Say that the methods often agree, and that you chose this example because here they don't.
+- **"How is this different from ranked choice?"** Most US elections with ranked choice use instant runoff (RCV-IRV), which looks at one choice on your ballot at a time. STAR adds up everyone's stars. In [Ice cream party](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=party), choose-one voting picks Vanilla, RCV-IRV picks Dark Chocolate, and STAR picks Chocolate Chip, which is everyone's second choice. Say that the methods often agree, and that you chose this example because here they don't.
 - **"Can my backup stars hurt my favorite?"** Yes. In [Love or hate](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=love), the Chocolate fans' stars for Mint keep Chocolate out of the runoff. Change Mint to 0 for Abby and Cara, and Chocolate wins 5–4.
 - **"Then should I give everyone else a 0?"** That has a price. If your favorite misses the runoff, you have no say between the two finalists.
 - **"What if two choices tie for second place?"** There are up to three checks: compare the two on each ballot, count the 5s, then use a random draw. [Level 3, part 2](https://masiarek.github.io/star-secure-spec/phase1/levels.html?level=3&part=2) shows all three.
@@ -72,7 +72,7 @@ If the honest answer is yes, say yes.
 
 ## Help us improve it
 
-This is a first version. Watch [the rehearsal](https://youtu.be/RtZ8GvupI6E) and tell us in the comments:
+This is a first version. Watch [the rehearsal](https://youtu.be/RtZ8GvupI6E) and tell us in the comments under the video, or [open an issue](https://github.com/masiarek/star-voting-library/issues):
 
 1. What was too fast?
 2. Which question did we miss?

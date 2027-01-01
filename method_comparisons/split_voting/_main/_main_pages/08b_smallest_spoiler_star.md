@@ -13,7 +13,7 @@ search:
 
 ## Scenario
 
-The identical seven friends from 08a, scoring each flavour 0-5 instead of
+The identical seven friends from 08a, scoring each flavor 0-5 instead of
 marking one. Nothing about their opinions changed; the ballot simply records
 what the single mark could not — that a chocolate lover likes BOTH chocolates
 and does not want vanilla.

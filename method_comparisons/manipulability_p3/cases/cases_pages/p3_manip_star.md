@@ -3,7 +3,7 @@ search:
   exclude: true
 ---
 
-# P3 manipulated — two voters bury their 4th choice and STAR elects their favourite
+# P3 manipulated — two voters bury their 4th choice and STAR elects their favorite
 
 *Generated from [`p3_manip_star.yaml`](../p3_manip_star.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
 
@@ -11,7 +11,7 @@ search:
 
 ## Scenario
 
-STAR's turn to fail, on the same profile and cheaply. The two sincere Edinburgh>Cork>Athens>Dublin>Bergen voters score their 4th choice Dublin a 0 instead of a 2 — one number each, on one candidate, with their own favourite still a 5 and no favourite betrayal anywhere. Dublin's total drops 23 to 19, which knocks Dublin out of the finalists entirely; the runoff becomes Edinburgh vs Cork and Edinburgh wins 5-2. The two manipulators have replaced Dublin with Edinburgh, their FAVOURITE. This is burial, and it is the honest counterweight to the Copeland and Borda manipulations on this page: Gibbard-Satterthwaite guarantees every reasonable method is manipulable, and that includes both methods this library advocates.
+STAR's turn to fail, on the same profile and cheaply. The two sincere Edinburgh>Cork>Athens>Dublin>Bergen voters score their 4th choice Dublin a 0 instead of a 2 — one number each, on one candidate, with their own favorite still a 5 and no favorite betrayal anywhere. Dublin's total drops 23 to 19, which knocks Dublin out of the finalists entirely; the runoff becomes Edinburgh vs Cork and Edinburgh wins 5-2. The two manipulators have replaced Dublin with Edinburgh, their FavoritE. This is burial, and it is the honest counterweight to the Copeland and Borda manipulations on this page: Gibbard-Satterthwaite guarantees every reasonable method is manipulable, and that includes both methods this library advocates.
 
 ## Ballots
 

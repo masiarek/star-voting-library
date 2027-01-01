@@ -46,7 +46,7 @@ Four columns, and the last two are the point:
 
 The acceptance test is what separates the two objectives the script offers. Under **`--objective utility`** (the default) a bloc submits a strategic ballot only if lying beats telling the truth *for that bloc* — a rational coalition. Under **`--objective displace`** it submits anything that unseats the CW, whatever the cost. Reporting only the second is reporting how much damage is *reachable* and reading it as how much is *likely*.
 
-Three cells of the harness are controls rather than results, and they are printed so the code can be audited: Ranked Robin's `sincere` column must read exactly 100.0% (Copeland is Condorcet-efficient by construction); Plurality's winner must be bit-identical before and after burial (burial never moves a ballot's top mark, and Plurality reads nothing else); and under burial by a bloc that *shares* a favourite, RCV-IRV must never newly elect that favourite. `--selftest` asserts all three.
+Three cells of the harness are controls rather than results, and they are printed so the code can be audited: Ranked Robin's `sincere` column must read exactly 100.0% (Copeland is Condorcet-efficient by construction); Plurality's winner must be bit-identical before and after burial (burial never moves a ballot's top mark, and Plurality reads nothing else); and under burial by a bloc that *shares* a favorite, RCV-IRV must never newly elect that favorite. `--selftest` asserts all three.
 
 ## Burial: the convergence is real, and it is a baseline artifact
 
@@ -198,13 +198,13 @@ This library has repeated, in its [burial hub](burial/README.md) and elsewhere, 
 
 The theorem later-no-harm actually delivers is narrower, and the harness asserts it every run as a control:
 
-> **A bloc that shares a favourite F cannot elect F under IRV by burying the Condorcet winner.** Their buried ballots only take effect once they transfer, which only happens once F is eliminated — and an eliminated candidate cannot win. So if F wins the buried election, the burial never altered the count at all.
+> **A bloc that shares a favorite F cannot elect F under IRV by burying the Condorcet winner.** Their buried ballots only take effect once they transfer, which only happens once F is eliminated — and an eliminated candidate cannot win. So if F wins the buried election, the burial never altered the count at all.
 
-What that leaves untouched is a coalition whose members have **different** favourites. Everyone who prefers some challenger to the CW can bury the CW, and each member's buried ballot bites at exactly the moment their own favourite is eliminated, starving the CW of transfers they would sincerely have received. Nothing in later-no-harm prevents this, because no single voter is promoting their own favourite.
+What that leaves untouched is a coalition whose members have **different** favorites. Everyone who prefers some challenger to the CW can bury the CW, and each member's buried ballot bites at exactly the moment their own favorite is eliminated, starving the CW of transfers they would sincerely have received. Nothing in later-no-harm prevents this, because no single voter is promoting their own favorite.
 
 So the fair two-sided statement, which is what the burial hub now carries:
 
-- Burial is **harder** against RCV-IRV than against a Condorcet rule — it needs a coalition willing to see its own favourites eliminated first, it can never elect your favourite, and it is the attack IRV deters most strongly.
+- Burial is **harder** against RCV-IRV than against a Condorcet rule — it needs a coalition willing to see its own favorites eliminated first, it can never elect your favorite, and it is the attack IRV deters most strongly.
 - But *"IRV satisfies later-no-harm, therefore burial does not work on IRV"* is **false as stated**, and this page's IRV column is the counterexample.
 
 ## Caveats — read before quoting

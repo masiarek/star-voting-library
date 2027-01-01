@@ -52,7 +52,7 @@ This is *utilitarian aggregation*: it rewards **total** support. A candidate wit
 | Mint | 2, 3 or 4 from all nine voters | **29** | 2nd, advances |
 | Chocolate | 5 from five voters, 0 from the other four | **25** | out |
 
-Here the passionate group is even a majority, and its favorite still misses the runoff. That is a real trade-off, and STAR's [honest limits](../properties_and_limits/STAR_honest_limits.md#8-fails-the-strict-majority-criterion) discuss it. Whether the candidate with the most stars actually *wins* is the runoff's job, not the scoring round's.
+Here the passionate group is even a majority, and its favorite still misses the runoff. That is a real trade-off, and STAR's [honest limits](../properties_and_limits/STAR_honest_limits.md#2-fails-the-strict-majority-criterion) discuss it. Whether the candidate with the most stars actually *wins* is the runoff's job, not the scoring round's.
 
 ### Precincts can add their own totals
 
@@ -85,7 +85,7 @@ Essentially **yes — Round 1 *is* a Range / Score election.** You score every c
 
 That second step isn't a formality — it changes **how you should vote.** In pure Range, your ballot has the most leverage if you give only 5s and 0s, because any middle score helps a rival's total catch yours. So Range rewards **min-max voting** and, if everyone does it, collapses toward [Approval](../../../04_Approval/01_Learn/approval_voting.md).
 
-STAR's runoff takes away much of that reward. It only asks *which finalist you scored higher*, so your honest 3s and 4s still do real work. Some of the pressure remains, because an exaggerated score can still carry more weight in the scoring round ([honest limits](../properties_and_limits/STAR_honest_limits.md#5-strategic-scoring-normalization)). So the scoring round is Range's **expressive half**; the runoff is what lets voters *use* that expressiveness honestly — [STAR's hybrid nature](STAR_hybrid_nature.md).
+STAR's runoff takes away much of that reward. It only asks *which finalist you scored higher*, so your honest 3s and 4s still do real work. Some of the pressure remains, because an exaggerated score can still carry more weight in the scoring round ([honest limits](../properties_and_limits/STAR_honest_limits.md#6-strategic-scoring-normalization)). So the scoring round is Range's **expressive half**; the runoff is what lets voters *use* that expressiveness honestly — [STAR's hybrid nature](STAR_hybrid_nature.md).
 
 ## Ties in the scoring round
 
@@ -109,7 +109,7 @@ The scoring round only ever produces **two finalists**. It deliberately does **n
 
 **"Does a candidate need a majority to advance?"** No. The **two highest totals** advance, full stop — majority only matters in the runoff.
 
-**"Does scoring my second choice hurt my favorite?"** In the *scoring round*, it can — and STAR accepts this **by design.** Giving a second choice a positive score adds to *their* total, which could help them out-total your favorite. That means STAR is **not** [Later-No-Harm](../properties_and_limits/STAR_honest_limits.md#3-gives-up-later-no-harm-by-design) compliant (RCV-IRV is; STAR trades it away). In return, if your favorite *doesn't* reach the top two, that honest support keeps you a **voice** in the runoff.
+**"Does scoring my second choice hurt my favorite?"** In the *scoring round*, it can — and STAR accepts this **by design.** Giving a second choice a positive score adds to *their* total, which could help them out-total your favorite. That means STAR is **not** [Later-No-Harm](../properties_and_limits/STAR_honest_limits.md#4-gives-up-later-no-harm-by-design) compliant (RCV-IRV is; STAR trades it away). In return, if your favorite *doesn't* reach the top two, that honest support keeps you a **voice** in the runoff.
 
 **"Is it ever better to score someone above my true favorite?"** In rare cases, yes, so STAR does not strictly pass the [Favorite Betrayal Criterion](../properties_and_limits/favorite_betrayal_voting_301.md). Neither does RCV-IRV. STAR does strongly resist it: you can give your favorite and a compromise a 5 each, which a choose-one or RCV-IRV ballot doesn't let you do.
 

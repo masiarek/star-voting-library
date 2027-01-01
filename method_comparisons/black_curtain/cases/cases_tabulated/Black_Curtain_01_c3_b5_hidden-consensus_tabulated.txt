@@ -3,7 +3,7 @@ SOURCE FILE:     Black_Curtain_01_c3_b5_hidden-consensus.yaml
 TABULATED FILE:  Black_Curtain_01_c3_b5_hidden-consensus_tabulated.txt
 ======================================================================
 
-election_title: The Black Curtain #1 — the hidden consensus candidate
+election_title: "The Black Curtain #1 — the hidden consensus candidate"
 
 scenario_description: |-
   Election 1 of 4 from "The Black Curtain" (Common Sense for Uniting America /
@@ -41,7 +41,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== The Black Curtain ===
+=== The Black Curtain #1 — the hidden consensus candidate ===
   Election 1 of 4 from "The Black Curtain" (Common Sense for Uniting America /
   MaxVoting.org). A 3-voter bloc loves Cal and hates Ann; a 2-voter bloc loves
   Ann and hates Cal. EVERY voter gave Bob a near-top score — the broad

@@ -34,7 +34,7 @@ The samplers below are [`prefsampling`](https://github.com/COMSOC-Community/pref
 | Culture | Parameter | What the dial does | Endpoints |
 |---|---|---|---|
 | `impartial` (IC) | — | — | the reference point itself |
-| `impartial_anonymous` (IAC) | — | — | uniform over *tallies*, not labelled profiles |
+| `impartial_anonymous` (IAC) | — | — | uniform over *tallies*, not labeled profiles |
 | `urn` | `alpha ≥ 0` | contagion: `alpha × m!` copies of each drawn vote go back in the urn | `0` = IC · `1/m!` = IAC |
 | `mallows` | `phi ∈ [0,1]` | decay per swap: `P(v) ∝ φ^(Kendall-tau distance from a central ranking)` | `0` = unanimity · `1` = IC |
 | `norm_mallows` | `norm_phi ∈ [0,1]` | the same, rescaled so it means one thing at every candidate count | same poles |
@@ -73,7 +73,7 @@ single_peaked_conitzer           peak uniform, then spread            0.447   0.
 single_peaked_walsh              same domain, other distribution      0.365   0.00%
 single_crossing                  voters ordered on one axis           0.381   0.00%
 group_separable                  nested blocs (Schroeder tree)        0.500   0.00%
-euclidean gaussian_ball          spatial, clustered centre            0.423   1.05%
+euclidean gaussian_ball          spatial, clustered center            0.423   1.05%
 euclidean uniform_cube           spatial, corners included            0.434   1.00%
 ```
 
@@ -111,7 +111,7 @@ Mallows decays per *swap*, but the number of available swaps grows as `m(m−1)/
  10               45         0.245          0.352
 ```
 
-Raw φ = 0.5 loses **41%** of its dispersion between 3 and 10 candidates; normalised φ = 0.5 loses 5%. `norm_mallows` exists precisely to pin the expected normalised distance, so **"φ = 0.5" is only meaningful with a candidate count attached, and "norm-φ = 0.5" is the one that travels.** Note which way the drift runs — it is easy to assume a fixed φ gets noisier as the ballot gets longer, and it does the opposite.
+Raw φ = 0.5 loses **41%** of its dispersion between 3 and 10 candidates; normalized φ = 0.5 loses 5%. `norm_mallows` exists precisely to pin the expected normalized distance, so **"φ = 0.5" is only meaningful with a candidate count attached, and "norm-φ = 0.5" is the one that travels.** Note which way the drift runs — it is easy to assume a fixed φ gets noisier as the ballot gets longer, and it does the opposite.
 
 ### `single_peaked_conitzer` and `single_peaked_walsh` are not two implementations of one thing
 
@@ -124,7 +124,7 @@ single_peaked_conitzer    0.143  0.143  0.144  0.143  0.143  0.144  0.140
 single_peaked_walsh       0.015  0.094  0.239  0.312  0.230  0.094  0.015
 ```
 
-Conitzer is flat at 1/7 = 0.143 by construction. Walsh puts **twenty times** more voters at the centre of the axis than at either end — an electorate of moderates, where Conitzer's is an electorate spread evenly across the spectrum. Those are different political assumptions wearing the same label, so "single-peaked" without a sampler name is underspecified.
+Conitzer is flat at 1/7 = 0.143 by construction. Walsh puts **twenty times** more voters at the center of the axis than at either end — an electorate of moderates, where Conitzer's is an electorate spread evenly across the spectrum. Those are different political assumptions wearing the same label, so "single-peaked" without a sampler name is underspecified.
 
 ### The urn model, and the identity hiding in it
 

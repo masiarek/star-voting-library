@@ -4,7 +4,7 @@ test_divergence_index_current.py
 Anti-staleness guard for the cross-method divergence ledger — the sibling of
 test_yaml_index_current.py, for method_comparisons/divergence_review/:
 
-    INDEX.md         the ledger's front page
+    README.md        the ledger's front page
     divergence.csv   one row per election, all winners + flags
     cases/**/*.md    one teaching page per diverging case
 
@@ -51,7 +51,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 GEN = (REPO_ROOT / "STARVote_LH_tabulation_engine" / "tools_adam" / "scripts"
        / "build_divergence_index.py")
 OUT_DIR = REPO_ROOT / "method_comparisons" / "divergence_review"
-FLAT = ("INDEX.md", "divergence.csv")
+FLAT = ("README.md", "divergence.csv")
 
 
 def _load_generator():

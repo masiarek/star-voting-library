@@ -110,7 +110,7 @@ Automatic Runoff Round
    Equal Support -- 0
 ```
 
-Clara wins **4–0**, and she's the Condorcet winner too. The engine prints **no `[Divergence from STAR]` block at all** — Choose-One, RCV-IRV, Approval and Score all land on Clara. She is scored top or joint-top by every single voter, so there is nothing for the methods to disagree about. Worth keeping one of these around: [most curated elections in this library diverge](../../method_comparisons/divergence_review/INDEX.md), and it would be dishonest to only ever show those.
+Clara wins **4–0**, and she's the Condorcet winner too. The engine prints **no `[Divergence from STAR]` block at all** — Choose-One, RCV-IRV, Approval and Score all land on Clara. She is scored top or joint-top by every single voter, so there is nothing for the methods to disagree about. Worth keeping one of these around: [most curated elections in this library diverge](../../method_comparisons/divergence_review/README.md), and it would be dishonest to only ever show those.
 
 **Can you tell each voter's favorite?** Only for two of them. Voter 1 and voter 3 give Clara a clear 5. But voter 2 rates Bruno and Clara both 5, and voter 4 rates Alice and Clara both 4 — **tied at the top, with no tiebreaker on the ballot.** So you cannot reconstruct a Choose-One tally from these ballots without inventing information the voters didn't give you. (On profile (a) it's worse: an approval ballot has no top at all.) That asymmetry — score ballots can be read down to cruder ones, but never perfectly — is the [fidelity ladder](../../07_Concepts/scores_and_ranks/fidelity_ladder.md).
 

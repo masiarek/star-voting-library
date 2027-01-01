@@ -36,7 +36,7 @@ The result is that the field's most-approved candidate wins no seat, and the rea
 | 2 | STAR (bloc, 2 seats) | **Ash, Bree** | `none` |
 | 3 | Ranked Robin (bloc, 2 seats) | **Ash, Bree** | `none` |
 
-All three agree, with no tie anywhere in the election — and **none of them notices the three stranded voters**. That is not a bug in any of them: none of these methods is *trying* to maximise coverage, and a seat-count rule that ignored margins in order to chase coverage would fail other things people care about. But it does mean that "Approval, STAR and Ranked Robin all agree" is not by itself evidence that a committee represents everyone.
+All three agree, with no tie anywhere in the election — and **none of them notices the three stranded voters**. That is not a bug in any of them: none of these methods is *trying* to maximize coverage, and a seat-count rule that ignored margins in order to chase coverage would fail other things people care about. But it does mean that "Approval, STAR and Ranked Robin all agree" is not by itself evidence that a committee represents everyone.
 
 The STAR race is the closest of the three: seat 1 runs Ash 50 / Bree 40 / Cole 35 in the scoring round and Ash wins the runoff 10–4; seat 2 comes down to **Bree 9 – Cole 8**. One voter the other way and STAR would have landed on SAV's committee.
 
@@ -99,7 +99,7 @@ Two things fall out of that column. **Exact PAV agrees with SAV here** — unlik
 
 Six rules, two answers, and the split is not majoritarian-versus-proportional — it is **coverage-versus-margin**. `{Bree, Cole}` is the only committee that gives all seventeen voters a representative, and the three rules that reach it (SAV, exact PAV, CC) are the three whose objective functions notice unrepresented voters at all. The other three (AV, seq-PAV, seq-Phragmén) seat the most-approved candidate and stop.
 
-The honest counterweight, from the same paper: SAV does **not** guarantee this. Its Propositions 3, 4 and 6 give profiles where AV covers more voters than SAV, where a third committee beats both, and where SAV, AV and the greedy heuristic all miss the minimal set together. Maximising total satisfaction is a *proxy* for coverage, and this election is a case where the proxy happens to be exact.
+The honest counterweight, from the same paper: SAV does **not** guarantee this. Its Propositions 3, 4 and 6 give profiles where AV covers more voters than SAV, where a third committee beats both, and where SAV, AV and the greedy heuristic all miss the minimal set together. Maximizing total satisfaction is a *proxy* for coverage, and this election is a case where the proxy happens to be exact.
 
 ## See also
 

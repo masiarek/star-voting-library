@@ -1,4 +1,4 @@
-# 05_Ranked_Robin — Ranked Robin (RCV-RR / Copeland)
+# Ranked Robin (RCV-RR / Copeland)
 
 *Rank the candidates. Compare every pair head-to-head. Each win counts as one and each draw counts as half for both sides. The highest score wins.*
 
@@ -12,7 +12,7 @@
 
 | Layer | What it really is | Since | New? |
 |---|---|---|:--:|
-| Compare every pair head-to-head; whoever wins the most matchups wins | **Copeland's method** — the count itself | first described **1299** (Ramon Llull), rediscovered by Condorcet in the 1780s, formalised by Copeland in 1951 | no |
+| Compare every pair head-to-head; whoever wins the most matchups wins | **Copeland's method** — the count itself | first described **1299** (Ramon Llull), rediscovered by Condorcet in the 1780s, formalized by Copeland in 1951 | no |
 | Ties broken by summing win margins | **Copeland//Borda** — a standard, long-known construction, proposed as Equal Vote's default by [Sass](https://electowiki.org/wiki/User:Sass) | construction long known; **2021** as the default | no |
 | The words *"Ranked Robin"* | **Equal Vote's branding**, coined by [Sara Wolk](https://electowiki.org/wiki/Talk:Ranked_Robin) | **2021** | **yes — the name is the only new part** |
 
@@ -60,9 +60,9 @@ Winner — Ranked Robin (RCV-RR): Ben
 
 The **Copeland score** gives one credit per win and half per draw. The Library [breaks ties](03_Criteria/rr_tiebreaks/degrees_of_ties.md) by adding each leader’s margins against the other tied leaders, then against everyone if needed. A margin is votes for minus votes against. A fixed order resolves any remaining tie.
 
-*(Honest footnote: RCV-IRV elects Ben here too — Cara is eliminated first and her ballots flow to Ben. This election separates Ranked Robin from **plurality**, not from IRV. For the case where RR and IRV genuinely part ways, see the Tennessee [center squeeze](../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) in the examples below.)*
+*(Honest footnote: RCV-IRV elects Ben here too — Cara is eliminated first and her ballots flow to Ben. This election separates Ranked Robin from **plurality**, not from RCV-IRV. For the case where the two genuinely part ways, see the Tennessee [center squeeze](../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) in the examples below.)*
 
-Want the whole count — the pairwise matrix, the [Smith set](../07_Concepts/topics/smith_set.md), the audit trail? → the full report: [`ranked_robin_consensus_center.md`](02_Examples/cases/cases_pages/ranked_robin_consensus_center.md) · run it yourself: [`.yaml`](02_Examples/cases/ranked_robin_consensus_center.yaml)
+Want the whole count — the pairwise matrix, the [Smith set](../07_Concepts/topics/smith_set.md), the audit trail? → the full report: [the consensus center wins, counted in full](02_Examples/cases/cases_pages/ranked_robin_consensus_center.md) · run it yourself: [the election file](02_Examples/cases/ranked_robin_consensus_center.yaml)
 
 ### Compare the count with Condorcet PHP
 
@@ -101,15 +101,16 @@ Runnable elections, each isolating one idea. Tabulate any of them yourself.
 | [The worked intro — the consensus center wins](02_Examples/cases/cases_pages/ranked_robin_consensus_center.md) | the full report for the election above: Ben beats every rival head-to-head and wins 3–0, though Ada and Dan each hold more first choices ([folder](02_Examples/README.md)) |
 | [Condorcet vs. Ranked Robin — worked examples](02_Examples/condorcet_vs_ranked_robin/README.md) | a clean Condorcet winner, a genuine cycle (rock/paper/scissors) and how RR resolves it, and a real 0-wins record |
 | [RR vs. IRV vs. plurality — same ballots](02_Examples/rr_vs_irv_plurality/README.md) | one ranked ballot set, three winners — the Tennessee center-squeeze (BV-backed, triple-checked: Library / BetterVoting / pref_voting) |
+| [**All the criteria tests**](03_Criteria/README.md) | the folder where Ranked Robin is tested: burial, clones and tiebreaks |
 | [Tiebreaks — dead heat → lot](03_Criteria/rr_tiebreaks/README.md) | the Equal Support column, the ½-Copeland credit, and the full ladder to lot order — and where the Library and BetterVoting tiebreaks [diverge](01_Learn/rr_tiebreak_lh_vs_bv.md) |
 | [**The Copeland score — a draw is worth half a win**](02_Examples/copeland_score/README.md) | why "most head-to-head wins" is a shorthand and not the rule: a single ½-credit elects a candidate who ties on raw wins *and lost a matchup* — and puts Copeland alone against every other Condorcet method, which is the C1/C2 divide made visible |
 | [**Most matchups won ≠ Condorcet winner**](02_Examples/most_wins_vs_condorcet/README.md) | the claim-check companion: 18 voters, no drawn matchups at all, and the candidate with strictly the most wins still loses a head-to-head. Every margin is 12–6, so Minimax / Ranked Pairs / Schulze / Split Cycle all tie five ways and only Copeland decides — the mirror image of the case above |
 | [**Ranked Robin vs Consensus Choice — two winners, one cycle**](02_Examples/consensus_choice_divergence/README.md) | the two rival "consensus" brands on identical ballots: Copeland ties all three, and Equal Vote's margins rule elects Ana while Better Choices for Democracy's "Most Wins, Smallest Loss" elects Celia — the entire practical difference between the two proposals, made visible |
 | [**Burial — RR's signature wart, worked**](03_Criteria/burial/README.md) | the sincere/buried pair (BV2208/BV2209): fifteen voters rank the Condorcet winner last, manufacture a cycle, and win the record tie — triple-checked, deterministic on both engines |
-| [STAR vs RR — 30 divergence samples](02_Examples/star_vs_rr_divergence/README.md) | an auto-generated dump of 30 elections where STAR and RR elect different winners, spread across candidate field (3/5/7/10), electorate size, and grouped-vs-random structure — each YAML states its own cause (cycle vs dark horse), with RCV-IRV / Approval / Plurality on the same ballots (they scatter — no clean alignment). Empirical companion to the [simulation](../06_Other/simulations/README.md#star-vs-ranked-robin-divergence-simulation) |
+| [STAR vs RR — 24 divergence samples](02_Examples/star_vs_rr_divergence/README.md) | an auto-generated set of 24 elections where STAR and RR elect different winners, spread across candidate field (3/5/7/10), electorate size, and grouped-vs-random structure — each YAML states its own cause (cycle vs dark horse), with RCV-IRV / Approval / Plurality on the same ballots (they scatter — no clean alignment). Empirical companion to the [simulation](../06_Other/simulations/README.md#star-vs-ranked-robin-divergence-simulation) |
 
 Same ballot, different count: RCV-IRV (elimination rounds) lives in [other methods](../06_Other/README.md) and inside the comparison sets.
 
-**Conversation scripts:** the Larry ↔ Adam series (STAR + RCV-IRV) is indexed in [Conversation scripts — index](../07_Concepts/about_this_repo/conversation_scripts.md).
+**Conversation scripts:** talks between Larry (Hastings, who wrote the starvote counting program) and Adam (who maintains this Library) are listed in [Conversation scripts — index](../07_Concepts/about_this_repo/conversation_scripts.md).
 
 # file: README.md

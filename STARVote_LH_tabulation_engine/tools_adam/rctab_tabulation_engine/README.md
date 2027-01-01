@@ -91,9 +91,9 @@ Both engines are arbitrary on a dead tie. Only one is auditable. That is the who
 
 ## Two traps the converter handles for you
 
-**A rank is not a score.** Our ballots and RCTab's mean opposite things by the same numbers — our `5` is best and our `0` is a counted zero; RCTab's `1` is best and *blank* is unranked. A pass-through would rank every voter's favourite last.
+**A rank is not a score.** Our ballots and RCTab's mean opposite things by the same numbers — our `5` is best and our `0` is a counted zero; RCTab's `1` is best and *blank* is unranked. A pass-through would rank every voter's favorite last.
 
-**Equal ranks are refused by default.** This repo's ranked ballots may tie candidates in a level (`Ava=Bianca>Cara`) and the LH engine honours that as indifference. RCTab has no such concept — two candidates at one rank is an **overvote**, disposed of by `overvoteRule`. Converting silently would compare two different elections, so it stops. `--allow-equal-ranks` is there for studying the overvote rules on purpose.
+**Equal ranks are refused by default.** This repo's ranked ballots may tie candidates in a level (`Ava=Bianca>Cara`) and the LH engine honors that as indifference. RCTab has no such concept — two candidates at one rank is an **overvote**, disposed of by `overvoteRule`. Converting silently would compare two different elections, so it stops. `--allow-equal-ranks` is there for studying the overvote rules on purpose.
 
 Score files are refused outright: RCTab counts ranked ballots only, so it has nothing to say about STAR, Score, Approval or Ranked Robin.
 

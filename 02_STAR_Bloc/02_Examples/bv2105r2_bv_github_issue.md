@@ -1,3 +1,7 @@
+---
+title: "BetterVoting issue 1478 — a partly filled ballot with equal marks is dropped"
+---
+
 <!--
 Ready-to-paste GitHub issue for  github.com/Equal-Vote/bettervoting
 

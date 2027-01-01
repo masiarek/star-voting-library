@@ -18,7 +18,7 @@ Worth separating from the [Partisan](partisan.md) style, which produces similar-
 
 - Your honest opinion really is a cliff rather than a slope — some candidates are qualified and the rest are not, and the gaps within each group don't feel real to you.
 - You want maximum weight behind everyone you like: a 5 pushes a candidate toward the final harder than a 4 does, and this ballot spends the maximum on every candidate it supports.
-- You're deciding quickly, or in a large field, and you trust your yes/no judgement more than your ability to rank fine distinctions.
+- You're deciding quickly, or in a large field, and you trust your yes/no judgment more than your ability to rank fine distinctions.
 
 ## The trade-off, honestly
 

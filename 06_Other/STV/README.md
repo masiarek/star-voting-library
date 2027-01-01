@@ -1,4 +1,4 @@
-# 06_Other/STV — STV: the ranked ballot, counted proportionally
+# STV — the ranked ballot, counted proportionally
 
 *Rank the candidates. A candidate who reaches a **quota** wins a seat. Every vote **above** that quota, and every vote stuck on a candidate who cannot win, **transfers** to the next name on that ballot — until every seat is filled.*
 

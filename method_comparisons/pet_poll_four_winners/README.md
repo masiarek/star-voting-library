@@ -1,4 +1,4 @@
-# pet_poll_four_winners — one electorate, four methods, FOUR winners (BV2133)
+# One pet poll, four methods, four winners (BV2133)
 
 A single BetterVoting election (`dyxrbr`, Test ID **BV2133**) with four races over the same 32 voters and four pets (Dog, Cat, Fish, Bird) — Plurality, RCV-IRV, Approval, STAR — tuned so **every method elects a different pet**. The sequel to [BV2132](../pet_poll_four_methods/README.md) (which split three ways).
 

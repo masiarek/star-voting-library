@@ -8,7 +8,7 @@ tags:
 
 **Level: 301 · deep dive**
 
-**One line:** Table 3.1's last column is the one that explains the others — the rules with the best axiomatic behaviour are mostly NP-hard, so practice runs the greedy stand-ins, and the greedy stand-ins are exactly the rules with the ✗ marks.
+**One line:** Table 3.1's last column is the one that explains the others — the rules with the best axiomatic behavior are mostly NP-hard, so practice runs the greedy stand-ins, and the greedy stand-ins are exactly the rules with the ✗ marks.
 
 ## The column
 
@@ -18,7 +18,7 @@ tags:
 
 The dichotomy is deliberately rough — the book treats it as a first cut and develops the real results in its Section 5.1. What matters at this level is **which side each rule sits on and why**.
 
-The split is not arbitrary. Every NP-hard rule here is defined as *maximise (or minimise) something over all committees* — an integer program over `C(m,k)` candidate sets. Every polynomial rule is defined by a **procedure**: seat a winner, reweight, repeat. Optimising is hard; walking is cheap.
+The split is not arbitrary. Every NP-hard rule here is defined as *maximize (or minimize) something over all committees* — an integer program over `C(m,k)` candidate sets. Every polynomial rule is defined by a **procedure**: seat a winner, reweight, repeat. Optimising is hard; walking is cheap.
 
 ## The consequence that runs through the whole table
 
@@ -35,7 +35,7 @@ So the ✗ marks in this table are not, mostly, evidence that the field designed
 
 ## Why greedy is respectable anyway
 
-The reason nobody treats the sequential rules as embarrassing approximations is submodularity. Thiele satisfactions are concave (`1, ½, ⅓, …`), concavity gives diminishing returns, diminishing returns give a submodular objective — and greedy maximisation of a submodular function carries the **`1 − 1/e ≈ 63%`** approximation guarantee of Nemhauser–Wolsey–Fisher (1978). seq-PAV, RRV and the [STAR-PR](../../03_STAR_PR/README.md) variants are all instances of that greedy. The full treatment is on [Math for social choice](../../07_Concepts/topics/math_for_social_choice.md) §2, which is the page to read next.
+The reason nobody treats the sequential rules as embarrassing approximations is submodularity. Thiele satisfactions are concave (`1, ½, ⅓, …`), concavity gives diminishing returns, diminishing returns give a submodular objective — and greedy maximization of a submodular function carries the **`1 − 1/e ≈ 63%`** approximation guarantee of Nemhauser–Wolsey–Fisher (1978). seq-PAV, RRV and the [STAR-PR](../../03_STAR_PR/README.md) variants are all instances of that greedy. The full treatment is on [Math for social choice](../../07_Concepts/topics/math_for_social_choice.md) §2, which is the page to read next.
 
 **The Method of Equal Shares is the rule that broke the trade-off** — polynomial time *and* EJR, which is why it is the headline result of the last decade and is now running real participatory budgets. Note what it still doesn't buy: it is ✗ on Pareto efficiency, committee monotonicity, support monotonicity and consistency. Cheap and proportional, not cheap and well-behaved.
 

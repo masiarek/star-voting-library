@@ -1,4 +1,4 @@
-# The STAR second round — FAQ, and how to answer twisted claims
+# The STAR second round — FAQ and common objections
 
 **Level: 201 → 301 · for debaters**
 
@@ -10,7 +10,7 @@
 
 ## First, what each round actually measures
 
-Most bad-faith arguments start by mislabeling the two rounds. Get this straight and half the "gotchas" evaporate:
+Most misunderstandings start by mixing up the two rounds. Get this straight and half the objections answer themselves:
 
 ```mermaid
 flowchart LR
@@ -29,13 +29,13 @@ So the honest one-liner: **Round 1 measures how much support each candidate has;
 | Claim you'll hear | Verdict | The honest answer |
 |---|---|---|
 | "The runoff **throws your scores in the garbage**." | ❌ False | Your scores did the most important job — they chose the two finalists. In the runoff your ballot is still counted, as one vote for the finalist you scored higher. Nothing is discarded. |
-| "If my favorite isn't a finalist, **my ballot doesn't count** in the runoff." | ❌ False | It counts for whichever *finalist* you scored higher. Score your favorite 5 and the finalists 3 and 2? Your full vote goes to the 3. You're only "no preference" if you scored the two finalists **equally** — and that's your own stated intent, not disenfranchisement. |
+| "If my favorite isn't a finalist, **my ballot doesn't count** in the runoff." | ❌ False | It counts for whichever *finalist* you scored higher. Score your favorite 5 and the finalists 3 and 2? Your full vote goes to the 3. You only show Equal Support if you scored the two finalists **equally** — and that's your own stated intent, not disenfranchisement. |
 | "Equal-score voters are **silenced** in the runoff." | ⚠️ Misleading | Their scores were fully counted in Round 1 (helping pick the finalists). Scoring the two finalists equally means "I'm happy with either" — counted exactly as intended. It doesn't tip a race you said you're neutral on. |
-| "STAR is just **IRV with extra steps**." | ❌ False | IRV eliminates and transfers over *many* rounds and only ever looks at each ballot's current top choice. STAR has **one** runoff, between the two highest-scored candidates, using your *whole* ballot at once. Different ballot, different count, different failure modes. |
+| "STAR is just **RCV-IRV with extra steps**." | ❌ False | RCV-IRV eliminates and transfers over *many* rounds and only ever looks at each ballot's current top choice. STAR has **one** runoff, between the two highest-scored candidates, using your *whole* ballot at once. Different ballot, different count, different failure modes. |
 | "A **50.1% runoff isn't 'broad support'**." | ⚠️ Half-fair | Correct that "wins the runoff" means "majority-preferred over the *runner-up*," not "loved by all." But breadth was already measured in Round 1 (the score totals). The runoff adds the majority check on top; it doesn't claim to be the breadth measure by itself. Cite both numbers, not just one. |
 | "The **highest scorer should always win** — a reversal is a bug." | ⚠️ Philosophical | This is the real debate (see below). It's a deliberate design choice, not a malfunction: STAR trades a little cardinal-utility maximization for majoritarian legitimacy. Reasonable people weight those differently. |
 | "STAR can elect someone who **loses head-to-head to a third candidate** (fails Condorcet)." | ✅ True | Genuine limit. STAR only runs the runoff between the top *two* scorers, so it can miss a Condorcet winner who scored third. It's **rare** in practice and STAR still usually elects the Condorcet winner — but yes, not always. See [honest limits](../properties_and_limits/STAR_honest_limits.md) and [three notions of winner](../properties_and_limits/STAR_three_winner_notions.md). |
-| "Two rounds is **too complicated** for voters." | ⚠️ Weak | Voters do one thing: score 0–5, like rating movies. The two rounds are how it's *counted*, not extra work at the ballot box — and it's fully [summable / hand-countable](../properties_and_limits/STAR_summability.md). Choose-one is simpler to count and far worse at representing people. |
+| "Two rounds is **too complicated** for voters." | ⚠️ Weak | Voters do one thing: give 0–5 stars, like stars for a movie. The two rounds are how it's *counted*, not extra work at the ballot box — and it's fully [summable / hand-countable](../properties_and_limits/STAR_summability.md). Choose-one is simpler to count and far worse at representing people. |
 | "The runoff **punishes enthusiasm** / builds a beige government." | ⚠️ Philosophical | Same trade-off as the reversal debate. STAR does deliberately stop a passionately-loved *minority* candidate from beating a broadly-preferred one — most people call that a feature, but it's a values question, not a factual error. |
 
 ## The Runoff Reversal — the honest core of the debate
@@ -69,7 +69,7 @@ Round 2 (runoff):  Nora 55  vs  Max 45               → Nora WINS
 
 Max's high total came from 45 people who love him. But **55 of 100 prefer Nora.** Pure Score voting would crown Max on the strength of an intense minority; STAR's runoff catches that a *majority* actually wants Nora. Here almost everyone nods — the reversal is obviously right.
 
-*Reproduce it:* [`reversal_convincing_c3_b100.yaml`](../../02_Examples/runoff_overturns_leader/cases/reversal_convincing_c3_b100.yaml).
+*Reproduce it:* [the convincing reversal, as an election file](../../02_Examples/runoff_overturns_leader/cases/reversal_convincing_c3_b100.yaml).
 
 ### Scenario B — a *jarring* reversal (the real philosophical drawback)
 
@@ -86,14 +86,14 @@ Round 2 (runoff):  Rye 51  vs  Uma 49               → Rye WINS   (Uma avg 4.5 
 
 Uma is nearly everyone's near-favorite — a 4.5/5 average, *almost twice* Rye's total. Yet Rye wins the runoff by a single vote, 51–49. A pure utilitarian says STAR just elected the candidate who makes the electorate **less happy overall**, on a razor-thin ordinal majority, and threw away a huge cardinal signal. A majoritarian says: 51 people preferred Rye, and "more than half preferred them" is the most legitimate thing an election can say.
 
-*Reproduce it:* [`reversal_jarring_c3_b100.yaml`](../../02_Examples/runoff_overturns_leader/cases/reversal_jarring_c3_b100.yaml).
+*Reproduce it:* [the jarring reversal, as an election file](../../02_Examples/runoff_overturns_leader/cases/reversal_jarring_c3_b100.yaml).
 
 **Concede it plainly:** this is a genuine philosophical drawback of STAR, not a bug to explain away. STAR is a **hybrid** — a cardinal (score) ballot with an ordinal (majority) finish — and Scenario B is exactly where those two values pull apart. STAR chooses majority preference over utility maximization at the final step. That's defensible, and it's also a real cost; whether it's the right call depends on whether you think an election should maximize total satisfaction or honor majority rule. (Score-voting advocates would elect Uma; STAR and every majoritarian method elect Rye.)
 
 ## How to argue it well
 
 1. **Lead with the honest concession, then reframe.** "Yes, STAR fails the Condorcet criterion and yes, the score leader can lose — here's why that's a deliberate majoritarian choice." Owning the limit disarms the gotcha and builds trust; overselling invites backlash.
-2. **Always cite both numbers.** The score total *and* the runoff margin. Most twisted claims work by quoting one and hiding the other.
+2. **Always cite both numbers.** The score total *and* the runoff margin. Most misleading claims quote one and leave out the other.
 3. **Separate facts from values.** "Scores are thrown away" is a factual error you correct. "The highest scorer should always win" is a values position you engage — don't treat a philosophical disagreement as if it were a factual mistake, or you'll sound evasive.
 
 ## Related
@@ -101,5 +101,5 @@ Uma is nearly everyone's near-favorite — a 4.5/5 average, *almost twice* Rye's
 - [The Automatic Runoff](STAR_Automatic_Runoff.md) · [runoff percentages / two denominators](runoff_percentages.md) · [STAR's hybrid nature](STAR_hybrid_nature.md)
 - [Three notions of "winner"](../properties_and_limits/STAR_three_winner_notions.md) (score / runoff / Condorcet) · [STAR's honest limits](../properties_and_limits/STAR_honest_limits.md)
 - [Aren't equal-score votes discounted? (conversation)](../reference/are_equal_score_votes_discounted.md)
-- Runoff-reversal case files in the repo: [`01_STAR/02_Examples/runoff_overturns_leader/`](../../02_Examples/runoff_overturns_leader/README.md)
+- More elections where the runoff changes the winner: [Runoff Reversal](../../02_Examples/runoff_overturns_leader/README.md)
 - Official: [Why bother with the automatic runoff?](https://www.starvoting.org/why_the_runoff) · [Equal preference votes](https://www.starvoting.org/equal_preference)

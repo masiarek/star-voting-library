@@ -135,3 +135,54 @@ def test_sitemap_untouched_when_nothing_stamped(tmp_path):
     hooks.on_post_build({"site_dir": str(tmp_path)})
 
     assert sitemap.read_text(encoding="utf-8") == body
+
+
+@pytest.mark.parametrize("folder", hooks.NOINDEX_FOLDERS)
+def test_noindex_folder_has_pages(folder):
+    """A renamed folder would publish 180 near-copies again without a word."""
+    assert folder.endswith("/")
+    assert any((REPO_ROOT / folder).rglob("*.md")), folder
+
+
+def test_page_in_a_noindex_folder_is_stamped():
+    hooks.on_pre_build({})
+    page = _FakePage(hooks.NOINDEX_FOLDERS[0] + "X/case.md", SITE_URL + "case.html")
+    assert 'content="noindex, follow"' in hooks.on_post_page(MATERIAL_HEAD, page, {})
+
+
+@pytest.mark.parametrize("path", hooks.STANDALONE_PAGES)
+def test_standalone_page_exists_and_wants_to_be_found(path):
+    html = (REPO_ROOT / path).read_text(encoding="utf-8")
+    assert "noindex" not in html, f"{path} says noindex, so it cannot be in the sitemap"
+
+
+def test_sitemap_gains_the_standalone_pages_that_shipped(tmp_path):
+    sitemap = tmp_path / "sitemap.xml"
+    sitemap.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="{hooks.SITEMAP_NS}">\n'
+        f"<url><loc>{SITE_URL}index.html</loc></url>\n"
+        "</urlset>\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "hub").mkdir()
+    (tmp_path / "hub" / "index.html").write_text("<!doctype html>", encoding="utf-8")
+
+    config = {"site_dir": str(tmp_path), "site_url": SITE_URL}
+    hooks.on_pre_build({})
+    hooks.on_post_build(config)
+    hooks.on_post_build(config)     # a second pass must not list it twice
+
+    locs = [e.text for e in ET.parse(sitemap).getroot().iter(f"{{{hooks.SITEMAP_NS}}}loc")]
+    assert locs == [SITE_URL + "index.html", SITE_URL + "hub/index.html"]
+
+
+def test_old_ledger_address_still_works(tmp_path):
+    folder = tmp_path / Path(hooks.OLD_LEDGER).parent
+    folder.mkdir(parents=True)
+    (folder / "index.html").write_text("the ledger", encoding="utf-8")
+    hooks.on_post_build({"site_dir": str(tmp_path)})
+    assert (folder / "index.html").read_text(encoding="utf-8") == "the ledger"
+    names = {p.name for p in folder.iterdir()}
+    if "INDEX.html" in names:       # only a case-sensitive disk holds both
+        assert "url=index.html" in (folder / "INDEX.html").read_text(encoding="utf-8")

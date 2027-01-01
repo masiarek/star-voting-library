@@ -30,7 +30,7 @@ Both modes create the election without a management cookie. Integration mode sen
 
 ## Election descriptions render markdown — and only `[text](url)` links
 
-The `description` sent at mint is **not plain text**. BetterVoting renders election and race descriptions through `formatMarkdown()` (`packages/shared/src/utils/formatMarkdown.ts`), which recognises exactly two things — `**bold**` and `[text](url)` — and sanitises everything else. Its link rule is a single regex, `rLink = /\[([^\]]*?)\]\(([^)]*?)\)/`. There is **no bare-URL autolinker**.
+The `description` sent at mint is **not plain text**. BetterVoting renders election and race descriptions through `formatMarkdown()` (`packages/shared/src/utils/formatMarkdown.ts`), which recognizes exactly two things — `**bold**` and `[text](url)` — and sanitises everything else. Its link rule is a single regex, `rLink = /\[([^\]]*?)\]\(([^)]*?)\)/`. There is **no bare-URL autolinker**.
 
 That is what makes the house backlink form load-bearing. `[Full lesson & tabulation](https://…)` becomes a real `<a target="_blank">`; the retired bare form, `Full lesson & tabulation: https://…`, ships as grey text a voter has to select and copy. 65 of the repo's frozen exports are permanently in that state, because a description cannot be edited after the create (see the `/admin` gate below).
 

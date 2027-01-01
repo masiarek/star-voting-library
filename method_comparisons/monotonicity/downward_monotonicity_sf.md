@@ -6,7 +6,9 @@
 
 ---
 
-## Two flavours of the paradox — this is the second
+<a id="two-flavours-of-the-paradox-this-is-the-second"></a>
+
+## Two flavors of the paradox — this is the second
 
 Non-monotonicity comes in a matched pair (Graham-Squire & McCune, [arXiv:2301.12075](https://arxiv.org/abs/2301.12075)):
 
@@ -67,5 +69,5 @@ The takeaway matches the upward page: **a voter's honest ranking shouldn't be ab
 
 ## Sources
 
-- Graham-Squire & McCune, [arXiv:2301.12075](https://arxiv.org/abs/2301.12075) — defines the upward/downward paradoxes and gives both the Alaska (upward) and San Francisco D7 (downward) real-world examples; Table 2 is the SF profile modelled here.
+- Graham-Squire & McCune, [arXiv:2301.12075](https://arxiv.org/abs/2301.12075) — defines the upward/downward paradoxes and gives both the Alaska (upward) and San Francisco D7 (downward) real-world examples; Table 2 is the SF profile modeled here.
 - This library's [upward companion (Alaska 2022)](upward_monotonicity_alaska.md) and the [monotonicity worked set](README.md).

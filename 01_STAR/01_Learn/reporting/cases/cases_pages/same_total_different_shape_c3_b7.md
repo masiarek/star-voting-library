@@ -16,7 +16,7 @@ Seven people pick a sandwich. The score totals are close — **Avocado 25, Bacon
 in the Scoring Round shows that:
 
 - **Avocado is polarizing.** Four voters gave it a 5; two gave it a 1 or a 0.
-- **Bacon is the consensus.** Nobody's favourite (no 5s at all), but nobody's
+- **Bacon is the consensus.** Nobody's favorite (no 5s at all), but nobody's
   enemy either (nothing below a 2). Every score is a 2, 3 or 4.
 
 That difference lives in the **columns** of the ballot grid, which is what the

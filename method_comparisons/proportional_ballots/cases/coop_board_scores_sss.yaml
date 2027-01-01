@@ -18,7 +18,7 @@ scenario_description: |
   All three approval rules elect ->  Chris, Dana, Ella
 
   Ben and Ella swap, and the reason is the threshold. Ben is nobody's
-  favourite and everybody's acceptable: his scores are 1,2,4,3,2,2,2,5,3 --
+  favorite and everybody's acceptable: his scores are 1,2,4,3,2,2,2,5,3 --
   a total of 24 with NOT ONE ZERO. Ella's are 4,0,3,4,5,0,2,4,0 -- a lower
   total of 22, but five of them clear the 3-star line and three voters give
   her nothing at all. Approval counts them 4 to 5 and seats Ella; the score

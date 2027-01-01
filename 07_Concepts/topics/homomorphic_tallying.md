@@ -26,7 +26,7 @@ Note the scope: you need only **partial** homomorphic encryption — addition, n
 
 STAR's first round is a **sum of scores per candidate**. That is exactly ElectionGuard's construction with a wider range: scores 0–5 instead of 0/1. Two standard pieces are needed:
 
-- **A range (validity) proof** — proof that each encrypted score really is a value in {0,…,5}, without revealing which. Otherwise a malicious client encrypts "1000" for its favourite. This is a **disjunctive zero-knowledge proof** (prove the ciphertext is one of six values); ElectionGuard already does it for {0,1}, and widening it to six is routine engineering, not research.
+- **A range (validity) proof** — proof that each encrypted score really is a value in {0,…,5}, without revealing which. Otherwise a malicious client encrypts "1000" for its favorite. This is a **disjunctive zero-knowledge proof** (prove the ciphertext is one of six values); ElectionGuard already does it for {0,1}, and widening it to six is routine engineering, not research.
 - **Threshold decryption** — the decryption key is split across several trustees, so no single party can open anything; *k* of *n* must cooperate to decrypt the final totals.
 
 So the **entire Scoring Round is verifiable with partial homomorphic encryption**, using components that already exist.

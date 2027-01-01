@@ -3,7 +3,7 @@ SOURCE FILE:     cycle_C10_fewV28_bloc_1.yaml
 TABULATED FILE:  cycle_C10_fewV28_bloc_1_tabulated.txt
 ======================================================================
 
-election_title: "STAR vs RR divergence -- 10 cands, 28 voters, cycle (STAR C, RR F)"
+election_title: "STAR vs RR divergence — 10 cands, 28 voters, cycle (STAR C, RR F)"
 scenario_description: |-
   Auto-generated STAR-vs-Ranked-Robin divergence. 10 candidates, 28 voters, grouped (a few voter factions/blocs). STAR elects C; Ranked Robin elects F. CAUSE = CONDORCET CYCLE: no candidate beats all others, so there is no 'right' winner. RR falls back on Copeland/margin (F); STAR runs its two score-leaders off (C). See the [Divergence from STAR] block below for RCV-IRV, Approval and Plurality on the same ballots.
 paradoxes: [condorcet-winner]
@@ -24,7 +24,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== STAR vs RR divergence -- 10 cands, 28 voters, cycle (STAR C, RR F) ===
+=== STAR vs RR divergence — 10 cands, 28 voters, cycle (STAR C, RR F) ===
   Auto-generated STAR-vs-Ranked-Robin divergence. 10 candidates, 28 voters, grouped (a few voter factions/blocs). STAR elects C; Ranked Robin elects F. CAUSE = CONDORCET CYCLE: no candidate beats all others, so there is no 'right' winner. RR falls back on Copeland/margin (F); STAR runs its two score-leaders off (C). See the [Divergence from STAR] block below for RCV-IRV, Approval and Plurality on the same ballots.
 
 --- Runoff (Preference) Matrix ---

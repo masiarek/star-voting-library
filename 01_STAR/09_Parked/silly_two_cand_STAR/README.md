@@ -1,4 +1,4 @@
-# silly_two_cand_STAR — deliberately-trivial two-candidate cases (parked)
+# Two-candidate STAR — deliberately trivial cases (parked)
 
 These are **two-candidate** STAR elections. They live here, off the learning path, on purpose.
 

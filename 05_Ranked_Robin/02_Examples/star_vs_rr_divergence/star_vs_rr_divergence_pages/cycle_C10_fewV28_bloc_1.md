@@ -3,7 +3,7 @@ search:
   exclude: true
 ---
 
-# STAR vs RR divergence -- 10 cands, 28 voters, cycle (STAR C, RR F)
+# STAR vs RR divergence — 10 cands, 28 voters, cycle (STAR C, RR F)
 
 *Generated from [`cycle_C10_fewV28_bloc_1.yaml`](../cycle_C10_fewV28_bloc_1.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
 

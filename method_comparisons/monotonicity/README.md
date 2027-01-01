@@ -26,7 +26,7 @@ The synthetic pair above shows the mechanism; **[Alaska 2022 is a real election 
 
 ### And the mirror — the Downward Monotonicity Paradox, San Francisco 2020
 
-The other flavour: shifting a **loser down** makes them **win** ("less is more"). Real case — **[San Francisco Board of Supervisors, District 7, 2020](downward_monotonicity_sf.md).** Shifting the losing candidate Engardio *down* on ~800 ballots eliminates Melgar first (by 3 votes) and hands Engardio the win. Reproduced on the paper's real full-scale counts:
+The other flavor: shifting a **loser down** makes them **win** ("less is more"). Real case — **[San Francisco Board of Supervisors, District 7, 2020](downward_monotonicity_sf.md).** Shifting the losing candidate Engardio *down* on ~800 ballots eliminates Melgar first (by 3 votes) and hands Engardio the win. Reproduced on the paper's real full-scale counts:
 
 | Page (read this) | What it shows | src |
 |---|---|:--:|

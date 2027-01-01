@@ -13,7 +13,7 @@ search:
 
 The classic Tennessee-capital electorate (100 voters, four cities), cast as
 3-2-1 Good/OK/Bad ballots. Each faction rates its own city Good, its nearer
-neighbours OK, and the far city Bad — and here **Bad is left blank**, to show
+neighbors OK, and the far city Bad — and here **Bad is left blank**, to show
 3-2-1's blank encoding: an unrated candidate counts as Bad.
 
 Memphis has the most first-choice support (42) and would win Choose-One. But

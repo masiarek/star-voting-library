@@ -3,7 +3,7 @@ SOURCE FILE:     Black_Curtain_01b_c3_b5_dichotomous.yaml
 TABULATED FILE:  Black_Curtain_01b_c3_b5_dichotomous_tabulated.txt
 ======================================================================
 
-election_title: The Black Curtain #1 compressed — the Condorcet winner moves
+election_title: "The Black Curtain #1 compressed — the Condorcet winner moves"
 
 scenario_description: |-
   The SAME five voters as Black_Curtain_01_c3_b5_hidden-consensus.yaml and
@@ -56,7 +56,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== The Black Curtain ===
+=== The Black Curtain #1 compressed — the Condorcet winner moves ===
   The SAME five voters as Black_Curtain_01_c3_b5_hidden-consensus.yaml and
   Black_Curtain_01a_c3_b5_approval.yaml — but here their APPROVAL marks are read
   as a score ballot (approved = 5, not approved = 0), so the engine will print

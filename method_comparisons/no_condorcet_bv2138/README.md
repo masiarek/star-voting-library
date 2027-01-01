@@ -1,4 +1,4 @@
-# no_condorcet_bv2138 — one electorate, no Condorcet winner, five winners
+# No Condorcet winner — one electorate, five winners (BV2138)
 
 Robert LeGrand's flagship "the method decides everything" example from his [ranked-ballot calculator](https://cs.angelo.edu/~rlegrand/rbvote/calc.html), reproduced on BetterVoting (election `cxrf8v`, Test ID **BV2138**). 921 voters rank five candidates with **no Condorcet winner** (Smith set = Abby, Brad, Dave, Erin); across ~15 methods the win splits five ways.
 

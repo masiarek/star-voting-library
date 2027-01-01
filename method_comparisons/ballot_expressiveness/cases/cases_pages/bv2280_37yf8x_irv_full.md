@@ -27,7 +27,7 @@ the paper cannot be what decided it.
 
 The mechanism is center squeeze, sharpened by the crowd: Finn stands in the middle of
 nine candidates on one spectrum,
-so the first-choice votes that elimination reads are split among the neighbours, and
+so the first-choice votes that elimination reads are split among the neighbors, and
 Finn is eliminated before the head-to-heads Finn wins are ever consulted.
 
 It also explains a measured oddity on the topic page: IRV's Condorcet efficiency barely

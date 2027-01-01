@@ -39,7 +39,7 @@ RCV Lab reports **round counts** on a different convention: it eliminates candid
 
 The 26 cases that run to three or more rounds now carry a committed **`img/<stem>_sankey.svg`** beside the case, drawn by RCV Lab and exported as a self-contained SVG.
 
-They earn their place because our engine prints rounds as a **table**, and a table cannot show where a transferred vote came *from* — which is the whole subject of every page here that argues about [center squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) or [exhausted ballots](../../06_Other/RCV_IRV/concepts/RCV_IRV_exhausted_ballots.md). RCV Lab traces exact ballot provenance rather than estimating the ribbons, and it gives exhausted ballots their own column, labelled *"No Further Rankings"*. <!-- terminology-ok: bare RCV names the product "RCV Lab" -->
+They earn their place because our engine prints rounds as a **table**, and a table cannot show where a transferred vote came *from* — which is the whole subject of every page here that argues about [center squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) or [exhausted ballots](../../06_Other/RCV_IRV/concepts/RCV_IRV_exhausted_ballots.md). RCV Lab traces exact ballot provenance rather than estimating the ribbons, and it gives exhausted ballots their own column, labeled *"No Further Rankings"*. <!-- terminology-ok: bare RCV names the product "RCV Lab" -->
 
 They are **committed as static files, not linked**: the repo does not control that site, it is [openly a beta](rcv_lab.md) whose output may change, and a stored SVG renders on GitHub, on the built site, and in a local viewer with no network at all.
 

@@ -1,6 +1,6 @@
 election_title: "What counts as a win — the rung before the 1st Degree"
 scenario_description: >-
-  Four voters rank four candidates, each with a different favourite, and two of
+  Four voters rank four candidates, each with a different favorite, and two of
   the six matchups end level: Aaron and Bella split 2-2, and so do Bella and
   Caleb. Nobody ranked anyone equal — the draws come from the electorate
   dividing evenly, which is the ordinary way a small round robin produces one.
@@ -29,7 +29,7 @@ scenario_description: >-
 
   Note which way the literal reading errs: it elects Dana, who lost a matchup,
   over Bella, who lost none. That is the reason to read it as loose drafting
-  rather than as a rule two engines got wrong — but it is a judgement call about
+  rather than as a rule two engines got wrong — but it is a judgment call about
   a published definition, not a finding, and it is written up as an open
   question. Lesson: degrees_of_ties.md
 voting_method: RankedRobin

@@ -162,7 +162,7 @@ One rule can't comply. Greedy Monroe is **defined** by a tiebreaking order, so `
 
 Which is the same principle as the engine's `UnsupportedMethod` in [the result contract](../../tabulation_engines/result_schema.md): *"I can't answer that"* has to stay distinguishable from *"here is the answer."* A blank line, a crash, or a quiet single committee would each have collapsed that distinction in a different direction.
 
-Pinned by two tests in [`test_abcvoting_crosscheck.py`](../../../STARVote_LH_tabulation_engine/tests/test_abcvoting_crosscheck.py), so removing `resolute=False` fails the suite rather than quietly restoring the old behaviour.
+Pinned by two tests in [`test_abcvoting_crosscheck.py`](../../../STARVote_LH_tabulation_engine/tests/test_abcvoting_crosscheck.py), so removing `resolute=False` fails the suite rather than quietly restoring the old behavior.
 
 ## What it cost, and what to re-check
 

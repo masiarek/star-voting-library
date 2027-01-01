@@ -1,6 +1,6 @@
 # Margins matter — one electorate, four different answers
 
-*Twelve voters rank three gelato flavours and the pairwise contests form a loop: **Almond beats Berry 7–5, Berry beats Cocoa 8–4, Cocoa beats Almond 7–5**. There is no [Condorcet winner](../../07_Concepts/topics/condorcet/README.md). What happens next depends entirely on one question — **does your method look at the size of each victory, or only at who won?** [Copeland](../../05_Ranked_Robin/01_Learn/ranked_robin.md) throws the margins away and ties all three. [Borda](../../06_Other/other_ranked_methods/borda.md) is the same tournament weighted by those margins, and it separates them cleanly. Plurality and [RCV-IRV](../../06_Other/RCV_IRV/concepts/README.md) each pick a third and fourth answer. Four rules, four verdicts, twelve ballots.*
+*Twelve voters rank three gelato flavors and the pairwise contests form a loop: **Almond beats Berry 7–5, Berry beats Cocoa 8–4, Cocoa beats Almond 7–5**. There is no [Condorcet winner](../../07_Concepts/topics/condorcet/README.md). What happens next depends entirely on one question — **does your method look at the size of each victory, or only at who won?** [Copeland](../../05_Ranked_Robin/01_Learn/ranked_robin.md) throws the margins away and ties all three. [Borda](../../06_Other/other_ranked_methods/borda.md) is the same tournament weighted by those margins, and it separates them cleanly. Plurality and [RCV-IRV](../../06_Other/RCV_IRV/concepts/README.md) each pick a third and fourth answer. Four rules, four verdicts, twelve ballots.*
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/kdjjkq) · **[results ↗](https://bettervoting.com/kdjjkq/results)** (election `kdjjkq`, Test ID **BV2251** — four races on the same 12 ballots: Choose-One, STAR, RCV-IRV, Ranked Robin).
 
@@ -39,7 +39,7 @@ Berry   beats Cocoa    8 – 4      (margin +4)
 Cocoa   beats Almond   7 – 5      (margin +2)
 ```
 
-**Unweighted — Copeland counts wins only.** Each flavour goes 1–1–0, so all three tie and the Copeland winning set is `{Almond, Berry, Cocoa}`. The rule has no way to say that Berry's victory was twice the size of anyone else's, because it never looked.
+**Unweighted — Copeland counts wins only.** Each flavor goes 1–1–0, so all three tie and the Copeland winning set is `{Almond, Berry, Cocoa}`. The rule has no way to say that Berry's victory was twice the size of anyone else's, because it never looked.
 
 **Weighted — sum the signed margins and you have the Borda count.** This is the *symmetric* Borda score, Σ Net(x > y) over every opponent:
 
@@ -62,7 +62,7 @@ Those two paragraphs are the entire lesson. **Copeland and Borda are the same to
 | [Ranked Robin](../../05_Ranked_Robin/01_Learn/ranked_robin.md) (LH) | **Berry** | Copeland, then total margin as tiebreak |
 | [STAR](../../01_STAR/01_Learn/README.md) (ranks → 5/3/0) | **Almond** | Borda's scoring round, then a head-to-head |
 
-**RCV-IRV eliminates the Borda winner first.** Berry has the fewest first choices (3), so instant runoff drops the flavour that wins every margin-weighted measure before the count really begins. All three Berry ballots transfer intact to Cocoa, which wins 7–5. Full round-by-round → [`margins_irv.md`](cases/cases_pages/margins_irv.md).
+**RCV-IRV eliminates the Borda winner first.** Berry has the fewest first choices (3), so instant runoff drops the flavor that wins every margin-weighted measure before the count really begins. All three Berry ballots transfer intact to Cocoa, which wins 7–5. Full round-by-round → [`margins_irv.md`](cases/cases_pages/margins_irv.md).
 
 **Keep it fair:** this is *not* a center-squeeze indictment of IRV. There is no Condorcet winner here for IRV to miss — the pairwise contests genuinely cycle, so no method can elect "the candidate who beats everyone." Every rule in the table is making a defensible choice about what to do when no such candidate exists. The disagreement is the point, not a scandal.
 
@@ -185,4 +185,4 @@ An independent engine, the same four verdicts.
 
 The 304-voter profile is `P₂` from **William S. Zwicker, "Introduction to the Theory of Voting,"** Chapter 2 of the *Handbook of Computational Social Choice* — the chapter that also gives this repo its [social welfare function](../../07_Concepts/topics/social_welfare_function.md) definitions. The chapter uses `P₂` to contrast the Copeland rule (which "disregards the margins of victory or defeat") with the symmetric Borda score defined as the sum of net preferences, and reports the Copeland three-way tie and the Borda winner set `{b}`.
 
-The flavour names are this repo's; the source uses bare `a` / `b` / `c`, which the [reference copy](cases/cases_pages/margins_paper_exact_304.md) keeps for fidelity. The initials are preserved on purpose — **A**lmond, **B**erry, **C**ocoa map onto the book's a, b, c.
+The flavor names are this repo's; the source uses bare `a` / `b` / `c`, which the [reference copy](cases/cases_pages/margins_paper_exact_304.md) keeps for fidelity. The initials are preserved on purpose — **A**lmond, **B**erry, **C**ocoa map onto the book's a, b, c.

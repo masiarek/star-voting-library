@@ -23,7 +23,7 @@ hide:
 
 <details>
 <summary>This is Abby’s ballot. If Chocolate and Vanilla are the finalists, who gets Abby’s runoff vote?</summary>
-<p>Chocolate, because Abby gave it more stars than Vanilla. If both had the same score, the ballot would show equal support, and neither would get the vote.</p>
+<p>Chocolate, because Abby gave it more stars than Vanilla. If both had the same score, both would keep Abby’s stars and neither would get the vote. That is Equal Support.</p>
 </details>
 
 </div>

@@ -10,7 +10,7 @@
 
 ## How it works
 
-The ballot is a **score grid** — grade every candidate independently. Here is the canonical one, from the [0–9 case](../cases/range_101_0to9_c3_b5.yaml): five neighbours picking a tree for Main Street, each ballot beside the numbers the file records.
+The ballot is a **score grid** — grade every candidate independently. Here is the canonical one, from the [0–9 case](../cases/range_101_0to9_c3_b5.yaml): five neighbors picking a tree for Main Street, each ballot beside the numbers the file records.
 
 <!-- ballots:range_101_0to9_c3_b5 -->
 The ballots as marked — the filled bubble is the score given, and the score is the number in its column:
@@ -24,7 +24,7 @@ The ballots as marked — the filled bubble is the score given, and the score is
 | 5 | <img src="../cases/img/range_101_0to9_c3_b5_ballot_5.png" width="640" style="min-width:640px" alt="A 0–9 score ballot — Birch clearly ahead of Cedar: Ash 0, Birch 9, Cedar 7."> | 0 | 9 | 7 |
 <!-- /ballots -->
 
-Counting is a single sum: Birch 39, Cedar 25, Ash 19 → **Birch wins**, though nobody made it their favourite. No finalists, no rounds.
+Counting is a single sum: Birch 39, Cedar 25, Ash 19 → **Birch wins**, though nobody made it their favorite. No finalists, no rounds.
 
 ### It is not a STAR ballot — two differences worth naming
 

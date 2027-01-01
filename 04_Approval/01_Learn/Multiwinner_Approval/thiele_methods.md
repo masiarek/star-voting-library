@@ -6,7 +6,7 @@ Source: Lackner & Skowron, [*Multi-Winner Voting with Approval Preferences*](htt
 
 ## The one idea: satisfaction with diminishing returns
 
-Assume a voter's happiness with a committee `W` depends only on **how many of her approved candidates got in** — call it `x = |W ∩ A(i)|`. A **Thiele method** picks a non-decreasing function `w : ℕ → ℝ` with `w(0) = 0`, scores a committee by the total satisfaction, and returns the maximiser:
+Assume a voter's happiness with a committee `W` depends only on **how many of her approved candidates got in** — call it `x = |W ∩ A(i)|`. A **Thiele method** picks a non-decreasing function `w : ℕ → ℝ` with `w(0) = 0`, scores a committee by the total satisfaction, and returns the maximizer:
 
 ```
 score_w(A, W) = Σ_i  w( |W ∩ A(i)| )        →  the w-Thiele rule elects argmax_W score_w
@@ -16,9 +16,9 @@ Everything is in the *shape of `w`* — specifically, how fast satisfaction grow
 
 | Rule | `w(x)` | shape | meaning |
 |------|--------|-------|---------|
-| **AV** | `w(x) = x` | straight line | every extra approved winner is worth the same → maximise total approvals (**utilitarian**) |
+| **AV** | `w(x) = x` | straight line | every extra approved winner is worth the same → maximize total approvals (**utilitarian**) |
 | **PAV** | `w(x) = 1 + ½ + ⅓ + … + 1/x` (harmonic) | concave, diminishing | the 2nd winner is worth ½, the 3rd ⅓ … → **diminishing returns** → **proportional** |
-| **CC** | `w(x) = min(1, x)` | flat at 1 after the first | only *whether* you have ≥1 winner matters → maximise voters covered (**egalitarian**) |
+| **CC** | `w(x) = min(1, x)` | flat at 1 after the first | only *whether* you have ≥1 winner matters → maximize voters covered (**egalitarian**) |
 
 That's the whole spectrum in one picture (the book's Fig 2.2): AV's line climbs forever, CC flattens immediately at 1, and **PAV's harmonic curve lies between them**. Turning the `w` dial from "straight line" to "flat" walks you continuously from utilitarian AV to egalitarian CC.
 
@@ -37,7 +37,7 @@ The harmonic weights `1, ½, ⅓, …` are the "law of diminishing returns" made
 
 ## Welfarist rules (why all of this is "just" a welfare function)
 
-Define a committee's **welfare vector** as each voter's satisfaction: `welf(W) = (|A(1)∩W|, …, |A(n)∩W|)`. A rule is **welfarist** if it maximises some function `f` of that vector. Thiele methods are welfarist with `f = Σ_i w(welf_i)` — AV sums the raw vector, CC counts its non-zero entries, PAV sums the harmonic-transformed entries. Same data, three aggregations.
+Define a committee's **welfare vector** as each voter's satisfaction: `welf(W) = (|A(1)∩W|, …, |A(n)∩W|)`. A rule is **welfarist** if it maximizes some function `f` of that vector. Thiele methods are welfarist with `f = Σ_i w(welf_i)` — AV sums the raw vector, CC counts its non-zero entries, PAV sums the harmonic-transformed entries. Same data, three aggregations.
 
 ## Two footnotes worth knowing
 
@@ -50,7 +50,7 @@ This is the question STAR learners really want answered. **Directly, no; by anal
 
 - **Different ballots.** Thiele methods are defined for **approval** ballots (`x = number of approved winners`). STAR-PR runs on **0–5 score** ballots — there's no "number approved," so the Thiele score formula doesn't apply as-is.
 - **Different machinery.** STAR's **Allocated Score** (BetterVoting's `STAR_PR`) and **SSS** are **quota/reweighting** rules — a faction that helps elect a candidate has its ballots *spent* against a Droop-style quota — which is mechanically the **STV** lineage, *not* Thiele's "maximise Σ w(satisfaction)."
-- **But RRV is score-PAV.** **Reweighted Range Voting** reweights each ballot by a harmonic-style divisor `1 / (1 + (score already awarded to winners)/max)` before each seat. On **0/1** ballots that divisor *is* the seq-PAV weight — which is exactly why, in the [shadow STAR](../../02_Examples/multiwinner/lackner_skowron_shadow_star.md), **RRV recovered PAV's `{A,B,C,F}`** while Allocated/SSS stayed at `{A,B,C,D}`. RRV is the **score-ballot generalisation of sequential PAV**; the harmonic "diminishing returns" idea is the same, lifted from *counts* to *scores*.
+- **But RRV is score-PAV.** **Reweighted Range Voting** reweights each ballot by a harmonic-style divisor `1 / (1 + (score already awarded to winners)/max)` before each seat. On **0/1** ballots that divisor *is* the seq-PAV weight — which is exactly why, in the [shadow STAR](../../02_Examples/multiwinner/lackner_skowron_shadow_star.md), **RRV recovered PAV's `{A,B,C,F}`** while Allocated/SSS stayed at `{A,B,C,D}`. RRV is the **score-ballot generalization of sequential PAV**; the harmonic "diminishing returns" idea is the same, lifted from *counts* to *scores*.
 
 So the honest map:
 

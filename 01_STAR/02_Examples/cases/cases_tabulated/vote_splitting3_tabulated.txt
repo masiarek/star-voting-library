@@ -3,7 +3,7 @@ SOURCE FILE:     vote_splitting3.yaml
 TABULATED FILE:  vote_splitting3_tabulated.txt
 ======================================================================
 
-election_title: Vote splitting — two chocolates split the majority
+election_title: Vote splitting — two chocolates lead, and no split changes the winner (21 voters)
 
 scenario_description: |-
   Two chocolate flavors court the same majority while Vanilla consolidates the
@@ -33,7 +33,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== Vote splitting — two chocolates split the majority ===
+=== Vote splitting — two chocolates lead, and no split changes the winner (21 voters) ===
   Two chocolate flavors court the same majority while Vanilla consolidates the
   rest — the classic vote-splitting shape. STAR shrugs it off: scores add up
   per candidate, BOTH chocolates reach the runoff, and DarkChoco wins the

@@ -7,7 +7,7 @@ tags:
 
 **One line:** the *same* ballots, counted two ways. **STAR** scores then holds one runoff — **two steps.** **RCV-IRV** runs rounds of eliminate-and-transfer — here **three.** In this example both elect **Carmen**, so the page isolates the *process* (how each count works and what it costs), not the winner.
 
-→ Companion to [Is RCV "Simple"? — Which Half?](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) (the "which half is simple?" argument) and [STAR Is Summable — Add Up Precinct Totals](../../01_STAR/01_Learn/properties_and_limits/STAR_summability.md). When the two counts elect *different* people, see [Center Squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md). Level **201**. <!-- terminology-ok: bare RCV is inside linked page titles -->
+→ Companion to [Is RCV-IRV "Simple"? — Which Half?](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) (the "which half is simple?" argument) and [STAR Is Summable — Add Up Precinct Totals](../../01_STAR/01_Learn/properties_and_limits/STAR_summability.md). When the two counts elect *different* people, see [Center Squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md). Level **201**. <!-- terminology-ok: bare RCV is inside linked page titles -->
 
 Worked on one shared file: [`count_simplicity_star_vs_irv.yaml`](../../method_comparisons/_main/cases/count_simplicity_star_vs_irv.yaml) — 45 voters, 5 candidates (Andre, Blake, Carmen, Dana, Evan).
 
@@ -116,7 +116,7 @@ python3 06_Other/RCV_IRV/RCV_IRV_tabulation_engine/rcv_irv_tabulation.py    meth
 ---
 
 ## Cross-references
-- [Is RCV "Simple"? — Which Half?](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) — the simplicity argument this trace backs up.
+- [Is RCV-IRV "Simple"? — Which Half?](../../06_Other/RCV_IRV/concepts/RCV_IRV_is_simple.md) — the simplicity argument this trace backs up.
 - [STAR Is Summable — Add Up Precinct Totals](../../01_STAR/01_Learn/properties_and_limits/STAR_summability.md) — why STAR's count adds up locally and IRV's doesn't.
 - [Center Squeeze](../../06_Other/RCV_IRV/concepts/RCV_IRV_center_squeeze.md) — when the two counts elect different people.
 - [What Is a Voting Method? — Ballot vs Count, Plurality vs Majority](what_is_a_voting_method.md) — ballot vs count, the 101 foundation.

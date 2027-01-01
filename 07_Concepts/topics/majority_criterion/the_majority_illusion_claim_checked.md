@@ -12,7 +12,7 @@ Runnable companion: [the article's own example, counted](../../../method_compari
 
 ## Why this one matters here
 
-It is the single most-linked plain-English piece on the majority concept, it is written by a co-founder of one of the two organisations this repo cites most, and about **three-quarters of it is correct and genuinely useful** — including a section (the legislature-level false majority) this library did not cover at all until it prompted [a page of its own](../false_majorities.md).
+It is the single most-linked plain-English piece on the majority concept, it is written by a co-founder of one of the two organizations this repo cites most, and about **three-quarters of it is correct and genuinely useful** — including a section (the legislature-level false majority) this library did not cover at all until it prompted [a page of its own](../false_majorities.md).
 
 It is also the piece an Approval advocate will hand you when you say "but STAR can fail the majority criterion." So it is worth knowing exactly which parts of it survive contact with an engine.
 
@@ -30,7 +30,7 @@ It is also the piece an Approval advocate will hand you when you say "but STAR c
 
 **1. The central slide: non-existence is not an argument against a criterion.** Twice — once for Condorcet, once for the majority criterion — the article moves from *this winner doesn't always exist* to *so this criterion is a weak yardstick*. Those are unrelated claims. No criterion has ever asserted that its winner exists; the majority criterion says only **when one exists, elect them**, and it is perfectly well-defined on the elections where none does. "A voting method could satisfy the Condorcet criterion and yet still make inferior decisions when those Condorcet winners weren't there" is true and is not a criticism of the Condorcet criterion — it's an observation that a criterion constrains a method only where it applies, which is what a criterion is.
 
-There is a real argument in the neighbourhood, and the article partly makes it: *how often* does the case arise, and *how bad* is the miss? That's the frequency-×-severity framing this library uses everywhere, and the same organisation states it properly in [its academic paper](../../../04_Approval/01_Learn/hamlin_hua_2023.md). Here it's replaced by the weaker existence argument.
+There is a real argument in the neighborhood, and the article partly makes it: *how often* does the case arise, and *how bad* is the miss? That's the frequency-×-severity framing this library uses everywhere, and the same organization states it properly in [its academic paper](../../../04_Approval/01_Learn/hamlin_hua_2023.md). Here it's replaced by the weaker existence argument.
 
 **2. The frequency claim is asserted without a number, and the number cuts the other way.** *"These Condorcet winners are less likely to exist in competitive elections with more candidates."* Directionally true and quantitatively misleading by omission: in every structured electorate model, a Condorcet winner exists in **95–100%** of elections, and real-election [cycle rates run about 1–5%](../strategic_pathologies.md). The 63.6%-at-seven-candidates figure that would support the article's framing comes from impartial culture — [the model neither camp should argue from](../condorcet/condorcet_efficiency_measured.md). A reader finishes this paragraph believing Condorcet winners are frequently missing. They almost always exist.
 
@@ -82,7 +82,7 @@ And Canada has drawn its federal boundaries through independent, judge-chaired c
 | Approval/Score pass a "weak majority criterion" | ⚠️ true but overlabelled — it's a strategy, not a property |
 | Critics' cardinal catch-22 | ✅ a fair hit |
 
-**Lean disclosure.** The Center for Election Science is Approval voting's advocacy organisation and the author is its co-founder; the piece is arguing for cardinal methods. By the repo's [sourcing tiers](../../../CLAUDE.md) that makes it solid for *definitions* and weak for *verdicts*, which is how it reads — the taxonomy is excellent and the two places it leans are both places where a criterion inconvenient to Approval gets softened. **And the lean cuts our way too:** everything above that damages the article's conclusion for Score and Approval leaves the article's *thesis* — that "majority" is a slipperier word than anyone assumes — completely intact. It's right about that. It's just that STAR is on the majority's side more often than the piece lets on, and criteria survive the existence problem better than it says.
+**Lean disclosure.** The Center for Election Science is Approval voting's advocacy organization and the author is its co-founder; the piece is arguing for cardinal methods. By the repo's [sourcing tiers](../../../CLAUDE.md) that makes it solid for *definitions* and weak for *verdicts*, which is how it reads — the taxonomy is excellent and the two places it leans are both places where a criterion inconvenient to Approval gets softened. **And the lean cuts our way too:** everything above that damages the article's conclusion for Score and Approval leaves the article's *thesis* — that "majority" is a slipperier word than anyone assumes — completely intact. It's right about that. It's just that STAR is on the majority's side more often than the piece lets on, and criteria survive the existence problem better than it says.
 
 ## Related
 
@@ -90,5 +90,5 @@ And Canada has drawn its federal boundaries through independent, judge-chaired c
 - ["Majority candidate" — five senses](majority_and_minority_candidates.md) — the words, extended past the article's three
 - [Condorcet implies majority](condorcet_implies_majority.md) — the proof behind his one-line aside
 - [False majorities](../false_majorities.md) — the legislature-level section, built out
-- [Hamlin & Hua (2023), claim-checked](../../../04_Approval/01_Learn/hamlin_hua_2023.md) — the same organisation's academic case
+- [Hamlin & Hua (2023), claim-checked](../../../04_Approval/01_Learn/hamlin_hua_2023.md) — the same organization's academic case
 - [The article's example, counted](../../../method_comparisons/ces_majority_illusion/README.md)

@@ -1,4 +1,4 @@
-# 01_STAR/03_Criteria/tactical_maximization — the worked STAR up-voting pair
+# Up-voting in STAR — a worked pair
 
 **Level: 201 · for voters**
 

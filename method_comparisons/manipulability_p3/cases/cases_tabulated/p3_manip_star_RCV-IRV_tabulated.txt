@@ -1,5 +1,5 @@
 --- RCV / Instant-Runoff Voting (single winner) ---
-  P3 manipulated — two voters bury their 4th choice and STAR elects their favourite
+  P3 manipulated — two voters bury their 4th choice and STAR elects their favorite
  Tabulating 7 ballots (converted from score ballots; 0 = unranked, equal scores broken by candidate priority).
 
 Ballots:

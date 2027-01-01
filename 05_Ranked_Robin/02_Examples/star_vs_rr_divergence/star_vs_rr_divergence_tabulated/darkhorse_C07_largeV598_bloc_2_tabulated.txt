@@ -3,7 +3,7 @@ SOURCE FILE:     darkhorse_C07_largeV598_bloc_2.yaml
 TABULATED FILE:  darkhorse_C07_largeV598_bloc_2_tabulated.txt
 ======================================================================
 
-election_title: "STAR vs RR divergence -- 7 cands, 598 voters, darkhorse (STAR E, RR G)"
+election_title: "STAR vs RR divergence — 7 cands, 598 voters, darkhorse (STAR E, RR G)"
 scenario_description: |-
   Auto-generated STAR-vs-Ranked-Robin divergence. 7 candidates, 598 voters, grouped (a few voter factions/blocs). STAR elects E; Ranked Robin elects G. CAUSE = DARK HORSE: G is the Condorcet winner (beats every rival head-to-head) but only #4 of 7 by score total (1910 vs leader F 2226) -- a broadly-liked, low-intensity compromise that misses STAR's score finalists (F, E). STAR elects runoff winner E; RR elects the Condorcet winner G. Preference-vs-support: RR rewards ORDER, STAR rewards SUPPORT strength. See the [Divergence from STAR] block below for RCV-IRV, Approval and Plurality on the same ballots.
 paradoxes: [condorcet-winner]
@@ -23,7 +23,7 @@ expected_winners:
 TABULATION RESULTS
 ======================================================================
 
-=== STAR vs RR divergence -- 7 cands, 598 voters, darkhorse (STAR E, RR G) ===
+=== STAR vs RR divergence — 7 cands, 598 voters, darkhorse (STAR E, RR G) ===
   Auto-generated STAR-vs-Ranked-Robin divergence. 7 candidates, 598 voters, grouped (a few voter factions/blocs). STAR elects E; Ranked Robin elects G. CAUSE = DARK HORSE: G is the Condorcet winner (beats every rival head-to-head) but only #4 of 7 by score total (1910 vs leader F 2226) -- a broadly-liked, low-intensity compromise that misses STAR's score finalists (F, E). STAR elects runoff winner E; RR elects the Condorcet winner G. Preference-vs-support: RR rewards ORDER, STAR rewards SUPPORT strength. See the [Divergence from STAR] block below for RCV-IRV, Approval and Plurality on the same ballots.
 
 --- Runoff (Preference) Matrix ---

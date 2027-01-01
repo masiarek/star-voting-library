@@ -1,8 +1,15 @@
 # Run a paper-ballot STAR demo
 
-Teach **STAR** (Score Then Automatic Runoff) with a stack of paper ballots. Add the stars for each choice. The top two become finalists. Compare their scores on each sheet. A higher score gives that finalist one vote. Matching scores show equal support in the runoff. Both scores count toward the star totals.
+Teach **STAR** (Score Then Automatic Runoff) with a stack of paper ballots. Add the stars for each choice. The top two become finalists. Compare their scores on each sheet. A higher score gives that finalist one vote. The same score for both is Equal Support: both keep the stars, and neither gets that ballot's runoff vote.
 
 **Level: reference · for presenters** Companions: [Teaching STAR Voting](teaching_star_voting.md) · [Count a STAR election by hand](count_star_by_hand.md).
+
+**Just want to practice?** [Print the ready-made ballots](star_training_print.html), four to a sheet. You need no account and no setup.
+
+| You want to… | Use |
+|---|---|
+| practice in one room, with a shared screen and nothing to install | [STAR Voting Room](#paper-ballots-in-star-voting-room) |
+| let people vote on paper and by phone, and keep the results online | [BetterVoting](#paper-ballots-for-a-bettervoting-election) |
 
 ## Paper ballots in STAR Voting Room
 
@@ -13,26 +20,6 @@ Teach **STAR** (Score Then Automatic Runoff) with a stack of paper ballots. Add 
 3. Collect the sheets and [count them by hand](count_star_by_hand.md). Ask the class to predict the runoff. Set aside any sheet you can’t read. Each sheet should enter the Room only once, so ask paper voters to skip online voting.
 4. Enter one row per sheet. Type **0–5** or use the menus. Type **B** for a blank and **0** for a marked zero. A dash means the cell still needs an entry. Press **Enter** or choose **Add row** for the next sheet.
 5. Check the rows, then select **Cast**. Each row uses one ballot slot. Compare **Results** with the hand count. The room closes at its limit or when the organizer selects **Close voting** and confirms. [Find your organizer controls](https://star-voting-room.mobileoleander3.chatgpt.site/teacher-help) if you see the participant view.
-
-### What does a 5 mean opposite an abstention?
-
-Try this optional discussion exercise with the Ice cream topic. In **Practice rules** enable both types of abstention. Create one room with **Skip the comparison** and another with **Compare as zero**. These are experimental classroom settings. The standard room leaves both options off.
-
-| Sheet | Vanilla | Chocolate | Mint | Abstain from race |
-| --- | --- | --- | --- | --- |
-| 1 | 5 | Abstain | Blank | No |
-| 2 | 4 | Abstain | 0 | No |
-| 3 | 1 | 5 | 0 | No |
-| 4 | | | | Yes |
-
-Use **A** for a candidate abstention. For sheet 4, check **Abstain from race** alone. It uses one slot and contributes no stars or comparisons.
-
-**Ask before you count** — Does the person who marked sheet 1 want Vanilla to beat Chocolate, or did they decline to compare those two?
-
-Both rooms give Vanilla 10 stars, Chocolate 5 and Mint 0. The finalists are identical. The comparison rule changes the winner.
-
-- **Skip the comparison** leaves sheets 1 and 2 out of this runoff. Sheet 3 gives **Chocolate a 1–0 win**.
-- **Compare as zero** gives Vanilla the votes on sheets 1 and 2. Sheet 3 still favors Chocolate. **Vanilla wins 2–1**.
 
 ### Optional PDF from a saved setup
 
@@ -97,8 +84,8 @@ python3 STARVote_LH_tabulation_engine/tools_adam/bv_ballot_sheet.py \
 
 **Ready-made live elections to demo with** — each has a BV export you can print from (and a live results page to check against):
 - **[What Makes the Best Pet?](https://bettervoting.com/pet)** (`bettervoting.com/pet`) — 7 pets, single-winner STAR, a classroom crowd-pleaser.
-- the **meta** version, [`bettervoting.com/meta_pets`](https://bettervoting.com/meta_pets) — the *same* pets voted **four ways** (Plurality / IRV / Approval / STAR), for a class to see how the method changes the winner. Pair it with [Criteria at a glance](../../../07_Concepts/topics/criteria_at_a_glance.md).
-- **[Bond Brothers Beer Picks](https://bettervoting.com/yt3232)** (`bettervoting.com/yt3232`) — 9 Bond Brothers (Cary, NC) beers across the whole spectrum, a crowded-field demo for a meetup.
+- the **meta** version, [`bettervoting.com/meta_pets`](https://bettervoting.com/meta_pets) — the *same* pets voted **four ways** (Plurality / RCV-IRV / Approval / STAR), for a class to see how the method changes the winner. Pair it with [Criteria at a glance](../../../07_Concepts/topics/criteria_at_a_glance.md).
+- **[Bond Brothers Beer Picks](https://bettervoting.com/yt3232)** (`bettervoting.com/yt3232`) — 9 Bond Brothers (Cary, NC) beers across the whole spectrum, a crowded-field demo for an adult meetup.
 - **[Best Ice Cream Flavor](https://bettervoting.com/2wfth7)** (`bettervoting.com/2wfth7`) — 8 flavors with a **3-flavor chocolate cluster**, engineered to *show* vote-splitting; online write-ins on. ([results](https://bettervoting.com/2wfth7/results))
 - **[Vote Splitting: Pick an Ice Cream](https://bettervoting.com/f72x9p)** (`bettervoting.com/f72x9p`) — 6 flavors, 3 of them chocolate, voted **two ways** (Choose One, then STAR) with no read-instructions step. ([results](https://bettervoting.com/f72x9p/results))
 
@@ -193,6 +180,26 @@ So *"the voter marked 2, 4 and 5 for one candidate"* → enter `0` for that cand
 When that tool gets built, the right way is against a **local OCR engine** with a **synthetic-ballot round-trip self-test** (render ballots with known scores → OCR → assert they match), so it's *verified before it's trusted* on real scans.
 
 ## Fun extensions (and what they secretly teach)
+
+### What does a 5 mean opposite an abstention?
+
+Try this optional discussion exercise with the Ice cream topic. In **Practice rules** enable both types of abstention. Create one room with **Skip the comparison** and another with **Compare as zero**. These are experimental classroom settings. The standard room leaves both options off.
+
+| Sheet | Vanilla | Chocolate | Mint | Abstain from race |
+| --- | --- | --- | --- | --- |
+| 1 | 5 | Abstain | Blank | No |
+| 2 | 4 | Abstain | 0 | No |
+| 3 | 1 | 5 | 0 | No |
+| 4 | | | | Yes |
+
+Use **A** for a candidate abstention. For sheet 4, check **Abstain from race** alone. It uses one slot and contributes no stars or comparisons.
+
+**Ask before you count** — Does the person who marked sheet 1 want Vanilla to beat Chocolate, or did they decline to compare those two?
+
+Both rooms give Vanilla 10 stars, Chocolate 5 and Mint 0. The finalists are identical. The comparison rule changes the winner.
+
+- **Skip the comparison** leaves sheets 1 and 2 out of this runoff. Sheet 3 gives **Chocolate a 1–0 win**.
+- **Compare as zero** gives Vanilla the votes on sheets 1 and 2. Sheet 3 still favors Chocolate. **Vanilla wins 2–1**.
 
 **Write-in candidates** (`--write-ins N`). Adds N blank *"Write-in: ______"* rows with their own 0–5 grid — realistic (BetterVoting supports write-ins too) and easy on paper. The *hard* part isn't printing them; it's **tallying** them: the return-path tool has to read a hand-written *name* and match write-ins across ballots ("Bob" = "bob" = "Bobby"?). So treat write-in matching as a design question for the OCR step, not the ballot.
 

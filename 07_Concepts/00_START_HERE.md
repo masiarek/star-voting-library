@@ -1,10 +1,11 @@
 # Start here
 
-In [STAR Voting](../01_STAR/README.md), you score each candidate from 0 to 5 stars. **STAR** stands for **Score Then Automatic Runoff**. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. If you gave them equal scores, neither gets your runoff vote. The finalist with more votes wins.
+In [STAR Voting](../01_STAR/README.md), you score each candidate from 0 to 5 stars. **STAR** stands for **Score Then Automatic Runoff**. The two candidates with the most stars become finalists. Your ballot gives one vote to the finalist you scored higher. Same score for both? Both keep your stars, and neither gets your runoff vote. The finalist with more votes wins.
 
 ## Learn STAR Voting
 
-- **[Follow five coworkers choosing lunch](../01_STAR/01_Learn/STAR_start_here.md).** Read a ballot, add the stars and follow that same ballot through the runoff.
+- **[Follow five friends choosing ice cream](https://masiarek.github.io/star-voting-library/#five-friends-one-ice-cream).** One ballot, two rounds and a 3–2 result. The levels, the Lab and the videos use the same five ballots.
+- **[Follow a second example, a lunch vote](../01_STAR/01_Learn/STAR_start_here.md).** Five coworkers choose lunch. Read a ballot, add the stars and follow that same ballot through the runoff.
 - **[Try the voting labs](../voting_lab/README.md).** Change one score in an ice cream election and see which parts of the result change.
 - **[Count by hand](../01_STAR/01_Learn/hands_on/count_star_by_hand.md).** Check each step with pencil and paper.
 - **[Practice with a group](../01_STAR/01_Learn/hands_on/README.md).** Find a paper demonstration and teaching notes.
@@ -23,7 +24,7 @@ In [Plurality](topics/plurality.md), also called choose-one voting, you mark one
 
 ## Compare the counting rules
 
-Start with [five friends choosing ice cream](../method_comparisons/ice_cream/README.md). The friends’ preferences stay the same, but the marks they can make depend on the ballot. For another example, look at the [difference between scores and ranks](scores_and_ranks/scores_vs_ranks.md).
+Start with [one ice cream, three ways to count](../method_comparisons/ice_cream/README.md). The friends’ preferences stay the same, but the marks they can make depend on the ballot. For another example, look at the [difference between scores and ranks](scores_and_ranks/scores_vs_ranks.md).
 
 - Compare [STAR, Approval and Ranked Robin](topics/choosing_among_evc_methods.md) for a single seat.
 - See how [RCV-IRV and STAR](topics/rcv_irv_vs_star.md) narrow the field by eliminating candidates or picking two finalists by total stars.
@@ -43,7 +44,7 @@ Start with [five friends choosing ice cream](../method_comparisons/ice_cream/REA
 
 ## Check a result
 
-**In your browser**, open [the three-voter example](../01_STAR/02_Examples/cases/cases_pages/bv2187_qrw6wb_ann-bob-cal.md). Add each column, pick the two finalists and compare them on each row. Scroll down to check the report.
+**In your browser**, open [an election with only three voters](../01_STAR/02_Examples/cases/cases_pages/bv2187_qrw6wb_ann-bob-cal.md). Add each column, pick the two finalists and compare them on each row. Scroll down to check the report.
 
 **On your computer**, the [repository guide](about_this_repo/repository_guide.md) explains how to run the counting software. [YAML](../YAML_library/why_yaml_test_cases.md) is the text format used to save the examples. Browse the [example index](YAML_test_case_index/README.md) or the [BetterVoting registry](YAML_test_case_index/BV_registry.md).
 

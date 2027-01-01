@@ -1,4 +1,4 @@
-# 05_Ranked_Robin/03_Criteria — where Ranked Robin is tested
+# Where Ranked Robin is tested
 
 Ranked Robin's usual answer is easy: whoever beats everyone head-to-head wins. This folder is about the cases that **probe** that — the strategic attack it is most vulnerable to, the defense it is best known for, and what happens at the edge where the rule runs out.
 

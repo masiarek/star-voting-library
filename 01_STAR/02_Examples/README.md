@@ -1,4 +1,4 @@
-# 01_STAR / 02_Examples — the STAR teaching progression
+# STAR examples — the teaching progression
 
 The core single-winner STAR sequence: the smallest examples that introduce one idea at a time, from the team-lunch example up through vote-splitting and quorum. Read the reader-friendly **pages** (`cases/cases_pages/`); the `.yaml` beside each is the tabulatable source, and the always-full audit copy is in `cases/cases_tabulated/`.
 

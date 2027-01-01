@@ -88,7 +88,7 @@ They are not close. Measured over 4,000 elections, 101 voters, 4 candidates on a
 | 4 | 22.7% | 9.6% | 12.5% |
 | 5 | 3.6% | 29.2% | 32.5% |
 
-A global `d_max` has to be wide enough for the furthest possible pair, so for a typical voter every candidate sits well inside it and the ballot compresses into the middle of the scale: **81% of all marks land in {2,3,4}**, and the endpoints — the two scores a real STAR voter uses most — nearly vanish. Two consequences follow, and neither is voter behaviour:
+A global `d_max` has to be wide enough for the furthest possible pair, so for a typical voter every candidate sits well inside it and the ballot compresses into the middle of the scale: **81% of all marks land in {2,3,4}**, and the endpoints — the two scores a real STAR voter uses most — nearly vanish. Two consequences follow, and neither is voter behavior:
 
 - **Dead ballots.** **2.5% of voters** score every candidate identically and express no preference at all. They are not abstaining; the encoding erased them. Min-max cannot do this — your nearest is always 5 and your furthest always 0 unless you are exactly equidistant, so the figure there is 0.00%.
 - **Inflated [Equal Support](../../01_STAR/01_Learn/the_count/STAR_Automatic_Runoff.md).** Compression pushes far more voters into the no-preference bucket in the runoff: **32.4% against 11.4%**, roughly a threefold overstatement of how indecisive the same electorate is.

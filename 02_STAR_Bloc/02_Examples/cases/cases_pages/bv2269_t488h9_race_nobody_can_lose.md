@@ -13,7 +13,7 @@ search:
 
 ## Scenario
 
-A behaviour probe, not a lesson with a winner. Three candidates stand for
+A behavior probe, not a lesson with a winner. Three candidates stand for
 three seats, so every candidate is seated no matter how anyone votes — the
 membership of the board is settled before a single ballot is cast. The
 question is what a tabulator does with a contest that cannot decide anything.
@@ -41,7 +41,7 @@ runner_up and an empty logs array.
 
 Neither engine is wrong. LH treats "seats >= candidates" as a spoiled
 premise and refuses to pretend; BV accepts it and degrades gracefully into
-saying so. The shape is not exotic — an organisation creates it by accident
+saying so. The shape is not exotic — an organization creates it by accident
 every time nominations exactly fill the board.
 
 Write-ins were disabled on the BV election on purpose: a single write-in

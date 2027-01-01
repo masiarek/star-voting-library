@@ -68,7 +68,7 @@ Fisher's core recommendation:
 
 ### The ballot-data experiment
 
-Fisher reports a real profile where "the Approval winner won by over 130 votes, but the Condorcet winner was a different candidate who won by a single vote, with 27 voters abstaining." That's a clean illustration of the repo's central theme — **[Approval measures breadth, Condorcet measures head-to-head preference, and they can name different winners](../../scores_and_ranks/preference_vs_support.md)** — and exactly the kind of divergence the [divergence ledger](../../../method_comparisons/divergence_review/INDEX.md) catalogs on this library's own elections.
+Fisher reports a real profile where "the Approval winner won by over 130 votes, but the Condorcet winner was a different candidate who won by a single vote, with 27 voters abstaining." That's a clean illustration of the repo's central theme — **[Approval measures breadth, Condorcet measures head-to-head preference, and they can name different winners](../../scores_and_ranks/preference_vs_support.md)** — and exactly the kind of divergence the [divergence ledger](../../../method_comparisons/divergence_review/README.md) catalogs on this library's own elections.
 
 ## Better Choices vs. STAR — close cousins, real trade-offs
 

@@ -3,7 +3,7 @@ search:
   exclude: true
 ---
 
-# STAR vs RR divergence -- 5 cands, 599 voters, darkhorse (STAR A, RR E)
+# STAR vs RR divergence — 5 cands, 599 voters, darkhorse (STAR A, RR E)
 
 *Generated from [`darkhorse_C05_largeV599_bloc_1.yaml`](../darkhorse_C05_largeV599_bloc_1.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
 

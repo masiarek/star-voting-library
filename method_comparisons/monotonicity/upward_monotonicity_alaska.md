@@ -6,7 +6,9 @@
 
 ---
 
-## Two flavours of the paradox
+<a id="two-flavours-of-the-paradox"></a>
+
+## Two flavors of the paradox
 
 Non-monotonicity comes in a matched pair (Graham-Squire & McCune, [arXiv:2301.12075](https://arxiv.org/abs/2301.12075)):
 
@@ -63,7 +65,7 @@ Both methods are **monotonic** in this sense — raising a candidate on some bal
 - **It is IRV-specific, not "ranked voting" writ large.** The same ranked ballots counted by [Ranked Robin](../../05_Ranked_Robin/01_Learn/README.md) are monotonic. Saying "ranked voting is non-monotonic" is imprecise; it's *instant-runoff* that is.
 - **STAR is not perfectly immune to every monotonicity variant.** It passes mono-raise (no upward paradox), but fails the stronger **mono-raise-delete** in lab constructions — conceded and shown in the [worked set](README.md#the-301-nuance-star-fails-a-stronger-variant). Honesty is naming both.
 
-The takeaway isn't "IRV is bad." It's that **a voter should be able to rank their favourite honestly without the ranking backfiring** — and STAR and Ranked Robin deliver that guarantee where instant-runoff can't.
+The takeaway isn't "IRV is bad." It's that **a voter should be able to rank their favorite honestly without the ranking backfiring** — and STAR and Ranked Robin deliver that guarantee where instant-runoff can't.
 
 ## Sources
 

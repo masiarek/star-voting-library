@@ -25,7 +25,7 @@ RCV-IRV     ██████████··  87%  ███████···
 Plurality   ████████····  70%  █████·······  42%  ████········  30%
             3 → 7 candidates, percentage points lost: STAR 18, Score 17, Approval 28, RCV-IRV 40, Plurality 40
 
-faction2d — 501 voters          (voters clustered around three group centres)
+faction2d — 501 voters          (voters clustered around three group centers)
             3 candidates        5 candidates        7 candidates
 RankedRobin ████████████ 100%  ████████████ 100%  ████████████ 100%
 STAR        ████████████  99%  ███████████·  95%  ███████████·  92%
@@ -75,7 +75,7 @@ Nothing above is a survey of real elections. It is a brute-force simulation, and
 | **`noise`** — impartial culture | every voter's opinion of every candidate is an independent uniform draw. No structure at all: `5,5,5,5,5` is as likely as any real-looking ballot. | The adversarial stress test, and the standard baseline in the literature. It manufactures far more [cycles](../smith_set.md) than any real electorate shows — at seven candidates **more than a third** of its elections have no Condorcet winner at all. Treat its numbers as a bound, not a forecast. |
 | **`spatial1d`** | voters and candidates are points on one line; opinion = minus the distance, plus a little noise. | The classic left-right spectrum, and precisely where [center squeeze](../center_squeeze/README.md) lives. This is the model that punishes elimination methods hardest. |
 | **`spatial2d`** | the same, in two dimensions. | Two issues instead of one. Worth running because the squeeze softens when "the moderate" stops being a single well-defined position — a caution against reading any one spatial result as *the* answer. |
-| **`faction2d`** — groups | voters cluster around three group centres, then scatter. | Simulating **groups**: a polarised or tribal electorate rather than an evenly spread one. Closest of the four to how real electorates actually lump together. |
+| **`faction2d`** — groups | voters cluster around three group centers, then scatter. | Simulating **groups**: a polarized or tribal electorate rather than an evenly spread one. Closest of the four to how real electorates actually lump together. |
 
 **The conditional, and why it matters.** Condorcet efficiency is *P(elects the Condorcet winner | one exists)*. Elections with a cycle have no Condorcet winner, so no method could elect one; folding them into the denominator would drag every method down by the cycle rate and end up measuring the electorate rather than the method. Cycle elections are therefore excluded, and the share that had a Condorcet winner is reported separately in [the sibling page's table](condorcet_efficiency_measured.md#the-measured-table).
 
@@ -154,7 +154,7 @@ Read that in both directions, as the sibling page insists. It is **not** a defen
 
 ### Mechanism 4 — the approval cutoff drifts, so Approval dilutes
 
-**Approval** gets mechanisms 2 and 3 plus one of its own. A voter approving "everyone I'd rate 4 or 5" is drawing a line at a fixed *height*, but a wider field puts more candidates above any fixed line and rearranges who is near it. The broadly-liked compromise — everyone's solid second choice, nobody's favourite — is the candidate a widening field pushes below the line first, because the newcomers standing nearer each voter take the top rungs.
+**Approval** gets mechanisms 2 and 3 plus one of its own. A voter approving "everyone I'd rate 4 or 5" is drawing a line at a fixed *height*, but a wider field puts more candidates above any fixed line and rearranges who is near it. The broadly-liked compromise — everyone's solid second choice, nobody's favorite — is the candidate a widening field pushes below the line first, because the newcomers standing nearer each voter take the top rungs.
 
 Approval falls 28 points in `spatial1d` and 18 in `faction2d`, in both cases faster than STAR or Score. It is also the column to quote most carefully: change the cutoff and the number changes. There is no such thing as "Approval's Condorcet efficiency" without the rule attached.
 

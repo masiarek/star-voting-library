@@ -27,7 +27,7 @@ Two things follow that are worth having straight from the beginning:
 
 **▶ Live on BetterVoting:** [vote](https://bettervoting.com/9cff2d) · **[results ↗](https://bettervoting.com/9cff2d/results)** (election `9cff2d`, Test ID **BV2296**)
 
-Seven friends. Three flavours. One mark each.
+Seven friends. Three flavors. One mark each.
 
 <!-- report:08a_smallest_spoiler_plurality -->
 ```text
@@ -52,7 +52,7 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 
 Four of the seven wanted chocolate. They got vanilla.
 
-Now hand the same seven friends a ballot that lets them score every flavour 0–5. Nobody changes their mind; the ballot just has room for what they already thought — *"I love milk chocolate, dark chocolate is nearly as good, vanilla is nothing to me."*
+Now hand the same seven friends a ballot that lets them score every flavor 0–5. Nobody changes their mind; the ballot just has room for what they already thought — *"I love milk chocolate, dark chocolate is nearly as good, vanilla is nothing to me."*
 
 <!-- report:08b_smallest_spoiler_star -->
 ```text
@@ -174,9 +174,9 @@ Seven people, seven drinks, and two obvious groupings. *Fizzy* holds 4 of 7 firs
 
 ## What it does before anyone votes
 
-The arithmetic above is the setup. The damage is behavioural:
+The arithmetic above is the setup. The damage is behavioral:
 
-1. **Voters abandon their favourite.** "Don't waste your vote" is not cynicism — under choose-one it is *correct advice*, which is what makes it corrosive. → [favorite betrayal](../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md)
+1. **Voters abandon their favorite.** "Don't waste your vote" is not cynicism — under choose-one it is *correct advice*, which is what makes it corrosive. → [favorite betrayal](../../01_STAR/01_Learn/properties_and_limits/favorite_betrayal_voting_301.md)
 2. **Parties ration candidates.** Clearing the field, early endorsements, pressuring people out of primaries — all rational defence against splitting, and all of it narrows what voters get to choose from.
 3. **Good candidates never run at all.** The deepest harm, and the only one that leaves no trace in any result sheet. It cannot be measured, which is exactly why it goes unmentioned — say it as a structural incentive, never as a statistic.
 

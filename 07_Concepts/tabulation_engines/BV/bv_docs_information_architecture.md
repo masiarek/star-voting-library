@@ -268,7 +268,7 @@ Then, from `docs/`:
 docker run --rm -v "$PWD":/site -w /site -p 4000:4000 -e PAGES_REPO_NWO=Equal-Vote/bettervoting ruby:2.7 sh -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --port 4000"
 ```
 
-Serves the whole site at `http://localhost:4000` — theme, logo, custom colour scheme, search, and nav all render, and every existing page returns 200. Three things that cost time on the way there, all worth knowing before someone else hits them:
+Serves the whole site at `http://localhost:4000` — theme, logo, custom color scheme, search, and nav all render, and every existing page returns 200. Three things that cost time on the way there, all worth knowing before someone else hits them:
 
 - **`jekyll/jekyll:3.9` does not exist.** Those images are unmaintained; the tag pull fails outright. Use a `ruby:` base and the `github-pages` gem, which is what Pages itself runs.
 - **`ffi` must be pinned.** Unpinned, bundler resolves `ffi >= 1.17`, which requires Ruby >= 3.0 and hard-fails against the Ruby 2.7 that `github-pages`' Jekyll 3.9 wants.

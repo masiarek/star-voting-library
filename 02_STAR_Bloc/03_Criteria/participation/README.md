@@ -1,6 +1,6 @@
 # Participation — voting made this voter's council worse
 
-**One line:** a voter turns up, scores the candidates honestly, and ends up with a council their own ballot rates **lower** than the one they would have got by staying home — because the support they gave their favourite pushed that favourite into the **seat-2 runoff**, where a candidate they scored **0** won it.
+**One line:** a voter turns up, scores the candidates honestly, and ends up with a council their own ballot rates **lower** than the one they would have got by staying home — because the support they gave their favorite pushed that favorite into the **seat-2 runoff**, where a candidate they scored **0** won it.
 
 **▶ Live on BetterVoting:** BV2264 [vote](https://bettervoting.com/j3hqvb) · **[results ↗](https://bettervoting.com/j3hqvb/results)** (election `j3hqvb`) — the council six voters elect · BV2265 [vote](https://bettervoting.com/th3pbp) · **[results ↗](https://bettervoting.com/th3pbp/results)** (election `th3pbp`) — the same six plus the joiner.
 
@@ -33,7 +33,7 @@ Four candidates — **Ada, Bruno, Cleo, Dov** — for a **two-seat** board, scor
 
 ### After: the same six, plus one
 
-A seventh voter arrives. Their honest ballot: **Ada 3, Bruno 2, Cleo 5, Dov 0** — Cleo is their favourite, Dov the one candidate they cannot stand.
+A seventh voter arrives. Their honest ballot: **Ada 3, Bruno 2, Cleo 5, Dov 0** — Cleo is their favorite, Dov the one candidate they cannot stand.
 
 | # | Ada | Bruno | Cleo | Dov |
 |---|:--:|:--:|:--:|:--:|
@@ -57,7 +57,7 @@ By their own ballot, the new voter scores the two possible councils like this:
 
 Their ballot changed exactly one thing that mattered: it lifted **Cleo** from 11 points to 16, which was enough to push Cleo past **Bruno** into the seat-2 runoff. Bruno — whom this voter scored 2, and who beat Dov in that runoff before — was no longer on the ballot at that stage. Dov, whom they scored **0**, beat Cleo comfortably and took the seat.
 
-**Helping your favourite reach the runoff is what handed the seat to the candidate you scored zero.** Nothing here is strategic and no ballot is insincere; the seventh voter simply voted.
+**Helping your favorite reach the runoff is what handed the seat to the candidate you scored zero.** Nothing here is strategic and no ballot is insincere; the seventh voter simply voted.
 
 ## Why it is worth a case
 

@@ -3,7 +3,7 @@ search:
   exclude: true
 ---
 
-# Left, Centre, Right — Bloc STAR fills the council
+# Left, Center, Right — Bloc STAR fills the council
 
 *Generated from [`blocs_bloc_c9_b10.yaml`](../blocs_bloc_c9_b10.yaml) — do not edit by hand. Regenerate: `python STARVote_LH_tabulation_engine/tools_adam/scripts/build_yaml_pages.py`.*
 
@@ -11,7 +11,7 @@ search:
 
 ## Scenario
 
-Ten voters split into three camps — six on the left, two in the centre, two on the right — choosing three seats from nine candidates, three per camp. Every voter scores their own camp highly, the neighbouring camp modestly, and the far camp at zero. Identical ballots to blocs_pr_c9_b10.yaml; only the count differs. This is the majoritarian half: with every ballot at full weight for every seat, the largest camp decides all three.
+Ten voters split into three camps — six on the left, two in the center, two on the right — choosing three seats from nine candidates, three per camp. Every voter scores their own camp highly, the neighboring camp modestly, and the far camp at zero. Identical ballots to blocs_pr_c9_b10.yaml; only the count differs. This is the majoritarian half: with every ballot at full weight for every seat, the largest camp decides all three.
 
 ## Ballots
 
@@ -25,8 +25,8 @@ L1,L2,L3,C1,C2,C3,R1,R2,R3
 4,5,5,2,2,1,0,0,0   # Left voter 4
 5,4,5,2,2,1,0,0,0   # Left voter 5
 5,5,4,2,1,2,0,0,0   # Left voter 6
-2,2,1,5,5,4,2,2,1   # Centre voter 1
-1,2,2,5,4,5,2,1,2   # Centre voter 2
+2,2,1,5,5,4,2,2,1   # Center voter 1
+1,2,2,5,4,5,2,1,2   # Center voter 2
 0,0,0,2,2,1,5,5,4   # Right voter 1
 0,0,0,1,2,2,5,4,5   # Right voter 2
 ```

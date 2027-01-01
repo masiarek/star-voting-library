@@ -1,6 +1,6 @@
 # Ranked Robin vs Consensus Choice — the same cycle, two different winners
 
-Two organisations promote a Condorcet method for ranked ballots. Equal Vote calls theirs **Ranked Robin**; Better Choices for Democracy calls theirs **Consensus Choice**. They agree on everything that usually matters — same ballot, same head-to-head count, same winner whenever somebody beats everyone. They differ in one place only: **what to do when nobody does.**
+Two organizations promote a Condorcet method for ranked ballots. Equal Vote calls theirs **Ranked Robin**; Better Choices for Democracy calls theirs **Consensus Choice**. They agree on everything that usually matters — same ballot, same head-to-head count, same winner whenever somebody beats everyone. They differ in one place only: **what to do when nobody does.**
 
 That difference is normally invisible, because a cycle is rare. This case makes it visible, and the answer is not academic — on these ballots the two brands elect **different people**.
 

@@ -1,4 +1,4 @@
-# 01_STAR / none_of_the_above — when "None of the Above" wins
+# When "None of the Above" wins
 
 **Level: 201 · for voters**
 
