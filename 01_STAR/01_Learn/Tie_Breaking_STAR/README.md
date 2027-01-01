@@ -3,7 +3,9 @@ title: "How are ties broken in STAR Voting?"
 description: "See when tied candidates both advance, how a tied runoff is decided and why three-way ties can give different results. Try three small elections."
 ---
 
-# Tie-Breaking in STAR
+# How are ties broken in STAR Voting?
+
+<a id="tie-breaking-in-star"></a>
 
 What happens when a STAR election ties? The ballots already cast usually settle it, and nobody votes again. A random draw decides only when every other step comes out even.
 
