@@ -33,7 +33,7 @@ Every race's winner is cross-checked: our LH engine (`starvote_larry_hastings.py
 
 - **Plurality → Dog.** Dog has the most first choices (9), so choose-one hands it the win — even though 13 of 22 voters rank Dog *last*. Classic first-past-the-post: a polarizing plurality beats a broadly-liked majority. Cat, the consensus, is a *spoiler'd* also-ran with 6 first choices.
 - **RCV-IRV → Fish.** IRV looks past first choices, but it eliminates the **fewest-first-choice** candidate each round — that's Cat (6). Cat's ballots transfer to Fish, which then beats Dog 13–9. The Condorcet winner is **squeezed out before the final round** — a textbook center squeeze.
-- **Approval → Cat** and **STAR → Cat.** Both let voters express support beyond one name, so Cat's broad acceptability shows up: Cat is approved by 22 of 22 non-Dog-partisans, and in STAR advances on score (78) then wins the runoff 15–7. These two methods recover the Condorcet winner.
+- **Approval → Cat** and **STAR → Cat.** Both let voters express support beyond one name, so Cat's broad acceptability shows up: all 22 voters approve Cat, and in STAR it advances on score (78) then wins the runoff 15–7. These two methods recover the Condorcet winner.
 
 So the candidate a majority actually prefers head-to-head (**Cat**) wins **Approval and STAR** and loses **Plurality and IRV** — the whole argument for cardinal methods in one 22-voter poll.
 
