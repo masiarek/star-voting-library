@@ -6,15 +6,15 @@ Re-tabulates every **curated single-winner STAR** election under RCV-IRV, Ranked
 
 ## Base rate
 
-- Scanned **323** single-winner STAR elections (skipped 285 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
-- Of **322** elections with at least one ranked choice, **189** (59%) have a different winner under at least one method. The remaining **133** agree.
+- Scanned **324** single-winner STAR elections (skipped 289 non-eligible files: multi-winner / Approval / RR / RCV / ranked-ballot / unparseable).
+- Of **323** elections with at least one ranked choice, **190** (59%) have a different winner under at least one method. The remaining **133** agree.
 
 [zero_support_star](cases/CYCLE_OR_THREE_WAY/zero_support_star.md) has no positive scores to convert into rankings. It appears as `NO_RANKINGS` in the CSV and is outside the comparison rate.
 
 | Bucket | Count |
 |---|---:|
 | IRV_OUTLIER_RR_WITH_STAR | 40 |
-| STAR_OUTLIER_RR_WITH_IRV | 15 |
+| STAR_OUTLIER_RR_WITH_IRV | 16 |
 | IRV_DIFFERS_ARTIFACT | 22 |
 | CYCLE_OR_THREE_WAY | 48 |
 | APPROVAL_OR_MINOR | 64 |
@@ -127,7 +127,8 @@ _STAR is the outlier — Ranked Robin sides with RCV-IRV (show it anyway, for ev
 - **[three_winners_cw_score_runoff](cases/STAR_OUTLIER_RR_WITH_IRV/three_winners_cw_score_runoff.md)** — `01_STAR/02_Examples/cases/three_winners_cw_score_runoff.yaml` (3c/5b)  
     STAR=**Bob** · IRV=Ann · RR=Ann · Approval=Bob · Score=Carl · Condorcet=Ann
 - **[bv2380_2gv4by_lab_love_or_hate](cases/STAR_OUTLIER_RR_WITH_IRV/bv2380_2gv4by_lab_love_or_hate.md)** — `01_STAR/02_Examples/voting_lab/cases/bv2380_2gv4by_lab_love_or_hate.yaml` (3c/9b)  ·  [BV ↗](https://bettervoting.com/2gv4by/results)  
-    STAR=**Vanilla** · IRV=Chocolate · RR=Chocolate · Approval=Vanilla · Score=Vanilla · Condorcet=Chocolate
+    STAR=**Vanilla** · IRV=Chocolate · RR=Chocolate · Approval=Vanilla · Score=Vanilla · Condorcet=Chocolate  
+    _also at: `method_comparisons/love_or_hate_five_methods/cases/bv2397_rwmmxr_love_or_hate_star.yaml`_
 - **[bv2206_7mckyg_fbc_honest_tepid_consensus](cases/STAR_OUTLIER_RR_WITH_IRV/bv2206_7mckyg_fbc_honest_tepid_consensus.md)** — `01_STAR/03_Criteria/favorite_betrayal/cases/bv2206_7mckyg_fbc_honest_tepid_consensus.yaml` (3c/57b)  ·  [BV ↗](https://bettervoting.com/7mckyg/results)  
     STAR=**Clover** · IRV=Bluebell · RR=Bluebell · Approval=Clover · Score=Aster · Condorcet=Bluebell  
     _flags: 9 tied-score ballot(s)_

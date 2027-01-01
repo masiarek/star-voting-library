@@ -1,0 +1,58 @@
+======================================================================
+SOURCE FILE:     bv2397_rwmmxr_love_or_hate_plurality.yaml
+TABULATED FILE:  bv2397_rwmmxr_love_or_hate_plurality_tabulated.txt
+======================================================================
+
+election_title: BV2397 — Love or hate — the Plurality count
+
+bv_test_id: BV2397
+bv_election_id: rwmmxr
+bv_results_url: https://bettervoting.com/rwmmxr/results
+
+scenario_description: |-
+  Who wins if everyone picks one flavor?
+  Nine friends buy one tub. Abby, Ben, Cara, Dan and Ella love Chocolate. Finn, Gwen, Hugo and Iris can't stand it. The ballots are in that order.
+  Five pick Chocolate and four pick Vanilla. Nobody picks Mint. Chocolate wins 5–4.
+  This is one of five races in the same election on BetterVoting. Chocolate wins with Plurality, RCV-IRV and Ranked Robin. Vanilla wins with Approval and STAR.
+
+voting_method: Plurality
+num_winners: 1
+lot_numbers: [Chocolate, Vanilla, Mint]
+ballots: |-
+  Chocolate,Vanilla,Mint
+  1,0,0
+  1,0,0
+  1,0,0
+  1,0,0
+  1,0,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+
+expected_winners: [Chocolate]
+
+# file: bv2397_rwmmxr_love_or_hate_plurality.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Choose-One / Plurality Voting Method (single winner) ---
+ Tabulating 9 ballots.
+
+                   Chocolate  Vanilla   Mint 
+                       X         -       -   
+                       X         -       -   
+                       X         -       -   
+                       X         -       -   
+                       X         -       -   
+                       -         X       -   
+                       -         X       -   
+                       -         X       -   
+                       -         X       -   
+
+  Count the marks:  Chocolate 5 · Vanilla 4 · Mint 0
+
+Winner — Choose-One / Plurality Voting Method (single winner)
+ Chocolate   (5 of 9 marks)

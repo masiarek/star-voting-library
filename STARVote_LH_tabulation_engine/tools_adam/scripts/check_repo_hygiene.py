@@ -1129,6 +1129,7 @@ INDEX_COMPLETE_DIRS = {
     "method_comparisons/ordered_majority_rule": None,
     "method_comparisons/paradoxes_and_whoops": None,
     "method_comparisons/participation_no_show": None,
+    "method_comparisons/love_or_hate_five_methods": None,
     "method_comparisons/pet_poll_four_methods": None,
     "method_comparisons/pet_poll_four_winners": None,
     "method_comparisons/pets_governance": None,

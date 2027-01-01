@@ -1,0 +1,113 @@
+======================================================================
+SOURCE FILE:     bv2397_rwmmxr_love_or_hate_star.yaml
+TABULATED FILE:  bv2397_rwmmxr_love_or_hate_star_tabulated.txt
+======================================================================
+
+election_title: BV2397 — Love or hate — the STAR count
+
+bv_test_id: BV2397
+bv_election_id: rwmmxr
+bv_results_url: https://bettervoting.com/rwmmxr/results
+
+scenario_description: |-
+  Who wins if everyone gives 0 to 5 stars?
+  Nine friends buy one tub. Abby, Ben, Cara, Dan and Ella love Chocolate. Finn, Gwen, Hugo and Iris can't stand it. The ballots are in that order.
+  Vanilla gets 40 stars, Mint 29 and Chocolate 25. Chocolate misses the runoff, and Vanilla beats Mint 9–0.
+  This is one of five races in the same election on BetterVoting. Chocolate wins with Plurality, RCV-IRV and Ranked Robin. Vanilla wins with Approval and STAR.
+
+voting_method: STAR
+num_winners: 1
+lot_numbers: [Chocolate, Vanilla, Mint]
+ballots: |-
+  Chocolate,Vanilla,Mint
+  5,4,3
+  5,4,2
+  5,4,3
+  5,4,3
+  5,4,3
+  0,5,4
+  0,5,4
+  0,5,3
+  0,5,4
+
+expected_winners: [Vanilla]
+
+# file: bv2397_rwmmxr_love_or_hate_star.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2397 — Love or hate — the STAR count ===
+  Who wins if everyone gives 0 to 5 stars?
+  Nine friends buy one tub. Abby, Ben, Cara, Dan and Ella love Chocolate. Finn, Gwen, Hugo and Iris can't stand it. The ballots are in that order.
+  Vanilla gets 40 stars, Mint 29 and Chocolate 25. Chocolate misses the runoff, and Vanilla beats Mint 9–0.
+  This is one of five races in the same election on BetterVoting. Chocolate wins with Plurality, RCV-IRV and Ranked Robin. Vanilla wins with Approval and STAR.
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                  |    Chocolate  |  * Vanilla   |   * Mint     |
+-----------------------------------------------------------------
+      Chocolate > |      ---      |  5 - 0 - 4   |  5 - 0 - 4   |
+      * Vanilla > |   4 - 0 - 5   |     ---      |  9 - 0 - 0   |
+         * Mint > |   4 - 0 - 5   |  0 - 0 - 9   |     ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Chocolate — STAR elected Vanilla instead (Chocolate was eliminated in the scoring round)
+
+[Condorcet Loser]
+  Condorcet Loser: Mint — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Vanilla
+  Choose-One (Plurality) = Chocolate   (differs from STAR)
+  RCV-IRV                = Chocolate   (differs from STAR)
+  RCV-RR (Condorcet)     = Chocolate   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) sides with RCV-IRV, so STAR is the outlier
+        here — STAR need not elect the Condorcet candidate.
+  Full round-by-round reports (generated for review):
+  RCV-IRV rounds: cases_tabulated/bv2397_rwmmxr_love_or_hate_star_RCV-IRV_tabulated.txt
+  RCV-RR round-robin: cases_tabulated/bv2397_rwmmxr_love_or_hate_star_RCV-RR_tabulated.txt
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Chocolate,Vanilla,Mint
+    4 ×         5,      4,   3
+    3 ×         0,      5,   4
+    1 ×         5,      4,   2
+    1 ×         0,      5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Chocolate  5  0  0  0  0  4  |    25   2.8
+Vanilla    4  5  0  0  0  0  |    40   4.4
+Mint       0  3  5  1  0  0  |    29   3.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Vanilla       -- 40 -- First place
+   Mint          -- 29 -- Second place
+   Chocolate     -- 25
+ Vanilla and Mint advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Vanilla       -- 9 -- First place
+   Mint          -- 0
+   Equal Support -- 0
+ Vanilla wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Vanilla 9 (100%)  ·  Mint 0 (0%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Vanilla

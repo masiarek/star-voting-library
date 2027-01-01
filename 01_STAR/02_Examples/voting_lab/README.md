@@ -123,6 +123,7 @@ Abby, Ben, Cara, Dan and Ella pick one ice cream to share. Their ballots are in 
 
 - **Look for.** Chocolate has 18 stars and Vanilla 15, yet Vanilla wins 3–2. Click Ben's and Cara's names. Which finalists get their stars, and which one gets their votes?
 - **Try it.** On a new ballot, give Chocolate 5 and the other flavors 0. Predict what the Lab will show after one such ballot and after two.
+- **After you decide.** Read the [commentary](bv2299_77qq74_lab_ice_cream.md). It explains why the most stars can lose and makes the case for each flavor.
 
 <details markdown="1">
 <summary><strong>For teachers</strong>: why this example, what to ask, and the answers</summary>
@@ -177,6 +178,7 @@ The same seven friends vote both ways. Each one's 5 stars are that friend's vote
 
 - **Look for.** Three friends love Chocolate, and four would rather have something else. Who wins with one vote each? Who wins with stars?
 - **Try it.** Add a fourth Chocolate fan, then a fifth. When does Chocolate win, and why?
+- **After you decide.** Read the [commentary](bv2391_r4pryf_lab_chocolate_rest_star.md). It asks whether the biggest group should win and makes the case for each flavor.
 
 <details markdown="1">
 <summary><strong>For teachers</strong>: why this example, what to ask, and the answers</summary>
@@ -274,6 +276,7 @@ Chocolate has 22 stars, Strawberry 20, Mint 14 and Vanilla 9. Chocolate and Stra
 
 - **Look for.** Four friends like Chocolate best, three like Mint and only two like Vanilla. Which flavor has the most stars? Mint is out, so who gets the votes of Ella, Finn and Gwen?
 - **Try it.** Add one more Chocolate fan who gives Chocolate 5, Vanilla 3 and Mint 0. Is that enough for Chocolate?
+- **After you decide.** Read the [commentary](../../../method_comparisons/center_squeeze/bv2337_7223mh_center_squeeze_ice_cream.md). It compares the STAR and RCV-IRV winners and says which one is better, and why.
 
 <details markdown="1">
 <summary><strong>For teachers</strong>: why this example, what to ask, and the answers</summary>
@@ -342,6 +345,7 @@ Eight friends share one tub of ice cream. Abby, Ben, Cara, Dan and Ella want cho
 
 - **Look for.** Which flavor has the most first choices? Which tub would you buy for this group?
 - **Try it.** Use the button to add a sixth chocolate fan. Does Vanilla still have the most first choices? What happens in STAR?
+- **After you decide.** Read the [commentary](bv2379_2j69cf_lab_ice_cream_party.md). It compares the three winners and says which one is best, and why.
 
 <details markdown="1">
 <summary><strong>For teachers</strong>: why this example, what to ask, and the answers</summary>
@@ -405,6 +409,7 @@ Nine friends share one tub of ice cream. Five love Chocolate and four can't stan
 
 - **Look for.** Add each column. Pizza gets 10 stars, Tacos 11 and Soup 0. Then open Dessert, which has the same three totals. Which scores changed?
 - **Try a perfect tie.** In [Lunch with just two ballots](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=lunch&example=tie), Pizza and Tacos each earn 9 stars, one runoff vote and one five-star rating. The recorded draw puts Pizza first. Lower Pizza's second score from 4 to 3. Which one wins now?
+- **After you decide.** Read the [commentary](bv2300_qdpg77_lab_lunch.md). It asks whether a small preference should count as much as a big one.
 
 <details markdown="1">
 <summary><strong>For teachers</strong>: why this example, what to ask, and the answers</summary>

@@ -1,0 +1,30 @@
+election_title: BV2397 — Love or hate — the Approval count
+
+bv_test_id: BV2397
+bv_election_id: rwmmxr
+bv_results_url: https://bettervoting.com/rwmmxr/results
+
+scenario_description: |-
+  Who wins if everyone says yes or no to each flavor?
+  Nine friends buy one tub. Abby, Ben, Cara, Dan and Ella love Chocolate. Finn, Gwen, Hugo and Iris can't stand it. The ballots are in that order.
+  Here a flavor with 3 or more stars gets a yes. Vanilla gets nine, Mint eight and Chocolate five. Vanilla wins. If only 5 stars meant yes, Chocolate would win 5–4–0.
+  This is one of five races in the same election on BetterVoting. Chocolate wins with Plurality, RCV-IRV and Ranked Robin. Vanilla wins with Approval and STAR.
+
+voting_method: Approval
+num_winners: 1
+lot_numbers: [Mint, Chocolate, Vanilla]
+ballots: |-
+  Chocolate,Vanilla,Mint
+  1,1,1
+  1,1,0
+  1,1,1
+  1,1,1
+  1,1,1
+  0,1,1
+  0,1,1
+  0,1,1
+  0,1,1
+
+expected_winners: [Vanilla]
+
+# file: bv2397_rwmmxr_love_or_hate_approval.yaml

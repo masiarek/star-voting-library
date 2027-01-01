@@ -7662,7 +7662,41 @@ EVERYONE_TRADITIONAL_SPEC = {
     "expected": "Vanilla 10, Mint 5, the others 0. Vanilla wins 2-1.",
 }
 
+# Love or hate again (BV2380 has only the STAR race): the same nine friends in five methods, one race each.
+LOVE_OR_HATE_FIVE_SPEC = {
+    "test_id": "BV2397",
+    "title": "Love or hate — nine friends, five voting methods",
+    "description": ("Nine friends buy one tub. Five love Chocolate and four can't stand it. The same friends vote five ways, and the "
+                    "methods disagree. Chocolate wins with Plurality, RCV-IRV and Ranked Robin. Vanilla wins with Approval and STAR. "
+                    "In the Approval race, 3 or more stars count as a yes. Made-up ballots. "
+                    "[Full lesson & tabulation](https://masiarek.github.io/star-voting-library/"
+                    "01_STAR/02_Examples/voting_lab/bv2380_2gv4by_lab_love_or_hate.html)"),
+    "enable_write_in": False,
+    "require_instruction_confirmation": False,
+    "races": [{"title": "Pick one flavor (Plurality)", "method": "Plurality", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[1, 0, 0]] * 5 + [[0, 1, 0]] * 4},
+              {"title": "Rank the flavors (RCV-IRV)", "method": "IRV", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[1, 2, 3]] * 5 + [[3, 1, 2]] * 4},
+              {"title": "Rank the flavors (Ranked Robin)", "method": "RankedRobin", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[1, 2, 3]] * 5 + [[3, 1, 2]] * 4},
+              {"title": "Say yes to every flavor you like (Approval)", "method": "Approval", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[1, 1, 1], [1, 1, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1],
+                           [0, 1, 1], [0, 1, 1], [0, 1, 1], [0, 1, 1]]},
+              {"title": "Give each flavor 0 to 5 stars (STAR)", "method": "STAR", "num_winners": 1,
+               "candidates": ["Chocolate", "Vanilla", "Mint"],
+               "ballots": [[5, 4, 3], [5, 4, 2], [5, 4, 3], [5, 4, 3], [5, 4, 3],
+                           [0, 5, 4], [0, 5, 4], [0, 5, 3], [0, 5, 4]]}],
+    "expected": ("Plurality: Chocolate 5, Vanilla 4, Mint 0. RCV-IRV: Chocolate has a majority in round 1, 5-4-0. "
+                 "Ranked Robin: Chocolate beats Vanilla 5-4 and Mint 5-4. Approval: Vanilla 9, Mint 8, Chocolate 5. "
+                 "STAR: Vanilla 40, Mint 29, Chocolate 25, and Vanilla wins 9-0."),
+}
+
 ELECTIONS: list = []
+# Previously: LOVE_OR_HATE_FIVE_SPEC -> BV2397 rwmmxr (2027-01-01). Do not mint it again.
 # Previously: THIRTEEN_STYLES_SPEC -> BV2395 cjb9xd, EVERYONE_TRADITIONAL_SPEC -> BV2396 6mx8jy (2026-12-31). Do not mint them again.
 # Previously: ONE_UNCLEAR_LINE_SPEC -> BV2394 6pd6rk (2026-12-29). Do not mint it again.
 # Previously: SAME_SCORE_SIX_SPEC -> BV2393 2qtyh3 (2026-12-29). Do not mint it again.

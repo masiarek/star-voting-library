@@ -1,6 +1,6 @@
 # BetterVoting and the LH Engine — One Election, Two Reports
 
-**One line:** the same STAR election shows up in these materials as **two** result reports — BetterVoting's **live visual display** (what voters see) and the LH `starvote` **engine's text report** (the full audit/teaching tabulation). They're independent implementations of the *same* STAR method, so they **agree on the winner and the runoff margin**. They can differ in one bookkeeping detail — **how a "no preference" ballot is classified** (abstention vs Equal Support) — which nudges the score totals and the Equal Support count without changing the result. See [When the two reports differ](#when-the-two-reports-differ-abstentions-vs-equal-support).
+**One line:** the same STAR election shows up in these materials as **two** result reports — BetterVoting's **live visual display** (what voters see) and the LH `starvote` **engine's text report** (the full audit/teaching tabulation). They count the same way **unless three or more choices tie for a place in the runoff**. Then [they follow different tie rules](../../01_STAR/01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md), and that can change the winner. They also differ in one bookkeeping detail, **how a ballot with the same score for every choice is classified** (abstention vs Equal Support). That changes the score totals and the Equal Support count, and not the winner, unless every ballot is like that. See [When the two reports differ](#when-the-two-reports-differ-abstentions-vs-equal-support).
 
 → The engine report section by section: [reading a STAR report](LH_starvote/reading_a_star_report.md). The runoff percentages in both: [runoff percentages](../../01_STAR/01_Learn/the_count/runoff_percentages.md). Glossary: [`BetterVoting`](../GLOSSARY.md). The LH engine upstream: [`larryhastings/starvote` on GitHub](https://github.com/larryhastings/starvote) · [`starvote` on PyPI](https://pypi.org/project/starvote/).
 
@@ -15,7 +15,7 @@
 | Output | interactive charts + Race Details tables | a full plain-text report (the `_tabulated.txt` copy) |
 | Strength | one-click, visual, shareable | every step shown: matrix, divergence, both rounds |
 
-They are not rivals on the result: STAR is STAR. Feed both the same ballots and you get the same finalists, the same runoff margin, the same winner. (They can report slightly different *score totals* and *abstention counts* — see below — but not a different outcome.) When a lesson shows a BetterVoting screenshot *and* an engine report, they're two views of one count — pick whichever makes the point clearer.
+With a clear top two, or with two choices tied for a place, both give the same finalists, the same runoff margin and the same winner. (They can report slightly different *score totals* and *abstention counts*, see below.) With **three or more tied** for a place, BetterVoting counts five-star ratings and the Library compares the tied choices one on one first, so the finalists and the winner can differ. [See it happen on three ballots](../../01_STAR/01_Learn/Tie_Breaking_STAR/three_way_tie_rules.md). When a lesson shows a BetterVoting screenshot *and* an engine report, they're two views of one count — pick whichever makes the point clearer.
 
 How the pieces line up (same Dog/Cat race):
 
