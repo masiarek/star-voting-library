@@ -10,7 +10,7 @@
 
 ## The rung, and the two ways to read it
 
-Equal Vote's [Official Tiebreaker Protocol](https://www.starvoting.org/ties) resolves a scoring-round tie like this:
+Equal Vote's [Official Tiebreaker Protocol, as published in 2025](https://web.archive.org/web/20250912011025/https://www.starvoting.org/ties), resolves a scoring-round tie like this (that address now leads to [BetterVoting's tie page](https://docs.bettervoting.com/help/ties.html), which [has another rule](tie_breaking.md#other-versions-of-the-tie-rule) for three or more):
 
 > Ties in the scoring round should be determined in favor of the candidate who was preferred (scored higher) by more voters. If there are only two candidates this will be the majority preferred candidate. If there are multiple candidates who are scored equally, ties are broken by comparing the tied candidates head to head and eliminating the candidate(s) who lost the most match-ups.
 
