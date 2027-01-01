@@ -380,6 +380,7 @@ Nine friends share one tub of ice cream. Five love Chocolate and four can't stan
 
 - **Look for.** Chocolate is the favorite of five out of nine, and it misses the runoff. Which tub would you buy for this group?
 - **Try it.** Add a friend who gives Chocolate 5 stars and everything else 0. Who wins now?
+- **After you decide.** Read the [commentary](bv2380_2gv4by_lab_love_or_hate.md). It explains what kept Chocolate out and makes the case for each flavor.
 
 <details markdown="1">
 <summary><strong>For teachers</strong>: why this example, what to ask, and the answers</summary>
