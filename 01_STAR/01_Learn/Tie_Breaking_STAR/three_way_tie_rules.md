@@ -60,6 +60,33 @@ Each one keeps something and gives something up.
 
 Counting fives is also quicker by hand. With three tied choices there are three pairs to compare, and with five there are ten.
 
+## How did each rule do in a test?
+
+On January 1, 2027 we counted 5,700 random elections under both rules, the Library's and BetterVoting's. In every one of them, three or more choices tied for too few places in the runoff.
+
+| | 3 choices, 3 voters | 3 choices, 5 voters | 3 choices, 9 voters | 5 choices, 9 voters |
+|---|---:|---:|---:|---:|
+| Tied elections counted | 1,500 | 1,500 | 1,500 | 1,200 |
+| **The rules elect different winners, without any draw** | **17** | **101** | **147** | **94** |
+| More voters prefer the Library's winner | 17 | 88 | 122 | 66 |
+| More voters prefer BetterVoting's winner | 0 | 0 | 0 | 20 |
+| As many voters prefer one as the other | 0 | 13 | 25 | 8 |
+| **One choice beats every other one on one** | **374** | **491** | **559** | **450** |
+| The Library's rule elects it, whatever the draw | 100.0% | 100.0% | 100.0% | 99.3% |
+| BetterVoting's rule elects it, whatever the draw | 33.7% | 37.3% | 49.0% | 83.1% |
+| **The winner depends on the draw** | | | | |
+| With the Library's rule | 44.0% | 24.3% | 15.1% | 8.8% |
+| With BetterVoting's rule | 71.9% | 53.5% | 40.7% | 21.8% |
+
+- **The Library's rule did better on these three measures.** When the winners differed without a draw, more voters preferred the Library's winner in 293 elections and BetterVoting's in 20. In the other 46 it was equal.
+- **BetterVoting's rule needs the draw more often,** because it has one step fewer before it.
+- **The test has limits.** The ballots are random, with every score from 0 to 5 equally likely, so they are not real voters. All three measures also suit a rule that starts one on one. The test shows what each rule does. It can't show which one is right.
+- **Only tied elections were counted.** In ordinary elections, and above all in large ones, three choices rarely tie for too few places.
+
+Claude (AI) wrote and ran the test, and nobody else has reviewed it. [Read the script or run it yourself](https://github.com/masiarek/star-secure-spec/blob/main/phase1/web/tie-rule-study.mjs). It uses the [STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html)'s own count for both rules, and it gives the same numbers every time. Elections where a voter gave every choice the same score were left out.
+
+**Which rule should count?** That decision is still open. [Read the discussion and add your view](https://docs.google.com/document/d/1ePQyBkNY_wYiHldM8EI2yYverahM5kruC3E2-sgY7zc/edit) in a Google Doc that anyone can edit.
+
 ## Two choices tied? The rules agree
 
 When exactly two are tied for a place, all three rules start with the same step: compare the two and advance the one more voters prefer. [Start with three small examples](README.md#which-round-tied) to see that case.
