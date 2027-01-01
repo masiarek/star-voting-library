@@ -1,9 +1,10 @@
 import {lessons as examples, menu as groups, storyOf} from './scenarios.mjs?v=4';
-import {count} from './count.mjs?v=8';
-import {glance, headline, reportText, seatVote, seatWords, story} from './report.mjs?v=19';
-import {readReport, reportLink} from './full-report.mjs?v=20';
+import {count} from './count.mjs?v=9';
+import {countView, glance, headline, seatVote, seatWords, story} from './report.mjs?v=20';
+import {readReport, reportLink} from './full-report.mjs?v=21';
 import {bar, el, h, paintReport, paper, plural, popup, rule, switches} from '../../../voting_lab/board.mjs?v=16';
 import {castBallots, choiceColor, copyTable, nextVoter, randomClearBallot} from '../../../voting_lab/ballots.mjs?v=10';
+import {markLines} from '../../../voting_lab/count-text.mjs?v=1';
 import {ballotInWords} from '../../../voting_lab/ballot-words.mjs?v=2';
 import {keyButtons, notice} from '../../../voting_lab/key-buttons.mjs?v=1';
 import {maxBallots, scoreGrid} from '../../../voting_lab/score-grid.mjs?v=19';
@@ -117,7 +118,9 @@ function render() {
   showNote();
   el('result').textContent = headline(report);
   el('why').replaceChildren(...(ballots.length ? story(report) : ['Type a score to start.']).map(line => h('span',{},line)));
-  paintReport(el('text'),reportText(ballots,report),names,choiceColor);
+  const {text,marks} = countView(report);
+  paintReport(el('text'),text,names,choiceColor);
+  markLines(el('text'),marks);
   el('full').hidden = !ballots.length;
   el('full').href = reportLink({title,names,lot:item.lot,seats:state.seats,cells:at.map(row => state.ballots[row]),voters:at.map(nameAt),bv:same && item.bv});
   // The public reports describe the starting ballots and seats, so they go away after an edit.
@@ -179,7 +182,7 @@ function bars(ballots, row) {
     const vote = row && seatVote(report,report.rounds[i],row), whole = equal && !(expressed && out), all = whole ? ballots : expressed;
     const even = equal && {name:'Equal Support',caption:plural(equal.n,'ballot')+' · '+(whole ? equal.share : 'no bar')};
     return h('div',{},h('h2',{},'Seat '+seat+' runoff'),
-      rule(i ? 'Count the same ballots again without '+names[report.rounds[i-1].winner]+'.' : 'Each ballot votes for the finalist it scored higher. More votes win the seat.',votes[0].n === votes[1].n),
+      rule(i ? 'Count the same ballots again without '+names[report.rounds[i-1].winner]+'.' : 'Each ballot gives one vote to the finalist it scored higher. More votes win the seat.',votes[0].n === votes[1].n),
       votes.map(line => ({...line,...whole && line.all})).map(line => bar({...line,color:color(line.name),half:expressed/2/all,mark:vote === line.name ? 1/all : 0,caption:plural(line.n,'vote')+' · '+line.share})),
       whole ? bar({...even,color:'equal',size:equal.size,mark:vote === 'Equal' ? 1/all : 0}) : even && h('p',{class:'equal-line'+(vote === 'Equal' ? ' chosen' : '')},h('strong',{},even.name),h('span',{},even.caption)),
       h('p',{class:'tip'},!expressed ? 'Every ballot shows Equal Support, so neither finalist gets a vote.'

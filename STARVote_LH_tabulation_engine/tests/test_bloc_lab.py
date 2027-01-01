@@ -155,7 +155,7 @@ def test_one_screen_report(lessons):
     javascript("""
         import {lessons, menu} from './scenarios.mjs';
         import {count} from './count.mjs';
-        import {glance, headline, reportText, seatVote, story} from './report.mjs';
+        import {glance, headline, countView, reportText, seatVote, story} from './report.mjs';
         import {choiceColor} from '../../../voting_lab/ballots.mjs';
         import {reportParts} from '../../../voting_lab/words.mjs';
         import assert from 'node:assert/strict';
@@ -183,7 +183,7 @@ def test_one_screen_report(lessons):
         assert.equal(story(of('committee'))[1],'Seat 2 · Ann reached the runoff by column order. Cal beats Ann 2 to 0.');
 
         for (const [key,item] of Object.entries(lessons)) for (let seats=2; seats<item.names.length; seats++) {
-          const report = count(item,item.rows,seats), text = reportText(item.rows,report);
+          const report = count(item,item.rows,seats), {text,marks} = countView(report), lines = text.split('\\n');
           assert.doesNotMatch(text,/undefined|NaN|Infinity/);
           assert.ok(text.startsWith(item.rows.length ? '[Seat 1 · Scoring round]' : 'No ballots yet'));
           // Shares of the stars possible don't add up to 100, so only the runoffs have percentages.
@@ -199,11 +199,16 @@ def test_one_screen_report(lessons):
           for (const [i,round] of report.rounds.entries()) {
             const other = round.pair.find(c => c !== round.winner);
             assert.equal(story(report)[i].endsWith(item.names[other]+' has more stars.'),report.scores[other] > report.scores[round.winner]);
-            assert.ok(text.includes(round.result));
-            // The screen says what each tie step found. The matchups, one by one, are in the Full report only.
-            const steps = text.split('\\n\\n').filter(block => block.startsWith('[Seat '+round.seat+' ·') && block.includes('tiebreak]')).join('\\n');
-            assert.equal(steps.includes('Scoring tiebreak]'),round.scoring.length > 0);
-            assert.equal(steps.includes('Runoff tiebreak]'),round.runoff.length > 0);
+            // Each round that ties has its steps on the screen. The matchups, one by one, are in the Full report only.
+            assert.match(text,new RegExp('^'+item.names[round.winner]+' wins seat '+round.seat+'( by lot| by column order)?[.]$','m'));
+            // Gold is the seat's winner and purple the other finalist, on every line with a badge.
+            const from = lines.indexOf('[Seat '+round.seat+' · Scoring round]'), to = i+1 < report.rounds.length ? lines.indexOf('[Seat '+(round.seat+1)+' · Scoring round]') : lines.indexOf('[Winners]');
+            const own = marks.filter(({at,badge}) => badge && at > from && at < to);
+            for (const {at,role} of own) assert.equal(lines[at].trim().split(/ +— /)[0],item.names[role === 'winner' ? round.winner : other]);
+            assert.equal(own.filter(({badge}) => badge === 'Winner').length,round.runoffSteps.some(({told}) => !told) ? 0 : 1);
+            const steps = text.split('\\n\\n').filter(block => block.startsWith('[Seat '+round.seat+' ·') && /(tiebreaker|The draw|Column order)[\\]]/.test(block.split('\\n')[0])).join('\\n');
+            assert.equal(steps.includes('· Scoring round · '),round.scoring.length > 0);
+            assert.equal(steps.includes('· Automatic runoff · '),round.runoff.length > 0);
             assert.ok(!/ vs /.test(steps),steps);
             const votes = item.rows.map(row => seatVote(report,round,row));
             round.pair.forEach((c,k) => assert.equal(votes.filter(vote => vote === item.names[c]).length,round.votes[k]));
@@ -216,18 +221,19 @@ def test_one_screen_report(lessons):
           }
           for (const line of view.totals) assert.equal(line.n,report.scores[item.names.indexOf(line.name)]);
         }
-        // A tie on the screen. One line if everybody stays tied, a row for each choice if a step separates them.
-        const tie = (names,rows,lot) => reportText(rows,count({names,lot},rows,2)).split('\\n\\n').find(block => block.startsWith('[Seat 1 · Scoring tiebreak]')).split('\\n').slice(1);
-        assert.deepEqual(tie(['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],[[3,3,3,3,3,0]],['Fudge','Mint','Berry','Rocky','Dark','Vanilla']),
-          ['Five choices tie at 3 stars for two spots.','One on one · Nobody lost a matchup.','Five-star ratings · 0 each.','Still tied. The order drawn in advance decides.','Draw · Fudge, Mint, Berry, Rocky, Dark, Vanilla.','Fudge and Mint come before Rocky, Dark, and Vanilla.']);
+        // A tie on the screen has the steps of the STAR Lab: a heading and a rule, a row for each choice, and where it stands.
+        const ties = (names,rows,lot) => reportText(count({names,lot},rows,2)).split('\\n\\n').filter(block => block.startsWith('[Seat 1 · Scoring round · ')).map(block => block.split('\\n'));
+        assert.deepEqual(ties(['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],[[3,3,3,3,3,0]],['Fudge','Mint','Berry','Rocky','Dark','Vanilla']).at(-1),
+          ['[Seat 1 · Scoring round · The draw]','The ballots don’t break this tie, so the order drawn in advance decides.','Draw · Fudge, Mint, Berry, Rocky, Dark, Vanilla.','Still tied · Dark, Rocky, Fudge, Vanilla, and Mint.','Fudge and Mint advance by lot.']);
         // The draw is set before the ballots, so its line has a band, and each name has its color.
         assert.deepEqual(reportParts('Draw · Fudge, Mint.',['Fudge','Mint'],choiceColor).map(([,kind]) => kind.split(' ')[0]),['draw','draw','draw','draw','draw']);
-        // Four draws in this count, and the order is printed once.
-        const same = {names:['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],lot:['Fudge','Mint','Berry','Rocky','Dark','Vanilla']}, all = reportText([[3,3,3,3,3,0]],count(same,[[3,3,3,3,3,0]],2));
-        assert.deepEqual([all.split('in advance decides').length-1,all.split('Draw ·').length-1],[4,1]);
-        assert.deepEqual(tie(['Chocolate','Vanilla','Mint'],[[0,1,1],[0,2,1],[5,4,3],[5,3,5]],['Chocolate','Vanilla','Mint']),
-          ['Three choices tie at 10 stars for two spots.','One on one · Fewer matchups lost is better.','      Vanilla  —    0 lost  —  Advances','    Chocolate  —    1 lost  —  Still tied','         Mint  —    1 lost  —  Still tied',
-            'Again, the two still tied · More votes is better.','         Mint  —    2  —  Advances','    Chocolate  —    1  —  Out','Equal Support  —    1']);
+        // Four draws in this count. The order and the tie rule are printed once.
+        const same = {names:['Dark','Rocky','Fudge','Vanilla','Mint','Berry'],lot:['Fudge','Mint','Berry','Rocky','Dark','Vanilla']}, all = reportText(count(same,[[3,3,3,3,3,0]],2));
+        assert.deepEqual(['The draw]','Draw ·','in advance decides','same draw decides','Tie rule ·'].map(words => all.split(words).length-1),[4,1,1,3,1]);
+        assert.deepEqual(ties(['Chocolate','Vanilla','Mint'],[[0,1,1],[0,2,1],[5,4,3],[5,3,5]],['Chocolate','Vanilla','Mint']),
+          [['[Seat 1 · Scoring round · First tiebreaker]','Tie rule · the STAR Voting Library’s.','Compare the tied choices one on one.','The choice with the fewest matchups lost comes first.',
+            '   Vanilla        —  0 lost  —  1st','   Chocolate      —  1 lost  —  Tied for 2nd','   Mint           —  1 lost  —  Tied for 2nd','Vanilla advances, but there’s still a two-way tie for second.',
+            'Now compare only Chocolate and Mint, on the same ballots.','   Mint           —    2  —  2nd','   Chocolate      —    1  —  Out','   Equal Support  —    1','Vanilla and Mint advance.']]);
         console.log('true');
     """)
 

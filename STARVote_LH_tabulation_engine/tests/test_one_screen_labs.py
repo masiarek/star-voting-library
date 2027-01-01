@@ -541,7 +541,8 @@ def test_graphs_give_the_rule():
     """Without the text report the graphs give the rule themselves, in the words of that report."""
     for lab in [*LABS.values(), ROOT / "02_STAR_Bloc/02_Examples/voting_lab"]:
         rules = re.findall(r"\brule\((.+?)\),", (lab / "play.mjs").read_text(encoding="utf8"))
-        report = (lab / "report.mjs").read_text(encoding="utf8")
+        # Bloc STAR has its words in count-text.mjs, which the STAR Voting Lab uses too.
+        report = (lab / "report.mjs").read_text(encoding="utf8") + (ROOT / "voting_lab/count-text.mjs").read_text(encoding="utf8")
         assert rules, lab
         assert any(said in report for rule in rules for said in re.findall(r"[A-Z][^'.]+\.", rule)), (lab, rules)
 
