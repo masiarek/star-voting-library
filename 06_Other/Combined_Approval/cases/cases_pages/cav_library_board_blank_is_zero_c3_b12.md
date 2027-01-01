@@ -66,7 +66,7 @@ Full report from the [`_tabulated` mirror](../cases_tabulated/cav_library_board_
 
 [Scenario]
   The counterfactual twin of `cav_library_board_c3_b12.yaml`. Same twelve
-  neighbours, same library board seat, same opinions — and the same physical
+  neighbors, same library board seat, same opinions — and the same physical
   marks: a voter who was For a candidate gives them the top grade, a voter who
   was Against gives them the bottom, and a voter with no opinion leaves the row
   blank.
@@ -83,7 +83,7 @@ Full report from the [`_tabulated` mirror](../cases_tabulated/cav_library_board_
   
   This is the mechanism behind the empirical finding in the 2012 French
   evaluative-voting experiments: moving from a (0,1,2) scale to a (−1,0,+1)
-  scale left polarising candidates roughly where they were but raised the scores
+  scale left polarizing candidates roughly where they were but raised the scores
   of broadly-liked and, especially, lesser-known candidates. The scales are
   affine-equivalent on identical ballots; they are not equivalent once voters
   leave rows blank.

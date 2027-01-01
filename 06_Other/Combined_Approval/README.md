@@ -93,9 +93,9 @@ Cleo wins, and it isn't close. Her nine abstentions cost her nothing, so three u
  ballot. Highest NET score (approvals − disapprovals) wins.
 
 [Scenario]
-  Twelve neighbours elect one seat on a town library board.
+  Twelve neighbors elect one seat on a town library board.
   
-  Alma and Byron are the known quantities, and both are polarising: four voters
+  Alma and Byron are the known quantities, and both are polarizing: four voters
   vote For each of them, and roughly as many vote Against. Cleo is a newcomer.
   Only three voters have met her — all three vote For — and the other nine have
   no opinion and abstain. Nobody votes Against her.
@@ -162,7 +162,7 @@ The field reverses end to end:
 
 [Scenario]
   The counterfactual twin of `cav_library_board_c3_b12.yaml`. Same twelve
-  neighbours, same library board seat, same opinions — and the same physical
+  neighbors, same library board seat, same opinions — and the same physical
   marks: a voter who was For a candidate gives them the top grade, a voter who
   was Against gives them the bottom, and a voter with no opinion leaves the row
   blank.
@@ -179,7 +179,7 @@ The field reverses end to end:
   
   This is the mechanism behind the empirical finding in the 2012 French
   evaluative-voting experiments: moving from a (0,1,2) scale to a (−1,0,+1)
-  scale left polarising candidates roughly where they were but raised the scores
+  scale left polarizing candidates roughly where they were but raised the scores
   of broadly-liked and, especially, lesser-known candidates. The scales are
   affine-equivalent on identical ballots; they are not equivalent once voters
   leave rows blank.

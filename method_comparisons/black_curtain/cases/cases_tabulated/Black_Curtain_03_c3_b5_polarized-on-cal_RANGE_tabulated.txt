@@ -1,5 +1,5 @@
 --- Range / Score Voting (single winner) ---
-  The Black Curtain
+  The Black Curtain #3 — same landslide, opposite meaning
  Tabulating 5 ballots on a 0–5 scale (range/score: highest total wins, no runoff).
 
 [Scenario]
