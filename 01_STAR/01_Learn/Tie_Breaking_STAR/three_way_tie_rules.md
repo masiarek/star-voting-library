@@ -12,6 +12,8 @@ description: "Replay BV2382 on BetterVoting and Eric Gorr’s calculator. Three 
 
 **[Watch it in two minutes](https://youtu.be/kToWqOlHixs)**: the same three ballots, counted both ways.
 
+**[Join the discussion](https://docs.google.com/document/d/1ePQyBkNY_wYiHldM8EI2yYverahM5kruC3E2-sgY7zc/edit)**: which rule should count is still open. Anyone can add their view to this Google Doc.
+
 ## Three friends, three flavors
 
 Abby, Ben and Cara are buying one tub. Each scores three flavors from 0 to 5 stars.
